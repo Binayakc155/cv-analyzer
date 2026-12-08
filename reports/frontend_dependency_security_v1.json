@@ -1,0 +1,29 @@
+{
+  "phase": "13A2",
+  "verified_at": "2026-12-08",
+  "audit_command": "npm.cmd audit --json",
+  "before": {
+    "total": 8,
+    "moderate": 6,
+    "high": 2,
+    "critical": 0,
+    "findings": [
+      {"package": "eslint", "severity": "moderate", "direct": true, "scope": "development", "fix": "eslint 10 major"},
+      {"package": "file-entry-cache/flat-cache/glob/rimraf", "severity": "moderate", "direct": false, "scope": "development", "fix": "via ESLint 10 major"},
+      {"package": "next/postcss", "severity": "moderate/high", "direct": "Next direct; PostCSS transitive", "scope": "build/runtime toolchain", "fix": "Next 16.5.1 major"},
+      {"package": "zod", "severity": "high", "direct": true, "scope": "runtime dependency", "fix": "Zod 4.6.7 major"}
+    ]
+  },
+  "remediation": {
+    "applied": [{"package": "eslint", "from": "8.57.1", "to": "9.39.5", "reason": "eslint-config-next@15.5.29 accepts ESLint 9; flat config migration verified"}],
+    "after": {"total": 3, "moderate": 1, "high": 2, "critical": 0},
+    "remaining": [
+      {"package": "next", "severity": "moderate", "direct": true, "via": "nested PostCSS", "safe_fix": "none within Next 15; Next 16.5.1 is a major upgrade", "decision": "deferred"},
+      {"package": "postcss", "severity": "high", "direct": false, "via": "Next nested dependency", "safe_fix": "requires Next major upgrade", "decision": "deferred"},
+      {"package": "zod", "severity": "high", "direct": true, "safe_fix": "Zod 4.6.7 is a major API upgrade", "decision": "deferred until schemas are implemented and migrated"}
+    ]
+  },
+  "policy": "npm audit fix --force was not used; no incompatible major dependency was introduced.",
+  "lockfile_preserved": true,
+  "recommendation": "Schedule a dedicated Next 16 and Zod 4 migration with compatibility tests before production deployment."
+}

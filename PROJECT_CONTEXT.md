@@ -4,6 +4,10 @@
 
 Phase 13A adds a separate `frontend/` Next.js App Router project with strict TypeScript, Tailwind semantic tokens, reusable accessible UI primitives, responsive candidate/employer/administrator shell layouts, light/dark themes, TanStack Query, and a contract-driven health API client. It does not implement authentication, role enforcement, feature workflows, or production deployment. Browser configuration is limited to the public API origin; secrets and tokens are not exposed or persisted.
 
+## Environment recovery — Phase 13A2
+
+The local development environment uses PostgreSQL 19 on port 5432 and the scoped `cv_analyzer_app` role. The local `.env` retained `TEST_DATABASE_URL` while `DATABASE_URL` was empty. In non-production only, `app/config.py` derives the application database path from the test URL and `APP_DATABASE_NAME`/`cv_analyzer`; production requires an explicit `DATABASE_URL`. This fallback does not print or persist credentials and does not reset or modify databases.
+
 ## Product
 
 The CV Analyzer is an AI-assisted resume analysis and screening system. It supports resume parsing, information and skill extraction, resume/JD matching, scoring, candidate retrieval and ranking, inconsistency review, job recommendations, skill-gap analysis, learning roadmaps, and dashboard/report generation.
@@ -50,7 +54,7 @@ Phase 12K adds role-scoped SQL dashboards and private JSON/PDF/CSV reports. Repo
 
 ## Backend integration and frontend readiness — Phase 12L
 
-Phase 12L preserves the local CPU-first prototype architecture and adds production-configuration guardrails, end-to-end workflow verification, model checksum/runtime audits, performance measurements, security documentation, OpenAPI export, and frontend integration contracts. The ten core features remain review-required research features; skill-gap output remains `prototype_only` and `qualified: false`. Phase 13 frontend development is deferred.
+Phase 12L preserves the local CPU-first prototype architecture and adds production-configuration guardrails, end-to-end workflow verification, model checksum/runtime audits, performance measurements, security documentation, OpenAPI export, and frontend integration contracts. The ten core features remain review-required research features; skill-gap output remains `prototype_only` and `qualified: false`. Phase 13A/13B frontend work is implemented locally; later frontend phases remain deferred.
 
 ## Source of research artifacts
 
@@ -61,3 +65,7 @@ The original Colab/Drive project is expected at `/content/drive/MyDrive/CV_Analy
 Candidate-owned PDF, DOCX, and TXT uploads use UUID storage names, SHA-256 duplicate detection, bounded parsing, and the existing offline constrained BERT NER plus regex pipeline. Extraction is lazy, CPU-only, bounded to one local concurrent job, persisted with text/provenance/timing, and always marked for human review. OCR, antivirus scanning, and production parser isolation are deferred.
 
 Phase 12F adds the verified local 276-skill/306-alias taxonomy, context-sensitive possession handling, employer-owned job lifecycle, conservative JD requirement extraction, and review-required resume–JD analysis using frozen SBERT plus original/context-aware BERT models. Weighted scoring and ranking remain Phase 12G.
+
+## Frontend authentication — Phase 13B
+
+The Next.js frontend now includes a professional public landing page and same-origin authentication BFF. Candidate/employer registration, login, session restoration, refresh rotation, logout, logout-all, supported profile updates, and password change call the existing FastAPI contract. Access and refresh JWTs are HttpOnly cookies; CSRF is checked for cookie-authenticated mutations; middleware verifies protected page roles with FastAPI `/api/v1/auth/me`. No browser token storage exists. Email verification, password reset, Playwright coverage, and production deployment hardening remain deferred.

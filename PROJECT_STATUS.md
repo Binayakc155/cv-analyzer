@@ -206,7 +206,7 @@ Status: locally complete with documented production limitations. Phase 13 has no
 
 ## Phase 13A — Next.js frontend foundation and design system
 
-Status: foundation implemented; verification is recorded in `reports/frontend_foundation_verification_v1.json`. Phase 13B has not started.
+Status: foundation implemented; verification is recorded in `reports/frontend_foundation_verification_v1.json`. Phase 13B is recorded below.
 
 - Added a separate `frontend/` Next.js App Router project with strict TypeScript, Tailwind semantic design tokens, light/dark themes, and reusable accessible UI primitives.
 - Added public, login-placeholder, candidate, employer, administrator, and health routes with responsive shell/layout foundations. Visual navigation is not authorization.
@@ -214,3 +214,26 @@ Status: foundation implemented; verification is recorded in `reports/frontend_fo
 - Added frontend architecture/design-system documentation and local startup instructions. Feature workflows and authentication remain deferred to later phases.
 - Frontend verification passed: dependency installation, strict typecheck, ESLint, production build, and all six local route smoke checks. Backend `/health` returned 200; `/health/database` returned 200 with `unconfigured/not_ready`.
 - The existing backend regression suite currently reports 26 passed, 1 failed, 9 skipped, and 2 warnings because `tests/test_health.py` expects a configured `DATABASE_URL`; this was not changed by Phase 13A.
+
+## Phase 13A2 — Environment configuration, dependency security, and regression recovery
+
+Status: completed. Phase 13B is recorded below.
+
+- Root cause recovered: local `.env` had an empty `DATABASE_URL` but a populated `TEST_DATABASE_URL`; the backend therefore reported database `unconfigured/not_ready` and isolated integration tests skipped. A guarded development-only fallback now derives `cv_analyzer` from the test URL while retaining the scoped `cv_analyzer_app` role. Production still requires an explicit `DATABASE_URL`.
+- PostgreSQL service `postgresql-x64-19` is running, `pg_isready` accepts connections on port 5432, application connection succeeds, both health endpoints report ready, and Alembic is at `20261208_09 (head)`.
+- JWT configuration is present and was not replaced. `POSTGRES_ADMIN_USER` and `POSTGRES_ADMIN_PASSWORD` are absent from `.env`; normal runtime does not require administrator credentials.
+- Full backend regression recovered to 36 passed, 0 failed, 0 skipped. Compilation and pip check passed. Six expected scikit-learn serialization warnings remain.
+- npm audit improved from 8 findings (6 moderate, 2 high) to 3 (1 moderate, 2 high) by updating development-only ESLint 8.57.1 to compatible ESLint 9.39.5 and migrating flat configuration. Remaining Next/PostCSS and Zod findings require major upgrades and are documented separately.
+- Frontend typecheck, ESLint, production build, route smoke tests, health checks, and secret scans passed.
+
+## Phase 13B — Professional landing page, authentication, and role-based navigation
+
+Status: implementation and live HTTP verification completed. Phase 13C has not started.
+
+- Replaced the initial landing placeholder with a responsive professional page covering all ten capabilities, candidate/employer benefits, workflow, privacy, responsible AI, FAQs, and review-first limitations without fabricated claims.
+- Added candidate/employer registration pages, login, password visibility and validation, backend error handling, duplicate/invalid credential states, account settings, logout/logout-all, supported profile updates, and password change.
+- Added a same-origin Next.js authentication BFF for the existing FastAPI register/login/refresh/logout/logout-all/change-password/me/profile contracts. Tokens are server-managed HttpOnly cookies; CSRF uses a separate cookie and same-origin header validation. Refresh rotation updates the CSRF token and the client coordinates concurrent refresh calls.
+- Added server middleware that asks FastAPI for the verified role before protected candidate/employer/administrator page areas, plus client guards for navigation UX. Client role state is never treated as an authorization boundary.
+- Live isolated-test-database verification passed: candidate registration 201, session restoration 200, candidate page 200, cross-role redirect 307, refresh 200, duplicate registration 409, invalid login 401, logout-all 204, post-logout session 401, and cookie security checks.
+- Frontend typecheck, ESLint, and production build passed; 15 routes and middleware were generated. HTTP integration ran against fictional accounts. Playwright was not installed, so browser-level tests are not claimed.
+- Remaining limitations: three documented npm audit findings requiring deferred major upgrades, no email verification/password reset backend workflow, and production HTTPS/reverse-proxy/rate-limit hardening.

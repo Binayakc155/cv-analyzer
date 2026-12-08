@@ -1,2 +1,3 @@
 import { AppShell } from "@/components/layout/app-shell";
-export default function EmployerLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <AppShell role="Employer portal">{children}</AppShell>; }
+import { ProtectedShell } from "@/components/auth/protected-shell";
+export default function EmployerLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <ProtectedShell role="employer"><AppShell expectedRole="employer">{children}</AppShell></ProtectedShell>; }

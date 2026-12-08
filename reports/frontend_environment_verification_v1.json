@@ -1,0 +1,43 @@
+{
+  "phase": "13A2",
+  "verified_at": "2026-12-08",
+  "database_root_cause": {
+    "cause": "The local .env contained a populated TEST_DATABASE_URL but DATABASE_URL was empty. The existing config loaded the empty process value and did not derive the application database URL, so the app reported unconfigured/not_ready and database tests skipped or failed.",
+    "recovery": "Added a development-only fallback in app/config.py. When DATABASE_URL is empty, the configured TEST_DATABASE_URL is reused only for connection credentials and its database path is replaced with APP_DATABASE_NAME (default cv_analyzer). Production mode still requires an explicit DATABASE_URL.",
+    "credentials_exposed": false,
+    "application_role": "cv_analyzer_app",
+    "application_database": "cv_analyzer",
+    "test_database": "cv_analyzer_test"
+  },
+  "postgresql": {
+    "service": "postgresql-x64-19",
+    "service_status": "Running",
+    "port": 5432,
+    "pg_isready": "accepting connections",
+    "application_connection": "passed",
+    "migration": "20261208_09 (head)"
+  },
+  "configuration": {
+    "database_url_configured_at_runtime": true,
+    "test_database_url_present_in_local_env": true,
+    "jwt_secret_configured": true,
+    "jwt_secret_replaced": false,
+    "postgres_admin_user_present": false,
+    "postgres_admin_password_present": false,
+    "administrator_credentials_required_by_runtime": false
+  },
+  "health": {
+    "GET /health": {"status_code": 200, "body": {"status": "ok", "service": "CV Analyzer API", "phase": "12K"}},
+    "GET /health/database": {"status_code": 200, "body": {"status": "ok", "database": "ready"}}
+  },
+  "verification_commands": [
+    {"command": ".venv\\Scripts\\python.exe -m pytest", "status": "passed", "result": "36 passed, 0 failed, 0 skipped, 6 scikit-learn compatibility warnings in 57.09s"},
+    {"command": ".venv\\Scripts\\python.exe -m alembic current", "status": "passed", "result": "20261208_09 (head)"},
+    {"command": ".venv\\Scripts\\python.exe -m compileall -q app scripts", "status": "passed"},
+    {"command": ".venv\\Scripts\\python.exe -m pip check", "status": "passed", "result": "No broken requirements found"}
+  ],
+  "warnings": [
+    "Serialized scikit-learn artifacts were created with version 1.6.1 while the environment uses 1.8.0; tests passed and warnings remain intentionally visible."
+  ],
+  "phase_13b_started": false
+}

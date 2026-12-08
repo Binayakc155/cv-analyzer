@@ -89,10 +89,12 @@ Phase 12J is implemented in [SKILL_GAP_ANALYSIS.md](SKILL_GAP_ANALYSIS.md) and [
 
 Phase 12K is implemented in [DASHBOARD_ANALYTICS.md](DASHBOARD_ANALYTICS.md) and [REPORT_GENERATION.md](REPORT_GENERATION.md). It adds role-scoped dashboards and JSON/PDF/CSV report generation with private controlled storage, checksums, provenance, and human-review notices. Sample fictional reports are under `samples/reports/`.
 
-Phase 12L is documented in [BACKEND_COMPLETION_REPORT.md](BACKEND_COMPLETION_REPORT.md), [FRONTEND_INTEGRATION.md](FRONTEND_INTEGRATION.md), and [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md). It completes local backend integration, security audit, performance measurements, model/artifact verification, OpenAPI export, and frontend-readiness preparation. Phase 13 frontend implementation has not started and this backend is not claimed production-ready.
+Phase 12L is documented in [BACKEND_COMPLETION_REPORT.md](BACKEND_COMPLETION_REPORT.md), [FRONTEND_INTEGRATION.md](FRONTEND_INTEGRATION.md), and [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md). It completes local backend integration, security audit, performance measurements, model/artifact verification, OpenAPI export, and frontend-readiness preparation. Phase 13A/13B frontend work is implemented locally; this system is not claimed production-ready.
 
-## Phase 13A frontend foundation
+## Phase 13A/13B frontend foundation and authentication
 
 The initial Next.js frontend foundation is under [frontend/](frontend/). It uses the App Router, strict TypeScript, Tailwind CSS, reusable shadcn/ui-style primitives, Lucide icons, Recharts, TanStack Query, React Hook Form, and Zod. See [FRONTEND_ARCHITECTURE.md](FRONTEND_ARCHITECTURE.md), [FRONTEND_DESIGN_SYSTEM.md](FRONTEND_DESIGN_SYSTEM.md), and [frontend/README.md](frontend/README.md).
 
-Run the frontend from PowerShell with `npm.cmd install`, then `npm.cmd run dev` inside `frontend`. Configure only `NEXT_PUBLIC_API_BASE_URL`; authentication and role authorization are not implemented in Phase 13A. The `/health` page uses live backend health endpoints and reports unavailability rather than fabricated results.
+Run the frontend from PowerShell with `npm.cmd install`, then `npm.cmd run dev` inside `frontend`. Configure `BACKEND_API_BASE_URL` and `FRONTEND_ORIGIN` in ignored `frontend/.env.local`, plus `NEXT_PUBLIC_API_BASE_URL` for the public health client. The `/` landing page and `/login`/`/register/*` flows integrate with FastAPI through same-origin Next.js route handlers. Tokens stay in HttpOnly cookies; role protection is defense-in-depth and FastAPI remains authoritative. See [FRONTEND_AUTHENTICATION.md](frontend/FRONTEND_AUTHENTICATION.md), [LANDING_PAGE.md](frontend/LANDING_PAGE.md), and `reports/frontend_authentication_verification_v1.json`.
+
+Phase 13A2 restored local PostgreSQL readiness and the full backend suite. The application uses the scoped `cv_analyzer_app` role; administrator credentials are not required at runtime. Dependency audit results and remaining major-upgrade decisions are recorded in `reports/frontend_dependency_security_v1.json`.

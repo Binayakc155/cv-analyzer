@@ -1,0 +1,52 @@
+{
+  "phase": "13B",
+  "verified_at": "2026-12-08",
+  "implementation": {
+    "landing_page": true,
+    "authentication_pages": ["/login", "/register", "/register/candidate", "/register/employer"],
+    "account_settings": ["/candidate/settings", "/employer/settings", "/admin/settings"],
+    "same_origin_bff_routes": ["csrf", "login", "register", "me", "refresh", "logout", "logout-all", "change-password", "profile"],
+    "token_storage": "HttpOnly cookies only; no localStorage or sessionStorage",
+    "csrf": "Readable CSRF cookie plus matching header and same-origin validation",
+    "backend_authority": "FastAPI /auth/me and existing role dependencies remain authoritative",
+    "refresh_coordination": "Client refresh promise plus server-side rotation through FastAPI",
+    "open_redirect_policy": "Fixed login and role destinations; no arbitrary redirect target is accepted"
+  },
+  "live_http_integration_isolated_test_database": {
+    "backend_ready": true,
+    "frontend_ready": true,
+    "csrf_initialization": 200,
+    "candidate_registration": 201,
+    "session_restoration": 200,
+    "verified_candidate_role": true,
+    "candidate_route": 200,
+    "cross_role_employer_route": 307,
+    "refresh_rotation": 200,
+    "duplicate_registration": 409,
+    "invalid_login": 401,
+    "logout_all": 204,
+    "session_after_logout_all": 401,
+    "csrf_rotated_during_refresh": true,
+    "cookie_http_only": true,
+    "cookie_same_site_lax": true,
+    "cookie_path_restricted": true,
+    "fictional_accounts_only": true,
+    "credentials_logged": false
+  },
+  "automated_checks": {
+    "typecheck": "passed",
+    "eslint": "passed",
+    "production_build": "passed; 15 routes generated; middleware included",
+    "backend_regression": "36 passed, 0 failed, 0 skipped (Phase 13A2 baseline)",
+    "playwright": "not run; Playwright is not installed or configured",
+    "http_route_smoke": "passed through live Next.js production server",
+    "secret_scan": "passed for browser storage and secret-name exposure; server-only token plumbing is intentional"
+  },
+  "remaining_limitations": [
+    "Next/PostCSS and Zod npm audit findings remain from Phase 13A2 and require deferred major upgrades.",
+    "Browser-level Playwright coverage is not installed.",
+    "Production HTTPS, reverse-proxy origin configuration, distributed rate limiting, and operational security hardening remain required.",
+    "Email verification and password reset remain deferred because no backend delivery workflow exists."
+  ],
+  "phase_13c_started": false
+}

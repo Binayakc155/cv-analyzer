@@ -2,7 +2,7 @@
 
 ## Scope
 
-This repository contains the local backend prototype for the CV Analyzer Bachelor of Information Technology project. Phases 12A through 12L are implemented or verified locally; Phase 13 frontend work remains deferred.
+This repository contains the local backend and frontend prototype for the CV Analyzer Bachelor of Information Technology project. Phases 12A through 12L and 13A through 13B are implemented or verified locally; Phase 13C and later frontend work remain deferred.
 
 ## Engineering rules
 
@@ -32,7 +32,7 @@ This repository contains the local backend prototype for the CV Analyzer Bachelo
 - Report exports must carry provenance, format, content hash, stale state, and human-review notices. CSV exports must neutralize spreadsheet formula cells and outputs must not imply hiring probabilities.
 - Phase 12L completion evidence must come from the isolated PostgreSQL test database, offline local artifacts, and actual commands; never convert historical measurements or smoke tests into production guarantees.
 - Production mode must reject insecure JWT/database/CORS defaults. Keep the application role separate from PostgreSQL provisioning credentials and report only variable names when auditing local secrets.
-- Maintain the exported OpenAPI contract and frontend-readiness documentation whenever endpoint contracts change. Do not start frontend implementation in Phase 12L.
+- Maintain the exported OpenAPI contract and frontend-readiness documentation whenever endpoint contracts change. Do not start Phase 13C or later frontend work without explicit approval; Phase 13B must preserve the FastAPI contract and backend authorization boundaries.
 
 ## Workflow
 
