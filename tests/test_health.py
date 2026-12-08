@@ -17,7 +17,7 @@ def test_health_check() -> None:
     assert response.json() == {
         "status": "ok",
         "service": "CV Analyzer API",
-        "phase": "12H",
+        "phase": "12K",
     }
 
 

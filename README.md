@@ -86,3 +86,5 @@ Phase 12H is implemented in [RESUME_INCONSISTENCY_DETECTION.md](RESUME_INCONSIST
 Phase 12I is implemented in [JOB_RECOMMENDATION.md](JOB_RECOMMENDATION.md). It adds candidate-private recommendations from published local jobs using the verified frozen-SBERT/FAISS hybrid engine, with evidence explanations, versioned persistence, filters, duplicate handling, and stale-state invalidation. Phase 12J is not started.
 
 Phase 12J is implemented in [SKILL_GAP_ANALYSIS.md](SKILL_GAP_ANALYSIS.md) and [LEARNING_ROADMAP.md](LEARNING_ROADMAP.md). It adds private skill-gap analysis, candidate confirmations, curated confirmed-gap roadmaps, prerequisite ordering, and progress updates. The BERT prototype remains `qualified: false`; Phase 12K is not started.
+
+Phase 12K is implemented in [DASHBOARD_ANALYTICS.md](DASHBOARD_ANALYTICS.md) and [REPORT_GENERATION.md](REPORT_GENERATION.md). It adds role-scoped dashboards and JSON/PDF/CSV report generation with private controlled storage, checksums, provenance, and human-review notices. Sample fictional reports are under `samples/reports/`. Phase 12L is not started.

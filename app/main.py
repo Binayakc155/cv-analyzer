@@ -41,7 +41,7 @@ app.include_router(report_router)
 @app.get("/health", tags=["system"])
 def health_check() -> dict[str, str]:
     """Return a lightweight liveness response without loading models or databases."""
-    return {"status": "ok", "service": settings.app_name, "phase": "12H"}
+    return {"status": "ok", "service": settings.app_name, "phase": "12K"}
 
 
 @app.get("/health/database", tags=["system"])

@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.api.dependencies import get_current_user
 from app.database.session import get_db
-from app.models import Report, User
+from app.models import Application, Report, User
 from app.schemas.report import ReportGenerateRequest, ReportRead
 from app.services.report_service import _payload, serialize_payload
 from app.storage.report_storage import delete_report, resolve_report, store_report
@@ -41,6 +41,12 @@ def get_report(report_id: UUID, user: User = Depends(get_current_user), session:
 def download_report(report_id: UUID, user: User = Depends(get_current_user), session: Session = Depends(get_db)):
     row = session.get(Report, report_id)
     if row is None or not _accessible(row, user) or row.stale: raise HTTPException(404 if row is None else 409, "Report is unavailable")
+    if user.role == "employer":
+        application_ids = row.authorization_scope.get("application_ids", [])
+        if application_ids:
+            active = {str(item.id) for item in session.scalars(select(Application).where(Application.id.in_(application_ids), Application.status == "submitted")).all()}
+            if active != set(application_ids):
+                row.stale = True; row.stale_reason = "Application authorization changed"; raise HTTPException(409, "Report authorization is no longer valid")
     try: path = resolve_report(row.storage_uri)
     except FileNotFoundError as exc: raise HTTPException(404, "Report file is unavailable") from exc
     return FileResponse(path, media_type=row.content_type, filename=f"cv_analyzer_report_{row.id}.{row.report_format}")

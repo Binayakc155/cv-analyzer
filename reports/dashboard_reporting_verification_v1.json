@@ -1,0 +1,49 @@
+{
+  "phase": "12K",
+  "status": "completed",
+  "verification_date": "2026-12-08",
+  "database": {
+    "application": "cv_analyzer",
+    "test": "cv_analyzer_test",
+    "application_migration": "20261208_09",
+    "test_migration": "20261208_09",
+    "test_downgrade_reupgrade": "passed",
+    "destructive_application_migration": false
+  },
+  "features": {
+    "candidate_dashboard": "passed",
+    "employer_dashboard": "passed",
+    "administrator_operational_dashboard": "implemented",
+    "json_report": "passed",
+    "pdf_report": "passed",
+    "csv_report": "passed",
+    "private_storage_and_sha256": "passed",
+    "object_authorization_and_download_recheck": "passed",
+    "csv_formula_neutralization": "passed",
+    "human_review_notice": "passed"
+  },
+  "tests": {
+    "focused_phase_12k": {"passed": 3, "failed": 0},
+    "full_pytest": {"collected": 32, "passed": 32, "failed": 0, "skipped": 0},
+    "compileall": "passed",
+    "pip_check": "passed",
+    "health": "passed"
+  },
+  "sample_reports": {
+    "directory": "samples/reports",
+    "files": [
+      {"name": "sample_candidate_dashboard.json", "bytes": 155},
+      {"name": "sample_candidate_dashboard.csv", "bytes": 136},
+      {"name": "sample_candidate_dashboard.pdf", "bytes": 2262}
+    ],
+    "data": "fictional only"
+  },
+  "warnings": [
+    "scikit-learn serialized estimators created with 1.6.1 emit compatibility warnings under 1.8.0"
+  ],
+  "blockers": [
+    "The local .env still contains provisioning administrator entries; remove them manually after confirming provisioning is complete. Values were not logged or included here.",
+    "Report retention, antivirus scanning, parser isolation, and background stale invalidation remain production hardening work."
+  ],
+  "phase_12l_started": false
+}

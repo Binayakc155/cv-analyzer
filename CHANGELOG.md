@@ -86,3 +86,10 @@
 - Added separate candidate confirmations, confirmed-learning-need roadmap generation, curated prerequisite ordering, graph cycle validation, and progress updates.
 - Added Alembic revision `20261208_08`, stale analysis/roadmap tracking, privacy checks, and offline PostgreSQL integration tests.
 - Preserved failed synthetic quality gates and did not claim production model qualification.
+
+### Phase 12K
+
+- Added role-scoped candidate, employer, and administrator dashboard aggregation from PostgreSQL.
+- Added JSON/PDF/CSV reports, private controlled storage, checksums, provenance, stale state, and object-level authorization checks.
+- Added CSV formula-cell neutralization, PDF page numbers/human-review notices, migration `20261208_09`, fictional samples, and Phase 12K verification tests.
+- Preserved candidate privacy, active-application boundaries, operational-only administrator scope, and research-prototype limitations.

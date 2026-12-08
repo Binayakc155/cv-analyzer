@@ -15,7 +15,7 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, Tabl
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import (AnomalyResult, Job, JobRecommendation, LearningRoadmap, MatchResult, Report, Resume, ResumeExtraction, ResumeSkill, Skill, SkillGapResult, User)
+from app.models import (AnomalyResult, Application, Job, JobRecommendation, LearningRoadmap, MatchResult, RankingResult, RankingRun, Report, Resume, ResumeExtraction, ResumeSkill, Skill, SkillGapResult, User)
 from app.services.dashboard_service import admin_dashboard, candidate_dashboard, employer_dashboard
 
 ALLOWED_TYPES = {"resume_analysis", "extracted_skills", "resume_matching", "resume_inconsistency", "job_recommendation", "skill_gap_analysis", "learning_roadmap", "candidate_ranking", "employer_analytics", "admin_health", "candidate_dashboard", "employer_dashboard"}
@@ -42,10 +42,28 @@ def _payload(session: Session, user: User, request) -> tuple[dict, dict, dict, d
         return candidate_dashboard(session, user, request.from_date, request.to_date), source, versions, scope
     if typ == "employer_dashboard" or typ == "employer_analytics":
         if user.role != "employer": raise HTTPException(403, "Employer access required")
-        return employer_dashboard(session, user, request.from_date, request.to_date), source, versions, scope
+        data = employer_dashboard(session, user, request.from_date, request.to_date)
+        if user.employer_profile:
+            apps = session.scalars(select(Application).join(Job, Job.id == Application.job_id).where(Job.employer_id == user.employer_profile.id, Application.status == "submitted")).all()
+            source["job_ids"] = [str(job.id) for job in session.scalars(select(Job).where(Job.employer_id == user.employer_profile.id)).all()]
+            source["application_ids"] = [str(app.id) for app in apps]
+            scope["application_ids"] = source["application_ids"]
+        return data, source, versions, scope
     if typ == "admin_health":
         if user.role != "administrator": raise HTTPException(403, "Administrator access required")
         return admin_dashboard(session), source, versions, {"owner_user_id": str(user.id), "role": "administrator", "operational_only": True}
+    if typ == "candidate_ranking":
+        if user.role != "employer" or not user.employer_profile or not request.job_id:
+            raise HTTPException(403, "Employer-owned job access is required")
+        job = session.scalar(select(Job).where(Job.id == request.job_id, Job.employer_id == user.employer_profile.id))
+        if not job: raise HTTPException(404, "Job not found")
+        runs = session.scalars(select(RankingRun).where(RankingRun.job_id == job.id).order_by(RankingRun.created_at.desc())).all()
+        latest = runs[0] if runs else None
+        results = session.scalars(select(RankingResult).where(RankingResult.ranking_run_id == latest.id).order_by(RankingResult.rank)) if latest else []
+        result_rows = list(results) if latest else []
+        apps = [str(row.application_id) for row in result_rows if row.application_id]
+        source.update({"job_id": str(job.id), "application_ids": apps}); scope["application_ids"] = apps
+        return {"job_id": str(job.id), "ranking_run_id": str(latest.id) if latest else None, "results": [{"rank": row.rank, "score": row.score, "application_id": str(row.application_id) if row.application_id else None, "output": row.output} for row in result_rows], "human_review_required": True, "experimental": True}, source, {"job_version": job.content_version, "model_version": latest.model_version if latest else None}, scope
     if user.role != "candidate":
         raise HTTPException(403, "This report is candidate-private")
     if typ in {"resume_analysis", "extracted_skills", "job_recommendation"}:

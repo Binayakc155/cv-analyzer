@@ -1,0 +1,10 @@
+{
+  "scope": "candidate",
+  "resume_count": 1,
+  "skills": [
+    "Python",
+    "FastAPI"
+  ],
+  "human_review_required": true,
+  "fictional_sample": true
+}

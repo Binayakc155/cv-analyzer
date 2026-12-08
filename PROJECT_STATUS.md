@@ -181,3 +181,14 @@ Status: implementation and verification completed; Phase 12K has not started.
 - Final full suite: 29 collected, 29 passed, 0 failed, 0 skipped. Compilation and `pip check` passed.
 - Actual backend prototype measurement: approximately 15.28 seconds and RSS `22.05 MB → 1264.18 MB` for a cold skill-gap analysis. Existing scikit-learn warnings remain.
 - The local `.env` still contains provisioning administrator entries and requires manual removal.
+
+## Phase 12K — Dashboard analytics and report generation
+
+Status: completed after PostgreSQL-backed dashboard/report integration verification. Phase 12L has not started.
+
+- Added candidate, employer, and administrator operational dashboard endpoints using persisted records, role boundaries, and optional UTC date filters.
+- Added JSON, PDF, and CSV report generation with source IDs/versions, authorization scope, SHA-256, size/content metadata, controlled private storage, stale state, and rechecked download authorization.
+- Added migration `20261208_09`; isolated `cv_analyzer_test` downgrade/re-upgrade and application database upgrade passed. Both databases are at head.
+- Added fictional sample reports under `samples/reports/` and Phase 12K unit/integration coverage.
+- Focused Phase 12K tests: 3 passed. Full suite result is recorded in `reports/dashboard_reporting_verification_v1.json`.
+- Remaining blockers: `.env` still contains provisioning administrator entries requiring manual removal; existing scikit-learn 1.6.1-to-1.8.0 serialization warnings remain.

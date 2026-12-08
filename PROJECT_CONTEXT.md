@@ -38,6 +38,10 @@ Phase 12I reuses the selected recommendation hybrid: frozen SBERT semantic simil
 
 Phase 12J reuses the selected context-aware BERT skill-gap engine and 18-skill curated prerequisite graph. The model remains `prototype_only` and `qualified: false` because the recorded synthetic quality gates failed. Candidate confirmations are separate self-reported records; only confirmed learning needs generate roadmap stages. Roadmap progress does not verify mastery, alter resume evidence, ranking, recommendations, or match scores.
 
+## Dashboard and reporting — Phase 12K
+
+Phase 12K adds role-scoped SQL dashboards and private JSON/PDF/CSV reports. Reports are stored outside PostgreSQL with UUID references, SHA-256 metadata, source versions, authorization scope, and stale state. Report generation does not load ML models. Employer analytics exclude candidate-private learning and recommendation content; all outputs remain review-required research-system evidence.
+
 ## Source of research artifacts
 
 The original Colab/Drive project is expected at `/content/drive/MyDrive/CV_Analyzer` in Google Colab. No Drive artifacts were available in the local workspace during Phase 12A. The audit script in `scripts/audit_model_artifacts.py` scans that path without downloading or modifying files.

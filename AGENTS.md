@@ -28,6 +28,8 @@ This repository contains the backend foundation for the CV Analyzer Bachelor of 
 - Require explicit active application sharing for employer access to private anomaly analysis and revoke access on withdrawal.
 - Keep job recommendations candidate-private, based only on published local jobs, and separate from match scores and ranking scores.
 - Preserve skill-gap prototype limitations: no fabricated gaps, no overall gap score, no ranking penalties, and no claim that candidate confirmations or roadmap completion verify competence.
+- Dashboard analytics must aggregate actual persisted records with deterministic ordering and UTC filters; reports must recheck object authorization on every read/download and never expose storage paths or private candidate learning data to employers.
+- Report exports must carry provenance, format, content hash, stale state, and human-review notices. CSV exports must neutralize spreadsheet formula cells and outputs must not imply hiring probabilities.
 
 ## Workflow
 

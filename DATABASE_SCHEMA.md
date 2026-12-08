@@ -45,3 +45,4 @@ Phase 12F revision `20261208_04` adds job location/employment type/content versi
 - Phase 12H revision `20261208_06` adds anomaly application authorization, extraction/resume version metadata, explicit reference dates, and stale-analysis tracking. Downgrade/re-upgrade is tested only on `cv_analyzer_test`.
 - Phase 12I revision `20261208_07` adds recommendation run IDs, resume provenance, rank, resume/job/catalog versions, and stale-state tracking. Recommendation rows never represent hiring probabilities.
 - Phase 12J revision `20261208_08` adds skill-gap resume provenance, confirmation records, roadmap target jobs, progress/stale state, and version tracking. Confirmations and completion do not verify competence or modify ranking.
+- Phase 12K revision `20261208_09` adds report format/status, source IDs and versions, authorization scope, content hash/size/type, and stale metadata. Downgrade/re-upgrade is tested only on `cv_analyzer_test`.
