@@ -2,7 +2,7 @@
 
 ## Scope
 
-This repository contains the backend foundation for the CV Analyzer Bachelor of Information Technology project. Approved phases through Phase 12C include artifact auditing, model runtime infrastructure, and database design. Authentication, feature APIs, and frontend work remain deferred until their corresponding phases are approved.
+This repository contains the local backend prototype for the CV Analyzer Bachelor of Information Technology project. Phases 12A through 12L are implemented or verified locally; Phase 13 frontend work remains deferred.
 
 ## Engineering rules
 
@@ -30,6 +30,9 @@ This repository contains the backend foundation for the CV Analyzer Bachelor of 
 - Preserve skill-gap prototype limitations: no fabricated gaps, no overall gap score, no ranking penalties, and no claim that candidate confirmations or roadmap completion verify competence.
 - Dashboard analytics must aggregate actual persisted records with deterministic ordering and UTC filters; reports must recheck object authorization on every read/download and never expose storage paths or private candidate learning data to employers.
 - Report exports must carry provenance, format, content hash, stale state, and human-review notices. CSV exports must neutralize spreadsheet formula cells and outputs must not imply hiring probabilities.
+- Phase 12L completion evidence must come from the isolated PostgreSQL test database, offline local artifacts, and actual commands; never convert historical measurements or smoke tests into production guarantees.
+- Production mode must reject insecure JWT/database/CORS defaults. Keep the application role separate from PostgreSQL provisioning credentials and report only variable names when auditing local secrets.
+- Maintain the exported OpenAPI contract and frontend-readiness documentation whenever endpoint contracts change. Do not start frontend implementation in Phase 12L.
 
 ## Workflow
 

@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "phase": "12L",
+  "runtime": {
+    "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+    "scikit_learn": "1.8.0"
+  },
+  "artifacts": [
+    {
+      "name": "ranking_pipeline",
+      "path": "models/ranking_v1/neural_pointwise.joblib",
+      "serialized_version": "1.6.1",
+      "runtime_version": "1.8.0",
+      "warnings": [
+        "Trying to unpickle estimator MLPRegressor from version 1.6.1 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+        "Trying to unpickle estimator Pipeline from version 1.6.1 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+        "Trying to unpickle estimator StandardScaler from version 1.6.1 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations"
+      ],
+      "artifact_type": "Pipeline",
+      "feature_order": [
+        "mandatory_known_fraction",
+        "mandatory_positive",
+        "mandatory_mixed",
+        "preferred_known_fraction",
+        "preferred_positive",
+        "preferred_mixed",
+        "semantic",
+        "review_count",
+        "mandatory_positive_missing",
+        "mandatory_mixed_missing",
+        "preferred_positive_missing",
+        "preferred_mixed_missing"
+      ],
+      "metadata": {
+        "type": "Pipeline",
+        "n_features_in": 12,
+        "pipeline_steps": [
+          "standardscaler",
+          "mlpregressor"
+        ],
+        "steps": {
+          "standardscaler": {
+            "type": "StandardScaler",
+            "n_features_in": 12
+          },
+          "mlpregressor": {
+            "type": "MLPRegressor",
+            "n_features_in": 12,
+            "n_outputs": 1
+          }
+        }
+      },
+      "input_dimensions": [
+        1,
+        12
+      ],
+      "output_dimensions": [
+        1
+      ],
+      "finite_output": true,
+      "deterministic": true
+    },
+    {
+      "name": "ranking_calibrator",
+      "path": "models/ranking_final_v1/neural_pointwise_calibrator.joblib",
+      "serialized_version": "1.6.1",
+      "runtime_version": "1.8.0",
+      "warnings": [
+        "Trying to unpickle estimator LogisticRegression from version 1.6.1 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations"
+      ],
+      "artifact_type": "LogisticRegression",
+      "metadata": {
+        "type": "LogisticRegression",
+        "n_features_in": 1
+      },
+      "input_dimensions": [
+        1,
+        1
+      ],
+      "output_dimensions": [
+        1
+      ],
+      "finite_output": true,
+      "deterministic": true
+    },
+    {
+      "name": "anomaly_autoencoder_config",
+      "path": "models/anomaly_final_v1/autoencoder_config.joblib",
+      "serialized_version": "1.6.1",
+      "runtime_version": "1.8.0",
+      "warnings": [
+        "Trying to unpickle estimator StandardScaler from version 1.6.1 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations"
+      ],
+      "artifact_type": "dict",
+      "metadata": {
+        "keys": [
+          "architecture",
+          "features",
+          "scaler",
+          "threshold"
+        ]
+      },
+      "input_dimensions": null,
+      "output_dimensions": null,
+      "finite_output": null,
+      "deterministic": null
+    }
+  ],
+  "equivalence_claim": false,
+  "limitations": [
+    "Serialized artifacts declare scikit-learn 1.6.1 while the isolated runtime is 1.8.0.",
+    "No exact training reference outputs were available, so cross-version numerical equivalence is not claimed.",
+    "Original artifacts were only loaded and inferred; they were not rewritten."
+  ]
+}

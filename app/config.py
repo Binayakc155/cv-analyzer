@@ -1,5 +1,6 @@
 import os
 from functools import lru_cache
+from urllib.parse import urlsplit, urlunsplit
 
 from pydantic import BaseModel
 
@@ -15,6 +16,7 @@ class Settings(BaseModel):
     debug: bool = False
     api_prefix: str = ""
     database_url: str = ""
+    app_database_name: str = "cv_analyzer"
     model_root: str | None = None
     jwt_secret_key: str = "change-me-in-development-only"
     jwt_issuer: str = "cv-analyzer"
@@ -31,18 +33,53 @@ class Settings(BaseModel):
     report_storage_root: str = ".data/reports"
     max_report_bytes: int = 20 * 1024 * 1024
 
+    def validate_production(self) -> None:
+        """Reject unsafe defaults when the API is explicitly started in production mode."""
+        if self.app_env.lower() not in {"production", "prod"}:
+            return
+        if not self.database_url:
+            raise RuntimeError("DATABASE_URL must be configured in production")
+        if not self.jwt_secret_key or self.jwt_secret_key == "change-me-in-development-only" or len(self.jwt_secret_key) < 32:
+            raise RuntimeError("JWT_SECRET_KEY must be a strong non-default secret in production")
+        database_user = urlsplit(self.database_url.replace("postgresql+psycopg", "postgresql")).username
+        if database_user and database_user.lower() in {"postgres", "admin", "administrator"}:
+            raise RuntimeError("The API must use a scoped PostgreSQL application role in production")
+        if "*" in {item.strip() for item in self.cors_origins.split(",") if item.strip()}:
+            raise RuntimeError("Wildcard CORS origins are not allowed with credentials in production")
+
     @classmethod
     def from_environment(cls) -> "Settings":
         if load_dotenv is not None:
             load_dotenv()
+        app_env = os.getenv("APP_ENV", "development")
+        database_url = os.getenv("DATABASE_URL", "").strip()
+        # Local setup historically stored the scoped role URL only for the isolated
+        # test database. Derive the application database URL only in non-production
+        # when DATABASE_URL is empty; never use this fallback for production.
+        if not database_url and app_env.lower() not in {"production", "prod"}:
+            test_database_url = os.getenv("TEST_DATABASE_URL", "").strip()
+            app_database_name = os.getenv("APP_DATABASE_NAME", "cv_analyzer").strip()
+            if test_database_url and app_database_name:
+                normalized = test_database_url.replace("postgresql+psycopg", "postgresql", 1)
+                parsed = urlsplit(normalized)
+                if parsed.scheme and parsed.hostname:
+                    database_url = urlunsplit(
+                        (
+                            parsed.scheme,
+                            parsed.netloc,
+                            f"/{app_database_name}",
+                            parsed.query,
+                            parsed.fragment,
+                        )
+                    ).replace("postgresql://", "postgresql+psycopg://", 1)
+                    os.environ["DATABASE_URL"] = database_url
         values = {
             "app_name": os.getenv("APP_NAME", "CV Analyzer API"),
-            "app_env": os.getenv("APP_ENV", "development"),
+            "app_env": app_env,
             "debug": os.getenv("DEBUG", "false").lower() in {"1", "true", "yes", "on"},
             "api_prefix": os.getenv("API_PREFIX", ""),
-            "database_url": os.getenv(
-                "DATABASE_URL", ""
-            ),
+            "database_url": database_url,
+            "app_database_name": os.getenv("APP_DATABASE_NAME", "cv_analyzer"),
             "model_root": os.getenv("MODEL_ROOT") or None,
             "jwt_secret_key": os.getenv("JWT_SECRET_KEY", "change-me-in-development-only"),
             "jwt_issuer": os.getenv("JWT_ISSUER", "cv-analyzer"),

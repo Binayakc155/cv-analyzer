@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "phase": "12L",
+  "status": "passed_with_production_limitations",
+  "checks": {
+    "password_hashing_and_validation": "passed",
+    "jwt_signature_expiry_issuer_audience": "passed",
+    "refresh_rotation_and_replay_detection": "passed",
+    "logout_and_password_change_invalidation": "passed",
+    "disabled_account_enforcement": "passed",
+    "public_admin_registration_blocked": "passed",
+    "candidate_and_employer_object_isolation": "passed",
+    "explicit_resume_sharing_and_withdrawal_revocation": "passed",
+    "report_download_reauthorization": "passed",
+    "stale_report_handling": "passed",
+    "input_validation_and_pagination_bounds": "passed",
+    "path_traversal_protection": "passed",
+    "resume_signature_size_and_docx_archive_validation": "passed",
+    "private_storage_and_git_exclusion": "passed",
+    "csv_formula_injection_protection": "passed",
+    "production_default_guardrails": "passed",
+    "sensitive_values_logged_or_reported": "not observed"
+  },
+  "environment": {
+    "runtime_database_role": "cv_analyzer_app",
+    "admin_variable_names_present_in_local_env": ["POSTGRES_ADMIN_USER", "POSTGRES_ADMIN_PASSWORD"],
+    "secret_values_exposed": false,
+    "tracked_env_files": 0,
+    "tracked_model_files": 0,
+    "tracked_private_data_files": 0
+  },
+  "production_limitations": [
+    "Login throttling is process-local, not distributed.",
+    "Antivirus scanning and parser sandboxing are not installed or claimed.",
+    "HTTPS/reverse-proxy enforcement, backups, retention, OCR, task queues, centralized audit review, and email verification/password reset remain deployment requirements.",
+    "The local .env does not contain a JWT_SECRET_KEY entry; token issuance requires the operator to configure one and values were not modified."
+  ],
+  "critical_security_failures": 0,
+  "human_review_preserved": true,
+  "automatic_candidate_rejection": false
+}

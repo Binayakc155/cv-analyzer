@@ -1,6 +1,5 @@
-from pathlib import Path
 from uuid import UUID
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import FileResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -22,9 +21,15 @@ def generate_report(request: ReportGenerateRequest, user: User = Depends(get_cur
     payload, source, versions, scope = _payload(session, user, request)
     row = Report(owner_user_id=user.id, report_type=request.report_type, report_format=request.format, status="generating", report_data=payload, source_ids=source, source_versions=versions, authorization_scope=scope)
     session.add(row); session.flush()
-    content, content_type, extension = serialize_payload(payload, request.format, request.report_type.replace("_", " ").title())
-    uri, checksum, size = store_report(row.id, content, extension)
-    row.storage_uri = uri; row.content_sha256 = checksum; row.file_size_bytes = size; row.content_type = content_type; row.status = "completed"
+    uri = None
+    try:
+        content, content_type, extension = serialize_payload(payload, request.format, request.report_type.replace("_", " ").title())
+        uri, checksum, size = store_report(row.id, content, extension)
+        row.storage_uri = uri; row.content_sha256 = checksum; row.file_size_bytes = size; row.content_type = content_type; row.status = "completed"
+    except Exception as exc:
+        delete_report(uri)
+        session.delete(row)
+        raise HTTPException(status_code=422, detail="Report could not be generated") from exc
     return row
 
 @router.get("", response_model=list[ReportRead])

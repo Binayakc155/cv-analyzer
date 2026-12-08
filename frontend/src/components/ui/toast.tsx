@@ -1,0 +1,1 @@
+export function Toast({ title, description }: { title: string; description?: string }) { return <div role="status" className="rounded-lg border bg-card px-4 py-3 shadow-soft"><p className="text-sm font-medium">{title}</p>{description && <p className="mt-1 text-xs text-muted-foreground">{description}</p>}</div>; }

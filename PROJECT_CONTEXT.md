@@ -1,5 +1,9 @@
 # Project Context
 
+## Frontend foundation — Phase 13A
+
+Phase 13A adds a separate `frontend/` Next.js App Router project with strict TypeScript, Tailwind semantic tokens, reusable accessible UI primitives, responsive candidate/employer/administrator shell layouts, light/dark themes, TanStack Query, and a contract-driven health API client. It does not implement authentication, role enforcement, feature workflows, or production deployment. Browser configuration is limited to the public API origin; secrets and tokens are not exposed or persisted.
+
 ## Product
 
 The CV Analyzer is an AI-assisted resume analysis and screening system. It supports resume parsing, information and skill extraction, resume/JD matching, scoring, candidate retrieval and ranking, inconsistency review, job recommendations, skill-gap analysis, learning roadmaps, and dashboard/report generation.
@@ -41,6 +45,12 @@ Phase 12J reuses the selected context-aware BERT skill-gap engine and 18-skill c
 ## Dashboard and reporting — Phase 12K
 
 Phase 12K adds role-scoped SQL dashboards and private JSON/PDF/CSV reports. Reports are stored outside PostgreSQL with UUID references, SHA-256 metadata, source versions, authorization scope, and stale state. Report generation does not load ML models. Employer analytics exclude candidate-private learning and recommendation content; all outputs remain review-required research-system evidence.
+
+## Source of research artifacts
+
+## Backend integration and frontend readiness — Phase 12L
+
+Phase 12L preserves the local CPU-first prototype architecture and adds production-configuration guardrails, end-to-end workflow verification, model checksum/runtime audits, performance measurements, security documentation, OpenAPI export, and frontend integration contracts. The ten core features remain review-required research features; skill-gap output remains `prototype_only` and `qualified: false`. Phase 13 frontend development is deferred.
 
 ## Source of research artifacts
 

@@ -192,3 +192,25 @@ Status: completed after PostgreSQL-backed dashboard/report integration verificat
 - Added fictional sample reports under `samples/reports/` and Phase 12K unit/integration coverage.
 - Focused Phase 12K tests: 3 passed. Full suite result is recorded in `reports/dashboard_reporting_verification_v1.json`.
 - Remaining blockers: `.env` still contains provisioning administrator entries requiring manual removal; existing scikit-learn 1.6.1-to-1.8.0 serialization warnings remain.
+
+## Phase 12L — Complete backend integration, security audit, performance, and frontend readiness
+
+Status: locally complete with documented production limitations. Phase 13 has not started.
+
+- Baseline audit recorded in `reports/backend_baseline_audit_v1.json`; the application exposes 67 OpenAPI operations across 58 paths and 21 ORM tables.
+- Actual PostgreSQL end-to-end candidate/employer/administrator workflow passed against `cv_analyzer_test`, including offline inference, sharing, ranking states, reports, withdrawal revocation, and disabled-account enforcement.
+- All 71 transferred artifacts reverified by size and SHA-256: 71 verified, 0 missing, 0 mismatched, 2,808,658,752 bytes.
+- Offline model runtime verification passed 13/13 components. Scikit-learn compatibility verification passed finite deterministic regression checks for serialized artifacts while preserving the 1.6.1-to-1.8.0 warnings.
+- Added production configuration guardrails, stale report invalidation, report failure cleanup, API/OpenAPI exports, security/performance/testing/deployment/frontend documentation, and verification reports.
+- Production readiness is not claimed. Remaining requirements include antivirus/parser isolation, distributed rate limiting, worker queues, HTTPS, backups/retention, OCR, email verification/password reset, and exact scikit-learn version equivalence.
+
+## Phase 13A — Next.js frontend foundation and design system
+
+Status: foundation implemented; verification is recorded in `reports/frontend_foundation_verification_v1.json`. Phase 13B has not started.
+
+- Added a separate `frontend/` Next.js App Router project with strict TypeScript, Tailwind semantic design tokens, light/dark themes, and reusable accessible UI primitives.
+- Added public, login-placeholder, candidate, employer, administrator, and health routes with responsive shell/layout foundations. Visual navigation is not authorization.
+- Added a typed health API client, status-aware error handling, TanStack Query provider, and a live connectivity page based on the exported backend contract. No secrets, credentials, fabricated API records, or browser-persisted tokens were added.
+- Added frontend architecture/design-system documentation and local startup instructions. Feature workflows and authentication remain deferred to later phases.
+- Frontend verification passed: dependency installation, strict typecheck, ESLint, production build, and all six local route smoke checks. Backend `/health` returned 200; `/health/database` returned 200 with `unconfigured/not_ready`.
+- The existing backend regression suite currently reports 26 passed, 1 failed, 9 skipped, and 2 warnings because `tests/test_health.py` expects a configured `DATABASE_URL`; this was not changed by Phase 13A.

@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "generated_at": "2026-12-08T05:58:39Z",
+  "generated_at": "2026-12-08T14:23:54Z",
   "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
   "device": "cpu",
   "offline_flags": {
@@ -36,10 +36,10 @@
         "python-docx"
       ],
       "status": "passed",
-      "rss_before_mb": 22.69,
+      "rss_before_mb": 22.68,
       "load_or_execution_seconds": 0.0,
-      "inference_seconds": 10.0663,
-      "rss_after_mb": 358.42,
+      "inference_seconds": 11.2672,
+      "rss_after_mb": 363.98,
       "output_schema": {
         "parsed_text": "function",
         "extraction": {
@@ -82,10 +82,10 @@
         "pyarrow"
       ],
       "status": "passed",
-      "rss_before_mb": 358.42,
+      "rss_before_mb": 363.99,
       "load_or_execution_seconds": 0.0,
-      "inference_seconds": 0.7806,
-      "rss_after_mb": 405.29,
+      "inference_seconds": 1.0654,
+      "rss_after_mb": 405.5,
       "output_schema": {
         "mode": "str",
         "document_type": "str",
@@ -189,10 +189,10 @@
         "transformers"
       ],
       "status": "passed",
-      "rss_before_mb": 405.29,
+      "rss_before_mb": 405.5,
       "load_or_execution_seconds": 0.0,
-      "inference_seconds": 0.8872,
-      "rss_after_mb": 413.95,
+      "inference_seconds": 0.7924,
+      "rss_after_mb": 414.65,
       "output_schema": {
         "logits_shape": {
           "type": "list",
@@ -213,10 +213,10 @@
         "transformers"
       ],
       "status": "passed",
-      "rss_before_mb": 413.95,
+      "rss_before_mb": 414.65,
       "load_or_execution_seconds": 0.0,
-      "inference_seconds": 0.881,
-      "rss_after_mb": 419.06,
+      "inference_seconds": 0.8148,
+      "rss_after_mb": 418.21,
       "output_schema": {
         "logits_shape": {
           "type": "list",
@@ -237,10 +237,10 @@
         "sentence-transformers"
       ],
       "status": "passed",
-      "rss_before_mb": 418.07,
+      "rss_before_mb": 417.67,
       "load_or_execution_seconds": 0.0,
-      "inference_seconds": 1.8277,
-      "rss_after_mb": 546.34,
+      "inference_seconds": 2.0458,
+      "rss_after_mb": 547.56,
       "output_schema": {
         "embedding_shape": {
           "type": "list",
@@ -261,10 +261,10 @@
         "sentence-transformers"
       ],
       "status": "passed",
-      "rss_before_mb": 546.34,
+      "rss_before_mb": 547.56,
       "load_or_execution_seconds": 0.0,
-      "inference_seconds": 0.3278,
-      "rss_after_mb": 642.91,
+      "inference_seconds": 0.2343,
+      "rss_after_mb": 644.86,
       "output_schema": {
         "embedding_shape": {
           "type": "list",
@@ -285,10 +285,10 @@
         "transformers"
       ],
       "status": "passed",
-      "rss_before_mb": 642.91,
+      "rss_before_mb": 644.86,
       "load_or_execution_seconds": 0.0,
-      "inference_seconds": 0.9562,
-      "rss_after_mb": 646.7,
+      "inference_seconds": 0.9581,
+      "rss_after_mb": 649.27,
       "output_schema": {
         "rule": "str",
         "logits_shape": {
@@ -311,10 +311,10 @@
         "pandas"
       ],
       "status": "passed",
-      "rss_before_mb": 646.7,
+      "rss_before_mb": 649.27,
       "load_or_execution_seconds": 0.0,
-      "inference_seconds": 0.042,
-      "rss_after_mb": 647.17,
+      "inference_seconds": 0.0514,
+      "rss_after_mb": 649.75,
       "output_schema": {
         "score": "float",
         "available_weight": "int",
@@ -368,10 +368,10 @@
         "joblib"
       ],
       "status": "passed",
-      "rss_before_mb": 647.17,
+      "rss_before_mb": 649.75,
       "load_or_execution_seconds": 0.0,
-      "inference_seconds": 3.0731,
-      "rss_after_mb": 760.87,
+      "inference_seconds": 2.6371,
+      "rss_after_mb": 761.86,
       "output_schema": {
         "requirements": {
           "type": "list",
@@ -473,10 +473,10 @@
         "joblib"
       ],
       "status": "passed",
-      "rss_before_mb": 760.87,
+      "rss_before_mb": 761.86,
       "load_or_execution_seconds": 0.0,
-      "inference_seconds": 0.0444,
-      "rss_after_mb": 761.45,
+      "inference_seconds": 0.0445,
+      "rss_after_mb": 762.45,
       "output_schema": {
         "status": "str",
         "rule_flag": "bool",
@@ -500,10 +500,10 @@
         "pandas"
       ],
       "status": "passed",
-      "rss_before_mb": 761.45,
+      "rss_before_mb": 762.45,
       "load_or_execution_seconds": 0.0,
-      "inference_seconds": 0.3641,
-      "rss_after_mb": 856.79,
+      "inference_seconds": 0.355,
+      "rss_after_mb": 856.94,
       "output_schema": {
         "jobs": {
           "type": "list",
@@ -535,10 +535,10 @@
         "pyarrow"
       ],
       "status": "passed",
-      "rss_before_mb": 856.79,
+      "rss_before_mb": 856.94,
       "load_or_execution_seconds": 0.0,
-      "inference_seconds": 2.0091,
-      "rss_after_mb": 1709.6,
+      "inference_seconds": 1.8221,
+      "rss_after_mb": 1710.34,
       "output_schema": {
         "skills": {
           "type": "list",
@@ -668,10 +668,10 @@
         "pyarrow"
       ],
       "status": "passed",
-      "rss_before_mb": 864.4,
+      "rss_before_mb": 865.13,
       "load_or_execution_seconds": 0.0,
-      "inference_seconds": 1.6623,
-      "rss_after_mb": 1711.86,
+      "inference_seconds": 1.7277,
+      "rss_after_mb": 1712.12,
       "output_schema": {
         "actions": {
           "type": "list",

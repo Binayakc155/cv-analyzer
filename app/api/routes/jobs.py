@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.api.dependencies import get_current_user
 from app.database.session import get_db
-from app.models import EmployerProfile, Job, JobRecommendation, JobSkill, LearningRoadmap, SkillGapResult, User
+from app.models import EmployerProfile, Job, JobRecommendation, JobSkill, LearningRoadmap, Report, SkillGapResult, User
 from app.schemas.skill import ExtractionResponse, JobCreateRequest, JobRead, JobUpdateRequest
 from app.services.skill_service import analyze_text, persist_job_requirements, sync_taxonomy
 
@@ -79,6 +79,10 @@ def update_job(job_id: UUID, payload: JobUpdateRequest, user: User = Depends(get
         for roadmap in session.scalars(select(LearningRoadmap).where(LearningRoadmap.job_id == job.id, LearningRoadmap.stale.is_(False))).all():
             roadmap.stale = True
             roadmap.stale_reason = "Job content or publication state changed"
+        for report in session.scalars(select(Report).where(Report.owner_user_id == user.id, Report.stale.is_(False))).all():
+            if str(report.source_ids.get("job_id")) == str(job.id) or str(job.id) in [str(value) for value in report.source_ids.get("job_ids", [])]:
+                report.stale = True
+                report.stale_reason = "Job content or publication state changed"
     session.flush()
     return job
 

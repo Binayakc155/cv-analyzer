@@ -77,14 +77,22 @@ Email verification and password reset are intentionally not implemented without 
 
 Resume processing (Phase 12E) is implemented in [RESUME_PROCESSING.md](RESUME_PROCESSING.md). Candidate-owned PDF/DOCX/TXT upload, download, extraction, and deletion endpoints are under `/api/v1/resumes`. Resume binaries are stored outside PostgreSQL; OCR, antivirus scanning, and stronger parser isolation remain production prerequisites.
 
-Phase 12F is implemented in [SKILL_EXTRACTION.md](SKILL_EXTRACTION.md), [JOB_MANAGEMENT.md](JOB_MANAGEMENT.md), and [RESUME_MATCHING.md](RESUME_MATCHING.md). It adds taxonomy synchronization, candidate skill extraction, employer-owned job APIs, JD requirements, and review-required offline matching. Phase 12G weighted scoring and ranking are not started.
+Phase 12F is implemented in [SKILL_EXTRACTION.md](SKILL_EXTRACTION.md), [JOB_MANAGEMENT.md](JOB_MANAGEMENT.md), and [RESUME_MATCHING.md](RESUME_MATCHING.md). It adds taxonomy synchronization, candidate skill extraction, employer-owned job APIs, JD requirements, and review-required offline matching.
 
 Phase 12G is implemented in [APPLICATIONS.md](APPLICATIONS.md), [MATCH_SCORING.md](MATCH_SCORING.md), and [CANDIDATE_RANKING.md](CANDIDATE_RANKING.md). It adds explicit resume-sharing applications, weighted score breakdowns, authorized employer ranking, FAISS retrieval, neural pointwise experimental ranking, abstention states, and withdrawal invalidation.
 
-Phase 12H is implemented in [RESUME_INCONSISTENCY_DETECTION.md](RESUME_INCONSISTENCY_DETECTION.md). It adds review-required chronology analysis, evidence and employment-record preparation, lazy local rule/autoencoder inference, stale versioning, and authorized anomaly history endpoints. Inconsistency observations are not proof of fraud or truthful employment and never cause automatic rejection or ranking penalties. Phase 12I is not started.
+Phase 12H is implemented in [RESUME_INCONSISTENCY_DETECTION.md](RESUME_INCONSISTENCY_DETECTION.md). It adds review-required chronology analysis, evidence and employment-record preparation, lazy local rule/autoencoder inference, stale versioning, and authorized anomaly history endpoints. Inconsistency observations are not proof of fraud or truthful employment and never cause automatic rejection or ranking penalties.
 
-Phase 12I is implemented in [JOB_RECOMMENDATION.md](JOB_RECOMMENDATION.md). It adds candidate-private recommendations from published local jobs using the verified frozen-SBERT/FAISS hybrid engine, with evidence explanations, versioned persistence, filters, duplicate handling, and stale-state invalidation. Phase 12J is not started.
+Phase 12I is implemented in [JOB_RECOMMENDATION.md](JOB_RECOMMENDATION.md). It adds candidate-private recommendations from published local jobs using the verified frozen-SBERT/FAISS hybrid engine, with evidence explanations, versioned persistence, filters, duplicate handling, and stale-state invalidation.
 
-Phase 12J is implemented in [SKILL_GAP_ANALYSIS.md](SKILL_GAP_ANALYSIS.md) and [LEARNING_ROADMAP.md](LEARNING_ROADMAP.md). It adds private skill-gap analysis, candidate confirmations, curated confirmed-gap roadmaps, prerequisite ordering, and progress updates. The BERT prototype remains `qualified: false`; Phase 12K is not started.
+Phase 12J is implemented in [SKILL_GAP_ANALYSIS.md](SKILL_GAP_ANALYSIS.md) and [LEARNING_ROADMAP.md](LEARNING_ROADMAP.md). It adds private skill-gap analysis, candidate confirmations, curated confirmed-gap roadmaps, prerequisite ordering, and progress updates. The BERT prototype remains `qualified: false`.
 
-Phase 12K is implemented in [DASHBOARD_ANALYTICS.md](DASHBOARD_ANALYTICS.md) and [REPORT_GENERATION.md](REPORT_GENERATION.md). It adds role-scoped dashboards and JSON/PDF/CSV report generation with private controlled storage, checksums, provenance, and human-review notices. Sample fictional reports are under `samples/reports/`. Phase 12L is not started.
+Phase 12K is implemented in [DASHBOARD_ANALYTICS.md](DASHBOARD_ANALYTICS.md) and [REPORT_GENERATION.md](REPORT_GENERATION.md). It adds role-scoped dashboards and JSON/PDF/CSV report generation with private controlled storage, checksums, provenance, and human-review notices. Sample fictional reports are under `samples/reports/`.
+
+Phase 12L is documented in [BACKEND_COMPLETION_REPORT.md](BACKEND_COMPLETION_REPORT.md), [FRONTEND_INTEGRATION.md](FRONTEND_INTEGRATION.md), and [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md). It completes local backend integration, security audit, performance measurements, model/artifact verification, OpenAPI export, and frontend-readiness preparation. Phase 13 frontend implementation has not started and this backend is not claimed production-ready.
+
+## Phase 13A frontend foundation
+
+The initial Next.js frontend foundation is under [frontend/](frontend/). It uses the App Router, strict TypeScript, Tailwind CSS, reusable shadcn/ui-style primitives, Lucide icons, Recharts, TanStack Query, React Hook Form, and Zod. See [FRONTEND_ARCHITECTURE.md](FRONTEND_ARCHITECTURE.md), [FRONTEND_DESIGN_SYSTEM.md](FRONTEND_DESIGN_SYSTEM.md), and [frontend/README.md](frontend/README.md).
+
+Run the frontend from PowerShell with `npm.cmd install`, then `npm.cmd run dev` inside `frontend`. Configure only `NEXT_PUBLIC_API_BASE_URL`; authentication and role authorization are not implemented in Phase 13A. The `/health` page uses live backend health endpoints and reports unavailability rather than fabricated results.

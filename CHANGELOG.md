@@ -93,3 +93,17 @@
 - Added JSON/PDF/CSV reports, private controlled storage, checksums, provenance, stale state, and object-level authorization checks.
 - Added CSV formula-cell neutralization, PDF page numbers/human-review notices, migration `20261208_09`, fictional samples, and Phase 12K verification tests.
 - Preserved candidate privacy, active-application boundaries, operational-only administrator scope, and research-prototype limitations.
+
+### Phase 12L
+
+- Added the baseline backend audit, complete fictional PostgreSQL workflow integration test, and production configuration guardrails.
+- Reverified all 71 model artifacts by SHA-256, reran all 13 offline runtime cases, and recorded serialized scikit-learn compatibility evidence.
+- Added performance benchmarking, cache/concurrency measurements, OpenAPI export, endpoint inventory, security/deployment/frontend-readiness documentation, and final verification reports.
+- Fixed a missing dashboard `Skill` import discovered by the new end-to-end test, added stale-report invalidation on source changes/withdrawals, and removed raw parser exception text from persisted resume error state.
+- Confirmed local prototype completion without claiming production readiness; Phase 13 frontend implementation remains deferred.
+
+### Phase 13A
+
+- Added the separate `frontend/` Next.js App Router foundation with strict TypeScript, Tailwind, theme tokens, responsive role-oriented shells, and reusable accessible UI primitives.
+- Added the contract-driven API client foundation, TanStack Query provider, backend health page, and explicit review/prototype result-state language without persisting tokens or inventing API data.
+- Added frontend architecture/design-system documentation and local startup/verification instructions. Authentication, role authorization, feature workflows, and public deployment remain deferred to later phases.

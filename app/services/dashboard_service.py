@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.database.session import engine
 from app.ml.registry import ModelRegistry
-from app.models import (AnomalyResult, Application, AuditLog, CandidateProfile, Job, JobRecommendation, JobSkill, LearningRoadmap, MatchResult, RankingResult, RankingRun, Resume, ResumeExtraction, ResumeSkill, SkillGapConfirmation, SkillGapResult, User)
+from app.models import (AnomalyResult, Application, AuditLog, CandidateProfile, Job, JobRecommendation, JobSkill, LearningRoadmap, MatchResult, RankingResult, RankingRun, Resume, ResumeExtraction, ResumeSkill, Skill, SkillGapConfirmation, SkillGapResult, User)
 
 
 def _date_filter(column, start: datetime | None, end: datetime | None):

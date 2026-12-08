@@ -113,7 +113,7 @@ def serialize_payload(payload: dict, fmt: str, title: str) -> tuple[bytes, str, 
         output = io.StringIO(); writer = csv.writer(output); writer.writerow(["field", "value"])
         for key, value in payload.items():
             text = json.dumps(value, ensure_ascii=False, default=str) if isinstance(value, (dict, list)) else str(value)
-            if text[:1] in "=+-@": text = "'" + text
+            if text and text[0] in "=+-@": text = "'" + text
             writer.writerow([key, text])
         return output.getvalue().encode("utf-8-sig"), "text/csv", "csv"
     buffer = io.BytesIO(); doc = SimpleDocTemplate(buffer, pagesize=letter, rightMargin=.6*inch, leftMargin=.6*inch)

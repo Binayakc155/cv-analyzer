@@ -74,13 +74,18 @@
     "histogram_gradient_boosting"
   ],
   "missing_verification": [
-    "model checkpoints",
-    "tokenizers and configuration files",
-    "FAISS indexes",
-    "skill taxonomy and knowledge graph",
-    "research inference modules",
-    "exact dependency lockfile",
-    "artifact sizes and checksums",
-    "evaluation reports and metrics"
-  ]
+    "exact original training dependency lockfile",
+    "exact original evaluation reference outputs for cross-version comparison",
+    "production-scale capacity and distributed deployment validation"
+  ],
+  "phase_12l_audit": {
+    "artifact_integrity_report": "reports/model_transfer_verification_20261208.json",
+    "artifact_integrity_result": "71_of_71_sha256_and_size_verified",
+    "runtime_report": "reports/model_runtime_verification_v1.json",
+    "runtime_result": "13_of_13_offline_cpu_cases_passed",
+    "compatibility_report": "reports/model_compatibility_verification_v1.json",
+    "offline": true,
+    "cpu_only": true,
+    "original_artifacts_modified": false
+  }
 }

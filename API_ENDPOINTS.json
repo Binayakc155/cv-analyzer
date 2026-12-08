@@ -1,0 +1,2353 @@
+{
+  "schema_version": "1.0",
+  "api_title": "CV Analyzer API",
+  "api_version": "0.1.0",
+  "base_url": "/",
+  "endpoint_count": 67,
+  "groups": {
+    "anomalies": [
+      {
+        "method": "GET",
+        "path": "/api/v1/anomalies/{analysis_id}",
+        "operation_id": "get_anomaly_api_v1_anomalies__analysis_id__get",
+        "summary": "Get Anomaly",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "analysis_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Analysis Id"
+            }
+          },
+          {
+            "name": "application_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Application Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/resumes/{resume_id}/anomalies",
+        "operation_id": "list_resume_anomalies_api_v1_resumes__resume_id__anomalies_get",
+        "summary": "List Resume Anomalies",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "resume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Resume Id"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "application_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Application Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/resumes/{resume_id}/anomalies/analyze",
+        "operation_id": "analyze_resume_anomalies_api_v1_resumes__resume_id__anomalies_analyze_post",
+        "summary": "Analyze Resume Anomalies",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "resume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Resume Id"
+            }
+          }
+        ],
+        "request_body": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/AnomalyAnalyzeRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": [
+          "201",
+          "422"
+        ]
+      }
+    ],
+    "applications": [
+      {
+        "method": "GET",
+        "path": "/api/v1/applications",
+        "operation_id": "list_applications_api_v1_applications_get",
+        "summary": "List Applications",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/applications",
+        "operation_id": "create_application_api_v1_applications_post",
+        "summary": "Create Application",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [],
+        "request_body": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplicationCreate"
+              }
+            }
+          }
+        },
+        "responses": [
+          "201",
+          "422"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/applications/{application_id}",
+        "operation_id": "get_application_api_v1_applications__application_id__get",
+        "summary": "Get Application",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "application_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Application Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/applications/{application_id}/withdraw",
+        "operation_id": "withdraw_application_api_v1_applications__application_id__withdraw_post",
+        "summary": "Withdraw Application",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "application_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Application Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/jobs/{job_id}/applications",
+        "operation_id": "list_job_applications_api_v1_jobs__job_id__applications_get",
+        "summary": "List Job Applications",
+        "roles": [
+          "employer"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    ],
+    "auth": [
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/users",
+        "operation_id": "list_users_api_v1_admin_users_get",
+        "summary": "List Users",
+        "roles": [
+          "administrator"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [],
+        "request_body": null,
+        "responses": [
+          "200"
+        ]
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/admin/users/{user_id}/status",
+        "operation_id": "update_user_status_api_v1_admin_users__user_id__status_patch",
+        "summary": "Update User Status",
+        "roles": [
+          "administrator"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "User Id"
+            }
+          }
+        ],
+        "request_body": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatusUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/change-password",
+        "operation_id": "change_password_api_v1_auth_change_password_post",
+        "summary": "Change Password",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [],
+        "request_body": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePasswordRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": [
+          "204",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/login",
+        "operation_id": "login_api_v1_auth_login_post",
+        "summary": "Login",
+        "roles": [
+          "public"
+        ],
+        "security": [],
+        "parameters": [],
+        "request_body": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/logout",
+        "operation_id": "logout_api_v1_auth_logout_post",
+        "summary": "Logout",
+        "roles": [
+          "public"
+        ],
+        "security": [],
+        "parameters": [],
+        "request_body": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": [
+          "204",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/logout-all",
+        "operation_id": "logout_all_api_v1_auth_logout_all_post",
+        "summary": "Logout All",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [],
+        "request_body": null,
+        "responses": [
+          "204"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "operation_id": "me_api_v1_auth_me_get",
+        "summary": "Me",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [],
+        "request_body": null,
+        "responses": [
+          "200"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/refresh",
+        "operation_id": "refresh_api_v1_auth_refresh_post",
+        "summary": "Refresh",
+        "roles": [
+          "public"
+        ],
+        "security": [],
+        "parameters": [],
+        "request_body": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/register",
+        "operation_id": "register_api_v1_auth_register_post",
+        "summary": "Register",
+        "roles": [
+          "public"
+        ],
+        "security": [],
+        "parameters": [],
+        "request_body": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": [
+          "201",
+          "422"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/users/me",
+        "operation_id": "get_me_api_v1_users_me_get",
+        "summary": "Get Me",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [],
+        "request_body": null,
+        "responses": [
+          "200"
+        ]
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/users/me",
+        "operation_id": "update_me_api_v1_users_me_patch",
+        "summary": "Update Me",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [],
+        "request_body": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    ],
+    "dashboard": [
+      {
+        "method": "GET",
+        "path": "/api/v1/dashboard/admin",
+        "operation_id": "get_admin_dashboard_api_v1_dashboard_admin_get",
+        "summary": "Get Admin Dashboard",
+        "roles": [
+          "administrator"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [],
+        "request_body": null,
+        "responses": [
+          "200"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/dashboard/candidate",
+        "operation_id": "get_candidate_dashboard_api_v1_dashboard_candidate_get",
+        "summary": "Get Candidate Dashboard",
+        "roles": [
+          "candidate"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Start"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "End"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/dashboard/employer",
+        "operation_id": "get_employer_dashboard_api_v1_dashboard_employer_get",
+        "summary": "Get Employer Dashboard",
+        "roles": [
+          "employer"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Start"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "End"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    ],
+    "jobs": [
+      {
+        "method": "GET",
+        "path": "/api/v1/jobs",
+        "operation_id": "list_jobs_api_v1_jobs_get",
+        "summary": "List Jobs",
+        "roles": [
+          "candidate",
+          "employer"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs",
+        "operation_id": "create_job_api_v1_jobs_post",
+        "summary": "Create Job",
+        "roles": [
+          "employer"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [],
+        "request_body": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": [
+          "201",
+          "422"
+        ]
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v1/jobs/{job_id}",
+        "operation_id": "delete_job_api_v1_jobs__job_id__delete",
+        "summary": "Delete Job",
+        "roles": [
+          "employer"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "204",
+          "422"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/jobs/{job_id}",
+        "operation_id": "get_job_api_v1_jobs__job_id__get",
+        "summary": "Get Job",
+        "roles": [
+          "candidate",
+          "employer"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/jobs/{job_id}",
+        "operation_id": "update_job_api_v1_jobs__job_id__patch",
+        "summary": "Update Job",
+        "roles": [
+          "employer"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "request_body": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/jobs/{job_id}/skills",
+        "operation_id": "get_job_skills_api_v1_jobs__job_id__skills_get",
+        "summary": "Get Job Skills",
+        "roles": [
+          "candidate",
+          "employer"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/{job_id}/skills/extract",
+        "operation_id": "extract_job_requirements_api_v1_jobs__job_id__skills_extract_post",
+        "summary": "Extract Job Requirements",
+        "roles": [
+          "employer"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    ],
+    "matching": [
+      {
+        "method": "GET",
+        "path": "/api/v1/matching",
+        "operation_id": "list_matches_api_v1_matching_get",
+        "summary": "List Matches",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/matching/analyze",
+        "operation_id": "analyze_api_v1_matching_analyze_post",
+        "summary": "Analyze",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [],
+        "request_body": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MatchingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": [
+          "201",
+          "422"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/matching/{match_id}",
+        "operation_id": "get_match_api_v1_matching__match_id__get",
+        "summary": "Get Match",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "match_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Match Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/matching/{match_id}/score",
+        "operation_id": "get_score_api_v1_matching__match_id__score_get",
+        "summary": "Get Score",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "match_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Match Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/matching/{match_id}/score",
+        "operation_id": "score_api_v1_matching__match_id__score_post",
+        "summary": "Score",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "match_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Match Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    ],
+    "rankings": [
+      {
+        "method": "GET",
+        "path": "/api/v1/jobs/{job_id}/rankings",
+        "operation_id": "list_rankings_api_v1_jobs__job_id__rankings_get",
+        "summary": "List Rankings",
+        "roles": [
+          "employer"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/{job_id}/rankings",
+        "operation_id": "create_ranking_api_v1_jobs__job_id__rankings_post",
+        "summary": "Create Ranking",
+        "roles": [
+          "employer"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "request_body": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RankingCreate"
+              }
+            }
+          }
+        },
+        "responses": [
+          "201",
+          "422"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/rankings/{ranking_run_id}",
+        "operation_id": "get_ranking_api_v1_rankings__ranking_run_id__get",
+        "summary": "Get Ranking",
+        "roles": [
+          "employer"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ranking_run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Ranking Run Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/rankings/{ranking_run_id}/results",
+        "operation_id": "ranking_results_api_v1_rankings__ranking_run_id__results_get",
+        "summary": "Ranking Results",
+        "roles": [
+          "employer"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ranking_run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Ranking Run Id"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    ],
+    "recommendations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/recommendations/{recommendation_id}",
+        "operation_id": "get_recommendation_api_v1_recommendations__recommendation_id__get",
+        "summary": "Get Recommendation",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "recommendation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Recommendation Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/resumes/{resume_id}/recommendations",
+        "operation_id": "list_resume_recommendations_api_v1_resumes__resume_id__recommendations_get",
+        "summary": "List Resume Recommendations",
+        "roles": [
+          "candidate"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "resume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Resume Id"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/resumes/{resume_id}/recommendations/generate",
+        "operation_id": "generate_resume_recommendations_api_v1_resumes__resume_id__recommendations_generate_post",
+        "summary": "Generate Resume Recommendations",
+        "roles": [
+          "candidate"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "resume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Resume Id"
+            }
+          }
+        ],
+        "request_body": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/RecommendationGenerateRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": [
+          "201",
+          "422"
+        ]
+      }
+    ],
+    "reports": [
+      {
+        "method": "GET",
+        "path": "/api/v1/reports",
+        "operation_id": "list_reports_api_v1_reports_get",
+        "summary": "List Reports",
+        "roles": [
+          "candidate",
+          "employer",
+          "administrator"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [],
+        "request_body": null,
+        "responses": [
+          "200"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/reports/generate",
+        "operation_id": "generate_report_api_v1_reports_generate_post",
+        "summary": "Generate Report",
+        "roles": [
+          "candidate",
+          "employer",
+          "administrator"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [],
+        "request_body": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportGenerateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": [
+          "201",
+          "422"
+        ]
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v1/reports/{report_id}",
+        "operation_id": "remove_report_api_v1_reports__report_id__delete",
+        "summary": "Remove Report",
+        "roles": [
+          "candidate",
+          "employer",
+          "administrator"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Report Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "204",
+          "422"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/reports/{report_id}",
+        "operation_id": "get_report_api_v1_reports__report_id__get",
+        "summary": "Get Report",
+        "roles": [
+          "candidate",
+          "employer",
+          "administrator"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Report Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/reports/{report_id}/download",
+        "operation_id": "download_report_api_v1_reports__report_id__download_get",
+        "summary": "Download Report",
+        "roles": [
+          "candidate",
+          "employer",
+          "administrator"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Report Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    ],
+    "resume-skills": [
+      {
+        "method": "GET",
+        "path": "/api/v1/resumes/{resume_id}/skills",
+        "operation_id": "get_resume_skills_api_v1_resumes__resume_id__skills_get",
+        "summary": "Get Resume Skills",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "resume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Resume Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/resumes/{resume_id}/skills/extract",
+        "operation_id": "extract_resume_skills_api_v1_resumes__resume_id__skills_extract_post",
+        "summary": "Extract Resume Skills",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "resume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Resume Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    ],
+    "resumes": [
+      {
+        "method": "GET",
+        "path": "/api/v1/resumes",
+        "operation_id": "list_resumes_api_v1_resumes_get",
+        "summary": "List Resumes",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/resumes/upload",
+        "operation_id": "upload_resume_api_v1_resumes_upload_post",
+        "summary": "Upload Resume",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [],
+        "request_body": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_resume_api_v1_resumes_upload_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": [
+          "201",
+          "422"
+        ]
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v1/resumes/{resume_id}",
+        "operation_id": "delete_resume_api_v1_resumes__resume_id__delete",
+        "summary": "Delete Resume",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "resume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Resume Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "204",
+          "422"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/resumes/{resume_id}",
+        "operation_id": "get_resume_api_v1_resumes__resume_id__get",
+        "summary": "Get Resume",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "resume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Resume Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/resumes/{resume_id}/download",
+        "operation_id": "download_resume_api_v1_resumes__resume_id__download_get",
+        "summary": "Download Resume",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "resume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Resume Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/resumes/{resume_id}/extract",
+        "operation_id": "extract_resume_api_v1_resumes__resume_id__extract_post",
+        "summary": "Extract Resume",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "resume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Resume Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/resumes/{resume_id}/extraction",
+        "operation_id": "get_extraction_api_v1_resumes__resume_id__extraction_get",
+        "summary": "Get Extraction",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "resume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Resume Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    ],
+    "skill-gaps": [
+      {
+        "method": "GET",
+        "path": "/api/v1/learning-roadmaps",
+        "operation_id": "list_roadmaps_api_v1_learning_roadmaps_get",
+        "summary": "List Roadmaps",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/learning-roadmaps/{roadmap_id}",
+        "operation_id": "get_roadmap_api_v1_learning_roadmaps__roadmap_id__get",
+        "summary": "Get Roadmap",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "roadmap_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Roadmap Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/learning-roadmaps/{roadmap_id}/items/{item_id}",
+        "operation_id": "update_roadmap_item_api_v1_learning_roadmaps__roadmap_id__items__item_id__patch",
+        "summary": "Update Roadmap Item",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "roadmap_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Roadmap Id"
+            }
+          },
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "request_body": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoadmapProgressRequest"
+              }
+            }
+          }
+        },
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/skill-gaps",
+        "operation_id": "list_gaps_api_v1_skill_gaps_get",
+        "summary": "List Gaps",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/skill-gaps/analyze",
+        "operation_id": "analyze_gap_api_v1_skill_gaps_analyze_post",
+        "summary": "Analyze Gap",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [],
+        "request_body": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SkillGapAnalyzeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": [
+          "201",
+          "422"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/skill-gaps/{analysis_id}",
+        "operation_id": "get_gap_api_v1_skill_gaps__analysis_id__get",
+        "summary": "Get Gap",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "analysis_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Analysis Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/skill-gaps/{analysis_id}/confirmations",
+        "operation_id": "confirm_gap_api_v1_skill_gaps__analysis_id__confirmations_patch",
+        "summary": "Confirm Gap",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "analysis_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Analysis Id"
+            }
+          }
+        ],
+        "request_body": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SkillGapConfirmationRequest"
+              }
+            }
+          }
+        },
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/skill-gaps/{analysis_id}/roadmap",
+        "operation_id": "create_roadmap_api_v1_skill_gaps__analysis_id__roadmap_post",
+        "summary": "Create Roadmap",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "analysis_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Analysis Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "201",
+          "422"
+        ]
+      }
+    ],
+    "skills": [
+      {
+        "method": "GET",
+        "path": "/api/v1/skills",
+        "operation_id": "list_skills_api_v1_skills_get",
+        "summary": "List Skills",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/skills/{skill_id}",
+        "operation_id": "get_skill_api_v1_skills__skill_id__get",
+        "summary": "Get Skill",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "skill_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Skill Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    ],
+    "system": [
+      {
+        "method": "GET",
+        "path": "/health",
+        "operation_id": "health_check_health_get",
+        "summary": "Health Check",
+        "roles": [
+          "public"
+        ],
+        "security": [],
+        "parameters": [],
+        "request_body": null,
+        "responses": [
+          "200"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/health/database",
+        "operation_id": "database_health_health_database_get",
+        "summary": "Database Health",
+        "roles": [
+          "public"
+        ],
+        "security": [],
+        "parameters": [],
+        "request_body": null,
+        "responses": [
+          "200"
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "Role hints are implementation documentation; the OpenAPI security scheme and backend authorization dependencies are authoritative.",
+    "Heavy model endpoints are synchronous local prototype operations and require queue/worker deployment for production scale."
+  ]
+}

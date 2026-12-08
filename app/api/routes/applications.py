@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.api.dependencies import get_current_user
 from app.database.session import get_db
-from app.models import Application, Job, RankingResult, RankingRun, Resume, ResumeExtraction, User
+from app.models import Application, EmployerProfile, Job, RankingResult, RankingRun, Report, Resume, ResumeExtraction, User
 from app.schemas.application import ApplicationCreate, ApplicationRead
 
 router = APIRouter(prefix="/api/v1/applications", tags=["applications"])
@@ -91,6 +91,12 @@ def withdraw_application(application_id: UUID, user: User = Depends(get_current_
                 result.rank = 0
                 result.score = None
                 result.output = {**result.output, "status": "withdrawn", "review_required": True}
+        employer_report_owner = session.scalar(select(User.id).join(EmployerProfile, EmployerProfile.user_id == User.id).where(EmployerProfile.id == session.scalar(select(Job.employer_id).where(Job.id == row.job_id))))
+        for report in session.scalars(select(Report).where(Report.owner_user_id == employer_report_owner, Report.stale.is_(False))).all():
+            application_ids = report.authorization_scope.get("application_ids", [])
+            if str(row.id) in {str(value) for value in application_ids}:
+                report.stale = True
+                report.stale_reason = "Application sharing was withdrawn"
     session.flush()
     return row
 

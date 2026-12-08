@@ -1,0 +1,26 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { BarChart3, BriefcaseBusiness, FileText, Gauge, Menu, Settings, ShieldCheck, Sparkles, UserRound, X } from "lucide-react";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
+
+const candidateNav = [
+  ["Overview", "/candidate", Gauge], ["My resumes", "/candidate/resumes", FileText], ["Skill analysis", "/candidate/skills", Sparkles], ["Job matching", "/candidate/matching", BarChart3], ["Applications", "/candidate/applications", BriefcaseBusiness], ["Settings", "/candidate/settings", Settings],
+] as const;
+const employerNav = [
+  ["Overview", "/employer", Gauge], ["Job management", "/employer/jobs", BriefcaseBusiness], ["Applications", "/employer/applications", FileText], ["Candidate ranking", "/employer/ranking", BarChart3], ["Reports", "/employer/reports", FileText], ["Settings", "/employer/settings", Settings],
+] as const;
+const adminNav = [
+  ["Overview", "/admin", Gauge], ["User management", "/admin/users", UserRound], ["System health", "/health", ShieldCheck], ["Model status", "/admin/models", Sparkles], ["Operational reports", "/admin/reports", BarChart3], ["Settings", "/admin/settings", Settings],
+] as const;
+
+export function AppShell({ children, role = "Candidate portal" }: { children: React.ReactNode; role?: string }) {
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const navigation = role.startsWith("Employer") ? employerNav : role.startsWith("Administrator") ? adminNav : candidateNav;
+  return <div className="min-h-screen bg-background"><aside className={cn("fixed inset-y-0 left-0 z-40 w-64 border-r bg-card transition-transform lg:translate-x-0", open ? "translate-x-0" : "-translate-x-full")}><div className="flex h-16 items-center justify-between border-b px-5"><Link href="/" className="flex items-center gap-2 font-semibold"><span className="grid h-8 w-8 place-items-center rounded-md bg-primary text-primary-foreground"><Sparkles className="h-4 w-4" /></span>CV Analyzer</Link><Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(false)} aria-label="Close navigation"><X className="h-4 w-4" /></Button></div><div className="px-3 py-5"><p className="px-3 pb-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">{role}</p><nav className="space-y-1" aria-label="Primary navigation">{navigation.map(([label, href, Icon]) => <Link key={href} href={href} onClick={() => setOpen(false)} className={cn("flex items-center gap-3 rounded-md px-3 py-2.5 text-sm transition-colors", pathname === href ? "bg-primary/10 font-medium text-primary" : "text-muted-foreground hover:bg-accent hover:text-foreground")}><Icon className="h-4 w-4" aria-hidden="true" />{label}</Link>)}</nav></div><div className="absolute bottom-0 w-full border-t p-4"><div className="flex items-center gap-3"><div className="grid h-9 w-9 place-items-center rounded-full bg-muted"><UserRound className="h-4 w-4 text-muted-foreground" /></div><div className="min-w-0"><p className="truncate text-sm font-medium">Guest preview</p><p className="truncate text-xs text-muted-foreground">Authentication in Phase 13B</p></div></div></div></aside><div className="lg:pl-64"><header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b bg-background/95 px-4 backdrop-blur sm:px-6"><Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(true)} aria-label="Open navigation"><Menu className="h-5 w-5" /></Button><div className="hidden text-sm text-muted-foreground lg:block">{role}</div><div className="ml-auto flex items-center gap-1"><ThemeToggle /><Button variant="ghost" size="icon" aria-label="Open settings"><Settings className="h-4 w-4" /></Button></div></header><main className="mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">{children}</main></div>{open && <button className="fixed inset-0 z-30 bg-black/20 lg:hidden" aria-label="Close navigation overlay" onClick={() => setOpen(false)} />}</div>;
+}

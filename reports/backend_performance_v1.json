@@ -1,0 +1,225 @@
+{
+  "schema_version": "1.0",
+  "phase": "12L",
+  "device": "cpu",
+  "benchmark": {
+    "matching": [
+      {
+        "name": "cold",
+        "status": "passed",
+        "seconds": 5.8367,
+        "rss_before_mb": 472.36,
+        "rss_after_mb": 1874.69,
+        "rss_delta_mb": 1402.33,
+        "output_type": "dict"
+      },
+      {
+        "name": "warm",
+        "status": "passed",
+        "seconds": 0.3843,
+        "rss_before_mb": 1874.69,
+        "rss_after_mb": 1875.07,
+        "rss_delta_mb": 0.38,
+        "output_type": "dict"
+      }
+    ],
+    "recommendation": [
+      {
+        "name": "cold",
+        "status": "passed",
+        "seconds": 0.7878,
+        "rss_before_mb": 1875.07,
+        "rss_after_mb": 1980.21,
+        "rss_delta_mb": 105.14,
+        "output_type": "dict"
+      },
+      {
+        "name": "warm",
+        "status": "passed",
+        "seconds": 0.0643,
+        "rss_before_mb": 1980.21,
+        "rss_after_mb": 1980.23,
+        "rss_delta_mb": 0.02,
+        "output_type": "dict"
+      }
+    ],
+    "skill_gap": [
+      {
+        "name": "cold",
+        "status": "passed",
+        "seconds": 3.7682,
+        "rss_before_mb": 1980.23,
+        "rss_after_mb": 2840.7,
+        "rss_delta_mb": 860.47,
+        "output_type": "dict"
+      },
+      {
+        "name": "warm",
+        "status": "passed",
+        "seconds": 0.0006,
+        "rss_before_mb": 2840.7,
+        "rss_after_mb": 2840.7,
+        "rss_delta_mb": 0.0,
+        "output_type": "dict"
+      }
+    ],
+    "ranking": [
+      {
+        "name": "cold",
+        "status": "passed",
+        "seconds": 5.6194,
+        "rss_before_mb": 2840.7,
+        "rss_after_mb": 3798.45,
+        "rss_delta_mb": 957.75,
+        "output_type": "dict"
+      },
+      {
+        "name": "warm",
+        "status": "passed",
+        "seconds": 0.236,
+        "rss_before_mb": 3798.45,
+        "rss_after_mb": 3798.45,
+        "rss_delta_mb": 0.0,
+        "output_type": "dict"
+      }
+    ],
+    "inconsistency": [
+      {
+        "name": "cold",
+        "status": "passed",
+        "seconds": 0.038,
+        "rss_before_mb": 3798.45,
+        "rss_after_mb": 3798.67,
+        "rss_delta_mb": 0.22,
+        "output_type": "dict"
+      },
+      {
+        "name": "warm",
+        "status": "passed",
+        "seconds": 0.0002,
+        "rss_before_mb": 3798.67,
+        "rss_after_mb": 3798.67,
+        "rss_delta_mb": 0.0,
+        "output_type": "dict"
+      }
+    ],
+    "reports": [
+      {
+        "name": "json",
+        "status": "passed",
+        "seconds": 0.0001,
+        "rss_before_mb": 3798.67,
+        "rss_after_mb": 3798.67,
+        "rss_delta_mb": 0.0,
+        "output_type": "tuple"
+      },
+      {
+        "name": "csv",
+        "status": "passed",
+        "seconds": 0.0001,
+        "rss_before_mb": 3798.67,
+        "rss_after_mb": 3798.67,
+        "rss_delta_mb": 0.0,
+        "output_type": "tuple"
+      },
+      {
+        "name": "pdf",
+        "status": "passed",
+        "seconds": 0.0112,
+        "rss_before_mb": 3798.67,
+        "rss_after_mb": 3798.7,
+        "rss_delta_mb": 0.03,
+        "output_type": "tuple"
+      }
+    ],
+    "api": [
+      {
+        "path": "/health",
+        "count": 5,
+        "min_seconds": 0.003,
+        "median_seconds": 0.0039,
+        "max_seconds": 0.193
+      },
+      {
+        "path": "/health/database",
+        "count": 5,
+        "min_seconds": 0.0053,
+        "median_seconds": 0.0056,
+        "max_seconds": 0.2518
+      },
+      {
+        "path": "/openapi.json",
+        "count": 5,
+        "min_seconds": 0.0037,
+        "median_seconds": 0.0053,
+        "max_seconds": 0.3648
+      }
+    ],
+    "memory": {
+      "process_rss_after_mb": 3802.89
+    },
+    "offline": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "HF_DATASETS_OFFLINE": "1"
+    },
+    "database": [
+      {
+        "name": "candidate_dashboard",
+        "status": "passed",
+        "seconds": 0.101,
+        "rss_before_mb": 3802.96,
+        "rss_after_mb": 3803.08,
+        "rss_delta_mb": 0.12,
+        "output_type": "dict"
+      }
+    ],
+    "concurrency": {
+      "operation": "candidate_dashboard",
+      "workers": 4,
+      "requests": 4,
+      "elapsed_seconds": 0.1902,
+      "all_completed": true
+    },
+    "database_health_seconds": 0.0014,
+    "cache_status": {
+      "matching": {
+        "matching_sbert_v1/frozen_encoder": {
+          "ready": true,
+          "cached": true
+        },
+        "models/matching_bert_v1/best_model": {
+          "ready": true,
+          "cached": true
+        },
+        "models/matching_context_v1/best_model": {
+          "ready": true,
+          "cached": true
+        }
+      },
+      "recommendation": {
+        "recommendation_final_v1": {
+          "ready": true,
+          "cached": true
+        }
+      },
+      "skill_gap": {
+        "skill_gap_hybrid_v3": {
+          "ready": true,
+          "cached": true
+        }
+      },
+      "ranking": {
+        "ranking_engine_v1_neural_pointwise": {
+          "ready": true,
+          "cached": true
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Single local Windows process and fictional short inputs.",
+    "Measurements are not production capacity guarantees.",
+    "Inference remains synchronous inside FastAPI's sync endpoint threadpool; production requires worker/task-queue deployment for heavy workloads."
+  ]
+}

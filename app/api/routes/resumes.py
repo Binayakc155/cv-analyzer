@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.api.dependencies import get_current_user
 from app.database.session import get_db
-from app.models import AnomalyResult, JobRecommendation, LearningRoadmap, Resume, ResumeExtraction, SkillGapResult, User
+from app.models import AnomalyResult, JobRecommendation, LearningRoadmap, Report, Resume, ResumeExtraction, SkillGapResult, User
 from app.repositories.resumes import ResumeRepository
 from app.schemas.resume import ExtractionRead, ResumeList, ResumeRead
 from app.services.document_parser import parse_document
@@ -108,13 +108,17 @@ def extract_resume(resume_id: UUID, user: User = Depends(get_current_user), sess
         for roadmap in session.scalars(select(LearningRoadmap).join(SkillGapResult, SkillGapResult.id == LearningRoadmap.skill_gap_result_id).where(SkillGapResult.resume_id == resume.id, LearningRoadmap.stale.is_(False))).all():
             roadmap.stale = True
             roadmap.stale_reason = "Resume extraction version changed"
+        for report in session.scalars(select(Report).where(Report.owner_user_id == user.id, Report.stale.is_(False))).all():
+            if str(report.source_ids.get("resume_id")) == str(resume.id):
+                report.stale = True
+                report.stale_reason = "Resume extraction version changed"
         resume.extraction_status = "completed"
         resume.processing_error = None
         session.flush()
         return ExtractionRead(resume_id=resume.id, status="completed", extracted_data=extracted, extracted_text=parsed.text, model_provenance=extracted["model_provenance"], processing_seconds=extracted["timing"]["total_seconds"], review_required=True, warnings=parsed.warnings + extracted.get("warnings", []))
     except Exception as exc:
         resume.extraction_status = "failed"
-        resume.processing_error = str(exc)[:1000]
+        resume.processing_error = "Document processing failed; review the upload and retry."
         session.flush()
         raise HTTPException(status_code=422, detail="Resume could not be parsed or extracted") from exc
 

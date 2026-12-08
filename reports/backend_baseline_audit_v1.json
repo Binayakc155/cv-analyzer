@@ -1,0 +1,37 @@
+{
+  "phase": "12L",
+  "audit_type": "pre_change_baseline",
+  "date": "2026-12-08",
+  "application": {
+    "fastapi_import": "passed",
+    "openapi_operations": 67,
+    "openapi_paths": 58,
+    "openapi_schema_count": 43,
+    "route_modules": 14,
+    "service_modules": 12,
+    "repository_modules": 3,
+    "schema_modules": 9,
+    "orm_tables": 21
+  },
+  "environment": {
+    "runtime_database_user": "cv_analyzer_app",
+    "admin_provisioning_variables_present": true,
+    "jwt_secret_configured_in_local_env": false,
+    "global_packages_modified": false,
+    "tracked_model_files": 0,
+    "tracked_private_data_files": 0,
+    "tracked_env_files": 0
+  },
+  "baseline_commands": {
+    "pip_check": "passed",
+    "compileall": "passed",
+    "existing_tests_before_phase12l": "not rerun in this baseline command; previous recorded result was 32 passed"
+  },
+  "observations": [
+    "Application routes and models are present and importable.",
+    "Model registry inventory contains 71 transferred artifacts and prior runtime verification reports 13 of 13 cases passed.",
+    "Reports and resume files use controlled local storage outside PostgreSQL.",
+    "Production configuration validation, full end-to-end Phase 12L workflow coverage, generated OpenAPI export, and final security/performance evidence were not yet present at baseline.",
+    "Existing scikit-learn serialized-estimator version warnings remain unresolved."
+  ]
+}

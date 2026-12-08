@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "phase": "12L",
+  "status": "local_prototype_backend_complete",
+  "phase_13_started": false,
+  "api": {
+    "openapi_valid": true,
+    "paths": 58,
+    "operations": 67,
+    "endpoint_inventory": "API_ENDPOINTS.json",
+    "openapi_export": "docs/openapi.json"
+  },
+  "database": {
+    "application_database": "cv_analyzer",
+    "test_database": "cv_analyzer_test",
+    "application_revision": "20261208_09",
+    "test_revision": "20261208_09",
+    "application_tables": 21,
+    "physical_tables_including_alembic": 22,
+    "foreign_keys": 35,
+    "indexes": 59,
+    "unique_constraints": 8,
+    "test_downgrade_reupgrade": "passed previously on cv_analyzer_test; no destructive migration was run against cv_analyzer",
+    "crud_transactions_and_constraints": "passed"
+  },
+  "end_to_end": {
+    "candidate_employer_administrator_workflow": "passed",
+    "actual_offline_inference_in_workflow": "passed",
+    "database_persistence": "passed",
+    "report_formats_and_downloads": "passed",
+    "withdrawal_and_report_access_revocation": "passed",
+    "disabled_account_enforcement": "passed"
+  },
+  "models": {
+    "artifact_count": 71,
+    "artifact_total_bytes": 2808658752,
+    "artifact_sha256_and_size_verified": 71,
+    "missing_artifacts": 0,
+    "mismatched_artifacts": 0,
+    "offline_runtime_components_passed": 13,
+    "offline_runtime_components_failed": 0,
+    "compatibility_report": "reports/model_compatibility_verification_v1.json",
+    "original_artifacts_modified": false
+  },
+  "tests": {
+    "pytest_collected": 36,
+    "pytest_passed": 36,
+    "pytest_failed": 0,
+    "pytest_skipped": 0,
+    "compileall": "passed",
+    "pip_check": "passed",
+    "health_checks": "passed",
+    "warnings": [
+      "scikit-learn estimators serialized with 1.6.1 emit InconsistentVersionWarning under 1.8.0"
+    ]
+  },
+  "reports": {
+    "security": "reports/backend_security_audit_v1.json",
+    "performance": "reports/backend_performance_v1.json",
+    "testing": "BACKEND_TESTING_REPORT.md",
+    "completion": "BACKEND_COMPLETION_REPORT.md"
+  },
+  "production_ready": false,
+  "production_blockers": [
+    "Antivirus/parser isolation, distributed throttling, worker queues, HTTPS, backups/retention, OCR, email verification/password reset, and exact scikit-learn version equivalence remain unresolved.",
+    "Local .env requires operator configuration/removal of provisioning variables; no credential values were exposed or changed."
+  ]
+}

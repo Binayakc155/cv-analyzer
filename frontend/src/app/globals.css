@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 30% 98%;
+  --foreground: 222 35% 15%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 35% 15%;
+  --primary: 221 83% 53%;
+  --primary-foreground: 0 0% 100%;
+  --muted: 214 25% 94%;
+  --muted-foreground: 215 16% 45%;
+  --accent: 214 32% 91%;
+  --accent-foreground: 222 35% 15%;
+  --border: 214 24% 88%;
+  --input: 214 24% 88%;
+  --ring: 221 83% 53%;
+  --success: 151 55% 39%;
+  --warning: 35 91% 43%;
+  --danger: 0 67% 50%;
+  --shadow: 222 35% 15%;
+}
+
+[data-theme="dark"] {
+  --background: 222 35% 9%;
+  --foreground: 210 30% 96%;
+  --card: 222 31% 13%;
+  --card-foreground: 210 30% 96%;
+  --primary: 217 91% 67%;
+  --primary-foreground: 222 35% 9%;
+  --muted: 222 24% 19%;
+  --muted-foreground: 215 18% 68%;
+  --accent: 222 24% 22%;
+  --accent-foreground: 210 30% 96%;
+  --border: 222 20% 25%;
+  --input: 222 20% 25%;
+  --ring: 217 91% 67%;
+  --success: 151 55% 52%;
+  --warning: 35 91% 58%;
+  --danger: 0 75% 65%;
+  --shadow: 0 0% 0%;
+}
+
+* { @apply border-border; }
+html { scroll-behavior: smooth; }
+body { @apply bg-background text-foreground antialiased; }
+button, input, select, textarea { font: inherit; }
+:focus-visible { @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background; }
