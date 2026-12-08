@@ -1,0 +1,826 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-12-08T05:58:39Z",
+  "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+  "device": "cpu",
+  "offline_flags": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_DATASETS_OFFLINE": "1"
+  },
+  "versions": {
+    "torch": "2.15.0",
+    "transformers": "5.24.0",
+    "sentence-transformers": "5.7.0",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "pyarrow": "23.0.1",
+    "faiss-cpu": "1.16.1",
+    "joblib": "1.5.3",
+    "safetensors": "0.8.0",
+    "pypdf": "6.21.4",
+    "python-docx": "1.2.0"
+  },
+  "examples": {
+    "resume": "Python developer with 4 years of experience using Python, SQL, and FastAPI.",
+    "job_description": "Python and SQL are required. FastAPI experience is preferred."
+  },
+  "results": [
+    {
+      "name": "resume_parsing_and_ner",
+      "dependencies": [
+        "torch",
+        "transformers",
+        "pypdf",
+        "python-docx"
+      ],
+      "status": "passed",
+      "rss_before_mb": 22.69,
+      "load_or_execution_seconds": 0.0,
+      "inference_seconds": 10.0663,
+      "rss_after_mb": 358.42,
+      "output_schema": {
+        "parsed_text": "function",
+        "extraction": {
+          "fields": {
+            "SKILL": {
+              "type": "list",
+              "length": 7,
+              "item": "str"
+            },
+            "EXPERIENCE": {
+              "type": "list",
+              "length": 1,
+              "item": "str"
+            }
+          },
+          "entities": {
+            "type": "list",
+            "length": 9,
+            "item": {
+              "start": "int",
+              "end": "int",
+              "label": "str",
+              "text": "str",
+              "source": "str"
+            }
+          },
+          "review_required": "bool",
+          "warnings": {
+            "type": "list",
+            "length": 2,
+            "item": "str"
+          }
+        }
+      }
+    },
+    {
+      "name": "skill_normalization_and_extraction",
+      "dependencies": [
+        "pandas",
+        "pyarrow"
+      ],
+      "status": "passed",
+      "rss_before_mb": 358.42,
+      "load_or_execution_seconds": 0.0,
+      "inference_seconds": 0.7806,
+      "rss_after_mb": 405.29,
+      "output_schema": {
+        "mode": "str",
+        "document_type": "str",
+        "skills": {
+          "type": "list",
+          "length": 2,
+          "item": {
+            "skill_id": "str",
+            "canonical_name": "str",
+            "status": "str",
+            "statuses": {
+              "type": "list",
+              "length": 1,
+              "item": "str"
+            },
+            "evidence_count": "int",
+            "positive_claim": "bool",
+            "review_required": "bool"
+          }
+        },
+        "evidence": {
+          "type": "list",
+          "length": 3,
+          "item": {
+            "term": "str",
+            "normalized": "str",
+            "status": "str",
+            "skill_id": "str",
+            "candidates": {
+              "type": "list",
+              "length": 1,
+              "item": {
+                "skill_id": "str",
+                "canonical_name": "str"
+              }
+            },
+            "start": "int",
+            "end": "int",
+            "sources": {
+              "type": "list",
+              "length": 1,
+              "item": "str"
+            },
+            "decision": "str",
+            "reason": "str",
+            "possession": "str",
+            "canonical_name": "str"
+          }
+        },
+        "review_candidates": {
+          "type": "list",
+          "length": 1,
+          "item": {
+            "term": "str",
+            "normalized": "str",
+            "status": "str",
+            "skill_id": "NoneType",
+            "candidates": {
+              "type": "list",
+              "length": 1,
+              "item": {
+                "skill_id": "str",
+                "canonical_name": "str"
+              }
+            },
+            "start": "int",
+            "end": "int",
+            "sources": {
+              "type": "list",
+              "length": 1,
+              "item": "str"
+            },
+            "decision": "str",
+            "reason": "str",
+            "possession": "str"
+          }
+        },
+        "rejected": {
+          "type": "list",
+          "length": 0,
+          "item": null
+        },
+        "suppressed": {
+          "type": "list",
+          "length": 0,
+          "item": null
+        },
+        "review_required": "bool",
+        "prototype_only": "bool",
+        "warnings": {
+          "type": "list",
+          "length": 4,
+          "item": "str"
+        }
+      }
+    },
+    {
+      "name": "original_bert_matching",
+      "dependencies": [
+        "torch",
+        "transformers"
+      ],
+      "status": "passed",
+      "rss_before_mb": 405.29,
+      "load_or_execution_seconds": 0.0,
+      "inference_seconds": 0.8872,
+      "rss_after_mb": 413.95,
+      "output_schema": {
+        "logits_shape": {
+          "type": "list",
+          "length": 2,
+          "item": "int"
+        },
+        "id2label": {
+          "0": "str",
+          "1": "str",
+          "2": "str"
+        }
+      }
+    },
+    {
+      "name": "contextual_bert_matching",
+      "dependencies": [
+        "torch",
+        "transformers"
+      ],
+      "status": "passed",
+      "rss_before_mb": 413.95,
+      "load_or_execution_seconds": 0.0,
+      "inference_seconds": 0.881,
+      "rss_after_mb": 419.06,
+      "output_schema": {
+        "logits_shape": {
+          "type": "list",
+          "length": 2,
+          "item": "int"
+        },
+        "id2label": {
+          "0": "str",
+          "1": "str",
+          "2": "str"
+        }
+      }
+    },
+    {
+      "name": "fine_tuned_sentence_bert",
+      "dependencies": [
+        "torch",
+        "sentence-transformers"
+      ],
+      "status": "passed",
+      "rss_before_mb": 418.07,
+      "load_or_execution_seconds": 0.0,
+      "inference_seconds": 1.8277,
+      "rss_after_mb": 546.34,
+      "output_schema": {
+        "embedding_shape": {
+          "type": "list",
+          "length": 2,
+          "item": "int"
+        },
+        "norms": {
+          "type": "list",
+          "length": 2,
+          "item": "float"
+        }
+      }
+    },
+    {
+      "name": "frozen_sentence_bert",
+      "dependencies": [
+        "torch",
+        "sentence-transformers"
+      ],
+      "status": "passed",
+      "rss_before_mb": 546.34,
+      "load_or_execution_seconds": 0.0,
+      "inference_seconds": 0.3278,
+      "rss_after_mb": 642.91,
+      "output_schema": {
+        "embedding_shape": {
+          "type": "list",
+          "length": 2,
+          "item": "int"
+        },
+        "norms": {
+          "type": "list",
+          "length": 2,
+          "item": "float"
+        }
+      }
+    },
+    {
+      "name": "jd_requirement_classification",
+      "dependencies": [
+        "torch",
+        "transformers"
+      ],
+      "status": "passed",
+      "rss_before_mb": 642.91,
+      "load_or_execution_seconds": 0.0,
+      "inference_seconds": 0.9562,
+      "rss_after_mb": 646.7,
+      "output_schema": {
+        "rule": "str",
+        "logits_shape": {
+          "type": "list",
+          "length": 2,
+          "item": "int"
+        },
+        "id2label": {
+          "0": "str",
+          "1": "str",
+          "2": "str",
+          "3": "str",
+          "4": "str"
+        }
+      }
+    },
+    {
+      "name": "match_scoring",
+      "dependencies": [
+        "pandas"
+      ],
+      "status": "passed",
+      "rss_before_mb": 646.7,
+      "load_or_execution_seconds": 0.0,
+      "inference_seconds": 0.042,
+      "rss_after_mb": 647.17,
+      "output_schema": {
+        "score": "float",
+        "available_weight": "int",
+        "features": {
+          "mandatory": "float",
+          "preferred": "NoneType",
+          "context": "float",
+          "semantic": "float",
+          "experience": "NoneType",
+          "education": "NoneType",
+          "certification": "NoneType"
+        },
+        "matched_ids": {
+          "type": "list",
+          "length": 2,
+          "item": "str"
+        },
+        "unconfirmed_mandatory": {
+          "type": "list",
+          "length": 0,
+          "item": null
+        },
+        "unconfirmed_preferred": {
+          "type": "list",
+          "length": 0,
+          "item": null
+        },
+        "priority_review": {
+          "type": "list",
+          "length": 0,
+          "item": null
+        },
+        "mixed_resume": {
+          "type": "list",
+          "length": 0,
+          "item": null
+        },
+        "unresolved_jd": "int",
+        "review_required": "bool",
+        "prototype_only": "bool"
+      }
+    },
+    {
+      "name": "candidate_ranking",
+      "dependencies": [
+        "torch",
+        "transformers",
+        "sentence-transformers",
+        "faiss-cpu",
+        "scikit-learn",
+        "joblib"
+      ],
+      "status": "passed",
+      "rss_before_mb": 647.17,
+      "load_or_execution_seconds": 0.0,
+      "inference_seconds": 3.0731,
+      "rss_after_mb": 760.87,
+      "output_schema": {
+        "requirements": {
+          "type": "list",
+          "length": 2,
+          "item": {
+            "skill_id": "str",
+            "category": "str",
+            "evidence": {
+              "type": "list",
+              "length": 1,
+              "item": {
+                "start": "int",
+                "end": "int",
+                "term": "str",
+                "rule": "str",
+                "bert": "str",
+                "category": "str"
+              }
+            }
+          }
+        },
+        "candidates": {
+          "type": "list",
+          "length": 2,
+          "item": {
+            "candidate_id": "str",
+            "retrieval_rank": "int",
+            "cosine": "float",
+            "rank_score": "NoneType",
+            "synthetic_probability": "NoneType",
+            "review_required": "bool",
+            "features": {
+              "mandatory_known_fraction": "float",
+              "mandatory_positive": "float",
+              "mandatory_positive_missing": "int",
+              "mandatory_mixed": "float",
+              "mandatory_mixed_missing": "int",
+              "preferred_known_fraction": "float",
+              "preferred_positive": "float",
+              "preferred_positive_missing": "int",
+              "preferred_mixed": "float",
+              "preferred_mixed_missing": "int",
+              "semantic": "float",
+              "review_count": "int"
+            },
+            "explanation": {
+              "score": "NoneType",
+              "available_weight": "int",
+              "features": {
+                "mandatory": "NoneType",
+                "preferred": "NoneType",
+                "context": "float",
+                "semantic": "float",
+                "experience": "NoneType",
+                "education": "NoneType",
+                "certification": "NoneType"
+              },
+              "matched_ids": {
+                "type": "list",
+                "length": 2,
+                "item": "str"
+              },
+              "unconfirmed_mandatory": {
+                "type": "list",
+                "length": 0,
+                "item": null
+              },
+              "unconfirmed_preferred": {
+                "type": "list",
+                "length": 0,
+                "item": null
+              },
+              "priority_review": {
+                "type": "list",
+                "length": 0,
+                "item": null
+              },
+              "mixed_resume": {
+                "type": "list",
+                "length": 0,
+                "item": null
+              },
+              "unresolved_jd": "int",
+              "review_required": "bool",
+              "prototype_only": "bool"
+            },
+            "status": "str"
+          }
+        },
+        "prototype_only": "bool",
+        "review_required": "bool"
+      }
+    },
+    {
+      "name": "resume_inconsistency_detection",
+      "dependencies": [
+        "torch",
+        "pandas",
+        "joblib"
+      ],
+      "status": "passed",
+      "rss_before_mb": 760.87,
+      "load_or_execution_seconds": 0.0,
+      "inference_seconds": 0.0444,
+      "rss_after_mb": 761.45,
+      "output_schema": {
+        "status": "str",
+        "rule_flag": "bool",
+        "experimental_flag": "bool",
+        "hybrid_flag": "bool",
+        "reasons": {
+          "type": "list",
+          "length": 0,
+          "item": null
+        },
+        "reconstruction_error": "float",
+        "threshold": "float"
+      }
+    },
+    {
+      "name": "job_recommendation",
+      "dependencies": [
+        "torch",
+        "sentence-transformers",
+        "faiss-cpu",
+        "pandas"
+      ],
+      "status": "passed",
+      "rss_before_mb": 761.45,
+      "load_or_execution_seconds": 0.0,
+      "inference_seconds": 0.3641,
+      "rss_after_mb": 856.79,
+      "output_schema": {
+        "jobs": {
+          "type": "list",
+          "length": 2,
+          "item": {
+            "job_id": "str",
+            "score": "float",
+            "weighted_skill": "float",
+            "semantic_cosine": "float",
+            "matched_skill_ids": {
+              "type": "list",
+              "length": 2,
+              "item": "str"
+            },
+            "review_required": "bool"
+          }
+        },
+        "low_score_warning": "bool",
+        "review_required": "bool",
+        "prototype_only": "bool"
+      }
+    },
+    {
+      "name": "skill_gap_analysis",
+      "dependencies": [
+        "torch",
+        "transformers",
+        "pandas",
+        "pyarrow"
+      ],
+      "status": "passed",
+      "rss_before_mb": 856.79,
+      "load_or_execution_seconds": 0.0,
+      "inference_seconds": 2.0091,
+      "rss_after_mb": 1709.6,
+      "output_schema": {
+        "skills": {
+          "type": "list",
+          "length": 3,
+          "item": {
+            "skill_id": "str",
+            "canonical_name": "str",
+            "priority": "str",
+            "claim_status": "str",
+            "result": "str",
+            "jd_evidence": {
+              "type": "list",
+              "length": 1,
+              "item": {
+                "term": "str",
+                "normalized": "str",
+                "status": "str",
+                "skill_id": "str",
+                "candidates": {
+                  "type": "list",
+                  "length": 1,
+                  "item": {
+                    "skill_id": "str",
+                    "canonical_name": "str"
+                  }
+                },
+                "start": "int",
+                "end": "int",
+                "sources": {
+                  "type": "list",
+                  "length": 1,
+                  "item": "str"
+                },
+                "decision": "str",
+                "reason": "str",
+                "possession": "str",
+                "canonical_name": "str",
+                "label": "str",
+                "rule": "str",
+                "model": "str",
+                "model_score": "float"
+              }
+            },
+            "resume_evidence": {
+              "type": "list",
+              "length": 2,
+              "item": {
+                "term": "str",
+                "normalized": "str",
+                "status": "str",
+                "skill_id": "str",
+                "candidates": {
+                  "type": "list",
+                  "length": 1,
+                  "item": {
+                    "skill_id": "str",
+                    "canonical_name": "str"
+                  }
+                },
+                "start": "int",
+                "end": "int",
+                "sources": {
+                  "type": "list",
+                  "length": 1,
+                  "item": "str"
+                },
+                "decision": "str",
+                "reason": "str",
+                "possession": "str",
+                "canonical_name": "str",
+                "label": "str",
+                "rule": "str",
+                "model": "str",
+                "model_score": "float"
+              }
+            }
+          }
+        },
+        "jd_review_candidates": {
+          "type": "list",
+          "length": 0,
+          "item": null
+        },
+        "resume_review_candidates": {
+          "type": "list",
+          "length": 1,
+          "item": {
+            "term": "str",
+            "normalized": "str",
+            "status": "str",
+            "skill_id": "NoneType",
+            "candidates": {
+              "type": "list",
+              "length": 1,
+              "item": {
+                "skill_id": "str",
+                "canonical_name": "str"
+              }
+            },
+            "start": "int",
+            "end": "int",
+            "sources": {
+              "type": "list",
+              "length": 1,
+              "item": "str"
+            },
+            "decision": "str",
+            "reason": "str",
+            "possession": "str"
+          }
+        },
+        "review_required": "bool",
+        "prototype_only": "bool",
+        "warnings": {
+          "type": "list",
+          "length": 3,
+          "item": "str"
+        }
+      }
+    },
+    {
+      "name": "personalized_skill_development",
+      "dependencies": [
+        "torch",
+        "transformers",
+        "pandas",
+        "pyarrow"
+      ],
+      "status": "passed",
+      "rss_before_mb": 864.4,
+      "load_or_execution_seconds": 0.0,
+      "inference_seconds": 1.6623,
+      "rss_after_mb": 1711.86,
+      "output_schema": {
+        "actions": {
+          "type": "list",
+          "length": 3,
+          "item": {
+            "skill": "str",
+            "priority": "str",
+            "action": "str",
+            "reason": "str",
+            "jd_evidence": {
+              "type": "list",
+              "length": 1,
+              "item": {
+                "term": "str",
+                "normalized": "str",
+                "status": "str",
+                "skill_id": "str",
+                "candidates": {
+                  "type": "list",
+                  "length": 1,
+                  "item": {
+                    "skill_id": "str",
+                    "canonical_name": "str"
+                  }
+                },
+                "start": "int",
+                "end": "int",
+                "sources": {
+                  "type": "list",
+                  "length": 1,
+                  "item": "str"
+                },
+                "decision": "str",
+                "reason": "str",
+                "possession": "str",
+                "canonical_name": "str",
+                "label": "str",
+                "rule": "str",
+                "model": "str",
+                "model_score": "float"
+              }
+            },
+            "resume_evidence": {
+              "type": "list",
+              "length": 1,
+              "item": {
+                "term": "str",
+                "normalized": "str",
+                "status": "str",
+                "skill_id": "str",
+                "candidates": {
+                  "type": "list",
+                  "length": 1,
+                  "item": {
+                    "skill_id": "str",
+                    "canonical_name": "str"
+                  }
+                },
+                "start": "int",
+                "end": "int",
+                "sources": {
+                  "type": "list",
+                  "length": 1,
+                  "item": "str"
+                },
+                "decision": "str",
+                "reason": "str",
+                "possession": "str",
+                "canonical_name": "str",
+                "label": "str",
+                "rule": "str",
+                "model": "str",
+                "model_score": "float"
+              }
+            },
+            "review_required": "bool"
+          }
+        },
+        "learning_sequence": {
+          "type": "list",
+          "length": 0,
+          "item": null
+        },
+        "jd_review_candidates": {
+          "type": "list",
+          "length": 0,
+          "item": null
+        },
+        "resume_review_candidates": {
+          "type": "list",
+          "length": 1,
+          "item": {
+            "term": "str",
+            "normalized": "str",
+            "status": "str",
+            "skill_id": "NoneType",
+            "candidates": {
+              "type": "list",
+              "length": 1,
+              "item": {
+                "skill_id": "str",
+                "canonical_name": "str"
+              }
+            },
+            "start": "int",
+            "end": "int",
+            "sources": {
+              "type": "list",
+              "length": 1,
+              "item": "str"
+            },
+            "decision": "str",
+            "reason": "str",
+            "possession": "str"
+          }
+        },
+        "review_required": "bool",
+        "prototype_only": "bool",
+        "warnings": {
+          "type": "list",
+          "length": 3,
+          "item": "str"
+        }
+      }
+    }
+  ],
+  "summary": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0,
+    "runtime_verified_components": [
+      "resume_parsing_and_ner",
+      "skill_normalization_and_extraction",
+      "original_bert_matching",
+      "contextual_bert_matching",
+      "fine_tuned_sentence_bert",
+      "frozen_sentence_bert",
+      "jd_requirement_classification",
+      "match_scoring",
+      "candidate_ranking",
+      "resume_inconsistency_detection",
+      "job_recommendation",
+      "skill_gap_analysis",
+      "personalized_skill_development"
+    ]
+  },
+  "limitations": [
+    "Research prototypes were tested on fictional short text only.",
+    "Passing load/inference smoke tests does not validate research metrics or hiring suitability.",
+    "No automatic candidate rejection or hiring probability is produced."
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "phase": "12I",
+  "status": "implemented_and_verified",
+  "artifact": {
+    "engine": "models/recommendation_final_v1/recommendation.py",
+    "selected_config": "models/recommendation_hybrid_v1/config.json",
+    "semantic_model": "models/matching_sbert_v1/frozen_encoder",
+    "faiss_index": "IndexFlatIP",
+    "weights": {"weighted_skill": 0.25, "rescaled_frozen_sbert": 0.75},
+    "warning_threshold": 0.8713104724884033,
+    "offline": true,
+    "device": "cpu",
+    "artifacts_modified": false
+  },
+  "actual_offline_inference": {
+    "status": "passed",
+    "score": 0.9539337754249573,
+    "semantic_cosine": 0.8771567344665527,
+    "weighted_skill": 1.0,
+    "formula_recomputed": "passed",
+    "duplicate_description_presented_once": "passed",
+    "empty_catalog": "passed",
+    "catalog_and_index_seconds": 0.6745,
+    "total_seconds": 19.5354,
+    "rss_before_mb": 22.23,
+    "rss_after_mb": 552.12
+  },
+  "postgresql_verification": {
+    "application_database": "cv_analyzer",
+    "test_database": "cv_analyzer_test",
+    "migration": "20261208_07",
+    "downgrade_reupgrade_test_database": "passed",
+    "candidate_persistence_and_authorization": "passed",
+    "published_filter_and_closed_invalidation": "passed",
+    "employer_private_history_denied": "passed"
+  },
+  "tests": {
+    "collected": 26,
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "compilation": "passed",
+    "pip_check": "passed"
+  },
+  "limitations": [
+    "Scores are prototype relevance signals, not hiring probabilities.",
+    "Synthetic fictional fixtures do not establish real-world recommendation quality.",
+    "Duplicate descriptions are retained in the catalog but collapsed during presentation.",
+    "Personalized learning roadmaps are deferred to Phase 12J."
+  ]
+}

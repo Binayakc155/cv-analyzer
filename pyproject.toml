@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+markers = ["integration: uses the configured PostgreSQL database and local model artifacts"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

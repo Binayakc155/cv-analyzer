@@ -1,0 +1,729 @@
+{
+  "schema_version": "0.1",
+  "started_at": "2026-12-07T18:35:33.936932+00:00",
+  "source": "G:\\My Drive\\CV_Analyzer",
+  "destination": "C:\\Users\\chitr\\cv-analyzer-ai",
+  "plan_path": "C:\\Users\\chitr\\Downloads\\model_export_plan_v1.json",
+  "planned_file_count": 69,
+  "additional_dependency_count": 2,
+  "file_count": 71,
+  "expected_total_bytes": 2808658752,
+  "copied_bytes": 2808658752,
+  "entries": [
+    {
+      "path": "models/anomaly_final_v1/autoencoder.pt",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\anomaly_final_v1\\autoencoder.pt",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\anomaly_final_v1\\autoencoder.pt",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 3973,
+      "source_sha256": "aaaf79eb5e9c4d48fffa42274e05990fce687f86f8f03d3481f0c490445f28f1",
+      "destination_size_bytes": 3973,
+      "destination_sha256": "aaaf79eb5e9c4d48fffa42274e05990fce687f86f8f03d3481f0c490445f28f1"
+    },
+    {
+      "path": "models/anomaly_final_v1/autoencoder_config.joblib",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\anomaly_final_v1\\autoencoder_config.joblib",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\anomaly_final_v1\\autoencoder_config.joblib",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 1232,
+      "source_sha256": "0276c1e5db02efed414d372fd8e740e6cb5196c3f9f599d697776361fff47f4c",
+      "destination_size_bytes": 1232,
+      "destination_sha256": "0276c1e5db02efed414d372fd8e740e6cb5196c3f9f599d697776361fff47f4c"
+    },
+    {
+      "path": "models/anomaly_final_v1/inference.py",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\anomaly_final_v1\\inference.py",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\anomaly_final_v1\\inference.py",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 2228,
+      "source_sha256": "32549b332d7f0d1d04fda843187bb6852822a004a8b8508c5ad51eccca543d50",
+      "destination_size_bytes": 2228,
+      "destination_sha256": "32549b332d7f0d1d04fda843187bb6852822a004a8b8508c5ad51eccca543d50"
+    },
+    {
+      "path": "models/feature_integration_v1/features.py",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\feature_integration_v1\\features.py",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\feature_integration_v1\\features.py",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 2078,
+      "source_sha256": "055f56e602d29794054fea017df7bba6f85509a9858ac23afc7d17ff300e6ed4",
+      "destination_size_bytes": 2078,
+      "destination_sha256": "055f56e602d29794054fea017df7bba6f85509a9858ac23afc7d17ff300e6ed4"
+    },
+    {
+      "path": "models/jd_requirements_v1/best_model/config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\jd_requirements_v1\\best_model\\config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\jd_requirements_v1\\best_model\\config.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 1073,
+      "source_sha256": "f7fb23833b2bba0231764433523acc039d3b35f23715d23453b1897e158f77c1",
+      "destination_size_bytes": 1073,
+      "destination_sha256": "f7fb23833b2bba0231764433523acc039d3b35f23715d23453b1897e158f77c1"
+    },
+    {
+      "path": "models/jd_requirements_v1/best_model/model.safetensors",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\jd_requirements_v1\\best_model\\model.safetensors",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\jd_requirements_v1\\best_model\\model.safetensors",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 437967852,
+      "source_sha256": "28c8fab081aa97738b39c79facdfa7df76c4aa9dee82bc276558de3fa87dd17f",
+      "destination_size_bytes": 437967852,
+      "destination_sha256": "28c8fab081aa97738b39c79facdfa7df76c4aa9dee82bc276558de3fa87dd17f"
+    },
+    {
+      "path": "models/jd_requirements_v1/best_model/tokenizer.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\jd_requirements_v1\\best_model\\tokenizer.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\jd_requirements_v1\\best_model\\tokenizer.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 711649,
+      "source_sha256": "2fc687b11de0bc1b3d8348f92e3b49ef1089a621506c7661fbf3248fcd54947e",
+      "destination_size_bytes": 711649,
+      "destination_sha256": "2fc687b11de0bc1b3d8348f92e3b49ef1089a621506c7661fbf3248fcd54947e"
+    },
+    {
+      "path": "models/jd_requirements_v1/best_model/tokenizer_config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\jd_requirements_v1\\best_model\\tokenizer_config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\jd_requirements_v1\\best_model\\tokenizer_config.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 351,
+      "source_sha256": "e1c2a61a99bda00f6c55303a210b30e2f92dcf8b555e215812e2eb583e177ffd",
+      "destination_size_bytes": 351,
+      "destination_sha256": "e1c2a61a99bda00f6c55303a210b30e2f92dcf8b555e215812e2eb583e177ffd"
+    },
+    {
+      "path": "models/jd_requirements_v1/requirements.py",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\jd_requirements_v1\\requirements.py",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\jd_requirements_v1\\requirements.py",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 737,
+      "source_sha256": "a226d921f901847536a07dbbd56b503ba6cca283ff8991503fa6bb6f0fb62aed",
+      "destination_size_bytes": 737,
+      "destination_sha256": "a226d921f901847536a07dbbd56b503ba6cca283ff8991503fa6bb6f0fb62aed"
+    },
+    {
+      "path": "models/matching_bert_v1/best_model/config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_bert_v1\\best_model\\config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_bert_v1\\best_model\\config.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 981,
+      "source_sha256": "1dfcbc865c1f60311d39d9cec4f28e855e7ad7d0a55dc7fa335888ee0f64a7e3",
+      "destination_size_bytes": 981,
+      "destination_sha256": "1dfcbc865c1f60311d39d9cec4f28e855e7ad7d0a55dc7fa335888ee0f64a7e3"
+    },
+    {
+      "path": "models/matching_bert_v1/best_model/model.safetensors",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_bert_v1\\best_model\\model.safetensors",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_bert_v1\\best_model\\model.safetensors",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 437961700,
+      "source_sha256": "da89b1c8cb31890f8c1eda7f5d83fffda71981b601bcb35bec68796ddbb6bdee",
+      "destination_size_bytes": 437961700,
+      "destination_sha256": "da89b1c8cb31890f8c1eda7f5d83fffda71981b601bcb35bec68796ddbb6bdee"
+    },
+    {
+      "path": "models/matching_bert_v1/best_model/tokenizer.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_bert_v1\\best_model\\tokenizer.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_bert_v1\\best_model\\tokenizer.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 711649,
+      "source_sha256": "2fc687b11de0bc1b3d8348f92e3b49ef1089a621506c7661fbf3248fcd54947e",
+      "destination_size_bytes": 711649,
+      "destination_sha256": "2fc687b11de0bc1b3d8348f92e3b49ef1089a621506c7661fbf3248fcd54947e"
+    },
+    {
+      "path": "models/matching_bert_v1/best_model/tokenizer_config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_bert_v1\\best_model\\tokenizer_config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_bert_v1\\best_model\\tokenizer_config.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 351,
+      "source_sha256": "e1c2a61a99bda00f6c55303a210b30e2f92dcf8b555e215812e2eb583e177ffd",
+      "destination_size_bytes": 351,
+      "destination_sha256": "e1c2a61a99bda00f6c55303a210b30e2f92dcf8b555e215812e2eb583e177ffd"
+    },
+    {
+      "path": "models/matching_context_v1/best_model/config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_context_v1\\best_model\\config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_context_v1\\best_model\\config.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 981,
+      "source_sha256": "1dfcbc865c1f60311d39d9cec4f28e855e7ad7d0a55dc7fa335888ee0f64a7e3",
+      "destination_size_bytes": 981,
+      "destination_sha256": "1dfcbc865c1f60311d39d9cec4f28e855e7ad7d0a55dc7fa335888ee0f64a7e3"
+    },
+    {
+      "path": "models/matching_context_v1/best_model/model.safetensors",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_context_v1\\best_model\\model.safetensors",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_context_v1\\best_model\\model.safetensors",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 437961700,
+      "source_sha256": "8ea6c6314df8ce99815529cefdf18734b92678d44c1fd265816364e7e54b5026",
+      "destination_size_bytes": 437961700,
+      "destination_sha256": "8ea6c6314df8ce99815529cefdf18734b92678d44c1fd265816364e7e54b5026"
+    },
+    {
+      "path": "models/matching_context_v1/best_model/tokenizer.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_context_v1\\best_model\\tokenizer.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_context_v1\\best_model\\tokenizer.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 711649,
+      "source_sha256": "2fc687b11de0bc1b3d8348f92e3b49ef1089a621506c7661fbf3248fcd54947e",
+      "destination_size_bytes": 711649,
+      "destination_sha256": "2fc687b11de0bc1b3d8348f92e3b49ef1089a621506c7661fbf3248fcd54947e"
+    },
+    {
+      "path": "models/matching_context_v1/best_model/tokenizer_config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_context_v1\\best_model\\tokenizer_config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_context_v1\\best_model\\tokenizer_config.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 541,
+      "source_sha256": "aa11a4303b6d41e157a963ebc8bdde9ce8bb8706124385d2fe5c8be1b1fc7187",
+      "destination_size_bytes": 541,
+      "destination_sha256": "aa11a4303b6d41e157a963ebc8bdde9ce8bb8706124385d2fe5c8be1b1fc7187"
+    },
+    {
+      "path": "models/matching_sbert_v1/finetuned_encoder/1_Pooling/config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_sbert_v1\\finetuned_encoder\\1_Pooling\\config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_sbert_v1\\finetuned_encoder\\1_Pooling\\config.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 90,
+      "source_sha256": "4fef0a7e8c8ee36e74c0fad89bab60ade72324442d43f559ea219bb7c2580710",
+      "destination_size_bytes": 90,
+      "destination_sha256": "4fef0a7e8c8ee36e74c0fad89bab60ade72324442d43f559ea219bb7c2580710"
+    },
+    {
+      "path": "models/matching_sbert_v1/finetuned_encoder/README.md",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_sbert_v1\\finetuned_encoder\\README.md",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_sbert_v1\\finetuned_encoder\\README.md",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 10502,
+      "source_sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0",
+      "destination_size_bytes": 10502,
+      "destination_sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+    },
+    {
+      "path": "models/matching_sbert_v1/finetuned_encoder/config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_sbert_v1\\finetuned_encoder\\config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_sbert_v1\\finetuned_encoder\\config.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 745,
+      "source_sha256": "77988c4649c8a04e2d43ad8b7b7d2252b28271715a537321e94e0edaac0bd608",
+      "destination_size_bytes": 745,
+      "destination_sha256": "77988c4649c8a04e2d43ad8b7b7d2252b28271715a537321e94e0edaac0bd608"
+    },
+    {
+      "path": "models/matching_sbert_v1/finetuned_encoder/config_sentence_transformers.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_sbert_v1\\finetuned_encoder\\config_sentence_transformers.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_sbert_v1\\finetuned_encoder\\config_sentence_transformers.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 284,
+      "source_sha256": "72eed398c45f4faa6296bb3e683f300a918d5eff6daad502f54626e1cebbe7d8",
+      "destination_size_bytes": 284,
+      "destination_sha256": "72eed398c45f4faa6296bb3e683f300a918d5eff6daad502f54626e1cebbe7d8"
+    },
+    {
+      "path": "models/matching_sbert_v1/finetuned_encoder/model.safetensors",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_sbert_v1\\finetuned_encoder\\model.safetensors",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_sbert_v1\\finetuned_encoder\\model.safetensors",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 90864192,
+      "source_sha256": "33b65e5eb9e16802ef8f630037e2962deffe4bfbe7e26a90856a9a210901a17d",
+      "destination_size_bytes": 90864192,
+      "destination_sha256": "33b65e5eb9e16802ef8f630037e2962deffe4bfbe7e26a90856a9a210901a17d"
+    },
+    {
+      "path": "models/matching_sbert_v1/finetuned_encoder/modules.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_sbert_v1\\finetuned_encoder\\modules.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_sbert_v1\\finetuned_encoder\\modules.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 429,
+      "source_sha256": "fa7d796a215e1b2416773062891923b191fc5a4849bc44e322997433c90f459c",
+      "destination_size_bytes": 429,
+      "destination_sha256": "fa7d796a215e1b2416773062891923b191fc5a4849bc44e322997433c90f459c"
+    },
+    {
+      "path": "models/matching_sbert_v1/finetuned_encoder/sentence_bert_config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_sbert_v1\\finetuned_encoder\\sentence_bert_config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_sbert_v1\\finetuned_encoder\\sentence_bert_config.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 241,
+      "source_sha256": "3084164002c0bca01b0259c5327123803fce32e660a57feb93184ffead186fc8",
+      "destination_size_bytes": 241,
+      "destination_sha256": "3084164002c0bca01b0259c5327123803fce32e660a57feb93184ffead186fc8"
+    },
+    {
+      "path": "models/matching_sbert_v1/finetuned_encoder/tokenizer.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_sbert_v1\\finetuned_encoder\\tokenizer.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_sbert_v1\\finetuned_encoder\\tokenizer.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 711649,
+      "source_sha256": "2fc687b11de0bc1b3d8348f92e3b49ef1089a621506c7661fbf3248fcd54947e",
+      "destination_size_bytes": 711649,
+      "destination_sha256": "2fc687b11de0bc1b3d8348f92e3b49ef1089a621506c7661fbf3248fcd54947e"
+    },
+    {
+      "path": "models/matching_sbert_v1/finetuned_encoder/tokenizer_config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_sbert_v1\\finetuned_encoder\\tokenizer_config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_sbert_v1\\finetuned_encoder\\tokenizer_config.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 593,
+      "source_sha256": "e2303f7ce6f457a33d75b872eddb9b90d114dd30436f8b603397021eb0f421a8",
+      "destination_size_bytes": 593,
+      "destination_sha256": "e2303f7ce6f457a33d75b872eddb9b90d114dd30436f8b603397021eb0f421a8"
+    },
+    {
+      "path": "models/matching_sbert_v1/frozen_encoder/1_Pooling/config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_sbert_v1\\frozen_encoder\\1_Pooling\\config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_sbert_v1\\frozen_encoder\\1_Pooling\\config.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 90,
+      "source_sha256": "4fef0a7e8c8ee36e74c0fad89bab60ade72324442d43f559ea219bb7c2580710",
+      "destination_size_bytes": 90,
+      "destination_sha256": "4fef0a7e8c8ee36e74c0fad89bab60ade72324442d43f559ea219bb7c2580710"
+    },
+    {
+      "path": "models/matching_sbert_v1/frozen_encoder/README.md",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_sbert_v1\\frozen_encoder\\README.md",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_sbert_v1\\frozen_encoder\\README.md",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 10502,
+      "source_sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0",
+      "destination_size_bytes": 10502,
+      "destination_sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+    },
+    {
+      "path": "models/matching_sbert_v1/frozen_encoder/config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_sbert_v1\\frozen_encoder\\config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_sbert_v1\\frozen_encoder\\config.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 745,
+      "source_sha256": "77988c4649c8a04e2d43ad8b7b7d2252b28271715a537321e94e0edaac0bd608",
+      "destination_size_bytes": 745,
+      "destination_sha256": "77988c4649c8a04e2d43ad8b7b7d2252b28271715a537321e94e0edaac0bd608"
+    },
+    {
+      "path": "models/matching_sbert_v1/frozen_encoder/config_sentence_transformers.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_sbert_v1\\frozen_encoder\\config_sentence_transformers.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_sbert_v1\\frozen_encoder\\config_sentence_transformers.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 284,
+      "source_sha256": "72eed398c45f4faa6296bb3e683f300a918d5eff6daad502f54626e1cebbe7d8",
+      "destination_size_bytes": 284,
+      "destination_sha256": "72eed398c45f4faa6296bb3e683f300a918d5eff6daad502f54626e1cebbe7d8"
+    },
+    {
+      "path": "models/matching_sbert_v1/frozen_encoder/model.safetensors",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_sbert_v1\\frozen_encoder\\model.safetensors",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_sbert_v1\\frozen_encoder\\model.safetensors",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 90864192,
+      "source_sha256": "1377e9af0ca0b016a9f2aa584d6fc71ab3ea6804fae21ef9fb1416e2944057ac",
+      "destination_size_bytes": 90864192,
+      "destination_sha256": "1377e9af0ca0b016a9f2aa584d6fc71ab3ea6804fae21ef9fb1416e2944057ac"
+    },
+    {
+      "path": "models/matching_sbert_v1/frozen_encoder/modules.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_sbert_v1\\frozen_encoder\\modules.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_sbert_v1\\frozen_encoder\\modules.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 429,
+      "source_sha256": "fa7d796a215e1b2416773062891923b191fc5a4849bc44e322997433c90f459c",
+      "destination_size_bytes": 429,
+      "destination_sha256": "fa7d796a215e1b2416773062891923b191fc5a4849bc44e322997433c90f459c"
+    },
+    {
+      "path": "models/matching_sbert_v1/frozen_encoder/sentence_bert_config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_sbert_v1\\frozen_encoder\\sentence_bert_config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_sbert_v1\\frozen_encoder\\sentence_bert_config.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 241,
+      "source_sha256": "3084164002c0bca01b0259c5327123803fce32e660a57feb93184ffead186fc8",
+      "destination_size_bytes": 241,
+      "destination_sha256": "3084164002c0bca01b0259c5327123803fce32e660a57feb93184ffead186fc8"
+    },
+    {
+      "path": "models/matching_sbert_v1/frozen_encoder/tokenizer.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_sbert_v1\\frozen_encoder\\tokenizer.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_sbert_v1\\frozen_encoder\\tokenizer.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 711661,
+      "source_sha256": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0",
+      "destination_size_bytes": 711661,
+      "destination_sha256": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0"
+    },
+    {
+      "path": "models/matching_sbert_v1/frozen_encoder/tokenizer_config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_sbert_v1\\frozen_encoder\\tokenizer_config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_sbert_v1\\frozen_encoder\\tokenizer_config.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 594,
+      "source_sha256": "8b36c0cf0c848bd288913ebda58682938f04ed4a6aaa0da8ddcc7157038cb9ec",
+      "destination_size_bytes": 594,
+      "destination_sha256": "8b36c0cf0c848bd288913ebda58682938f04ed4a6aaa0da8ddcc7157038cb9ec"
+    },
+    {
+      "path": "models/matching_score_v1/scoring.py",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\matching_score_v1\\scoring.py",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\matching_score_v1\\scoring.py",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 1981,
+      "source_sha256": "37d05a139c152c184774220e58ab60f2f3a61579ae3cf1a77b889e685884ff2f",
+      "destination_size_bytes": 1981,
+      "destination_sha256": "37d05a139c152c184774220e58ab60f2f3a61579ae3cf1a77b889e685884ff2f"
+    },
+    {
+      "path": "models/ner_bert_v1/best_model/config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\ner_bert_v1\\best_model\\config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\ner_bert_v1\\best_model\\config.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 1929,
+      "source_sha256": "8b23e3c3e46f11972d92f7c5028cdfdf4a27460ce02a61e0a7a932b503e46cf2",
+      "destination_size_bytes": 1929,
+      "destination_sha256": "8b23e3c3e46f11972d92f7c5028cdfdf4a27460ce02a61e0a7a932b503e46cf2"
+    },
+    {
+      "path": "models/ner_bert_v1/best_model/model.safetensors",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\ner_bert_v1\\best_model\\model.safetensors",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\ner_bert_v1\\best_model\\model.safetensors",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 430991260,
+      "source_sha256": "1072e73af2d5b3f41bbbdf9b9726d9c0dd1c6261f5163d3dadb57fa1fba221ac",
+      "destination_size_bytes": 430991260,
+      "destination_sha256": "1072e73af2d5b3f41bbbdf9b9726d9c0dd1c6261f5163d3dadb57fa1fba221ac"
+    },
+    {
+      "path": "models/ner_bert_v1/best_model/special_tokens_map.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\ner_bert_v1\\best_model\\special_tokens_map.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\ner_bert_v1\\best_model\\special_tokens_map.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 125,
+      "source_sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+      "destination_size_bytes": 125,
+      "destination_sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+    },
+    {
+      "path": "models/ner_bert_v1/best_model/tokenizer.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\ner_bert_v1\\best_model\\tokenizer.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\ner_bert_v1\\best_model\\tokenizer.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 669078,
+      "source_sha256": "678f1704130e8752dcae34202be0188679cd160a4e01fcc90872d3fc6edf2583",
+      "destination_size_bytes": 669078,
+      "destination_sha256": "678f1704130e8752dcae34202be0188679cd160a4e01fcc90872d3fc6edf2583"
+    },
+    {
+      "path": "models/ner_bert_v1/best_model/tokenizer_config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\ner_bert_v1\\best_model\\tokenizer_config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\ner_bert_v1\\best_model\\tokenizer_config.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 1222,
+      "source_sha256": "1c441dfe412d9d7e47c960029a48a0159c23a38a9ab41b465d90fb1f520d4ced",
+      "destination_size_bytes": 1222,
+      "destination_sha256": "1c441dfe412d9d7e47c960029a48a0159c23a38a9ab41b465d90fb1f520d4ced"
+    },
+    {
+      "path": "models/ner_bert_v1/best_model/vocab.txt",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\ner_bert_v1\\best_model\\vocab.txt",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\ner_bert_v1\\best_model\\vocab.txt",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 213450,
+      "source_sha256": "eeaa9875b23b04b4c54ef759d03db9d1ba1554838f8fb26c5d96fa551df93d02",
+      "destination_size_bytes": 213450,
+      "destination_sha256": "eeaa9875b23b04b4c54ef759d03db9d1ba1554838f8fb26c5d96fa551df93d02"
+    },
+    {
+      "path": "models/ner_pipeline_v1/pipeline.py",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\ner_pipeline_v1\\pipeline.py",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\ner_pipeline_v1\\pipeline.py",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 4734,
+      "source_sha256": "4abce09670c6a6e68ab65a89973a2bf6db86939eebdb7ed6744d8bc42bfc8564",
+      "destination_size_bytes": 4734,
+      "destination_sha256": "4abce09670c6a6e68ab65a89973a2bf6db86939eebdb7ed6744d8bc42bfc8564"
+    },
+    {
+      "path": "models/ranking_engine_v1/ranking_engine.py",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\ranking_engine_v1\\ranking_engine.py",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\ranking_engine_v1\\ranking_engine.py",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 6397,
+      "source_sha256": "5fcc6cef4efc4059422242020fb3f9ad3f13f4af378158bc7e7d517a1ae0c785",
+      "destination_size_bytes": 6397,
+      "destination_sha256": "5fcc6cef4efc4059422242020fb3f9ad3f13f4af378158bc7e7d517a1ae0c785"
+    },
+    {
+      "path": "models/ranking_final_v1/neural_pointwise_calibrator.joblib",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\ranking_final_v1\\neural_pointwise_calibrator.joblib",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\ranking_final_v1\\neural_pointwise_calibrator.joblib",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 879,
+      "source_sha256": "660e9c3f07af554cec40afb9934b0cfb01ee42550303a0a81c00abc8c64b56e3",
+      "destination_size_bytes": 879,
+      "destination_sha256": "660e9c3f07af554cec40afb9934b0cfb01ee42550303a0a81c00abc8c64b56e3"
+    },
+    {
+      "path": "models/ranking_v1/config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\ranking_v1\\config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\ranking_v1\\config.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 402,
+      "source_sha256": "ceaa8f0b0b43dfb9a6ca21ab8191027ccb96ba008c50546163d59769d8c8a1ee",
+      "destination_size_bytes": 402,
+      "destination_sha256": "ceaa8f0b0b43dfb9a6ca21ab8191027ccb96ba008c50546163d59769d8c8a1ee"
+    },
+    {
+      "path": "models/ranking_v1/neural_pointwise.joblib",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\ranking_v1\\neural_pointwise.joblib",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\ranking_v1\\neural_pointwise.joblib",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 104593,
+      "source_sha256": "57c20e3d34d8e78b24d93c1631eb5e3b7d8e13edb10f2845ca3cf3fa56388970",
+      "destination_size_bytes": 104593,
+      "destination_sha256": "57c20e3d34d8e78b24d93c1631eb5e3b7d8e13edb10f2845ca3cf3fa56388970"
+    },
+    {
+      "path": "models/recommendation_final_v1/config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\recommendation_final_v1\\config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\recommendation_final_v1\\config.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 458,
+      "source_sha256": "e7887689761d8b2db3b75db402197058d173f14638fa98ea320eb7bf791f14c2",
+      "destination_size_bytes": 458,
+      "destination_sha256": "e7887689761d8b2db3b75db402197058d173f14638fa98ea320eb7bf791f14c2"
+    },
+    {
+      "path": "models/recommendation_final_v1/recommendation.py",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\recommendation_final_v1\\recommendation.py",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\recommendation_final_v1\\recommendation.py",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 4495,
+      "source_sha256": "6a84727109c8c8ce54b6f49de9d20dc7bd7f641cbcbc989d6f6f9f441450f197",
+      "destination_size_bytes": 4495,
+      "destination_sha256": "6a84727109c8c8ce54b6f49de9d20dc7bd7f641cbcbc989d6f6f9f441450f197"
+    },
+    {
+      "path": "models/recommendation_hybrid_v1/config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\recommendation_hybrid_v1\\config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\recommendation_hybrid_v1\\config.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 458,
+      "source_sha256": "e7887689761d8b2db3b75db402197058d173f14638fa98ea320eb7bf791f14c2",
+      "destination_size_bytes": 458,
+      "destination_sha256": "e7887689761d8b2db3b75db402197058d173f14638fa98ea320eb7bf791f14c2"
+    },
+    {
+      "path": "models/skill_context_v1/context_extractor.py",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\skill_context_v1\\context_extractor.py",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\skill_context_v1\\context_extractor.py",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 3480,
+      "source_sha256": "38f41aadb98747b22a56200bce28a1a437915932747eb600de5d53682fc11db0",
+      "destination_size_bytes": 3480,
+      "destination_sha256": "38f41aadb98747b22a56200bce28a1a437915932747eb600de5d53682fc11db0"
+    },
+    {
+      "path": "models/skill_development_v1/config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\skill_development_v1\\config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\skill_development_v1\\config.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 116,
+      "source_sha256": "8a91e89b6c335eed55792ef75bf9b1498a36d67d45df3efb0bd1f74ce8eec8e8",
+      "destination_size_bytes": 116,
+      "destination_sha256": "8a91e89b6c335eed55792ef75bf9b1498a36d67d45df3efb0bd1f74ce8eec8e8"
+    },
+    {
+      "path": "models/skill_development_v1/knowledge_graph.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\skill_development_v1\\knowledge_graph.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\skill_development_v1\\knowledge_graph.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 2371,
+      "source_sha256": "6dba6fecf393debdf34eaf6f63ca39144a74c7ac3be0402dd8d33b54ee259477",
+      "destination_size_bytes": 2371,
+      "destination_sha256": "6dba6fecf393debdf34eaf6f63ca39144a74c7ac3be0402dd8d33b54ee259477"
+    },
+    {
+      "path": "models/skill_development_v1/roadmap.py",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\skill_development_v1\\roadmap.py",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\skill_development_v1\\roadmap.py",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 5094,
+      "source_sha256": "fee9437b6df0c3f35f7b05f789eeb40e9f42c370529dcb88e564c59af052762b",
+      "destination_size_bytes": 5094,
+      "destination_sha256": "fee9437b6df0c3f35f7b05f789eeb40e9f42c370529dcb88e564c59af052762b"
+    },
+    {
+      "path": "models/skill_engine_v1/skill_engine.py",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\skill_engine_v1\\skill_engine.py",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\skill_engine_v1\\skill_engine.py",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 3307,
+      "source_sha256": "2b83545dd7a4605d4855322f4e48e7413e4a648091e8d2f33fe45e317dcd3ddb",
+      "destination_size_bytes": 3307,
+      "destination_sha256": "2b83545dd7a4605d4855322f4e48e7413e4a648091e8d2f33fe45e317dcd3ddb"
+    },
+    {
+      "path": "models/skill_gap_context_v1/possession/best_model/config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\skill_gap_context_v1\\possession\\best_model\\config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\skill_gap_context_v1\\possession\\best_model\\config.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 1111,
+      "source_sha256": "ba989f8887a6dbb2a03b8ef58b2267a1598f160bd9502a799a37792c26990701",
+      "destination_size_bytes": 1111,
+      "destination_sha256": "ba989f8887a6dbb2a03b8ef58b2267a1598f160bd9502a799a37792c26990701"
+    },
+    {
+      "path": "models/skill_gap_context_v1/possession/best_model/model.safetensors",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\skill_gap_context_v1\\possession\\best_model\\model.safetensors",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\skill_gap_context_v1\\possession\\best_model\\model.safetensors",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 437977072,
+      "source_sha256": "f1060120519ffa51273507dac64c87ad8dee755b5fd5c6be9549d42a19874312",
+      "destination_size_bytes": 437977072,
+      "destination_sha256": "f1060120519ffa51273507dac64c87ad8dee755b5fd5c6be9549d42a19874312"
+    },
+    {
+      "path": "models/skill_gap_context_v1/possession/best_model/tokenizer.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\skill_gap_context_v1\\possession\\best_model\\tokenizer.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\skill_gap_context_v1\\possession\\best_model\\tokenizer.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 712030,
+      "source_sha256": "937ab47010e9b935954800c3fe8e6ef780278b5a6ae5e510a0b5ff3dfb86c1d2",
+      "destination_size_bytes": 712030,
+      "destination_sha256": "937ab47010e9b935954800c3fe8e6ef780278b5a6ae5e510a0b5ff3dfb86c1d2"
+    },
+    {
+      "path": "models/skill_gap_context_v1/possession/best_model/tokenizer_config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\skill_gap_context_v1\\possession\\best_model\\tokenizer_config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\skill_gap_context_v1\\possession\\best_model\\tokenizer_config.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 416,
+      "source_sha256": "58e4edbaf507a95d844e91566d676fbe62670d489c1441ee2e46ff5f3ae8a46f",
+      "destination_size_bytes": 416,
+      "destination_sha256": "58e4edbaf507a95d844e91566d676fbe62670d489c1441ee2e46ff5f3ae8a46f"
+    },
+    {
+      "path": "models/skill_gap_context_v1/requirement/best_model/config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\skill_gap_context_v1\\requirement\\best_model\\config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\skill_gap_context_v1\\requirement\\best_model\\config.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 1073,
+      "source_sha256": "aec7f0dd6751b27acd246525258dc294e048d67f5c3822f0ff37612d17dd192b",
+      "destination_size_bytes": 1073,
+      "destination_sha256": "aec7f0dd6751b27acd246525258dc294e048d67f5c3822f0ff37612d17dd192b"
+    },
+    {
+      "path": "models/skill_gap_context_v1/requirement/best_model/model.safetensors",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\skill_gap_context_v1\\requirement\\best_model\\model.safetensors",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\skill_gap_context_v1\\requirement\\best_model\\model.safetensors",
+      "status": "copied_verified",
+      "source_size_bytes": 437973996,
+      "source_sha256": "e07a04be4a189d23e02d847ae665c85f1de76d061c93c5a33853613fafa843fe",
+      "destination_size_bytes": 437973996,
+      "destination_sha256": "e07a04be4a189d23e02d847ae665c85f1de76d061c93c5a33853613fafa843fe"
+    },
+    {
+      "path": "models/skill_gap_context_v1/requirement/best_model/tokenizer.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\skill_gap_context_v1\\requirement\\best_model\\tokenizer.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\skill_gap_context_v1\\requirement\\best_model\\tokenizer.json",
+      "status": "copied_verified",
+      "source_size_bytes": 712030,
+      "source_sha256": "937ab47010e9b935954800c3fe8e6ef780278b5a6ae5e510a0b5ff3dfb86c1d2",
+      "destination_size_bytes": 712030,
+      "destination_sha256": "937ab47010e9b935954800c3fe8e6ef780278b5a6ae5e510a0b5ff3dfb86c1d2"
+    },
+    {
+      "path": "models/skill_gap_context_v1/requirement/best_model/tokenizer_config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\skill_gap_context_v1\\requirement\\best_model\\tokenizer_config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\skill_gap_context_v1\\requirement\\best_model\\tokenizer_config.json",
+      "status": "copied_verified",
+      "source_size_bytes": 416,
+      "source_sha256": "58e4edbaf507a95d844e91566d676fbe62670d489c1441ee2e46ff5f3ae8a46f",
+      "destination_size_bytes": 416,
+      "destination_sha256": "58e4edbaf507a95d844e91566d676fbe62670d489c1441ee2e46ff5f3ae8a46f"
+    },
+    {
+      "path": "models/skill_gap_hybrid_v3/config.json",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\skill_gap_hybrid_v3\\config.json",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\skill_gap_hybrid_v3\\config.json",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 99,
+      "source_sha256": "78ae7e2f94fc98a3dfc70dd8e025afa1f816883843e12458fdbf32d73c5dcf75",
+      "destination_size_bytes": 99,
+      "destination_sha256": "78ae7e2f94fc98a3dfc70dd8e025afa1f816883843e12458fdbf32d73c5dcf75"
+    },
+    {
+      "path": "models/skill_gap_hybrid_v3/skill_gap.py",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\skill_gap_hybrid_v3\\skill_gap.py",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\skill_gap_hybrid_v3\\skill_gap.py",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 5324,
+      "source_sha256": "844e589f6f6e8f8bcd3efd37e4c8b71422c29c946df0ade5c04914494d10fbf5",
+      "destination_size_bytes": 5324,
+      "destination_sha256": "844e589f6f6e8f8bcd3efd37e4c8b71422c29c946df0ade5c04914494d10fbf5"
+    },
+    {
+      "path": "models/skill_normalizer_v1/aliases.parquet",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\skill_normalizer_v1\\aliases.parquet",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\skill_normalizer_v1\\aliases.parquet",
+      "status": "copied_verified",
+      "source_size_bytes": 16408,
+      "source_sha256": "2059c27d4c7eb638f514e2a3d8b7267664f243a5eea03248d23e2fa51f14b4e1",
+      "destination_size_bytes": 16408,
+      "destination_sha256": "2059c27d4c7eb638f514e2a3d8b7267664f243a5eea03248d23e2fa51f14b4e1"
+    },
+    {
+      "path": "models/skill_normalizer_v1/normalizer.py",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\skill_normalizer_v1\\normalizer.py",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\skill_normalizer_v1\\normalizer.py",
+      "status": "copied_verified",
+      "source_size_bytes": 1786,
+      "source_sha256": "1a573be79cbf11964e9bd328d8804dd8a7cad0b0c92befd2fc3ae7db81bb796b",
+      "destination_size_bytes": 1786,
+      "destination_sha256": "1a573be79cbf11964e9bd328d8804dd8a7cad0b0c92befd2fc3ae7db81bb796b"
+    },
+    {
+      "path": "models/skill_normalizer_v1/skills.parquet",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\skill_normalizer_v1\\skills.parquet",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\skill_normalizer_v1\\skills.parquet",
+      "status": "copied_verified",
+      "source_size_bytes": 12650,
+      "source_sha256": "8ad54b22b3399ece3a233ecf6187af16b3ab65a3a5dbb2cd1a667408d03f6c40",
+      "destination_size_bytes": 12650,
+      "destination_sha256": "8ad54b22b3399ece3a233ecf6187af16b3ab65a3a5dbb2cd1a667408d03f6c40"
+    },
+    {
+      "path": "models/skill_possession_v1/possession.py",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\skill_possession_v1\\possession.py",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\skill_possession_v1\\possession.py",
+      "status": "copied_verified",
+      "source_size_bytes": 1539,
+      "source_sha256": "7ec1c4e1126fa379bc2f2a0c85e5a48da35b03e0955fe548edae705a3ce9ac24",
+      "destination_size_bytes": 1539,
+      "destination_sha256": "7ec1c4e1126fa379bc2f2a0c85e5a48da35b03e0955fe548edae705a3ce9ac24"
+    },
+    {
+      "path": "models/skill_gap_v2/skill_gap.py",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\skill_gap_v2\\skill_gap.py",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\skill_gap_v2\\skill_gap.py",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 4920,
+      "source_sha256": "2839bd66403e83ff93880eb39a468688593546c5596f5c60b5332ae8aa4ae290",
+      "destination_size_bytes": 4920,
+      "destination_sha256": "2839bd66403e83ff93880eb39a468688593546c5596f5c60b5332ae8aa4ae290"
+    },
+    {
+      "path": "models/skill_gap_v1/skill_gap.py",
+      "source": "G:\\My Drive\\CV_Analyzer\\models\\skill_gap_v1\\skill_gap.py",
+      "destination": "C:\\Users\\chitr\\cv-analyzer-ai\\models\\skill_gap_v1\\skill_gap.py",
+      "status": "skipped_existing_verified",
+      "source_size_bytes": 3865,
+      "source_sha256": "9a74735c294ff9895d6af32bcf0b0fe4434e29856f86ca08b4066fd3c1a0c3a6",
+      "destination_size_bytes": 3865,
+      "destination_sha256": "9a74735c294ff9895d6af32bcf0b0fe4434e29856f86ca08b4066fd3c1a0c3a6"
+    }
+  ],
+  "errors": [],
+  "conflicts": [],
+  "completed_at": "2026-12-07T18:41:21.118464+00:00",
+  "verified_count": 71,
+  "transfer_verified": true
+}

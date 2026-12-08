@@ -1,0 +1,11 @@
+{
+  "phase": "12G",
+  "status": "verified",
+  "migration": {"revision": "20261208_05", "test_database_downgrade_upgrade": "passed", "application_database_head": "20261208_05"},
+  "scoring": {"engine": "models/matching_score_v1/scoring.py", "weights_preserved": true, "example_score": 87.6923076923, "available_weight": 65, "null_unavailable_components": true},
+  "ranking": {"ranker": "models/ranking_v1/neural_pointwise.joblib", "calibrator": "models/ranking_final_v1/neural_pointwise_calibrator.joblib", "retrieval": "fine-tuned SBERT plus FAISS IndexFlatIP", "top_k_default": 50, "top_k_max": 50, "states": ["experimental_ranked", "evidence_review", "not_reranked", "withdrawn"], "example_runtime_seconds": 17.0628, "rss_delta_mb": 1393.79},
+  "application_authorization": {"explicit_resume_selection": "passed", "duplicate_active_prevention": "passed", "candidate_withdrawal": "passed", "employer_owned_job_access": "passed", "cross_employer_isolation": "passed", "withdrawal_ranking_invalidation": "passed"},
+  "tests": {"collected": 19, "passed": 19, "failed": 0, "skipped": 0, "warnings": 4, "compileall": "passed", "pip_check": "no broken requirements", "health": "passed"},
+  "warnings": ["scikit-learn serialized estimators were created with 1.6.1 and loaded under 1.8.0; warnings were preserved"],
+  "limitations": ["scores and calibrated relevance are not hiring probabilities", "all outputs require human review", "no automatic rejection", "synthetic benchmark and semantic-embedding bias limitations remain", "Phase 12H is not started"]
+}

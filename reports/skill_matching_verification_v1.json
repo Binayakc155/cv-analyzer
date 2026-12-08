@@ -1,0 +1,11 @@
+{
+  "phase": "12F",
+  "status": "verified",
+  "taxonomy": {"canonical_skills": 276, "aliases": 306, "version": "local_curated_v1", "repeatable_sync": true},
+  "offline_models": {"skill_engine": "passed", "frozen_sbert": "passed", "original_bert": "passed", "contextual_bert": "passed", "automatic_downloads": false},
+  "classification_labels": ["No Fit", "Potential Fit", "Good Fit"],
+  "tests": {"full_pytest_collected": 18, "passed": 18, "failed": 0, "skipped": 0, "integration_skill_matching": "passed", "compileall": "passed", "pip_check": "no broken requirements", "health": "passed", "migration_04_test_downgrade_upgrade": "passed"},
+  "performance": {"matching_seconds": 3.1608, "matching_rss_before_mb": 443.05, "matching_rss_after_mb": 1427.07, "matching_rss_delta_mb": 984.02, "device": "cpu"},
+  "authorization": {"employer_private_job_isolation": "passed", "candidate_own_resume_matching": "passed", "employer_candidate_resume_access_without_sharing": "denied"},
+  "limitations": ["Phase 12G scoring and ranking are not implemented", "softmax outputs are not calibrated probabilities", "all outputs require human review", "research prototypes were tested with fictional examples"]
+}

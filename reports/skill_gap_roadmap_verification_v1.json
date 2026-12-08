@@ -1,0 +1,62 @@
+{
+  "phase": "12J",
+  "status": "implemented_and_verified",
+  "artifacts": {
+    "skill_gap_engine": "models/skill_gap_hybrid_v3/skill_gap.py",
+    "possession_model": "models/skill_gap_context_v1/possession/best_model",
+    "requirement_model": "models/skill_gap_context_v1/requirement/best_model",
+    "roadmap_engine": "models/skill_development_v1/roadmap.py",
+    "knowledge_graph": "models/skill_development_v1/knowledge_graph.json",
+    "device": "cpu",
+    "offline": true,
+    "artifacts_modified": false
+  },
+  "actual_offline_inference": {
+    "status": "passed",
+    "prototype_only": true,
+    "qualified": false,
+    "observed_total_seconds": 15.2794,
+    "observed_rss_before_mb": 22.05,
+    "observed_rss_after_mb": 1264.18,
+    "example_categories": [["Python", "optional", "unspecified", "not_prioritized"], ["Docker", "optional", "not_found", "not_prioritized"], ["React", "preferred", "familiar", "matched"]]
+  },
+  "knowledge_graph": {
+    "skills": 18,
+    "prerequisite_edges": 12,
+    "cycle_free": true,
+    "deterministic_ordering": true
+  },
+  "postgresql_verification": {
+    "application_database": "cv_analyzer",
+    "test_database": "cv_analyzer_test",
+    "migration": "20261208_08",
+    "downgrade_reupgrade_test_database": "passed",
+    "candidate_confirmation_persistence": "passed",
+    "roadmap_persistence_and_progress": "passed",
+    "private_employer_access_denied": "passed",
+    "stale_state_support": "implemented_and_tested"
+  },
+  "tests": {
+    "collected": 29,
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "compilation": "passed",
+    "pip_check": "passed"
+  },
+  "synthetic_quality_context": {
+    "extraction_precision": 1.0,
+    "extraction_recall": 0.9625,
+    "requirement_priority_accuracy": 0.760417,
+    "result_accuracy": 0.785417,
+    "macro_f1": 0.799404,
+    "joint_decision_accuracy": 0.7375,
+    "quality_gates": "failed_as_reported_by_research_phase"
+  },
+  "limitations": [
+    "The BERT skill-gap prototype is not production-validated.",
+    "Candidate confirmations are self-reported and not independently verified.",
+    "Roadmap completion does not prove mastery or change resume evidence.",
+    "Synthetic fixtures do not establish real-world learning or hiring outcomes."
+  ]
+}

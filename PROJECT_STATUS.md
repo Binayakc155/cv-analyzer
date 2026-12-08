@@ -1,0 +1,183 @@
+# Project Status
+
+## Phase 12A — Model artifact audit and project setup
+
+Status: baseline implemented; artifact verification pending access to the original Google Drive project.
+
+Completed locally:
+
+- Confirmed the workspace had no existing source, documentation, model artifacts, or Git metadata.
+- Recorded the available Python/runtime package environment.
+- Added project continuity and development instruction files.
+- Added a Google Colab-compatible, non-destructive artifact audit script.
+- Added a minimal FastAPI application and health-check test.
+- Added dependency specifications and environment template.
+- Executed the test suite successfully: 2 passed, with one Starlette deprecation warning.
+- Probed the expected Colab path: it is not mounted in this environment and contains 0 files.
+- Confirmed CPU-only PyTorch availability and recorded system resource data in the Phase 12A handoff.
+- Fixed the reported pytest `PermissionError` by removing dependence on the inaccessible global pytest temp directory; the full test suite now passes.
+
+Not verifiable locally:
+
+- Actual model checkpoints, tokenizer files, FAISS indexes, taxonomies, inference modules, notebooks, reports, and dataset sizes from Google Drive.
+- Exact model interfaces and dependency versions used in the research notebooks.
+- Production export compatibility of any research artifact.
+
+Environment note:
+
+- `pip check` reports pre-existing dependency conflicts involving installed Supabase packages and `httpx`/`websockets`. They are outside this Phase 12A backend baseline and were not changed.
+- The test run emits a Starlette warning that `httpx` support in `TestClient` is deprecated in favor of `httpx2`; tests still pass.
+
+Next approval required: review the audit output and approve Phase 12B (model registry and lazy loading).
+
+## Phase 12A2 — Development environment isolation
+
+Status: completed with Python 3.13 fallback.
+
+- Created the project-local `.venv` using Python 3.13.2; Python 3.12 was not installed or available through the Windows Python launcher.
+- Installed only the lightweight backend and test dependencies from `requirements-dev.txt`.
+- Confirmed `.venv` dependency health with `pip check`: no broken requirements.
+- Removed the Starlette `TestClient` deprecation warning by testing the ASGI app through `httpx.ASGITransport`.
+- Added VS Code interpreter and pytest settings under `.vscode/settings.json`.
+- Added the Google Colab notebook at `notebooks/phase_12a2_colab_artifact_audit.ipynb`.
+- Added ignore rules for secrets, virtual environments, checkpoints, indexes, and large model artifacts.
+- Final venv verification: pytest `2 passed in 0.64s`, compilation passed, `pip check` reported no broken requirements, notebook JSON validated, and live `/health` returned HTTP 200.
+
+Remaining limitation: Python 3.12 compatibility has not been executed because Python 3.12 is not installed. No model-dependent packages were installed before artifact verification.
+
+## Phase 12A3 — Model artifact transfer
+
+Status: completed; runtime verification passed for all planned Phase 12B example cases.
+
+- Copied/resumed 71 files from `G:\\My Drive\\CV_Analyzer` into the local `models/` tree.
+- Final result: 71/71 verified, 2,808,658,752 bytes, zero errors, zero checksum conflicts.
+- Preserved directory structure and included the transitive `skill_gap_v1` and `skill_gap_v2` modules.
+- Generated `reports/model_transfer_verification_20261208.json` containing local paths, sizes, source/destination SHA-256 values, and statuses.
+- Original Google Drive files were not modified.
+
+## Phase 12B — Model registry, dependency compatibility and runtime verification
+
+Status: completed on the isolated CPU-first environment. Phase 12C has not started.
+
+- Added thread-safe registry, CPU device selection, bounded cache, lazy loader, and model infrastructure exceptions under `app/ml/`.
+- Installed ML dependencies only in `.venv` from `requirements-ml.txt`; global packages were not changed.
+- Selected Sentence Transformers 5.7.0 to match the saved SBERT artifact metadata. Python 3.13.2 was retained because Python 3.12 is unavailable locally.
+- Offline verification passed 13/13 component cases using fictional resume and job-description inputs. No Hugging Face downloads were permitted.
+- Verified components: parsing/NER, skill extraction, original/contextual BERT matching, fine-tuned/frozen SBERT, JD classification, scoring, ranking, inconsistency detection, recommendation, skill gap, and personalized development.
+- `MODEL_REGISTRY.json` records all 13 runtime-verified components and links both verification reports.
+- Peak observed process RSS was approximately 1.7 GB during the final personalized-skill case; models were released between cases where supported.
+- scikit-learn emitted `InconsistentVersionWarning` for serialized estimators created with 1.6.1 while the venv uses 1.8.0. The tested cases passed, but this remains a compatibility caution for production use.
+- Runtime verification is an integration smoke test on synthetic examples, not a hiring decision validation or a replacement for human review.
+
+## Phase 12C — PostgreSQL database design and implementation
+
+Status: completed with real local PostgreSQL integration. Docker remains unavailable but was not required because the PostgreSQL Windows service is running.
+
+- Added 19-table SQLAlchemy ORM metadata with UUID keys, foreign keys, uniqueness constraints, indexes, UTC timestamps, JSONB-compatible outputs, model provenance, and review states.
+- Added Alembic configuration and the initial schema revision.
+- Added database session/transaction helpers, repository and Pydantic schema examples, an idempotent fictional seed script, and `GET /health/database`.
+- Added `DATABASE_SCHEMA.md`, Mermaid ER documentation, optional `docker-compose.yml`, and `reports/database_verification_v1.json`.
+- Installed SQLAlchemy 2.1.10, Alembic 1.20.1, Psycopg 3.3.9, and Psycopg binary 3.3.9 only in `.venv`.
+- PostgreSQL 19.0 service `postgresql-x64-19` is running on port 5432.
+- Created `cv_analyzer` and isolated `cv_analyzer_test` databases plus a non-superuser application role.
+- Application migration upgrade passed. Test database upgrade, downgrade, and repeatability passed without touching the application database destructively.
+- Verified 19 application tables, 38 indexes, 24 foreign keys, and 6 unique constraints; the extra table is Alembic's version table.
+- CRUD, foreign-key, unique-constraint, transaction-rollback, seed-repeatability, `/health`, and `/health/database` tests passed.
+- Seed executed twice with stable fictional counts: 2 users, 1 candidate profile, 1 employer profile, 1 job, and 3 skills.
+- Credentials remain local and are not included in reports or terminal output.
+
+## Phase 12D — Authentication, authorization and user management
+
+Status: completed with real PostgreSQL authentication and authorization integration tests.
+
+- Installed PyJWT 2.15.1, pwdlib 0.4.2 with Argon2id, argon2-cffi 25.1.0, and email-validator 2.4.0 only in `.venv`.
+- Added Argon2id password hashing, normalized email handling, short-lived JWT access tokens, issuer/audience/type validation, refresh rotation, replay detection, logout, logout-all, and password-change session invalidation.
+- Added `refresh_sessions` through Alembic revision `20261208_02`; only refresh-token hashes are stored.
+- Added candidate, employer, and administrator role controls, controlled local administrator creation, profile ownership boundaries, disabled-account handling, and configurable CORS.
+- Added authentication routes under `/api/v1/auth`, protected profile routes, and minimal administrator account-status routes.
+- Real PostgreSQL integration tests passed: 13 authentication tests and 13 total project tests.
+- JWTs, passwords, database credentials, refresh hashes, and resume contents are not logged or returned.
+- Email verification and password reset remain pending until a real delivery service is configured.
+- The local `.env` still contains provisioning administrator variables; remove those after confirming provisioning is complete. Application connections use the scoped application role.
+
+## Phase 12E — Secure resume upload, parsing and extraction
+
+Status: implementation and verification completed; Phase 12F has not started.
+
+- Added candidate-owned multipart upload APIs for PDF, DOCX, and TXT with UUID storage names, SHA-256 hashing, owner-scoped duplicate detection, size/signature validation, DOCX archive limits, safe path resolution, and cleanup on failure/deletion.
+- Added local document parsing with normalization, PDF page metadata, DOCX paragraphs/tables, empty/scanned-PDF detection, and explicit OCR-required status.
+- Reused `models/ner_pipeline_v1/pipeline.py` and the verified `ner_bert_v1` checkpoint through the existing lazy CPU loader. No checkpoint was modified or downloaded.
+- Added Alembic revision `20261208_03` for file size, review/error state, extracted text, model provenance, and processing timing.
+- Actual integration test passed: candidate registration, authenticated upload, duplicate rejection, local BERT extraction, persistence, download, listing, and deletion against PostgreSQL.
+- Full suite: 16 passed. Compilation passed. `pip check`: no broken requirements. Test database migration downgrade/re-upgrade passed; application database remained at `20261208_03` head.
+- Runtime extraction smoke test completed in approximately 52 seconds including model startup. Output remains review-required and is not a verified probability or automatic hiring decision.
+- Production blockers documented: OCR, antivirus scanning, stronger parser isolation, and queue/worker deployment.
+- Local `.env` still requires manual removal of provisioning administrator credential entries; application runtime uses the scoped application role and credentials were not printed or added to reports.
+
+## Phase 12F — Skill extraction, job management and resume–JD matching
+
+Status: implementation and verification completed; Phase 12G has not started.
+
+- Synced the complete local taxonomy idempotently: 276 canonical skills and 306 aliases, including reconciliation of the three fictional seed skills by canonical name.
+- Added candidate skill extraction with context-sensitive, positive, aspirational, negated, contradictory, ambiguous, and review evidence handling.
+- Added employer-owned draft/published/closed job management with location, employment type, content versions, and candidate published-job visibility.
+- Added conservative JD requirement extraction and persistence for mandatory, preferred, optional, not-required, and unspecified categories.
+- Added candidate-only matching using frozen SBERT semantic similarity, original BERT, context-aware BERT, skill overlap, requirement coverage, evidence explanations, disagreement reporting, and stale-result detection.
+- Employer access to candidate resumes/matching is denied without an explicit sharing/application workflow.
+- Migration `20261208_04` passed isolated test-database downgrade/re-upgrade; application database is at head `20261208_04`.
+- Full pytest: 18 passed, 0 failed, 0 skipped. Compilation passed. `pip check` reported no broken requirements. Health checks passed.
+- Actual offline matching smoke test: `Potential Fit`, semantic similarity `0.7646`, model disagreement `true`, approximately 3.16 seconds, RSS increase approximately 984 MB in a fresh process.
+- No model artifacts were modified or downloaded. Phase 12G weighted scoring and candidate ranking are not implemented.
+- Outstanding security cleanup from prior phase: local `.env` still contains provisioning administrator credential entries; remove them manually after confirming provisioning is complete.
+
+## Phase 12G — Intelligent scoring, applications and ranking
+
+Status: implementation and verification completed; Phase 12H has not started.
+
+- Added explicit candidate-controlled resume sharing through applications, duplicate-active prevention, candidate withdrawal, employer-owned application access, and withdrawal ranking invalidation.
+- Added weighted match score endpoints using the original scoring engine and weights, available-weight renormalization, null unavailable evidence, explanations, provenance, and review states.
+- Added employer-only ranking endpoints using authorized active applications, fine-tuned SBERT/FAISS retrieval, neural pointwise ranking, exact 12-feature order, bounded top-k, synthetic calibration output, and abstention states.
+- Added Alembic revision `20261208_05`; test-only downgrade/re-upgrade passed and the application database is at head.
+- Full pytest: 19 passed, 0 failed, 0 skipped, with 4 preserved scikit-learn `InconsistentVersionWarning` warnings.
+- Compilation passed, `pip check` reported no broken requirements, and health checks passed.
+- Actual scoring example: 87.6923 with available weight 65; experience, education, and certification remained unavailable/null.
+- Actual ranking example: 17.06 seconds and approximately 1.39 GB RSS increase in a fresh process; results included `evidence_review` and `not_reranked`.
+- No trained artifacts were modified or downloaded. Names/contact details are not ranking features, but raw text and semantic embedding bias remain documented limitations.
+- The local `.env` still contains provisioning administrator credential entries from the prior phase; this remains a manual security-cleanup blocker.
+
+## Phase 12H — Resume inconsistency detection and evidence verification
+
+Status: implementation and verification completed; Phase 12I has not started.
+
+- Reused the unchanged `ChronologyDetector` and local autoencoder artifacts through lazy CPU-only loading. The primary rule engine preserves the original five-feature order and thresholds; the autoencoder remains experimental.
+- Added conservative employment-record preparation, evidence spans/offsets, reference dates, explicit insufficient-evidence states, model disagreement, timing and memory metadata, and mandatory human review.
+- Added anomaly analysis history endpoints with candidate ownership and active employer application authorization. Withdrawn or absent sharing does not authorize employer access.
+- Added migration `20261208_06` with explicit application context, extraction/resume versioning, reference date, and stale-analysis fields. Isolated test database downgrade/re-upgrade passed.
+- Focused model tests and end-to-end PostgreSQL API authorization/persistence test passed. Final full suite: 23 collected, 23 passed, 0 failed, 0 skipped.
+- Both `cv_analyzer` and `cv_analyzer_test` are at Alembic head `20261208_06`; the application database was upgraded additively and no destructive operation was run against it.
+- Known warning: serialized scikit-learn `StandardScaler` was created with 1.6.1 and loaded by 1.8.0. No artifacts were changed.
+- The local `.env` still contains provisioning administrator entries and requires manual removal; they were not printed or copied into reports.
+
+## Phase 12I — Intelligent job recommendation system
+
+Status: implementation and verification completed; Phase 12J has not started.
+
+- Reused the selected local recommendation engine, frozen SBERT, FAISS `IndexFlatIP`, skill engine, and tuned hybrid fusion without modifying artifacts or weights.
+- Preserved `0.25 * weighted_skill + 0.75 * clip((cosine + 1) / 2, 0, 1)` and the synthetic warning threshold `0.8713104724884033` as a non-blocking warning.
+- Added candidate-owned recommendation generation/history/detail endpoints with published-job filtering, bounded filters/top-k, deterministic ordering, duplicate-description presentation handling, and empty-catalog handling.
+- Added Alembic revision `20261208_07` for run IDs, resume/job/catalog versions, rank, stale state, and resume provenance. Test database downgrade/re-upgrade passed; both databases are at head.
+- Actual offline SBERT/FAISS/hybrid inference passed. Full suite: 26 collected, 26 passed, 0 failed, 0 skipped. Compilation and `pip check` passed.
+- Existing scikit-learn serialization compatibility warnings remain. The local `.env` still contains provisioning administrator entries and requires manual removal.
+
+## Phase 12J — Intelligent skill gap analysis and personalized learning roadmap
+
+Status: implementation and verification completed; Phase 12K has not started.
+
+- Reused the configured context-aware BERT skill-gap engine and curated roadmap graph without changing model artifacts, thresholds, or weights.
+- Preserved `prototype_only: true`, `qualified: false`, human review, evidence spans, possession states, requirement priorities, and failed synthetic quality gates.
+- Added candidate-private skill-gap analysis, separate confirmation persistence, confirmed-gap-only roadmap generation, deterministic prerequisite ordering, and candidate-reported progress.
+- Added Alembic revision `20261208_08` with resume/job versions, stale state, confirmation records, and roadmap target-job provenance. Test database downgrade/re-upgrade passed; both databases are at head.
+- Actual offline possession/requirement BERT inference, knowledge-graph validation, PostgreSQL persistence, candidate confirmation, roadmap progress, and employer privacy tests passed.
+- Final full suite: 29 collected, 29 passed, 0 failed, 0 skipped. Compilation and `pip check` passed.
+- Actual backend prototype measurement: approximately 15.28 seconds and RSS `22.05 MB → 1264.18 MB` for a cold skill-gap analysis. Existing scikit-learn warnings remain.
+- The local `.env` still contains provisioning administrator entries and requires manual removal.

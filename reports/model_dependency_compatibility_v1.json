@@ -1,0 +1,42 @@
+{
+  "schema_version": "0.1",
+  "phase": "12B",
+  "verified_at": "2026-12-08",
+  "platform": "Windows",
+  "python": "3.13.2",
+  "python_312_available": false,
+  "environment": ".venv",
+  "global_environment_modified": false,
+  "pip_check": "passed",
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": "5.24.0",
+    "sentence-transformers": "5.7.0",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "pyarrow": "23.0.1",
+    "faiss-cpu": "1.16.1",
+    "joblib": "1.5.3",
+    "safetensors": "0.8.0",
+    "pypdf": "6.21.4",
+    "python-docx": "1.2.0",
+    "psutil": "7.2.2"
+  },
+  "artifact_declared_versions": {
+    "transformers": ["5.22.1", "5.24.0"],
+    "sentence-transformers": ["5.7.0"],
+    "scikit-learn_serialized_estimators": ["1.6.1"]
+  },
+  "compatibility_decisions": [
+    "Sentence Transformers was aligned to 5.7.0 because the saved modules.json and config_sentence_transformers.json declare that version.",
+    "Transformers 5.24.0 was selected to match the saved BERT configuration metadata.",
+    "Python 3.13.2 was retained because Python 3.12 is not installed and all verified runtime cases passed on the isolated environment.",
+    "No model or dataset downloads were performed during offline verification."
+  ],
+  "warnings": [
+    "scikit-learn emits InconsistentVersionWarning when loading serialized estimators created with scikit-learn 1.6.1; inference cases still passed, but production use should pin or re-export with the training version before relying on serialized estimator compatibility."
+  ],
+  "requirements_file": "requirements-ml.txt",
+  "runtime_report": "reports/model_runtime_verification_v1.json"
+}

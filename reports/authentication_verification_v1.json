@@ -1,0 +1,56 @@
+{
+  "schema_version": "0.1",
+  "phase": "12D",
+  "verified_at": "2026-12-08",
+  "environment": "PostgreSQL cv_analyzer_test",
+  "dependencies": {
+    "PyJWT": "2.15.1",
+    "pwdlib": "0.4.2",
+    "argon2-cffi": "25.1.0",
+    "email-validator": "2.4.0"
+  },
+  "migration": {
+    "revision": "20261208_02",
+    "upgrade": "passed",
+    "downgrade_to_20261208_01": "passed",
+    "reupgrade": "passed",
+    "repeat_upgrade": "passed",
+    "application_database_applied": true
+  },
+  "tests": {
+    "authentication_integration_tests": 13,
+    "authentication_integration_failures": 0,
+    "full_pytest_tests": 13,
+    "full_pytest_failures": 0,
+    "compilation": "passed",
+    "pip_check": "passed"
+  },
+  "verified_behaviors": [
+    "candidate and employer registration",
+    "duplicate email rejection",
+    "invalid password validation",
+    "Argon2id password hashing and verification",
+    "successful and failed login",
+    "JWT access validation and expired-token rejection",
+    "refresh rotation and replay rejection",
+    "logout and refresh-session revocation",
+    "password change and refresh-session invalidation",
+    "disabled-account rejection",
+    "candidate/employer/admin authorization",
+    "role escalation prevention",
+    "controlled administrator access"
+  ],
+  "security_checks": {
+    "refresh_token_hashes_only": true,
+    "secrets_logged": false,
+    "env_ignored": true,
+    "admin_public_registration": false,
+    "accepted_jwt_algorithms": ["HS256"],
+    "cors_configurable": true
+  },
+  "remaining_limitations": [
+    "Remove PostgreSQL administrator variables from the local .env after provisioning if still present.",
+    "Login throttling is process-local and should use shared storage in production.",
+    "Email verification and password reset require a real configured delivery service."
+  ]
+}

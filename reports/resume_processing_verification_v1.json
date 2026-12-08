@@ -1,0 +1,40 @@
+{
+  "phase": "12E",
+  "status": "verified",
+  "database": "PostgreSQL cv_analyzer_test for integration tests; cv_analyzer migration applied",
+  "supported_formats": ["pdf", "docx", "txt"],
+  "limits": {
+    "max_resume_bytes": 10485760,
+    "max_extracted_text_chars": 500000,
+    "max_docx_uncompressed_bytes": 52428800,
+    "max_extraction_concurrency": 1
+  },
+  "verified_behaviors": [
+    "authenticated candidate upload",
+    "owner-scoped duplicate detection",
+    "local PDF/DOCX/TXT parsing",
+    "scanned PDF OCR-required status",
+    "local constrained BERT NER and regex extraction",
+    "download and deletion cleanup",
+    "PostgreSQL persistence and ownership enforcement"
+  ],
+  "runtime_verified": true,
+  "model_artifacts_modified": false,
+  "tests": {
+    "full_pytest": {"collected": 16, "passed": 16, "failed": 0, "skipped": 0},
+    "compileall": "passed",
+    "pip_check": "no broken requirements",
+    "migration_test_database_downgrade_upgrade": "passed",
+    "health": "GET /health and GET /health/database passed"
+  },
+  "performance": {
+    "real_model_integration_test_seconds": 52.21,
+    "concurrency_limit": 1,
+    "peak_memory": "recorded in extraction response timing; no resume contents logged"
+  },
+  "production_blockers": [
+    "OCR is deferred",
+    "antivirus scanning and parser isolation are required before production",
+    "production extraction should use isolated workers/job queue"
+  ]
+}

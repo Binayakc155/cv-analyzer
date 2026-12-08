@@ -1,0 +1,44 @@
+{
+  "phase": "12H",
+  "status": "implemented_and_verified",
+  "artifact": {
+    "inference_module": "models/anomaly_final_v1/inference.py",
+    "autoencoder": "models/anomaly_final_v1/autoencoder.pt",
+    "config": "models/anomaly_final_v1/autoencoder_config.joblib",
+    "feature_order": ["actual_duration", "claimed_years", "duration_difference", "absolute_difference", "reversed_dates"],
+    "device": "cpu",
+    "downloads_disabled": true,
+    "artifacts_modified": false
+  },
+  "model_level_verification": {
+    "rule_and_autoencoder_smoke_test": "passed",
+    "invalid_or_missing_evidence": "passed",
+    "observed_status_for_conservative_unstructured_input": "insufficient_evidence",
+    "observed_total_seconds": 5.5869,
+    "observed_rss_before_mb": 22.04,
+    "observed_rss_after_mb": 301.02,
+    "sklearn_warning": "StandardScaler serialized with scikit-learn 1.6.1 loaded by 1.8.0"
+  },
+  "api_verification": {
+    "candidate_upload_extract_analyze_persist": "passed",
+    "candidate_history_read": "passed",
+    "employer_without_active_shared_application": "403 passed",
+    "review_status": "review_required",
+    "postgresql_database": "cv_analyzer and cv_analyzer_test",
+    "migration": "20261208_06",
+    "migration_downgrade_reupgrade": "passed"
+  },
+  "test_summary": {
+    "collected": 23,
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": "Four preserved ranking compatibility warnings plus two anomaly StandardScaler compatibility warning occurrences"
+  },
+  "limitations": [
+    "Employment relationship reconstruction remains conservative and may require human evidence review.",
+    "A no-inconsistency result is not proof of truthful employment history.",
+    "No fraud classification or probability is produced.",
+    "Synthetic fictional fixtures do not establish real-world hiring reliability."
+  ]
+}

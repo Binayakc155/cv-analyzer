@@ -1,0 +1,88 @@
+# CV Analyzer
+
+Backend foundation for the CV Analyzer project.
+
+## Local setup
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-dev.txt
+Copy-Item .env.example .env
+```
+
+VS Code is configured to use `.venv\\Scripts\\python.exe` automatically. Python 3.12 is preferred for future ML compatibility, but Python 3.12 was not installed on the development machine during Phase 12A2; the current isolated environment uses Python 3.13.2.
+
+Run the API:
+
+```powershell
+uvicorn app.main:app --reload
+```
+
+The health endpoint is available at `GET /health`.
+
+Database setup (Phase 12C):
+
+```powershell
+Copy-Item .env.example .env
+# Set DATABASE_URL to an approved PostgreSQL connection string in .env.
+.\.venv\Scripts\python.exe -m alembic upgrade head
+```
+
+The local PostgreSQL 19 Windows service is the verified database runtime. Docker Compose remains optional. The database readiness endpoint is `GET /health/database`. Run the fictional seed with `.\.venv\Scripts\python.exe -m scripts.seed_database` after configuring `DATABASE_URL`.
+
+Run tests:
+
+```powershell
+pytest
+```
+
+Install the isolated ML runtime only after the artifact audit and transfer have been verified:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-ml.txt
+```
+
+The ML runtime is CPU-first and offline during verification. It uses lazy model loading; FastAPI startup does not load every checkpoint. Runtime verification is recorded in `reports/model_runtime_verification_v1.json`, and dependency decisions are recorded in `reports/model_dependency_compatibility_v1.json`.
+
+## Artifact audit
+
+In Google Colab, mount the project Drive and run:
+
+```python
+!python /content/drive/MyDrive/CV_Analyzer/scripts/audit_model_artifacts.py \
+  --root /content/drive/MyDrive/CV_Analyzer \
+  --output /content/drive/MyDrive/CV_Analyzer/artifact_audit.json
+```
+
+The script only reads metadata and writes the requested JSON report. It does not download, alter, or load model checkpoints.
+
+## Phase 12A2 Colab audit notebook
+
+Open `notebooks/phase_12a2_colab_artifact_audit.ipynb` in Google Colab, run the cells, and authorize access to the original Drive project. The notebook writes `artifact_audit.json` inside the Drive project and reuses the existing audit script.
+
+The current project has completed Phase 12B with the selected local artifacts. Do not treat model scores, inconsistency flags, skill gaps, recommendations, or ranking outputs as automatic hiring decisions; human review and verification remain required.
+
+Phase 12C PostgreSQL migration and integration verification is complete. Phase 12D authentication integration is also complete; frontend work and Phase 12E remain deferred.
+
+Authentication (Phase 12D) is implemented under `/api/v1/auth`. Configure a strong `JWT_SECRET_KEY`, issuer/audience, and the scoped application database role in `.env`; never use the PostgreSQL administrator account for the API. See [AUTHENTICATION.md](AUTHENTICATION.md) for endpoint contracts, token lifecycle, roles, and limitations.
+
+Create an administrator only through the controlled local command:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.create_admin
+```
+
+Email verification and password reset are intentionally not implemented without a real delivery provider.
+
+Resume processing (Phase 12E) is implemented in [RESUME_PROCESSING.md](RESUME_PROCESSING.md). Candidate-owned PDF/DOCX/TXT upload, download, extraction, and deletion endpoints are under `/api/v1/resumes`. Resume binaries are stored outside PostgreSQL; OCR, antivirus scanning, and stronger parser isolation remain production prerequisites.
+
+Phase 12F is implemented in [SKILL_EXTRACTION.md](SKILL_EXTRACTION.md), [JOB_MANAGEMENT.md](JOB_MANAGEMENT.md), and [RESUME_MATCHING.md](RESUME_MATCHING.md). It adds taxonomy synchronization, candidate skill extraction, employer-owned job APIs, JD requirements, and review-required offline matching. Phase 12G weighted scoring and ranking are not started.
+
+Phase 12G is implemented in [APPLICATIONS.md](APPLICATIONS.md), [MATCH_SCORING.md](MATCH_SCORING.md), and [CANDIDATE_RANKING.md](CANDIDATE_RANKING.md). It adds explicit resume-sharing applications, weighted score breakdowns, authorized employer ranking, FAISS retrieval, neural pointwise experimental ranking, abstention states, and withdrawal invalidation.
+
+Phase 12H is implemented in [RESUME_INCONSISTENCY_DETECTION.md](RESUME_INCONSISTENCY_DETECTION.md). It adds review-required chronology analysis, evidence and employment-record preparation, lazy local rule/autoencoder inference, stale versioning, and authorized anomaly history endpoints. Inconsistency observations are not proof of fraud or truthful employment and never cause automatic rejection or ranking penalties. Phase 12I is not started.
+
+Phase 12I is implemented in [JOB_RECOMMENDATION.md](JOB_RECOMMENDATION.md). It adds candidate-private recommendations from published local jobs using the verified frozen-SBERT/FAISS hybrid engine, with evidence explanations, versioned persistence, filters, duplicate handling, and stale-state invalidation. Phase 12J is not started.
+
+Phase 12J is implemented in [SKILL_GAP_ANALYSIS.md](SKILL_GAP_ANALYSIS.md) and [LEARNING_ROADMAP.md](LEARNING_ROADMAP.md). It adds private skill-gap analysis, candidate confirmations, curated confirmed-gap roadmaps, prerequisite ordering, and progress updates. The BERT prototype remains `qualified: false`; Phase 12K is not started.

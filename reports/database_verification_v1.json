@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1",
+  "phase": "12C",
+  "verified_at": "2026-12-08",
+  "database_engine": "PostgreSQL",
+  "postgresql_detected": true,
+  "postgresql_version": "19.0",
+  "service": "postgresql-x64-19",
+  "service_status": "Running",
+  "port": 5432,
+  "psql_path": "C:/Program Files/PostgreSQL/19/bin/psql.exe",
+  "docker_detected": false,
+  "psql_detected": true,
+  "orm_metadata_tables": 19,
+  "application_database_tables": 20,
+  "application_tables_excluding_alembic_version": 19,
+  "application_index_count": 38,
+  "application_foreign_key_count": 24,
+  "application_unique_constraint_count": 6,
+  "orm_metadata_import": "passed",
+  "dependencies_installed_in_venv": {
+    "SQLAlchemy": "2.1.10",
+    "alembic": "1.20.1",
+    "psycopg": "3.3.9",
+    "psycopg-binary": "3.3.9"
+  },
+  "migration_upgrade": "passed_application_and_test_databases",
+  "migration_downgrade": "passed_isolated_test_database_only",
+  "migration_repeatability": "passed_isolated_test_database_only",
+  "database_crud_tests": "passed_isolated_test_database",
+  "foreign_key_constraint_test": "passed_isolated_test_database",
+  "unique_constraint_test": "passed_isolated_test_database",
+  "transaction_rollback_test": "passed_isolated_test_database",
+  "seed_repeatability": "passed_twice_application_database",
+  "seed_counts_after_two_runs": {
+    "users": 2,
+    "candidate_profiles": 1,
+    "employer_profiles": 1,
+    "jobs": 1,
+    "skills": 3
+  },
+  "health_endpoint": "passed_health_and_database_health",
+  "destructive_operations_performed": false,
+  "blockers": [
+    "Docker is not installed; the local PostgreSQL service was used instead."
+  ],
+  "next_step": "Keep database URLs and credentials in the local .env file; proceed to Phase 12D only after review approval."
+}
