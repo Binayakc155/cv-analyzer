@@ -237,3 +237,49 @@ Status: implementation and live HTTP verification completed. Phase 13C has not s
 - Live isolated-test-database verification passed: candidate registration 201, session restoration 200, candidate page 200, cross-role redirect 307, refresh 200, duplicate registration 409, invalid login 401, logout-all 204, post-logout session 401, and cookie security checks.
 - Frontend typecheck, ESLint, and production build passed; 15 routes and middleware were generated. HTTP integration ran against fictional accounts. Playwright was not installed, so browser-level tests are not claimed.
 - Remaining limitations: three documented npm audit findings requiring deferred major upgrades, no email verification/password reset backend workflow, and production HTTPS/reverse-proxy/rate-limit hardening.
+
+## Phase 13C — Candidate portal and core candidate API integration
+
+Status: completed locally with live HTTP verification. Phase 13D is recorded below.
+
+- Added candidate navigation for overview, resumes, skills, published jobs, matching, recommendations, applications, resume review, skill gaps, learning roadmap, reports, and settings.
+- Added a strict same-origin Next.js BFF route for allowlisted candidate API operations. It forwards server-held bearer credentials, enforces CSRF on mutations, supports authorized binary downloads, and refreshes expired sessions only for idempotent reads.
+- Connected the candidate overview to the PostgreSQL-backed dashboard response. Empty accounts use actual zero/empty values and unavailable measurements remain unavailable.
+- Connected real resume multipart upload, duplicate handling, download/delete, extraction, persisted extraction, skill extraction, job browsing, matching/scoring, recommendations, applications/withdrawal, inconsistency review, skill-gap confirmations, roadmaps/progress, and reports.
+- Preserved backend ownership checks and review notices. Scores are not hiring probabilities, inconsistency flags are not fraud proof, skill gaps remain prototype-only, and roadmap progress is candidate-reported.
+- Frontend typecheck, ESLint, and production build passed; 25 application routes plus middleware were generated. Backend regression passed with 36 passed, 0 failed, 0 skipped, and 6 existing scikit-learn warnings.
+- Live fictional-account verification passed registration, session restoration, dashboard/list access, multipart upload, duplicate rejection, actual offline resume extraction, persisted extraction retrieval, actual skill extraction, persisted skills retrieval, deletion, and logout. Results are in `reports/candidate_portal_verification_v1.json`.
+- Browser-level automation is not claimed because Playwright is not installed. Remaining npm audit findings and production hardening limitations are unchanged.
+
+## Phase 13D — Employer portal and recruitment API integration
+
+Status: completed locally with actual PostgreSQL/API workflow verification. Phase 13E is recorded below.
+
+- Added employer navigation and pages for overview, job management, applications, candidate ranking, authorized resume review, recruitment analytics, reports, and settings.
+- Added typed employer API operations and expanded the strict same-origin BFF allowlist for employer dashboard, job CRUD/requirements, applications, ranking, shared resume review, anomalies, matching score access, and reports. Backend role/ownership authorization remains authoritative.
+- Added narrow application-scoped resume metadata, extraction, and download endpoints. They require an active submitted application owned by the requesting employer; withdrawn or cross-employer access is denied.
+- Actual fictional workflow passed: employer registration/login, job create/publish, JD requirement extraction, candidate upload/extraction/application sharing, employer application listing, authorized resume review, cross-employer rejection (404), offline ranking (201/200 with one result), neutral anomaly review (201), and employer analytics report generation (201 completed).
+- Frontend typecheck, lint, and clean production build passed. The first build encountered a generated `.next` cache entry error; clearing only that generated cache and rebuilding passed with 31 routes.
+- Backend full suite remains 36 passed, 0 failed, 0 skipped; compilation and isolated-environment `pip check` passed. Existing six scikit-learn serialization warnings remain.
+- Browser automation is not claimed because Playwright is not installed. Advanced analytics refinement remains deferred to Phase 13G.
+## Phase 13E — Administrator portal and system monitoring integration
+
+Status: completed locally with actual PostgreSQL/API workflow verification. Phase 13F visualization work is recorded below.
+
+- Added administrator-only system health, sanitized model monitoring, bounded audit-log, and paginated/filterable user-management contracts. The existing aggregate administrator dashboard and operational-only report boundary remain in force.
+- Added self-disable and last-active-administrator protections, scoped account status updates, and minimal operational audit events without exposing passwords, hashes, access tokens, resume contents, or private candidate learning/recommendation data.
+- Added administrator pages for overview, user management, system health, AI model monitoring, audit logs, and operational reports. The same-origin BFF uses an explicit allowlist and preserves existing HttpOnly-cookie and CSRF protections.
+- Model monitoring reports actual registry availability and historical 13/13 offline runtime verification only. It does not load every model, claim accuracy/fairness/qualification, or change `skill_gap_qualified: false`.
+- Actual fictional workflow passed administrator isolation, dashboard, user filtering, live health/migration checks, model metadata sanitization, audit logs, operational report JSON download/deletion, disable/reject/reactivate, and self-disable rejection.
+- Backend full suite: 37 passed, 0 failed, 0 skipped. Compilation, isolated-environment pip check, frontend typecheck, ESLint, production build, and OpenAPI export passed. Existing scikit-learn serialization and resource warnings remain documented. Browser automation is not claimed because Playwright is not installed.
+- Verification is recorded in `reports/administrator_portal_verification_v1.json`; detailed controls are in `ADMINISTRATOR_PORTAL.md`.
+## Phase 13F — Advanced AI/ML visualizations and explainable interfaces
+
+Status: implementation and verification completed locally. Phase 13G has not started.
+
+- Added reusable visualization components for escaped resume entity highlighting with offset validation/overlap handling, category legends/filtering, skill evidence, score gauges/breakdowns, neutral employment timelines, skill-gap comparisons, roadmap sequences, ranking tables, recommendation evidence, stale/review notices, provenance, and model transparency.
+- Integrated candidate views with the existing extraction, skills, matching, recommendation, anomaly, skill-gap, confirmation, roadmap, and progress APIs. Integrated employer ranking with searchable/filterable experimental result states. Integrated administrator model monitoring with sanitized runtime architecture/version evidence, fictional-runtime dataset labeling, and unverified real-world performance labeling.
+- Preserved null values, stale states, active-application authorization, candidate ownership, CSRF/BFF boundaries, `prototype_only`, `qualified: false`, no SHAP/LIME claims, and no hiring-probability/fraud claims.
+- Actual targeted PostgreSQL/offline integration set: 6 passed, 0 failed. Administrator transparency test confirms component evidence is present and filesystem paths are not returned.
+- Frontend typecheck, ESLint, and production build passed; 36 routes generated. Playwright is not installed, so browser screenshots and visual browser verification are not claimed.
+- Detailed evidence and limitations are recorded in `reports/ai_visualization_verification_v1.json`.

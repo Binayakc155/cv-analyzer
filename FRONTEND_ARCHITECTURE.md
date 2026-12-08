@@ -19,3 +19,9 @@ The backend contract is the source of truth: `docs/openapi.json`, `API_ENDPOINTS
 ## Phase 13B authentication boundary
 
 The public landing page and `/login`/`/register/*` pages integrate with the existing FastAPI auth contract through same-origin Next.js route handlers. Access and refresh JWTs are HttpOnly cookies; CSRF is checked for cookie-authenticated mutations; `src/middleware.ts` verifies protected page roles with FastAPI `/api/v1/auth/me`. The client guard supports navigation UX only. Password reset and email verification remain deferred.
+## Phase 13E administrator portal boundary
+
+Administrator routes are `/admin`, `/admin/users`, `/admin/health`, `/admin/models`, `/admin/audit`, and `/admin/reports`. They use typed API functions and the explicit same-origin BFF allowlist. Backend role checks remain authoritative. The administrator surface is operational-only: aggregate counts, account status controls, live readiness metadata, sanitized model/runtime metadata, bounded audit summaries, and operational reports are allowed; private candidate content, credentials, tokens, model weights, and unrestricted data access are not.
+## Phase 13F visualization boundary
+
+Shared AI visualization components live under `src/components/visualizations/ai-visualizations.tsx`. They accept actual API payloads, preserve null/stale/review states, validate offsets, and render escaped text. They are presentation-only: scoring formulas, model loading, authorization, candidate sharing, and confirmation/progress mutations remain backend/API responsibilities.

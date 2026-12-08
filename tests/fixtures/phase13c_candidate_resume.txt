@@ -1,0 +1,14 @@
+Jordan Example
+jordan.example@example.com | +1 555 010 2026 | Example City
+
+SUMMARY
+Software developer building small web applications and data tools.
+
+SKILLS
+Python, FastAPI, SQL, JavaScript
+
+EDUCATION
+Bachelor of Information Technology, Example University, 2024
+
+EXPERIENCE
+Software Developer Intern, Example Labs, 2024-2025

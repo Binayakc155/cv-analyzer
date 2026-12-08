@@ -22,6 +22,7 @@ models/
 checkpoints/
 artifacts/
 .data/
+.tmp/
 frontend/node_modules/
 frontend/.next/
 frontend/.turbo/

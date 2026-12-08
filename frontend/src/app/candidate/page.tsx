@@ -1,11 +1,3 @@
-import { FileText, Plus, UploadCloud } from "lucide-react";
-import { PageHeading } from "@/components/dashboard/page-heading";
-import { MetricCard } from "@/components/ui/metric-card";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { EmptyState } from "@/components/ui/empty-state";
-import { StatusNotice } from "@/components/ui/status-notice";
+import { CandidatePortal } from "@/components/candidate/candidate-portal";
 
-export default function CandidatePage() {
-  return <><PageHeading eyebrow="Candidate workspace" title="Good morning, guest" description="A focused view of your resume evidence and review-ready analysis." status="Preview data" /><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"><MetricCard label="Resumes" value="0" detail="No uploads yet" /><MetricCard label="Matched roles" value="—" detail="Requires a resume and job" /><MetricCard label="Skill signals" value="—" detail="Not analyzed" /><MetricCard label="Applications" value="0" detail="No applications yet" /></div><div className="mt-6 grid gap-6 lg:grid-cols-[1.35fr_0.65fr]"><Card><CardHeader className="flex-row items-center justify-between"><div><CardTitle>Resume workspace</CardTitle><p className="mt-1 text-sm text-muted-foreground">Upload a document to begin a review-required analysis.</p></div><Button size="sm" disabled><Plus className="h-4 w-4" />Upload resume</Button></CardHeader><CardContent><EmptyState title="Your resume list is empty" description="The upload flow will connect to the authenticated resume API in the next frontend phase." /></CardContent></Card><Card><CardHeader><CardTitle>Getting started</CardTitle></CardHeader><CardContent className="space-y-4"><div className="flex gap-3"><UploadCloud className="h-5 w-5 text-primary" /><p className="text-sm text-muted-foreground">Upload PDF, DOCX, or TXT files from the candidate portal.</p></div><div className="flex gap-3"><FileText className="h-5 w-5 text-primary" /><p className="text-sm text-muted-foreground">Review extracted evidence before using any downstream signal.</p></div><StatusNotice title="Human review required" review>Prototype outputs are not verified facts or automatic hiring decisions.</StatusNotice></CardContent></Card></div></>;
-}
+export default function CandidatePage() { return <CandidatePortal mode="overview" />; }

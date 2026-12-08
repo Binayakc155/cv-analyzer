@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, BriefcaseBusiness, FileText, Gauge, Menu, Settings, ShieldCheck, Sparkles, UserRound, X } from "lucide-react";
+import { BarChart3, BriefcaseBusiness, FileCheck2, FileText, Gauge, GraduationCap, Menu, Search, Settings, ShieldCheck, Sparkles, UserRound, X } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -11,13 +11,13 @@ import { useAuth } from "@/providers/auth-provider";
 import type { AuthRole } from "@/lib/auth/cookies";
 
 const candidateNav = [
-  ["Overview", "/candidate", Gauge], ["My resumes", "/candidate/resumes", FileText], ["Skill analysis", "/candidate/skills", Sparkles], ["Job matching", "/candidate/matching", BarChart3], ["Applications", "/candidate/applications", BriefcaseBusiness], ["Settings", "/candidate/settings", Settings],
+  ["Overview", "/candidate", Gauge], ["My resumes", "/candidate/resumes", FileText], ["Skills", "/candidate/skills", Sparkles], ["Browse jobs", "/candidate/jobs", Search], ["Job matching", "/candidate/matching", BarChart3], ["Recommended jobs", "/candidate/recommendations", Sparkles], ["Applications", "/candidate/applications", BriefcaseBusiness], ["Resume review", "/candidate/review", FileCheck2], ["Skill gaps", "/candidate/gaps", Sparkles], ["Learning roadmap", "/candidate/roadmap", GraduationCap], ["Reports", "/candidate/reports", FileText], ["Settings", "/candidate/settings", Settings],
 ] as const;
 const employerNav = [
-  ["Overview", "/employer", Gauge], ["Job management", "/employer/jobs", BriefcaseBusiness], ["Applications", "/employer/applications", FileText], ["Candidate ranking", "/employer/ranking", BarChart3], ["Reports", "/employer/reports", FileText], ["Settings", "/employer/settings", Settings],
+  ["Overview", "/employer", Gauge], ["Job management", "/employer/jobs", BriefcaseBusiness], ["Applications", "/employer/applications", FileText], ["Candidate ranking", "/employer/ranking", BarChart3], ["Resume review", "/employer/review", FileCheck2], ["Recruitment analytics", "/employer/analytics", BarChart3], ["Reports", "/employer/reports", FileText], ["Settings", "/employer/settings", Settings],
 ] as const;
 const adminNav = [
-  ["Overview", "/admin", Gauge], ["User management", "/admin/users", UserRound], ["System health", "/health", ShieldCheck], ["Model status", "/admin/models", Sparkles], ["Operational reports", "/admin/reports", BarChart3], ["Settings", "/admin/settings", Settings],
+  ["Overview", "/admin", Gauge], ["User management", "/admin/users", UserRound], ["System health", "/admin/health", ShieldCheck], ["AI model monitoring", "/admin/models", Sparkles], ["Audit logs", "/admin/audit", FileText], ["Operational reports", "/admin/reports", BarChart3], ["Settings", "/admin/settings", Settings],
 ] as const;
 
 export function AppShell({ children, expectedRole = "candidate", role: legacyRole }: { children: React.ReactNode; expectedRole?: AuthRole; role?: string }) {

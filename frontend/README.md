@@ -1,6 +1,6 @@
 # CV Analyzer frontend
 
-Phase 13B adds the professional public landing page, backend-integrated authentication, HttpOnly-cookie sessions, CSRF checks, server-side role routing, and account settings. Feature workflows remain separate from this phase.
+Phase 13C adds the candidate portal on top of the Phase 13B professional landing page and HttpOnly-cookie authentication. Candidate feature requests go through a strict same-origin BFF allowlist; the browser never receives bearer tokens.
 
 ## Local setup
 
@@ -29,7 +29,7 @@ npm.cmd run build
 - `src/lib/api` — typed request/error foundation and health queries based on `docs/openapi.json`.
 - `src/providers` — TanStack Query and theme providers.
 
-Placeholder dashboard content is explicitly labelled and does not represent backend records. FastAPI authorization remains authoritative; middleware and client navigation are defense-in-depth and user-experience boundaries, not substitutes for backend checks. See [FRONTEND_AUTHENTICATION.md](FRONTEND_AUTHENTICATION.md) and [LANDING_PAGE.md](LANDING_PAGE.md).
+Candidate portal pages now use actual backend records and explicit loading, error, empty, stale, and review-required states. FastAPI authorization remains authoritative; middleware, the BFF allowlist, and client navigation are defense-in-depth and user-experience boundaries, not substitutes for backend checks. See [FRONTEND_AUTHENTICATION.md](FRONTEND_AUTHENTICATION.md), [LANDING_PAGE.md](LANDING_PAGE.md), and `../reports/candidate_portal_verification_v1.json`.
 
 ## Phase 13A2 security status
 
@@ -38,3 +38,16 @@ The frontend audit initially reported 8 vulnerabilities. ESLint was safely updat
 ## Phase 13B authentication status
 
 The auth BFF integrates the existing FastAPI registration, login, refresh, logout, logout-all, password-change, `/auth/me`, and profile contracts. Access and refresh tokens are never returned to the browser application; they are kept in HttpOnly cookies. Candidate/employer registration does not allow arbitrary roles or administrator creation. The actual isolated-test-database HTTP verification is in `reports/frontend_authentication_verification_v1.json`. Playwright is not installed, so browser-level tests are not claimed.
+
+## Phase 13C candidate portal status
+
+Candidate routes include `/candidate`, `/candidate/resumes`, `/candidate/skills`, `/candidate/jobs`, `/candidate/matching`, `/candidate/recommendations`, `/candidate/applications`, `/candidate/review`, `/candidate/gaps`, `/candidate/roadmap`, `/candidate/reports`, and `/candidate/settings`. The portal uses real backend responses, bounded query keys, explicit invalidation after mutations, loading/error/empty states, and review notices. Resume upload accepts the backend-supported PDF, DOCX, and TXT formats; OCR is not claimed. Live upload, duplicate detection, offline extraction, persisted extraction/skills, deletion, and logout verification is recorded in `../reports/candidate_portal_verification_v1.json`.
+## Phase 13D employer portal
+
+Employer routes include `/employer`, `/employer/jobs`, `/employer/applications`, `/employer/ranking`, `/employer/review`, `/employer/analytics`, `/employer/reports`, and `/employer/settings`. They use actual employer-owned jobs, applications, ranking results, shared resume evidence, neutral anomaly signals, persisted analytics, and protected reports. Resume review is application-scoped and is denied after withdrawal or to another employer. See `../EMPLOYER_PORTAL.md` and `../reports/employer_portal_verification_v1.json`.
+## Phase 13E administrator portal
+
+Administrator routes include `/admin`, `/admin/users`, `/admin/health`, `/admin/models`, `/admin/audit`, and `/admin/reports`. The portal uses actual operational aggregates, bounded account management, live readiness checks, sanitized registry/runtime metadata, audit summaries, and operational-only reports. It never exposes private candidate content or secrets. Backend role checks, explicit BFF allowlisting, HttpOnly cookies, and CSRF protections remain authoritative. See `../ADMINISTRATOR_PORTAL.md` and `../reports/administrator_portal_verification_v1.json`.
+## Phase 13F AI visualization status
+
+Shared visualization components now support entity offsets, skill evidence, matching breakdowns, ranking states, neutral employment timelines, recommendation evidence, skill-gap confirmations, roadmap progress, and sanitized model transparency. They preserve unavailable values and review/prototype limitations. See `../AI_VISUALIZATION_GUIDE.md`, `../EXPLAINABLE_AI_INTERFACES.md`, and `../reports/ai_visualization_verification_v1.json`.

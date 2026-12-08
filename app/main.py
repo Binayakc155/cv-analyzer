@@ -19,6 +19,7 @@ from app.api.routes.recommendations import router as recommendation_router
 from app.api.routes.skill_gaps import router as skill_gap_router
 from app.api.routes.dashboard import router as dashboard_router
 from app.api.routes.reports import router as report_router
+from app.api.routes.admin import router as admin_router
 
 
 @asynccontextmanager
@@ -44,6 +45,7 @@ app.include_router(recommendation_router)
 app.include_router(skill_gap_router)
 app.include_router(dashboard_router)
 app.include_router(report_router)
+app.include_router(admin_router)
 
 
 @app.get("/health", tags=["system"])

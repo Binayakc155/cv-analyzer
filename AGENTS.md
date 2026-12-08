@@ -2,7 +2,7 @@
 
 ## Scope
 
-This repository contains the local backend and frontend prototype for the CV Analyzer Bachelor of Information Technology project. Phases 12A through 12L and 13A through 13B are implemented or verified locally; Phase 13C and later frontend work remain deferred.
+This repository contains the local backend and frontend prototype for the CV Analyzer Bachelor of Information Technology project. Phases 12A through 12L and 13A through 13F are implemented or verified locally; Phase 13G and later work remain deferred.
 
 ## Engineering rules
 
@@ -31,8 +31,34 @@ This repository contains the local backend and frontend prototype for the CV Ana
 - Dashboard analytics must aggregate actual persisted records with deterministic ordering and UTC filters; reports must recheck object authorization on every read/download and never expose storage paths or private candidate learning data to employers.
 - Report exports must carry provenance, format, content hash, stale state, and human-review notices. CSV exports must neutralize spreadsheet formula cells and outputs must not imply hiring probabilities.
 - Phase 12L completion evidence must come from the isolated PostgreSQL test database, offline local artifacts, and actual commands; never convert historical measurements or smoke tests into production guarantees.
+- Candidate frontend data access must use the strict same-origin BFF allowlist. Never expose bearer tokens to browser code or add an unrestricted backend proxy. Preserve CSRF checks for all cookie-authenticated mutations.
+- Candidate pages must render actual API data or explicit empty/unavailable states. Do not invent employer names, salaries, dates, confidence values, scores, job statistics, skill proficiency, or asynchronous progress.
 - Production mode must reject insecure JWT/database/CORS defaults. Keep the application role separate from PostgreSQL provisioning credentials and report only variable names when auditing local secrets.
-- Maintain the exported OpenAPI contract and frontend-readiness documentation whenever endpoint contracts change. Do not start Phase 13C or later frontend work without explicit approval; Phase 13B must preserve the FastAPI contract and backend authorization boundaries.
+- Maintain the exported OpenAPI contract and frontend-readiness documentation whenever endpoint contracts change. Do not start later frontend phases without explicit approval; each phase must preserve the FastAPI contract and backend authorization boundaries.
+
+## Employer portal controls
+
+- Employer UI and APIs must use employer-owned jobs and active application sharing as the authorization boundary.
+- Never expose candidate-private recommendations, skill gaps, learning roadmaps, or unrelated reports to an employer.
+- Ranking and matching outputs are experimental and require human review; never present them as hiring probabilities or automatic rejection decisions.
+- Inconsistency outputs are neutral review observations and never proof of fraud.
+- Keep the same-origin BFF method/path allowlist explicit; do not add an unrestricted proxy.
+
+## Administrator portal controls
+
+- Administrator screens and APIs are operational-only: do not request, display, or export private candidate resume, recommendation, skill-gap, roadmap, or extraction content.
+- User management may search, filter, paginate, disable, and reactivate accounts, but must never expose passwords, password hashes, tokens, or arbitrary role assignment.
+- Preserve self-disable and last-active-administrator safeguards; every status mutation must create a minimal operational audit event.
+- Model monitoring is read-only sanitized registry/runtime metadata. Never load every model at startup, upload/delete/retrain artifacts, or claim accuracy, fairness, qualification, or hiring validity from a smoke test.
+- Keep skill-gap qualification explicitly false and preserve prototype, synthetic-benchmark, and human-review limitations.
+
+## AI visualization controls
+
+- Visualizations must be derived from authorized API payloads only; never invent confidence, proficiency, ranking positions, dates, prerequisites, prices, or missing values.
+- Render resume text as escaped React text. Validate entity offsets and handle overlaps without injecting HTML.
+- Keep null score components unavailable rather than converting them to zero. Match, ranking, recommendation, anomaly, skill-gap, and roadmap outputs are review signals, not hiring probabilities or fraud findings.
+- Preserve stale, evidence-review, not-reranked, withdrawn, prototype-only, and `qualified: false` states visibly and accessibly.
+- Administrator transparency must use sanitized registry/runtime/evaluation evidence and must not load models, expose filesystem paths, or combine metrics from different datasets.
 
 ## Workflow
 

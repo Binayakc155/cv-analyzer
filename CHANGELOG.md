@@ -121,3 +121,30 @@
 - Added candidate/employer registration, login, session restoration, refresh rotation, logout/logout-all, supported profile updates, password change, and role-aware account settings.
 - Added same-origin Next.js auth route handlers with HttpOnly SameSite cookies, request-protocol Secure handling, CSRF validation, fixed redirect destinations, backend error propagation, and server-side FastAPI role verification middleware.
 - Verified the auth flow through live Next.js/FastAPI HTTP integration against the isolated PostgreSQL test database; no model or backend contract changes were made. Playwright remains unconfigured and is not claimed.
+
+### Phase 13C
+
+- Added the candidate portal navigation and responsive workflow pages for dashboard, resumes, skills, jobs, matching, recommendations, applications, review, skill gaps, roadmaps, reports, and settings.
+- Added a strict same-origin candidate BFF allowlist with HttpOnly-cookie bearer forwarding, CSRF enforcement for mutations, protected binary downloads, and idempotent-read session refresh.
+- Connected TanStack Query to actual PostgreSQL-backed dashboard, resume, extraction, skills, jobs, matching, recommendation, application, anomaly, skill-gap, roadmap, and report APIs with candidate-scoped invalidation.
+- Added a synthetic candidate fixture and live HTTP verification for upload, duplicate detection, offline extraction, persisted skill extraction, deletion, session handling, and logout.
+- Added `reports/candidate_portal_verification_v1.json`; no model artifacts or global packages were modified.
+
+### Phase 13D
+
+- Added the employer portal workflow pages and typed API layer for persisted dashboard metrics, employer-owned job CRUD, JD requirement extraction, applications, ranking, authorized resume review, neutral anomaly review, analytics, and reports.
+- Added method/path restrictions to the same-origin BFF and application-scoped employer resume endpoints requiring active application sharing.
+- Verified the fictional PostgreSQL employer workflow, cross-employer privacy rejection, offline ranking, report generation, frontend checks, backend regression suite, compilation, and pip check.
+- Preserved human review, prototype-only ranking/scoring language, neutral inconsistency interpretation, candidate-private data boundaries, and no automatic hiring rejection. Phase 13E is recorded below.
+### Phase 13E
+
+- Added operational-only administrator APIs and pages for aggregate dashboard metrics, account management, live system/database/migration health, sanitized model monitoring, audit-log summaries, and operational reports.
+- Added explicit BFF allowlist entries, typed administrator API clients, role-isolated navigation, status mutation safeguards, and minimal audit events.
+- Verified fictional administrator workflows against PostgreSQL, including disable/reject/reactivate, self-disable protection, report generation/download/deletion, model metadata sanitization, and candidate/employer access rejection.
+- Recorded actual 37-test backend regression, frontend checks, OpenAPI export, and remaining warnings/limitations in `reports/administrator_portal_verification_v1.json`.
+### Phase 13F
+
+- Added shared AI visualization components for entity offsets, skill evidence, null-aware score breakdowns, recommendation evidence, employment timelines, skill-gap confirmations, roadmap progress, searchable ranking states, stale/review notices, provenance, and sanitized model transparency.
+- Integrated visualizations into candidate, employer, and administrator portal workflows without changing model artifacts, scoring formulas, authorization, or BFF behavior.
+- Added sanitized component-level model evidence derived from the recorded runtime report; no model is loaded for page rendering and real-world performance remains unverified.
+- Verified the real PostgreSQL/offline AI integration set, frontend typecheck/lint/build, backend compilation, and administrator transparency privacy assertions. Phase 13G remains deferred.

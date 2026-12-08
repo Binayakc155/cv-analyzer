@@ -323,27 +323,113 @@
         ],
         "summary": "List Users",
         "operationId": "list_users_api_v1_admin_users_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(candidate|employer|administrator)$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(active|disabled)$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 320
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/UserResponse"
                   },
-                  "type": "array",
                   "title": "Response List Users Api V1 Admin Users Get"
                 }
               }
             }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
           }
-        },
-        "security": [
-          {
-            "HTTPBearer": []
-          }
-        ]
+        }
       }
     },
     "/api/v1/admin/users/{user_id}/status": {
@@ -1698,6 +1784,148 @@
                 "schema": {
                   "$ref": "#/components/schemas/ApplicationRead"
                 }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/applications/{application_id}/resume": {
+      "get": {
+        "tags": [
+          "applications"
+        ],
+        "summary": "Get Shared Resume",
+        "operationId": "get_shared_resume_api_v1_applications__application_id__resume_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "application_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Application Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResumeRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/applications/{application_id}/resume/extraction": {
+      "get": {
+        "tags": [
+          "applications"
+        ],
+        "summary": "Get Shared Resume Extraction",
+        "operationId": "get_shared_resume_extraction_api_v1_applications__application_id__resume_extraction_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "application_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Application Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtractionRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/applications/{application_id}/resume/download": {
+      "get": {
+        "tags": [
+          "applications"
+        ],
+        "summary": "Download Shared Resume",
+        "operationId": "download_shared_resume_api_v1_applications__application_id__resume_download_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "application_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Application Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
               }
             }
           },
@@ -3284,6 +3512,157 @@
         }
       }
     },
+    "/api/v1/admin/system-health": {
+      "get": {
+        "tags": [
+          "administrator"
+        ],
+        "summary": "System Health",
+        "operationId": "system_health_api_v1_admin_system_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemHealthRead"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/models": {
+      "get": {
+        "tags": [
+          "administrator"
+        ],
+        "summary": "Model Monitoring",
+        "operationId": "model_monitoring_api_v1_admin_models_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelMonitoringRead"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/audit-logs": {
+      "get": {
+        "tags": [
+          "administrator"
+        ],
+        "summary": "Audit Logs",
+        "operationId": "audit_logs_api_v1_admin_audit_logs_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 128
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Action"
+            }
+          },
+          {
+            "name": "resource_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 128
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Resource Type"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AuditLogRead"
+                  },
+                  "title": "Response Audit Logs Api V1 Admin Audit Logs Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "tags": [
@@ -3613,6 +3992,68 @@
           "updated_at"
         ],
         "title": "ApplicationRead"
+      },
+      "AuditLogRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "actor_user_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actor User Id"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "resource_type": {
+            "type": "string",
+            "title": "Resource Type"
+          },
+          "resource_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resource Id"
+          },
+          "details": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Details"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "actor_user_id",
+          "action",
+          "resource_type",
+          "resource_id",
+          "details",
+          "created_at"
+        ],
+        "title": "AuditLogRead"
       },
       "Body_upload_resume_api_v1_resumes_upload_post": {
         "properties": {
@@ -4069,6 +4510,121 @@
           "job_id"
         ],
         "title": "MatchingRequest"
+      },
+      "ModelMonitoringRead": {
+        "properties": {
+          "registry_version": {
+            "type": "string",
+            "title": "Registry Version"
+          },
+          "registered_count": {
+            "type": "integer",
+            "title": "Registered Count"
+          },
+          "available_count": {
+            "type": "integer",
+            "title": "Available Count"
+          },
+          "all_available": {
+            "type": "boolean",
+            "title": "All Available"
+          },
+          "runtime_verified_components": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Runtime Verified Components"
+          },
+          "runtime_failed_components": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Runtime Failed Components"
+          },
+          "selected_production_candidates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Selected Production Candidates"
+          },
+          "experimental_alternatives": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Experimental Alternatives"
+          },
+          "runtime_examples_passed": {
+            "type": "integer",
+            "title": "Runtime Examples Passed"
+          },
+          "runtime_examples_total": {
+            "type": "integer",
+            "title": "Runtime Examples Total"
+          },
+          "quality_qualification": {
+            "type": "string",
+            "title": "Quality Qualification"
+          },
+          "skill_gap_qualified": {
+            "type": "boolean",
+            "title": "Skill Gap Qualified"
+          },
+          "component_evidence": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Component Evidence"
+          },
+          "evaluation_dataset_type": {
+            "type": "string",
+            "title": "Evaluation Dataset Type"
+          },
+          "real_world_performance": {
+            "type": "string",
+            "title": "Real World Performance"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "compatibility_warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Compatibility Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "registry_version",
+          "registered_count",
+          "available_count",
+          "all_available",
+          "runtime_verified_components",
+          "runtime_failed_components",
+          "selected_production_candidates",
+          "experimental_alternatives",
+          "runtime_examples_passed",
+          "runtime_examples_total",
+          "quality_qualification",
+          "skill_gap_qualified",
+          "component_evidence",
+          "evaluation_dataset_type",
+          "real_world_performance",
+          "limitations",
+          "compatibility_warnings"
+        ],
+        "title": "ModelMonitoringRead"
       },
       "ProfileUpdateRequest": {
         "properties": {
@@ -5292,6 +5848,51 @@
           "status"
         ],
         "title": "StatusUpdateRequest"
+      },
+      "SystemHealthRead": {
+        "properties": {
+          "service": {
+            "type": "string",
+            "title": "Service"
+          },
+          "application_version": {
+            "type": "string",
+            "title": "Application Version"
+          },
+          "service_status": {
+            "type": "string",
+            "title": "Service Status"
+          },
+          "database_status": {
+            "type": "string",
+            "title": "Database Status"
+          },
+          "migration_revision": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Migration Revision"
+          },
+          "model_runtime_status": {
+            "type": "string",
+            "title": "Model Runtime Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "service",
+          "application_version",
+          "service_status",
+          "database_status",
+          "migration_revision",
+          "model_runtime_status"
+        ],
+        "title": "SystemHealthRead"
       },
       "TokenResponse": {
         "properties": {

@@ -2,6 +2,7 @@ from datetime import datetime, timezone
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi.responses import FileResponse
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
@@ -9,6 +10,8 @@ from app.api.dependencies import get_current_user
 from app.database.session import get_db
 from app.models import Application, EmployerProfile, Job, RankingResult, RankingRun, Report, Resume, ResumeExtraction, User
 from app.schemas.application import ApplicationCreate, ApplicationRead
+from app.schemas.resume import ExtractionRead, ResumeRead
+from app.storage.resume_storage import resolve_storage_path
 
 router = APIRouter(prefix="/api/v1/applications", tags=["applications"])
 job_router = APIRouter(prefix="/api/v1/jobs", tags=["applications"])
@@ -74,6 +77,47 @@ def get_application(application_id: UUID, user: User = Depends(get_current_user)
     if row is None:
         raise HTTPException(status_code=404, detail="Application not found")
     return row
+
+
+def authorized_employer_application(application_id: UUID, user: User, session: Session) -> Application:
+    if user.role != "employer" or user.employer_profile is None:
+        raise HTTPException(status_code=403, detail="Employer access is required")
+    row = session.scalar(select(Application).join(Job, Job.id == Application.job_id).where(Application.id == application_id, Application.status == "submitted", Job.employer_id == user.employer_profile.id))
+    if row is None:
+        raise HTTPException(status_code=404, detail="Active authorized application not found")
+    return row
+
+
+@router.get("/{application_id}/resume", response_model=ResumeRead)
+def get_shared_resume(application_id: UUID, user: User = Depends(get_current_user), session: Session = Depends(get_db)):
+    row = authorized_employer_application(application_id, user, session)
+    resume = session.get(Resume, row.resume_id)
+    if resume is None:
+        raise HTTPException(status_code=404, detail="Shared resume not found")
+    return resume
+
+
+@router.get("/{application_id}/resume/extraction", response_model=ExtractionRead)
+def get_shared_resume_extraction(application_id: UUID, user: User = Depends(get_current_user), session: Session = Depends(get_db)):
+    row = authorized_employer_application(application_id, user, session)
+    resume = session.get(Resume, row.resume_id)
+    extraction = session.scalar(select(ResumeExtraction).where(ResumeExtraction.resume_id == row.resume_id))
+    if resume is None or extraction is None:
+        raise HTTPException(status_code=404, detail="Shared resume extraction not found")
+    return ExtractionRead(resume_id=resume.id, status=resume.extraction_status, extracted_data=extraction.extracted_data, extracted_text=extraction.extracted_text, model_provenance=extraction.model_provenance, processing_seconds=extraction.processing_seconds, review_required=extraction.review_required, warnings=extraction.extracted_data.get("warnings", []))
+
+
+@router.get("/{application_id}/resume/download")
+def download_shared_resume(application_id: UUID, user: User = Depends(get_current_user), session: Session = Depends(get_db)):
+    row = authorized_employer_application(application_id, user, session)
+    resume = session.get(Resume, row.resume_id)
+    if resume is None:
+        raise HTTPException(status_code=404, detail="Shared resume not found")
+    try:
+        path = resolve_storage_path(resume.storage_uri)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail="Stored resume is unavailable") from exc
+    return FileResponse(path, media_type=resume.mime_type, filename=resume.original_filename)
 
 
 @router.post("/{application_id}/withdraw", response_model=ApplicationRead)

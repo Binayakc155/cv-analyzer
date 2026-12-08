@@ -2,14 +2,14 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, HTTPException, Request, status
-from sqlalchemy import select, update
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from app.api.dependencies import get_current_user, require_roles
 from app.core.security import decode_token, hash_password, token_hash, verify_password
 from app.database.session import get_db
-from app.models import CandidateProfile, EmployerProfile, RefreshSession, User
+from app.models import AuditLog, CandidateProfile, EmployerProfile, RefreshSession, User
 from app.schemas.auth import ChangePasswordRequest, LoginRequest, ProfileUpdateRequest, RefreshRequest, RegisterRequest, StatusUpdateRequest, TokenResponse, UserResponse
 from app.services.auth_service import authenticate, issue_tokens, normalize_email, register_user, revoke_all, rotate_refresh
 
@@ -92,8 +92,15 @@ def update_me(payload: ProfileUpdateRequest, user: User = Depends(get_current_us
 
 
 @router.get("/admin/users", response_model=list[UserResponse])
-def list_users(user: User = Depends(require_roles("administrator")), session: Session = Depends(get_db)):
-    return list(session.scalars(select(User).order_by(User.created_at)).all())
+def list_users(offset: int = Query(0, ge=0), limit: int = Query(50, ge=1, le=100), role: str | None = Query(None, pattern="^(candidate|employer|administrator)$"), account_status: str | None = Query(None, alias="status", pattern="^(active|disabled)$"), search: str | None = Query(None, max_length=320), user: User = Depends(require_roles("administrator")), session: Session = Depends(get_db)):
+    conditions = []
+    if role:
+        conditions.append(User.role == role)
+    if account_status:
+        conditions.append(User.status == account_status)
+    if search:
+        conditions.append(User.email.ilike(f"%{search}%"))
+    return list(session.scalars(select(User).where(*conditions).order_by(User.created_at).offset(offset).limit(limit)).all())
 
 
 @router.patch("/admin/users/{user_id}/status", response_model=UserResponse)
@@ -101,7 +108,14 @@ def update_user_status(user_id: str, payload: StatusUpdateRequest, user: User = 
     target = session.get(User, user_id)
     if target is None:
         raise HTTPException(status_code=404, detail="User not found")
+    if target.id == user.id and payload.status == "disabled":
+        raise HTTPException(status_code=400, detail="Administrators cannot disable their own account")
+    if target.role == "administrator" and payload.status == "disabled":
+        active_admins = session.scalar(select(func.count()).select_from(User).where(User.role == "administrator", User.status == "active")) or 0
+        if active_admins <= 1:
+            raise HTTPException(status_code=409, detail="The last active administrator cannot be disabled")
     target.status = payload.status
     if payload.status == "disabled":
         revoke_all(session, target.id)
+    session.add(AuditLog(actor_user_id=user.id, action="user.status.updated", resource_type="user", resource_id=target.id, details={"status": payload.status, "outcome": "completed"}))
     return target

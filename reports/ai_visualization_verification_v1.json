@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "phase": "13F",
+  "verified_at": "2026-12-09",
+  "scope": "advanced_ai_visualizations_and_explainable_interfaces",
+  "implementation": {
+    "shared_component_file": "frontend/src/components/visualizations/ai-visualizations.tsx",
+    "components": [
+      "EntityHighlighter",
+      "SkillEvidenceTable",
+      "ScoreGauge",
+      "ScoreBreakdown",
+      "ModelProvenance",
+      "ReviewRequiredNotice",
+      "StaleResultNotice",
+      "EmploymentTimeline",
+      "SkillGapComparison",
+      "LearningRoadmapGraph",
+      "RankingResultsTable",
+      "RecommendationEvidence",
+      "ModelTransparency"
+    ],
+    "model_artifacts_modified": false,
+    "new_dependencies": false,
+    "unsafe_html_rendering": false,
+    "frontend_model_loading": false
+  },
+  "actual_integration": {
+    "database": "local PostgreSQL application/test configuration",
+    "fictional_data_only": true,
+    "targeted_test_files": [
+      "tests/test_phase12g_integration.py",
+      "tests/test_phase12h_integration.py",
+      "tests/test_phase12i_integration.py",
+      "tests/test_phase12j_integration.py",
+      "tests/test_phase12k_integration.py",
+      "tests/test_phase13e_admin.py"
+    ],
+    "passed": 6,
+    "failed": 0,
+    "offline_inference_preserved": true,
+    "checks": {
+      "resume_extraction_and_entity_evidence": "passed through existing Phase 12E/12B artifacts",
+      "skill_evidence_and_statuses": "passed through existing Phase 12F/12B artifacts",
+      "matching_score_breakdown_and_nulls": "passed through existing Phase 12G integration",
+      "recommendation_generation_and_retrieval": "passed through existing Phase 12I integration",
+      "ranking_results_and_review_states": "passed through existing Phase 12G integration",
+      "inconsistency_evidence_and_authorization": "passed through existing Phase 12H integration",
+      "skill_gap_confirmation_and_roadmap_progress": "passed through existing Phase 12J integration",
+      "dashboard_and_report_scope": "passed through existing Phase 12K integration",
+      "administrator_model_transparency_sanitization": "passed",
+      "candidate_employer_administrator_role_boundaries": "passed"
+    }
+  },
+  "verification_commands": {
+    "frontend_typecheck": "passed",
+    "frontend_eslint": "passed",
+    "frontend_production_build": {"status": "passed", "generated_routes": 36},
+    "frontend_automated_tests": "not_configured",
+    "browser_route_smoke": "build_route_generation_verified; browser automation not claimed",
+    "playwright": "not_installed",
+    "backend_targeted_tests": {"passed": 6, "failed": 0},
+    "backend_full_pytest": {"collected": 37, "passed": 37, "failed": 0, "skipped": 0},
+    "compileall": "passed",
+    "pip_check": "passed",
+    "json_validation": {"validated_files": 6, "status": "passed"},
+    "secret_scan": {"actual_secret_like_hits": 0, "status": "passed"},
+    "git_diff_check": "passed_with_existing_crlf_normalization_warnings"
+  },
+  "model_transparency": {
+    "registered_artifacts": 71,
+    "historical_runtime_components": {"passed": 13, "failed": 0},
+    "evaluation_dataset_type": "fictional_short_text_runtime_examples",
+    "synthetic_validation_metrics_combined_with_runtime_metrics": false,
+    "real_world_performance": "unverified",
+    "skill_gap_qualified": false,
+    "shap_or_lime_claim": false,
+    "filesystem_paths_exposed": false
+  },
+  "warnings": [
+    "Existing scikit-learn serialization compatibility warnings remain.",
+    "Playwright/browser screenshots are unavailable because Playwright is not installed.",
+    "Existing npm audit findings remain unresolved pending safe compatible major-version work.",
+    "Production readiness is not claimed."
+  ],
+  "limitations": [
+    "The interface visualizes authorized persisted research outputs; it does not create a new explanation model.",
+    "Real-world accuracy, fairness, calibration, hiring validity, fraud determination, and verified mastery remain unestablished."
+  ]
+}

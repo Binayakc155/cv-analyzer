@@ -1,0 +1,37 @@
+import { apiDownload, apiRequest } from "@/lib/api/client";
+
+export type EmployerJob = { id: string; employer_id: string; title: string; description: string; location: string | null; employment_type: string | null; status: string; content_version: number; created_at: string; updated_at: string };
+export type EmployerDashboard = { scope: "employer"; filters: { start: string | null; end: string | null }; jobs: { total: number; published: number; draft: number; closed: number; status_distribution: Record<string, number>; applications_per_job: Record<string, { job_id: string; title: string; count: number; active: number; withdrawn: number }> }; applications: { total: number; active: number; withdrawn: number; status_distribution: Record<string, number> }; ranking: { run_count: number; run_status_distribution: Record<string, number>; experimentally_ranked: number; evidence_review: number; not_reranked: number; withdrawn: number; result_state_distribution: Record<string, number> }; match_scores: { available_count: number; unavailable_count: number; scores: number[] }; authorized_resume_analysis: { active_application_count: number }; report_activity: { count: number; status_distribution: Record<string, number>; format_distribution: Record<string, number>; recent_activity: Array<{ date: string; count: number }> }; activity: Array<{ date: string; count: number }>; data_quality: { historical_trends_inferred: boolean; private_candidate_content_excluded: boolean } };
+export type JobSkill = { skill_id: string; requirement_type: string; verification_status: string };
+export type EmployerApplication = { id: string; candidate_id: string; job_id: string; resume_id: string; status: string; human_review_status: string; shared_at: string; withdrawn_at: string | null; created_at: string; updated_at: string };
+export type RankingRun = { id: string; job_id: string; model_version: string; status: string; top_k: number; created_at: string };
+export type RankingResult = { id: string; ranking_run_id: string; candidate_id: string; application_id: string | null; rank: number; score: number | null; retrieval_rank: number | null; output: Record<string, unknown> };
+export type Anomaly = { id: string; resume_id: string; application_id: string | null; model_version: string; flags: Record<string, unknown>; review_status: string; extraction_version: string | null; resume_version: number | null; reference_date: string | null; stale: boolean; stale_reason: string | null; created_at: string; updated_at: string };
+export type SharedResume = { id: string; original_filename: string; mime_type: string | null; file_size_bytes: number; content_sha256: string; extraction_status: string; human_review_status: string; created_at: string };
+export type SharedExtraction = { resume_id: string; status: string; extracted_data: Record<string, any>; extracted_text: string | null; model_provenance: Record<string, unknown>; processing_seconds: number | null; review_required: boolean; warnings: string[] };
+export type EmployerReport = { id: string; report_type: string; report_format: string; status: string; source_ids: Record<string, unknown>; authorization_scope: Record<string, unknown>; source_versions: Record<string, unknown>; content_sha256: string | null; file_size_bytes: number | null; content_type: string | null; stale: boolean; stale_reason: string | null; created_at: string; updated_at: string };
+export type JobExtraction = { resource_id: string; status: string; result: Record<string, any> };
+
+const qs = (offset = 0, limit = 20) => `?offset=${offset}&limit=${limit}`;
+export const getEmployerDashboard = (signal?: AbortSignal) => apiRequest<EmployerDashboard>("/api/v1/dashboard/employer", { signal });
+export const listEmployerJobs = (offset = 0, limit = 100, signal?: AbortSignal) => apiRequest<EmployerJob[]>(`/api/v1/jobs${qs(offset, limit)}`, { signal });
+export const createEmployerJob = (payload: Pick<EmployerJob, "title" | "description" | "location" | "employment_type" | "status">) => apiRequest<EmployerJob>("/api/v1/jobs", { method: "POST", body: JSON.stringify(payload), headers: { "Content-Type": "application/json" } });
+export const updateEmployerJob = (id: string, payload: Partial<Pick<EmployerJob, "title" | "description" | "location" | "employment_type" | "status">>) => apiRequest<EmployerJob>(`/api/v1/jobs/${id}`, { method: "PATCH", body: JSON.stringify(payload), headers: { "Content-Type": "application/json" } });
+export const deleteEmployerJob = (id: string) => apiRequest<void>(`/api/v1/jobs/${id}`, { method: "DELETE" });
+export const extractJobSkills = (id: string) => apiRequest<JobExtraction>(`/api/v1/jobs/${id}/skills/extract`, { method: "POST" });
+export const getJobSkills = (id: string) => apiRequest<JobSkill[]>(`/api/v1/jobs/${id}/skills`);
+export const listEmployerApplications = (offset = 0, limit = 100, signal?: AbortSignal) => apiRequest<EmployerApplication[]>(`/api/v1/applications${qs(offset, limit)}`, { signal });
+export const listJobApplications = (id: string, offset = 0, limit = 100) => apiRequest<EmployerApplication[]>(`/api/v1/jobs/${id}/applications${qs(offset, limit)}`);
+export const getApplication = (id: string) => apiRequest<EmployerApplication>(`/api/v1/applications/${id}`);
+export const getSharedResume = (id: string) => apiRequest<SharedResume>(`/api/v1/applications/${id}/resume`);
+export const getSharedExtraction = (id: string) => apiRequest<SharedExtraction>(`/api/v1/applications/${id}/resume/extraction`);
+export const downloadSharedResume = (id: string) => apiDownload(`/api/v1/applications/${id}/resume/download`);
+export const runRanking = (jobId: string, top_k = 50) => apiRequest<RankingRun>(`/api/v1/jobs/${jobId}/rankings`, { method: "POST", body: JSON.stringify({ top_k }), headers: { "Content-Type": "application/json" } });
+export const listRankings = (jobId: string) => apiRequest<RankingRun[]>(`/api/v1/jobs/${jobId}/rankings`);
+export const listRankingResults = (id: string, offset = 0, limit = 50) => apiRequest<RankingResult[]>(`/api/v1/rankings/${id}/results${qs(offset, limit)}`);
+export const listEmployerAnomalies = (resumeId: string, applicationId: string) => apiRequest<{ items: Anomaly[]; total: number; offset: number; limit: number }>(`/api/v1/resumes/${resumeId}/anomalies?application_id=${encodeURIComponent(applicationId)}`);
+export const analyzeEmployerAnomalies = (resumeId: string, applicationId: string) => apiRequest<Anomaly>(`/api/v1/resumes/${resumeId}/anomalies/analyze`, { method: "POST", body: JSON.stringify({ application_id: applicationId }), headers: { "Content-Type": "application/json" } });
+export const listEmployerReports = () => apiRequest<EmployerReport[]>("/api/v1/reports");
+export const generateEmployerReport = (payload: Record<string, unknown>) => apiRequest<EmployerReport>("/api/v1/reports/generate", { method: "POST", body: JSON.stringify(payload), headers: { "Content-Type": "application/json" } });
+export const deleteEmployerReport = (id: string) => apiRequest<void>(`/api/v1/reports/${id}`, { method: "DELETE" });
+export const downloadEmployerReport = (id: string) => apiDownload(`/api/v1/reports/${id}/download`);

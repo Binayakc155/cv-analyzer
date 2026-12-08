@@ -1,0 +1,74 @@
+{
+  "phase": "13C",
+  "title": "Candidate portal and core candidate API integration verification",
+  "status": "completed_locally",
+  "verified_at": "2026-12-08",
+  "frontend": {
+    "typecheck": { "status": "passed", "command": "npm.cmd run typecheck" },
+    "lint": { "status": "passed", "command": "npm.cmd run lint" },
+    "production_build": { "status": "passed", "command": "npm.cmd run build", "generated_app_routes": 25, "middleware": true },
+    "route_groups": ["candidate overview", "resumes", "skills", "jobs", "matching", "recommendations", "applications", "resume review", "skill gaps", "learning roadmap", "reports", "settings"]
+  },
+  "backend_regression": {
+    "status": "passed",
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest",
+    "passed": 36,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 6,
+    "warning_summary": "scikit-learn serialized estimators were created with 1.6.1 and are loaded under 1.8.0"
+  },
+  "live_http": {
+    "environment": "local FastAPI process, local Next.js production server, isolated PostgreSQL test database",
+    "registration": 201,
+    "session_me": 200,
+    "candidate_dashboard": 200,
+    "resume_list_empty_account": 200,
+    "candidate_page": 200,
+    "resume_page": 200,
+    "logout": 204,
+    "dashboard_scope": "candidate",
+    "empty_resume_count": 0,
+    "candidate_collection_reads": {
+      "jobs": 200,
+      "matching": 200,
+      "applications": 200,
+      "skill_gaps": 200,
+      "learning_roadmaps": 200,
+      "reports": 200,
+      "published_job_count": 8
+    },
+    "notes": "Fictional account only; credentials and identifiers are intentionally omitted."
+  },
+  "live_candidate_workflow": {
+    "registration": 201,
+    "multipart_upload": 201,
+    "duplicate_upload": 409,
+    "resume_extraction": 200,
+    "resume_extraction_status": "completed",
+    "persisted_extraction_get": 200,
+    "skill_extraction": 200,
+    "persisted_skills_get": 200,
+    "resume_delete": 204,
+    "logout": 204,
+    "fixture": "tests/fixtures/phase13c_candidate_resume.txt",
+    "model_source": "existing local Phase 12E constrained BERT NER and regex pipeline"
+  },
+  "security": {
+    "browser_tokens": "not exposed; access and refresh tokens remain HttpOnly cookies",
+    "csrf": "required for BFF mutations; stale token was rejected with 403 during verification",
+    "backend_proxy": "strict candidate-safe route allowlist; no unrestricted proxy",
+    "authorization": "FastAPI remains authoritative for candidate ownership and published-job access",
+    "privacy": "no resume contents, credentials, or contact details were logged"
+  },
+  "browser_testing": {
+    "status": "not_run",
+    "reason": "Playwright is not installed or configured in this repository",
+    "http_smoke_testing": "completed"
+  },
+  "remaining_blockers": [
+    "Three previously documented npm audit findings remain and require deferred major dependency migrations.",
+    "Playwright/browser-level coverage is still pending.",
+    "Production antivirus scanning, parser isolation, worker queues, HTTPS, rate limiting, and deployment hardening remain required."
+  ]
+}

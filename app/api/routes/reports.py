@@ -8,7 +8,7 @@ from app.api.dependencies import get_current_user
 from app.database.session import get_db
 from app.models import Application, Report, User
 from app.schemas.report import ReportGenerateRequest, ReportRead
-from app.services.report_service import _payload, serialize_payload
+from app.services.report_service import _document_metadata, _payload, serialize_payload
 from app.storage.report_storage import delete_report, resolve_report, store_report
 
 router = APIRouter(prefix="/api/v1/reports", tags=["reports"])
@@ -19,11 +19,13 @@ def _accessible(row: Report, user: User) -> bool:
 @router.post("/generate", response_model=ReportRead, status_code=201)
 def generate_report(request: ReportGenerateRequest, user: User = Depends(get_current_user), session: Session = Depends(get_db)):
     payload, source, versions, scope = _payload(session, user, request)
-    row = Report(owner_user_id=user.id, report_type=request.report_type, report_format=request.format, status="generating", report_data=payload, source_ids=source, source_versions=versions, authorization_scope=scope)
+    metadata = _document_metadata(request.report_type, source, versions, user)
+    document = {**payload, "_report_metadata": metadata}
+    row = Report(owner_user_id=user.id, report_type=request.report_type, report_format=request.format, status="generating", report_data=document, source_ids=source, source_versions=versions, authorization_scope=scope)
     session.add(row); session.flush()
     uri = None
     try:
-        content, content_type, extension = serialize_payload(payload, request.format, request.report_type.replace("_", " ").title())
+        content, content_type, extension = serialize_payload(document, request.format, request.report_type.replace("_", " ").title(), metadata)
         uri, checksum, size = store_report(row.id, content, extension)
         row.storage_uri = uri; row.content_sha256 = checksum; row.file_size_bytes = size; row.content_type = content_type; row.status = "completed"
     except Exception as exc:

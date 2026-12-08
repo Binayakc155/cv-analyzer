@@ -3,8 +3,126 @@
   "api_title": "CV Analyzer API",
   "api_version": "0.1.0",
   "base_url": "/",
-  "endpoint_count": 67,
+  "endpoint_count": 73,
   "groups": {
+    "administrator": [
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/audit-logs",
+        "operation_id": "audit_logs_api_v1_admin_audit_logs_get",
+        "summary": "Audit Logs",
+        "roles": [
+          "administrator"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 128
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Action"
+            }
+          },
+          {
+            "name": "resource_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 128
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Resource Type"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/models",
+        "operation_id": "model_monitoring_api_v1_admin_models_get",
+        "summary": "Model Monitoring",
+        "roles": [
+          "administrator"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [],
+        "request_body": null,
+        "responses": [
+          "200"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/admin/system-health",
+        "operation_id": "system_health_api_v1_admin_system_health_get",
+        "summary": "System Health",
+        "roles": [
+          "administrator"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [],
+        "request_body": null,
+        "responses": [
+          "200"
+        ]
+      }
+    ],
     "anomalies": [
       {
         "method": "GET",
@@ -279,6 +397,99 @@
         ]
       },
       {
+        "method": "GET",
+        "path": "/api/v1/applications/{application_id}/resume",
+        "operation_id": "get_shared_resume_api_v1_applications__application_id__resume_get",
+        "summary": "Get Shared Resume",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "application_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Application Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/applications/{application_id}/resume/download",
+        "operation_id": "download_shared_resume_api_v1_applications__application_id__resume_download_get",
+        "summary": "Download Shared Resume",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "application_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Application Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/applications/{application_id}/resume/extraction",
+        "operation_id": "get_shared_resume_extraction_api_v1_applications__application_id__resume_extraction_get",
+        "summary": "Get Shared Resume Extraction",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "application_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Application Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
         "method": "POST",
         "path": "/api/v1/applications/{application_id}/withdraw",
         "operation_id": "withdraw_application_api_v1_applications__application_id__withdraw_post",
@@ -378,10 +589,86 @@
             "HTTPBearer": []
           }
         ],
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(candidate|employer|administrator)$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(active|disabled)$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 320
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          }
+        ],
         "request_body": null,
         "responses": [
-          "200"
+          "200",
+          "422"
         ]
       },
       {
