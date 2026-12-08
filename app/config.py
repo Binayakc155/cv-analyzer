@@ -28,6 +28,8 @@ class Settings(BaseModel):
     max_docx_uncompressed_bytes: int = 50 * 1024 * 1024
     max_extraction_seconds: int = 60
     max_extraction_concurrency: int = 1
+    report_storage_root: str = ".data/reports"
+    max_report_bytes: int = 20 * 1024 * 1024
 
     @classmethod
     def from_environment(cls) -> "Settings":
@@ -54,6 +56,8 @@ class Settings(BaseModel):
             "max_docx_uncompressed_bytes": int(os.getenv("MAX_DOCX_UNCOMPRESSED_BYTES", str(50 * 1024 * 1024))),
             "max_extraction_seconds": int(os.getenv("MAX_EXTRACTION_SECONDS", "60")),
             "max_extraction_concurrency": int(os.getenv("MAX_EXTRACTION_CONCURRENCY", "1")),
+            "report_storage_root": os.getenv("REPORT_STORAGE_ROOT", ".data/reports"),
+            "max_report_bytes": int(os.getenv("MAX_REPORT_BYTES", str(20 * 1024 * 1024))),
         }
         return cls(**values)
 

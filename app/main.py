@@ -15,6 +15,8 @@ from app.api.routes.rankings import router as ranking_router
 from app.api.routes.anomalies import router as anomaly_router
 from app.api.routes.recommendations import router as recommendation_router
 from app.api.routes.skill_gaps import router as skill_gap_router
+from app.api.routes.dashboard import router as dashboard_router
+from app.api.routes.reports import router as report_router
 
 
 app = FastAPI(title=settings.app_name, debug=settings.debug, version="0.1.0")
@@ -32,6 +34,8 @@ app.include_router(ranking_router)
 app.include_router(anomaly_router)
 app.include_router(recommendation_router)
 app.include_router(skill_gap_router)
+app.include_router(dashboard_router)
+app.include_router(report_router)
 
 
 @app.get("/health", tags=["system"])
