@@ -1,0 +1,40 @@
+{
+  "phase": "13H",
+  "verified_at": "2026-12-09",
+  "status": "completed_locally_with_documented_limitations",
+  "backend": {
+    "pytest": {"passed": 40, "failed": 0, "skipped": 0, "database": "cv_analyzer_test"},
+    "health_tests": {"passed": 2, "failed": 0},
+    "compileall": "passed",
+    "pip_check": "passed",
+    "known_warnings": "scikit-learn 1.6.1 serialized estimators loaded by runtime 1.8.0"
+  },
+  "frontend": {
+    "playwright": {"passed": 6, "failed": 0, "skipped": 0, "browser": "Chromium 140.0.7339.186"},
+    "typecheck": "passed",
+    "eslint": "passed",
+    "production_build": "passed",
+    "static_pages": 36,
+    "route_groups": ["public", "candidate", "employer", "administrator", "BFF/auth handlers"]
+  },
+  "security": {
+    "tokens_in_browser_storage": false,
+    "role_boundary_browser_checked": true,
+    "candidate_private_data_admin_surface": false,
+    "employer_access_requires_active_application": true,
+    "secret_scan_embedded_credentials": 0,
+    "npm_audit": {"total": 3, "moderate": 1, "high": 2, "critical": 0}
+  },
+  "artifacts": {
+    "browser_report": "reports/browser_testing_verification_v1.json",
+    "acceptance_matrix": "reports/core_feature_acceptance_matrix_v1.json",
+    "performance_report": "reports/frontend_performance_verification_v1.json",
+    "screenshot_manifest": "samples/screenshots/phase13h/manifest.json"
+  },
+  "limitations": [
+    "npm audit findings remain because safe fixes require deferred major upgrades.",
+    "Known scikit-learn serialization warnings remain.",
+    "Only Chromium browser automation was executed; cross-browser, real-device, load, and penetration testing remain pending.",
+    "No production-readiness claim is made. Phase 13I/14 work was not started."
+  ]
+}

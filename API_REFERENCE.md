@@ -1,6 +1,6 @@
 # API reference
 
-The complete machine-readable contract is [docs/openapi.json](docs/openapi.json), and the grouped inventory is [API_ENDPOINTS.json](API_ENDPOINTS.json). The backend currently exposes 67 operations across 58 paths.
+The complete machine-readable contract is [docs/openapi.json](docs/openapi.json), and the grouped inventory is [API_ENDPOINTS.json](API_ENDPOINTS.json). The backend currently exposes 73 operations across 64 paths.
 
 Core groups:
 

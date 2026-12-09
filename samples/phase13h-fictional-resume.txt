@@ -1,0 +1,14 @@
+Fictional Browser Candidate
+candidate@example.invalid | +1 555 010 0199 | Kathmandu, Nepal
+
+Education
+Bachelor of Information Technology, Fictional University, 2024
+
+Experience
+Software Developer at Example Labs from 2024 to Present.
+
+Skills
+Python, FastAPI, PostgreSQL, SQL, Git, and testing.
+
+Certifications
+Cloud Fundamentals Certificate.

@@ -1,0 +1,54 @@
+{
+  "phase": "13H",
+  "verified_at": "2026-12-09",
+  "status": "passed_with_documented_limitations",
+  "environment": {
+    "node": "22.14.0",
+    "npm": "10.9.2",
+    "playwright": "1.55.1",
+    "browser": "Chromium 140.0.7339.186",
+    "workers": 1,
+    "backend_port": 18000,
+    "frontend_port": 13000,
+    "database": "cv_analyzer_test",
+    "fixture_policy": "fictional accounts, job, resume, and report data only"
+  },
+  "suite": {
+    "command": "cd frontend; npm.cmd run test:e2e",
+    "tests": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "result": "passed"
+  },
+  "verified_workflows": [
+    "public landing page, navigation, light/dark themes, and responsive overflow at 360/390/768/1024/1440 pixels",
+    "candidate registration, HttpOnly session cookies, mobile navigation, and logout",
+    "employer registration, job publication, requirement extraction, route access, and role boundary",
+    "administrator login, sanitized model monitoring, user management, operational routes, and private-data boundary",
+    "candidate upload, duplicate detection, offline extraction, skills, matching, scoring, recommendations, skill gaps, roadmap state, applications, withdrawal, inconsistency review, and report download",
+    "active application sharing, employer ranking, evidence-review state, and authorized shared-resume review"
+  ],
+  "security_checks": {
+    "access_refresh_tokens_http_only": true,
+    "csrf_cookie_not_http_only": true,
+    "open_redirect_rejected": true,
+    "role_boundary_checked": true,
+    "employer_resume_access_application_scoped": true,
+    "unsafe_html_rendering_claimed": false,
+    "secret_exposure_scan_embedded_credentials": 0
+  },
+  "screenshots": "samples/screenshots/phase13h/manifest.json",
+  "pdf_visual_inspection": {
+    "artifact": "samples/reports/phase13g_candidate_dashboard.pdf",
+    "rendered": "samples/screenshots/phase13h/candidate-report-pdf-page-1.png",
+    "result": "one-page report visually inspected; no clipping or overflow observed",
+    "renderer": "temporary local PyMuPDF install, removed after rendering"
+  },
+  "limitations": [
+    "Browser evidence uses fictional data and an isolated local test database.",
+    "Playwright coverage is Chromium-only; Firefox/WebKit and real-device testing were not executed.",
+    "Production readiness is not claimed.",
+    "npm audit retains three findings requiring deferred Next 16/PostCSS and Zod 4 major migrations."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "phase": "13H",
+  "fixture": "fictional_phase13h_browser_accounts_and_resume",
+  "privacy": "No real resumes, credentials, tokens, or private user data were used.",
+  "browser": "Chromium 140.0.7339.186 via Playwright 1.55.1",
+  "screenshots": [
+    {"file": "landing-desktop.png", "route": "/", "role": "public", "viewport": "1440x900", "theme": "light"},
+    {"file": "landing-mobile-dark.png", "route": "/", "role": "public", "viewport": "390x844", "theme": "dark"},
+    {"file": "candidate-resumes-mobile.png", "route": "/candidate/resumes", "role": "candidate", "viewport": "390x844", "theme": "light"},
+    {"file": "candidate-extraction.png", "route": "/candidate/resumes", "role": "candidate", "viewport": "390x844", "theme": "light", "data": "fictional text resume and actual local extraction response"},
+    {"file": "candidate-matching.png", "route": "/candidate/matching", "role": "candidate", "viewport": "390x844", "theme": "light", "data": "fictional published job and actual persisted match/score"},
+    {"file": "candidate-roadmap.png", "route": "/candidate/roadmap", "role": "candidate", "viewport": "390x844", "theme": "light", "data": "candidate-confirmed learning need and roadmap or explicit empty state"},
+    {"file": "candidate-reports.png", "route": "/candidate/reports", "role": "candidate", "viewport": "390x844", "theme": "light", "data": "actual candidate dashboard JSON report"},
+    {"file": "candidate-report-pdf-page-1.png", "route": "samples/reports/phase13g_candidate_dashboard.pdf", "role": "fictional report artifact", "viewport": "rendered page", "theme": "print", "data": "PyMuPDF-rendered visual inspection"},
+    {"file": "employer-jobs.png", "route": "/employer/jobs", "role": "employer", "viewport": "1280x900", "theme": "light", "data": "fictional published job and requirement extraction"},
+    {"file": "employer-ranking.png", "route": "/employer/ranking", "role": "employer", "viewport": "1280x900", "theme": "light", "data": "active fictional application and actual local ranking result"},
+    {"file": "administrator-models.png", "route": "/admin/models", "role": "administrator", "viewport": "1280x900", "theme": "light", "data": "sanitized model monitoring metadata only"}
+  ]
+}

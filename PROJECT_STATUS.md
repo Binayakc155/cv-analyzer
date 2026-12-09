@@ -275,7 +275,7 @@ Status: completed locally with actual PostgreSQL/API workflow verification. Phas
 - Verification is recorded in `reports/administrator_portal_verification_v1.json`; detailed controls are in `ADMINISTRATOR_PORTAL.md`.
 ## Phase 13F — Advanced AI/ML visualizations and explainable interfaces
 
-Status: implementation and verification completed locally. Phase 13G has not started.
+Status: implementation and verification completed locally. Phase 13G is recorded below.
 
 - Added reusable visualization components for escaped resume entity highlighting with offset validation/overlap handling, category legends/filtering, skill evidence, score gauges/breakdowns, neutral employment timelines, skill-gap comparisons, roadmap sequences, ranking tables, recommendation evidence, stale/review notices, provenance, and model transparency.
 - Integrated candidate views with the existing extraction, skills, matching, recommendation, anomaly, skill-gap, confirmation, roadmap, and progress APIs. Integrated employer ranking with searchable/filterable experimental result states. Integrated administrator model monitoring with sanitized runtime architecture/version evidence, fictional-runtime dataset labeling, and unverified real-world performance labeling.
@@ -283,3 +283,30 @@ Status: implementation and verification completed locally. Phase 13G has not sta
 - Actual targeted PostgreSQL/offline integration set: 6 passed, 0 failed. Administrator transparency test confirms component evidence is present and filesystem paths are not returned.
 - Frontend typecheck, ESLint, and production build passed; 36 routes generated. Playwright is not installed, so browser screenshots and visual browser verification are not claimed.
 - Detailed evidence and limitations are recorded in `reports/ai_visualization_verification_v1.json`.
+
+## Phase 13G — Advanced dashboards, analytics, and professional report generation
+
+Status: completed locally with actual PostgreSQL/API data integration, report authorization checks, report-format generation, and frontend production-build verification. Phase 13H has not started.
+
+- Extended candidate dashboards with actual resume processing, skill category/status, matching availability, recommendation review, application status, skill-gap confirmation, roadmap progress, inconsistency review, and recent activity aggregates. Candidate data remains ownership-scoped.
+- Extended employer dashboards with actual employer-owned job lifecycle, applications by job, ranking result states, match availability, authorized resume count, and report activity. No hiring outcomes, conversion rates, or candidate quality metrics are inferred.
+- Extended administrator dashboards with actual role/status, resume processing, operational report, audit action/resource, database, and model registry summaries. Private report content and candidate content remain excluded.
+- Added Recharts analytics with accessible tables, empty states, responsive behavior, and null/unavailable preservation. Added shared report type/source/format selection and deletion confirmation to candidate, employer, and administrator report pages.
+- Improved branded PDF generation with report metadata, executive summary language, source provenance, human-review requirements, wrapped structured tables, repeating headers, and page numbers. JSON and CSV behavior, SHA-256 metadata, and CSV formula neutralization remain preserved.
+- Generated nine fictional samples under `samples/reports/phase13g_*` across candidate, employer, and administrator JSON/PDF/CSV outputs. Programmatic PDF extraction verified branding/footer text and page counts; no visual PDF screenshot claim is made because no renderer is installed.
+- Added `tests/test_phase13g_unit.py` and `tests/test_phase13g_integration.py`. Targeted Phase 13G tests: 3 passed. Full backend suite: 40 passed, 0 failed, 0 skipped against the isolated `cv_analyzer_test` database. Frontend typecheck, lint, production build, compilation, pip check, OpenAPI export, and health tests passed.
+- Existing limitations remain: five known scikit-learn serialization warnings in the full run, unresolved npm audit findings requiring deferred major upgrades, no Playwright/frontend automated tests, no visual PDF renderer, and no production-readiness claim.
+
+## Phase 13H — Final frontend integration, browser testing, and UI/UX quality
+
+Status: completed locally with documented production limitations. Phase 13I/14 has not started.
+
+- Added a dedicated Playwright 1.55.1 harness using Chromium 140.0.7339.186, backend port 18000, frontend port 13000, one worker, and isolated fictional `phase13h-` PostgreSQL fixtures. Existing development services on ports 3000/8000 were not modified.
+- Final browser acceptance: 6 passed, 0 failed, 0 skipped. Coverage includes public responsive/theme behavior, candidate upload through report download, employer job/ranking/shared-review workflow, administrator operational routes, role boundaries, secure cookies, open-redirect rejection, and all authenticated portal route groups.
+- Captured fictional screenshots in `samples/screenshots/phase13h/`; visually inspected the generated PDF page at `samples/screenshots/phase13h/candidate-report-pdf-page-1.png` with no clipping or overflow observed.
+- Final backend regression against `cv_analyzer_test`: 40 passed, 0 failed, 0 skipped. Health tests: 2 passed. Compilation and virtual-environment `pip check` passed. JSON validation passed for 27 reports and `frontend/package-lock.json`.
+- Frontend typecheck, ESLint, and production build passed; 36 static pages were generated. Observed local browser workflow timings are recorded in `reports/frontend_performance_verification_v1.json`.
+- npm audit currently reports 3 findings: 1 moderate Next/PostCSS chain and 2 high findings across PostCSS/Zod. Safe fixes require deferred Next 16 and Zod 4 major migrations; `npm audit fix --force` was not used.
+- Existing scikit-learn 1.6.1-to-1.8.0 serialization warnings remain. Cross-browser, real-device, load, penetration, antivirus/parser isolation, and production deployment checks remain pending. Production readiness is not claimed.
+
+Evidence: `reports/frontend_final_verification_v1.json`, `reports/browser_testing_verification_v1.json`, `reports/core_feature_acceptance_matrix_v1.json`, `reports/frontend_performance_verification_v1.json`, and `samples/screenshots/phase13h/manifest.json`.

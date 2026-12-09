@@ -1,0 +1,28 @@
+{
+  "scope": "administrator",
+  "users": {
+    "by_role": {
+      "candidate": 1,
+      "employer": 1,
+      "administrator": 1
+    }
+  },
+  "database": {
+    "status": "ready"
+  },
+  "model_registry": {
+    "runtime_verified": "historical_offline_verification"
+  },
+  "fictional_sample": true,
+  "_report_metadata": {
+    "brand": "CV Analyzer",
+    "report_type": "admin_health",
+    "generated_at": "2026-12-08T19:19:30.195133+00:00",
+    "authorized_subject": "administrator account",
+    "human_review_required": true,
+    "fictional_sample": true,
+    "limitations": [
+      "Fictional sample only; not production telemetry or hiring evidence."
+    ]
+  }
+}

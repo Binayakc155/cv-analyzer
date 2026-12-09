@@ -115,6 +115,15 @@
 - Reduced frontend npm audit findings from 8 to 3 by applying the compatible ESLint 9 update and flat-config migration. Deferred Next 16/PostCSS and Zod 4 major migrations pending dedicated compatibility work.
 - Added environment and dependency security verification reports.
 
+### Phase 13H
+
+- Added the dedicated Playwright 1.55.1 Chromium harness with isolated fictional PostgreSQL fixtures and dedicated server ports.
+- Verified responsive public UI, candidate workflows, employer ranking/shared review, administrator operational routes, role boundaries, secure cookies, and protected report download in 6 passing browser tests.
+- Added screenshot evidence and a visual PDF inspection artifact without retaining the temporary renderer dependency.
+- Added frontend acceptance, testing, UI/UX, candidate portal, demo, browser, performance, feature-matrix, and final verification documentation.
+- Recorded three unresolved npm audit findings requiring deferred Next 16/PostCSS and Zod 4 major migrations; no forced major upgrade was applied.
+- Preserved human-review, prototype-only, unavailable-value, privacy, and non-production limitations.
+
 ### Phase 13B
 
 - Added the professional public landing page with review-first product language, ten capability overview, candidate/employer calls to action, responsible-AI controls, FAQs, and responsive footer/theme controls.
@@ -147,4 +156,12 @@
 - Added shared AI visualization components for entity offsets, skill evidence, null-aware score breakdowns, recommendation evidence, employment timelines, skill-gap confirmations, roadmap progress, searchable ranking states, stale/review notices, provenance, and sanitized model transparency.
 - Integrated visualizations into candidate, employer, and administrator portal workflows without changing model artifacts, scoring formulas, authorization, or BFF behavior.
 - Added sanitized component-level model evidence derived from the recorded runtime report; no model is loaded for page rendering and real-world performance remains unverified.
-- Verified the real PostgreSQL/offline AI integration set, frontend typecheck/lint/build, backend compilation, and administrator transparency privacy assertions. Phase 13G remains deferred.
+- Verified the real PostgreSQL/offline AI integration set, frontend typecheck/lint/build, backend compilation, and administrator transparency privacy assertions. Phase 13G is recorded below.
+
+### Phase 13G
+
+- Extended candidate, employer, and administrator dashboards with persisted status/category distributions, job/application/ranking summaries, report activity, audit summaries, deterministic UTC filters, and explicit empty/unavailable data handling.
+- Added reusable Recharts analytics with accessible table alternatives and a shared report manager for supported report/source/format selection, stale state, protected downloads, and confirmed deletion.
+- Improved JSON/PDF/CSV report documents with branding, timestamp/provenance metadata, executive summary language, structured wrapped PDF tables, repeating headers, page numbers, Unicode-safe font selection, and preserved CSV formula neutralization.
+- Added fictional candidate, employer, and administrator report samples plus Phase 13G unit/integration coverage. No models, checkpoints, global packages, scoring formulas, or authorization boundaries were changed.
+- Verified the full backend suite, frontend typecheck/lint/build, health checks, compilation, pip check, OpenAPI export, report authorization, and report format generation. Browser automation and visual PDF screenshot inspection remain unclaimed because compatible renderers/tooling are not installed.

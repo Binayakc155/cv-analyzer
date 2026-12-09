@@ -1,0 +1,20 @@
+{
+  "phase": "13H",
+  "verified_at": "2026-12-09",
+  "fixture_scope": "fictional data in cv_analyzer_test",
+  "features": [
+    {"feature": "Resume upload, parsing and extraction", "status": "passed", "evidence": ["browser test", "40-test backend suite", "offline local NER inference"]},
+    {"feature": "Skill extraction and normalization", "status": "passed", "evidence": ["browser test", "persisted API result", "backend integration tests"]},
+    {"feature": "Resume-JD matching and weighted scoring", "status": "passed", "evidence": ["browser test", "actual score breakdown", "backend integration tests"]},
+    {"feature": "Candidate ranking", "status": "passed_with_review_state", "evidence": ["browser employer ranking", "evidence_review row", "backend ranking tests"], "limitation": "Experimental ranking values are not hiring probabilities."},
+    {"feature": "Resume inconsistency review", "status": "passed", "evidence": ["browser review workflow", "neutral review notice", "backend persistence tests"], "limitation": "Flags are not proof of fraud or dishonesty."},
+    {"feature": "Job recommendation", "status": "passed", "evidence": ["browser candidate workflow", "local SBERT/FAISS backend verification"]},
+    {"feature": "Skill-gap analysis", "status": "passed_with_prototype_limitations", "evidence": ["browser result", "qualified=false visible", "backend offline inference"], "limitation": "Missing resume evidence does not establish lack of skill."},
+    {"feature": "Personalized learning roadmap", "status": "passed_with_empty_state_support", "evidence": ["roadmap creation/state route", "candidate-reported progress notice", "backend roadmap tests"], "limitation": "The fictional run returned no confirmed learning needs/stages; no prerequisites or mastery were invented."},
+    {"feature": "Screening dashboards and analytics", "status": "passed", "evidence": ["candidate/employer/administrator route sweep", "persisted dashboard backend tests", "accessible chart/table UI"]},
+    {"feature": "Report generation", "status": "passed", "evidence": ["browser JSON report download", "PDF visual inspection", "JSON/PDF/CSV backend tests"]}
+  ],
+  "overall": "passed_with_documented_limitations",
+  "human_review_required": true,
+  "production_readiness_claimed": false
+}

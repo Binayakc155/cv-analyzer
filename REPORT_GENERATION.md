@@ -7,3 +7,5 @@ Report files are stored outside PostgreSQL below `REPORT_STORAGE_ROOT` (default 
 PDF files include page numbers and a human-review notice. CSV values beginning with `=`, `+`, `-`, or `@` are prefixed to reduce spreadsheet formula injection risk. Reports exclude raw resume text by default. Production deployments should add background stale invalidation, retention policies, access logging, antivirus scanning, and parser isolation.
 
 Sample fictional outputs are generated under `samples/reports/`.
+
+Phase 13G adds branded professional PDFs with metadata, executive summary language, provenance, structured wrapped tables, repeating headers, and page numbers. The role portals use a shared report manager for supported report/source/format selection, stale-state display, authorized downloads, and deletion confirmation. The supported report matrix and limitations are documented in [PROFESSIONAL_REPORT_GUIDE.md](PROFESSIONAL_REPORT_GUIDE.md).

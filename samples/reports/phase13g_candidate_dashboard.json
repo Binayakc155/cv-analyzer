@@ -1,0 +1,34 @@
+{
+  "scope": "candidate",
+  "resume_summary": {
+    "count": 1,
+    "processing_status": {
+      "completed": 1
+    }
+  },
+  "skills": {
+    "canonical_count": 2,
+    "category_distribution": {
+      "backend": 1,
+      "data": 1
+    }
+  },
+  "applications": {
+    "count": 1,
+    "status_distribution": {
+      "submitted": 1
+    }
+  },
+  "fictional_sample": true,
+  "_report_metadata": {
+    "brand": "CV Analyzer",
+    "report_type": "candidate_dashboard",
+    "generated_at": "2026-12-08T19:19:30.195133+00:00",
+    "authorized_subject": "candidate account",
+    "human_review_required": true,
+    "fictional_sample": true,
+    "limitations": [
+      "Fictional sample only; not production telemetry or hiring evidence."
+    ]
+  }
+}

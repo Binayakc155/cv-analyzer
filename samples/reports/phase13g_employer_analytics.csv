@@ -1,0 +1,7 @@
+﻿field,value
+scope,employer
+jobs,"{""total"": 1, ""status_distribution"": {""published"": 1}}"
+applications,"{""total"": 1, ""status_distribution"": {""submitted"": 1}}"
+ranking,"{""result_state_distribution"": {""evidence_review"": 1}}"
+fictional_sample,True
+_report_metadata,"{""brand"": ""CV Analyzer"", ""report_type"": ""employer_analytics"", ""generated_at"": ""2026-12-08T19:19:30.195133+00:00"", ""authorized_subject"": ""employer account"", ""human_review_required"": true, ""fictional_sample"": true, ""limitations"": [""Fictional sample only; not production telemetry or hiring evidence.""]}"

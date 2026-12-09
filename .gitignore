@@ -29,3 +29,7 @@ frontend/.turbo/
 frontend/.env
 frontend/.env.local
 frontend/.env.*.local
+frontend/test-results/
+frontend/playwright-report/
+frontend/debug.log
+test-results-phase13h-*.log

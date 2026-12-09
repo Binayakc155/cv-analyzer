@@ -37,7 +37,7 @@ The frontend audit initially reported 8 vulnerabilities. ESLint was safely updat
 
 ## Phase 13B authentication status
 
-The auth BFF integrates the existing FastAPI registration, login, refresh, logout, logout-all, password-change, `/auth/me`, and profile contracts. Access and refresh tokens are never returned to the browser application; they are kept in HttpOnly cookies. Candidate/employer registration does not allow arbitrary roles or administrator creation. The actual isolated-test-database HTTP verification is in `reports/frontend_authentication_verification_v1.json`. Playwright is not installed, so browser-level tests are not claimed.
+The auth BFF integrates the existing FastAPI registration, login, refresh, logout, logout-all, password-change, `/auth/me`, and profile contracts. Access and refresh tokens are never returned to the browser application; they are kept in HttpOnly cookies. Candidate/employer registration does not allow arbitrary roles or administrator creation. The actual isolated-test-database HTTP verification is in `reports/frontend_authentication_verification_v1.json`.
 
 ## Phase 13C candidate portal status
 
@@ -51,3 +51,11 @@ Administrator routes include `/admin`, `/admin/users`, `/admin/health`, `/admin/
 ## Phase 13F AI visualization status
 
 Shared visualization components now support entity offsets, skill evidence, matching breakdowns, ranking states, neutral employment timelines, recommendation evidence, skill-gap confirmations, roadmap progress, and sanitized model transparency. They preserve unavailable values and review/prototype limitations. See `../AI_VISUALIZATION_GUIDE.md`, `../EXPLAINABLE_AI_INTERFACES.md`, and `../reports/ai_visualization_verification_v1.json`.
+
+## Phase 13G analytics and reports
+
+Candidate, employer, and administrator overview pages now render actual persisted dashboard aggregates with Recharts and accessible data-table alternatives. The shared report manager supports the backend's existing report types, authorized source selection, PDF/JSON/CSV selection, report history, stale indicators, protected downloads, and deletion confirmation. See `../ADVANCED_DASHBOARD_ANALYTICS.md`, `../PROFESSIONAL_REPORT_GUIDE.md`, and `../reports/dashboard_analytics_verification_v2.json` / `../reports/report_generation_verification_v2.json`.
+
+## Phase 13H final integration
+
+The dedicated Playwright harness runs Chromium on ports 13000/18000, prepares only fictional `phase13h-` records in `cv_analyzer_test`, and cleans them afterward. The final suite passed 6/6 tests, covering responsive public UI, candidate workflows, employer ranking/shared review, administrator operational pages, route boundaries, secure cookies, report download, and screenshots. See `../FRONTEND_ACCEPTANCE_REPORT.md`, `../FRONTEND_TESTING_GUIDE.md`, `../UI_UX_AUDIT.md`, and `../reports/frontend_final_verification_v1.json`. Browser evidence is local Chromium integration evidence, not production readiness.

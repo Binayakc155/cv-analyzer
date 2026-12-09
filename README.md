@@ -99,7 +99,7 @@ Run the frontend from PowerShell with `npm.cmd install`, then `npm.cmd run dev` 
 
 Phase 13A2 restored local PostgreSQL readiness and the full backend suite. The application uses the scoped `cv_analyzer_app` role; administrator credentials are not required at runtime. Dependency audit results and remaining major-upgrade decisions are recorded in `reports/frontend_dependency_security_v1.json`.
 
-Phase 13C adds the candidate portal under `/candidate/*`, including resume upload/extraction, skills, published-job browsing, matching, recommendations, explicit applications, inconsistency review, skill gaps, learning roadmaps, and private reports. Feature requests use the same-origin Next.js BFF at `/api/backend/*`; browser code never receives access or refresh tokens. The BFF is explicitly allowlisted and requires CSRF headers for mutations. See `reports/candidate_portal_verification_v1.json` for actual live verification. Playwright is not installed, so browser-level automation is not claimed.
+Phase 13C adds the candidate portal under `/candidate/*`, including resume upload/extraction, skills, published-job browsing, matching, recommendations, explicit applications, inconsistency review, skill gaps, learning roadmaps, and private reports. Feature requests use the same-origin Next.js BFF at `/api/backend/*`; browser code never receives access or refresh tokens. The BFF is explicitly allowlisted and requires CSRF headers for mutations. See `reports/candidate_portal_verification_v1.json` for actual live verification.
 
 ## Phase 13D employer portal
 
@@ -107,3 +107,11 @@ Phase 13D adds the employer workspace under `/employer/*` for persisted dashboar
 ## Phase 13E administrator portal
 
 Phase 13E adds the operational administrator workspace under `/admin/*` for aggregate dashboard metrics, user search/filter/status management, live service/database/migration health, sanitized model registry/runtime monitoring, bounded audit logs, and operational reports. It does not expose private candidate content, credentials, tokens, model weights, or unrestricted proxy access. Account status changes preserve self-disable/last-administrator safeguards and require backend authorization. See [ADMINISTRATOR_PORTAL.md](ADMINISTRATOR_PORTAL.md) and `reports/administrator_portal_verification_v1.json`. Phase 13F visualization work is documented in [AI_VISUALIZATION_GUIDE.md](AI_VISUALIZATION_GUIDE.md) and [EXPLAINABLE_AI_INTERFACES.md](EXPLAINABLE_AI_INTERFACES.md).
+
+Phase 13G adds advanced persisted dashboards and professional reports for all three roles. Candidate, employer, and administrator analytics remain role-scoped and do not infer trends, hiring probabilities, proficiency, or infrastructure telemetry. Reports support authorized JSON/PDF/CSV generation, provenance, checksums, stale state, protected downloads, and deletion confirmation. See [ADVANCED_DASHBOARD_ANALYTICS.md](ADVANCED_DASHBOARD_ANALYTICS.md), [PROFESSIONAL_REPORT_GUIDE.md](PROFESSIONAL_REPORT_GUIDE.md), and the Phase 13G verification reports.
+
+## Phase 13H final frontend integration
+
+Phase 13H adds the dedicated Playwright browser harness, isolated fictional fixtures, responsive and accessibility checks, full role-route coverage, actual candidate/employer/administrator workflows, screenshot evidence, and PDF visual inspection. The final Chromium suite passed 6/6 tests; backend regression remained 40 passed with zero failures or skips. See [FRONTEND_ACCEPTANCE_REPORT.md](FRONTEND_ACCEPTANCE_REPORT.md), [FRONTEND_TESTING_GUIDE.md](FRONTEND_TESTING_GUIDE.md), [UI_UX_AUDIT.md](UI_UX_AUDIT.md), [CANDIDATE_PORTAL.md](CANDIDATE_PORTAL.md), and `reports/frontend_final_verification_v1.json`.
+
+The project is not claimed production-ready. Three npm audit findings remain pending safe Next 16/PostCSS and Zod 4 major migrations; scikit-learn serialization warnings remain; cross-browser/device/load/penetration/deployment checks are pending. Phase 13I/14 work has not started.

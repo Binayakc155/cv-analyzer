@@ -1,0 +1,55 @@
+{
+  "phase": "13G",
+  "status": "verified_locally",
+  "database": "cv_analyzer_test",
+  "api_contract": {
+    "operations": 73,
+    "paths": 64,
+    "dashboard_routes": [
+      "/api/v1/dashboard/candidate",
+      "/api/v1/dashboard/employer",
+      "/api/v1/dashboard/admin"
+    ]
+  },
+  "data_sources": {
+    "candidate": ["resumes", "resume_extractions", "resume_skills", "match_results", "job_recommendations", "applications", "skill_gap_results", "skill_gap_confirmations", "learning_roadmaps", "anomaly_results"],
+    "employer": ["employer_owned_jobs", "applications", "ranking_runs", "ranking_results", "authorized_match_results", "owned_reports"],
+    "administrator": ["users", "resumes", "jobs", "applications", "operational_reports", "audit_logs", "live_database_check", "sanitized_model_registry"]
+  },
+  "integration_verification": {
+    "candidate_empty_account": "passed",
+    "employer_empty_account": "passed",
+    "administrator_role_count_matches_database": "passed",
+    "utc_filter_echo": "passed",
+    "private_candidate_content_excluded_from_employer": "passed",
+    "private_report_content_excluded_from_administrator": "passed",
+    "null_and_zero_semantics": "passed",
+    "targeted_tests": {"passed": 3, "failed": 0}
+  },
+  "frontend": {
+    "reusable_analytics_components": ["AnalyticsBarChart", "AnalyticsDonutChart", "AnalyticsTable", "ProgressSummary"],
+    "accessible_table_alternatives": true,
+    "responsive_and_theme_tokens": true,
+    "browser_automation": "not_run_playwright_not_installed"
+  },
+  "final_verification": {
+    "backend_pytest": {"collected": 40, "passed": 40, "failed": 0, "skipped": 0},
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "frontend_build": {"status": "passed", "routes_generated": 36},
+    "health_tests": {"passed": 2, "failed": 0},
+    "compileall": "passed",
+    "pip_check": "passed",
+    "openapi_export": {"operations": 73, "paths": 64, "status": "passed"},
+    "sample_reports": {"candidate": 3, "employer": 3, "administrator": 3, "total": 9},
+    "secret_scan": "passed",
+    "git_diff_check": "passed_with_existing_crlf_normalization_warnings"
+  },
+  "limitations": [
+    "Dashboard snapshots do not establish historical trends, conversion rates, recruitment efficiency, candidate quality, proficiency, hiring probabilities, or infrastructure telemetry.",
+    "Existing scikit-learn 1.6.1-to-1.8.0 serialization warnings remain.",
+    "Existing npm audit findings remain unresolved because compatible major upgrades were not forced.",
+    "No browser automation or visual PDF screenshot inspection is claimed because the required tooling is not installed.",
+    "Production readiness is not claimed."
+  ]
+}

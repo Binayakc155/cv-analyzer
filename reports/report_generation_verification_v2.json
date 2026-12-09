@@ -1,0 +1,72 @@
+{
+  "phase": "13G",
+  "status": "verified_locally",
+  "database": "cv_analyzer_test",
+  "supported_report_types": {
+    "candidate": ["candidate_dashboard", "resume_analysis", "extracted_skills", "resume_matching", "resume_inconsistency", "job_recommendation", "skill_gap_analysis", "learning_roadmap"],
+    "employer": ["employer_dashboard", "employer_analytics", "candidate_ranking"],
+    "administrator": ["admin_health"]
+  },
+  "formats": ["json", "pdf", "csv"],
+  "report_features": {
+    "branding": true,
+    "generation_timestamp": true,
+    "source_provenance": true,
+    "human_review_requirements": true,
+    "limitations": true,
+    "sha256_metadata": true,
+    "csv_formula_neutralization": true,
+    "unicode_json_preservation": true,
+    "wrapped_pdf_tables": true,
+    "repeating_table_headers": true,
+    "page_numbers": true,
+    "storage_paths_exposed": false
+  },
+  "authorization_verification": {
+    "candidate_report_owner_access": "passed",
+    "employer_cross_role_access_rejected": "passed",
+    "administrator_candidate_report_access_rejected": "passed",
+    "administrator_operational_report_access": "passed",
+    "candidate_report_deletion": "passed",
+    "active_application_revocation": "covered_by_existing_phase12l_integration",
+    "stale_download_rejection": "covered_by_existing_phase12l_integration"
+  },
+  "sample_artifacts": {
+    "directory": "samples/reports",
+    "files": [
+      "phase13g_candidate_dashboard.json",
+      "phase13g_candidate_dashboard.pdf",
+      "phase13g_candidate_dashboard.csv",
+      "phase13g_employer_analytics.json",
+      "phase13g_employer_analytics.pdf",
+      "phase13g_employer_analytics.csv",
+      "phase13g_admin_health.json",
+      "phase13g_admin_health.pdf",
+      "phase13g_admin_health.csv"
+    ],
+    "fictional_data_only": true
+  },
+  "pdf_verification": {
+    "programmatic_text_extraction": "passed",
+    "branding_present": true,
+    "footer_page_numbers_present": true,
+    "sample_page_counts": {"candidate": 1, "employer": 1, "administrator": 1},
+    "visual_renderer": "not_available",
+    "visual_screenshot_inspection_claimed": false
+  },
+  "final_verification": {
+    "targeted_phase13g_tests": {"passed": 3, "failed": 0},
+    "backend_full_pytest": {"collected": 40, "passed": 40, "failed": 0, "skipped": 0},
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "frontend_build": "passed",
+    "compileall": "passed",
+    "pip_check": "passed"
+  },
+  "limitations": [
+    "Report outputs preserve research-system evidence and do not imply hiring probabilities or real-world model accuracy.",
+    "Existing scikit-learn compatibility warnings remain.",
+    "Playwright/frontend automated tests and visual PDF renderer are not installed.",
+    "Production readiness is not claimed."
+  ]
+}

@@ -25,3 +25,11 @@ Administrator routes are `/admin`, `/admin/users`, `/admin/health`, `/admin/mode
 ## Phase 13F visualization boundary
 
 Shared AI visualization components live under `src/components/visualizations/ai-visualizations.tsx`. They accept actual API payloads, preserve null/stale/review states, validate offsets, and render escaped text. They are presentation-only: scoring formulas, model loading, authorization, candidate sharing, and confirmation/progress mutations remain backend/API responsibilities.
+
+## Phase 13G dashboard and report boundary
+
+Role dashboards consume only their authorized aggregate API responses. Shared analytics components render actual numeric values with table alternatives and never calculate unsupported trends or decisions. `ReportManager` selects supported report types/formats and authorized source identifiers, while download/delete actions remain backend-authorized through the same-origin BFF.
+
+## Phase 13H integration boundary
+
+The final frontend is verified locally through Playwright using dedicated ports and fictional isolated-database fixtures. Candidate, employer, administrator, public, and BFF/auth route groups are covered by the production build and browser acceptance suite. Playwright is an integration check, not an authorization layer: backend role checks, application-scoped sharing, CSRF, and BFF method/path allowlists remain authoritative. Chromium-only screenshots and route checks do not claim cross-browser, real-device, load, or production readiness.

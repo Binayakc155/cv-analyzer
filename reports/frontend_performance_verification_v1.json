@@ -1,0 +1,33 @@
+{
+  "phase": "13H",
+  "verified_at": "2026-12-09",
+  "measurement_scope": "local browser-to-backend interaction timing, not production benchmarking",
+  "frontend": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "production_build": "passed",
+    "generated_static_pages": 36,
+    "node": "22.14.0",
+    "next": "15.5.29"
+  },
+  "browser_timings_ms": {
+    "resume_upload_and_duplicate": 389,
+    "resume_extraction": 1828,
+    "skill_extraction": 1813,
+    "match_analysis": 4191,
+    "match_scoring": 103,
+    "recommendations": 1780,
+    "skill_gap_analysis": 4265,
+    "application_submission": 239,
+    "application_withdrawal": 206,
+    "inconsistency_review": 155,
+    "report_generation": 400
+  },
+  "interpretation": "These are observed local workflow timings from one serialized Chromium run and include API/application processing. They are not service-level objectives or production capacity claims.",
+  "memory_and_load_policy": "ML loading remains backend-side, lazy, CPU-first, and bounded; browser pages do not load checkpoints.",
+  "production_follow_up": [
+    "measure under production worker/process topology",
+    "add real-device and network-throttled measurements",
+    "define performance budgets after deployment characteristics are known"
+  ]
+}

@@ -6,7 +6,7 @@ import uuid
 
 import httpx
 import pytest
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 
 from app.core.security import hash_password
 from app.database.session import SessionLocal
@@ -102,6 +102,5 @@ def test_phase13g_dashboard_report_formats_and_authorization():
             reports = list(session.scalars(select(Report).where(Report.owner_user_id.in_(user_ids))).all()) if user_ids else []
             for report in reports:
                 delete_report(report.storage_uri)
-            for user in users:
-                session.delete(user)
+            session.execute(delete(User).where(User.id.in_(user_ids)))
             session.commit()

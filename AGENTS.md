@@ -2,7 +2,7 @@
 
 ## Scope
 
-This repository contains the local backend and frontend prototype for the CV Analyzer Bachelor of Information Technology project. Phases 12A through 12L and 13A through 13F are implemented or verified locally; Phase 13G and later work remain deferred.
+This repository contains the local backend and frontend prototype for the CV Analyzer Bachelor of Information Technology project. Phases 12A through 12L and 13A through 13H are implemented or verified locally; later work remains deferred.
 
 ## Engineering rules
 
@@ -59,6 +59,14 @@ This repository contains the local backend and frontend prototype for the CV Ana
 - Keep null score components unavailable rather than converting them to zero. Match, ranking, recommendation, anomaly, skill-gap, and roadmap outputs are review signals, not hiring probabilities or fraud findings.
 - Preserve stale, evidence-review, not-reranked, withdrawn, prototype-only, and `qualified: false` states visibly and accessibly.
 - Administrator transparency must use sanitized registry/runtime/evaluation evidence and must not load models, expose filesystem paths, or combine metrics from different datasets.
+
+## Phase 13H browser and UX controls
+
+- Use only fictional browser fixtures and the isolated `cv_analyzer_test` database; never place credentials, tokens, or real resume data in screenshots or test artifacts.
+- Keep the Playwright harness on dedicated ports and clean only its own `phase13h-` fixtures. Do not kill or modify unrelated development servers.
+- Treat Chromium browser evidence as local integration evidence, not cross-browser, real-device, load, penetration, or production verification.
+- Preserve responsive, keyboard/label, escaped-text, null/unavailable, stale, review-required, prototype-only, and role-authorization states in visual changes.
+- Record actual test counts, warnings, audit findings, and limitations in the Phase 13H reports; never convert a passing UI test into a production-readiness claim.
 
 ## Workflow
 

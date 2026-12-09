@@ -9,3 +9,5 @@ The dashboard endpoints aggregate persisted PostgreSQL records and do not initia
 Optional `start` and `end` ISO-8601 query parameters apply UTC activity filters. Empty or unavailable values are represented as empty collections or null; the service does not invent metrics. Employer dashboards never include private learning-roadmap or recommendation content, and administrator dashboards are operational-only.
 
 Dashboard values are research-system analytics, not hiring probabilities or automatic decisions. Candidate and employer access is rechecked through role and ownership dependencies on every request.
+
+Phase 13G adds persisted status/category distributions, recent activity, job-level application summaries, ranking result-state summaries, report activity, audit distributions, and explicit `data_quality` flags. Frontend charts include accessible table alternatives and preserve null/unavailable states. No historical trend is synthesized from a single snapshot.
