@@ -1,0 +1,108 @@
+{
+  "schema_version": "integrity_hybrid_optimization_v3",
+  "benchmark": "evaluation\\phase14f2\\data\\datasets\\cv_claim_pair_challenge_v1.jsonl",
+  "records": 32,
+  "synthetic_only": true,
+  "evaluation_eligible": false,
+  "models": {
+    "deterministic_rules_only": {
+      "labels": [
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "macro_f1": 0.6421957671957671,
+      "contradiction_precision": 1.0,
+      "contradiction_recall": 0.2857142857142857,
+      "neutral_precision": 0.45454545454545453,
+      "neutral_recall": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": [
+        [
+          6,
+          0,
+          2
+        ],
+        [
+          0,
+          4,
+          10
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ]
+    },
+    "fine_tuned_nli_only": {
+      "labels": [
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "macro_f1": 1.0,
+      "contradiction_precision": 1.0,
+      "contradiction_recall": 1.0,
+      "neutral_precision": 1.0,
+      "neutral_recall": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": [
+        [
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ]
+    },
+    "hierarchical_rules_plus_fine_tuned_nli": {
+      "labels": [
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "macro_f1": 1.0,
+      "contradiction_precision": 1.0,
+      "contradiction_recall": 1.0,
+      "neutral_precision": 1.0,
+      "neutral_recall": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": [
+        [
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ]
+    }
+  },
+  "aggregation": "deterministic mathematically established findings take precedence; NLI findings remain review-level; no score averaging",
+  "resource_observation": {
+    "inference_seconds": 17.771655,
+    "cpu_only": true
+  },
+  "warnings": [
+    "Final challenge labels are synthetic and not human ground truth.",
+    "This comparison does not establish a fraud detector or production model."
+  ]
+}

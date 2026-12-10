@@ -1,0 +1,255 @@
+{
+  "schema_version": "cv_integrity_semantic_experiments_v2",
+  "dataset": "evaluation\\phase14c4\\integrity\\cv_integrity_development_v2.jsonl",
+  "records": 5000,
+  "train_records": 3520,
+  "test_records": 690,
+  "synthetic_only": true,
+  "independent_evaluation": false,
+  "model_results": {
+    "tfidf_logistic_regression": {
+      "macro_f1": 1.0,
+      "contradiction_precision": 1.0,
+      "contradiction_recall": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": [
+        [
+          309,
+          0,
+          0
+        ],
+        [
+          0,
+          123,
+          0
+        ],
+        [
+          0,
+          0,
+          258
+        ]
+      ],
+      "labels": [
+        "contradicts",
+        "consistent",
+        "unknown"
+      ],
+      "features": 702,
+      "training_seconds": 0.10077
+    },
+    "structured_random_forest": {
+      "macro_f1": 1.0,
+      "contradiction_precision": 1.0,
+      "contradiction_recall": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": [
+        [
+          309,
+          0,
+          0
+        ],
+        [
+          0,
+          123,
+          0
+        ],
+        [
+          0,
+          0,
+          258
+        ]
+      ],
+      "labels": [
+        "contradicts",
+        "consistent",
+        "unknown"
+      ],
+      "training_seconds": 0.636937
+    },
+    "structured_histogram_gradient_boosting": {
+      "macro_f1": 1.0,
+      "contradiction_precision": 1.0,
+      "contradiction_recall": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": [
+        [
+          309,
+          0,
+          0
+        ],
+        [
+          0,
+          123,
+          0
+        ],
+        [
+          0,
+          0,
+          258
+        ]
+      ],
+      "labels": [
+        "contradicts",
+        "consistent",
+        "unknown"
+      ],
+      "training_seconds": 3.469129
+    },
+    "unified_research_engine": {
+      "macro_f1": 0.24744012304987914,
+      "contradiction_precision": 1.0,
+      "contradiction_recall": 0.07766990291262135,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": [
+        [
+          24,
+          194,
+          91
+        ],
+        [
+          0,
+          39,
+          84
+        ],
+        [
+          0,
+          136,
+          122
+        ]
+      ],
+      "labels": [
+        "contradicts",
+        "consistent",
+        "unknown"
+      ],
+      "training_seconds": 0.0,
+      "inference_seconds": 6.388761,
+      "pretrained_nli": false,
+      "existing_autoencoder_used": true
+    }
+  },
+  "blocked": [
+    {
+      "name": "pretrained_nli",
+      "status": "blocked",
+      "reason": "No local NLI checkpoint or acquired SNLI/MultiNLI transfer sample is available; no automatic download was performed."
+    }
+  ],
+  "challenge": {
+    "records": 12,
+    "actual_labels_are_synthetic": true,
+    "metrics": {
+      "macro_f1": 0.4157509157509158,
+      "contradiction_precision": 1.0,
+      "contradiction_recall": 0.3333333333333333,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": [
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          3,
+          3
+        ]
+      ],
+      "labels": [
+        "contradicts",
+        "consistent",
+        "unknown"
+      ]
+    },
+    "category_results": [
+      {
+        "record_id": "challenge:001",
+        "category": "reversed_dates",
+        "expected_relation": "contradicts",
+        "predicted_relation": "contradicts"
+      },
+      {
+        "record_id": "challenge:002",
+        "category": "legitimate_overlap",
+        "expected_relation": "consistent",
+        "predicted_relation": "unknown"
+      },
+      {
+        "record_id": "challenge:003",
+        "category": "skill_possession_contradiction",
+        "expected_relation": "contradicts",
+        "predicted_relation": "unknown"
+      },
+      {
+        "record_id": "challenge:004",
+        "category": "ambiguous_claim",
+        "expected_relation": "unknown",
+        "predicted_relation": "unknown"
+      },
+      {
+        "record_id": "challenge:005",
+        "category": "technology_timeline",
+        "expected_relation": "unknown",
+        "predicted_relation": "consistent"
+      },
+      {
+        "record_id": "challenge:006",
+        "category": "education_conflict",
+        "expected_relation": "contradicts",
+        "predicted_relation": "unknown"
+      },
+      {
+        "record_id": "challenge:007",
+        "category": "missing_evidence",
+        "expected_relation": "unknown",
+        "predicted_relation": "unknown"
+      },
+      {
+        "record_id": "challenge:008",
+        "category": "unusual_consistent",
+        "expected_relation": "consistent",
+        "predicted_relation": "unknown"
+      },
+      {
+        "record_id": "challenge:009",
+        "category": "duplicate_signal",
+        "expected_relation": "unknown",
+        "predicted_relation": "consistent"
+      },
+      {
+        "record_id": "challenge:010",
+        "category": "aspiration_not_possession",
+        "expected_relation": "unknown",
+        "predicted_relation": "unknown"
+      },
+      {
+        "record_id": "challenge:011",
+        "category": "career_gap",
+        "expected_relation": "consistent",
+        "predicted_relation": "consistent"
+      },
+      {
+        "record_id": "challenge:012",
+        "category": "numerical_claim",
+        "expected_relation": "unknown",
+        "predicted_relation": "consistent"
+      }
+    ]
+  },
+  "resource_observation": {
+    "rss_before_bytes": 179642368,
+    "rss_after_bytes": 351240192,
+    "cpu_count": 22,
+    "gpu_verified": false
+  },
+  "warnings": [
+    "All labels are synthetic development labels and not human ground truth.",
+    "Perfect or near-perfect synthetic scores may reflect template or lexical shortcuts.",
+    "The unified engine returns review observations, not fake/genuine decisions or fraud probabilities."
+  ]
+}

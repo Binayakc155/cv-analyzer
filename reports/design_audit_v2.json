@@ -1,0 +1,91 @@
+{
+  "phase": "13I-B",
+  "title": "Comprehensive UI/UX audit",
+  "status": "audit_complete_with_blockers",
+  "audit_only": true,
+  "captured_at": "2026-12-09",
+  "skills": [
+    {"name": "design-taste-frontend", "path": ".codex/skills/design-taste-frontend/SKILL.md", "frontmatter_verified": true, "used_guidance": true, "dynamic_catalog_discovered": false},
+    {"name": "impeccable", "path": ".codex/skills/impeccable/SKILL.md", "frontmatter_verified": true, "used_guidance": true, "dynamic_catalog_discovered": false},
+    {"name": "emil-design-eng", "path": ".codex/skills/emil-design-eng/SKILL.md", "frontmatter_verified": true, "used_guidance": true, "dynamic_catalog_discovered": false},
+    {"name": "animate", "path": ".codex/skills/animate/SKILL.md", "frontmatter_verified": true, "used_guidance": true, "dynamic_catalog_discovered": false},
+    {"name": "review-animations", "path": ".codex/skills/review-animations/SKILL.md", "frontmatter_verified": true, "used_guidance": true, "dynamic_catalog_discovered": false},
+    {"name": "improve-animations", "path": ".codex/skills/improve-animations/SKILL.md", "frontmatter_verified": true, "used_guidance": true, "dynamic_catalog_discovered": false},
+    {"name": "animation-performance", "path": ".codex/skills/animation-performance/SKILL.md", "frontmatter_verified": true, "used_guidance": true, "dynamic_catalog_discovered": false}
+  ],
+  "browser_verification": {
+    "suite": "frontend/tests/phase13h.spec.ts",
+    "browser": "Chromium 140.0.7339.186",
+    "playwright": "1.55.1",
+    "result": {"passed": 6, "failed": 0, "skipped": 0},
+    "frontend_port": 13000,
+    "backend_port": 18000,
+    "workers": 1,
+    "database": "cv_analyzer_test",
+    "fixture_namespace": "phase13h-*",
+    "application_database_modified": false,
+    "initial_startup_blocker": "Ignored frontend/.next production build was absent; rebuilding the existing frontend resolved the harness prerequisite."
+  },
+  "screenshots": {
+    "folder": "samples/screenshots/phase13i_b",
+    "manifest": "samples/screenshots/phase13i_b/manifest.json",
+    "count": 10,
+    "fictional_data_only": true,
+    "actual_rendered_pages": true
+  },
+  "coverage": [
+    "public landing page and theme",
+    "login and registration source and existing browser flow",
+    "candidate resume upload, extraction, matching, roadmap, and reports",
+    "employer job management and ranking",
+    "administrator model monitoring",
+    "shared AI visualizations and evidence states",
+    "responsive desktop and mobile layouts",
+    "light and dark theme evidence",
+    "motion, focus, labels, empty states, and data-display code"
+  ],
+  "findings": [
+    {"id":"H-01","severity":"High","surface":"Employer ranking","evidence":"RankingResultsTable; employer-ranking.png","current_problem":"Evidence-review row displays position 0 despite unavailable ranking evidence.","recommendation":"Show Not ranked for evidence_review, not_reranked, and withdrawn states regardless of raw rank.","benefit":"Prevents an invented decision position.","effort":"S","break_risk":"Low","skill":"impeccable"},
+    {"id":"H-02","severity":"High","surface":"Candidate extraction provenance","evidence":"ExtractionView; ModelProvenance; candidate-extraction.png","current_problem":"Path-like model values are rendered to candidate users.","recommendation":"Whitelist public provenance fields and redact path-like values.","benefit":"Reduces architecture disclosure and improves provenance clarity.","effort":"S","break_risk":"Low","skill":"impeccable"},
+    {"id":"H-03","severity":"High","surface":"Employer job form","evidence":"employer-portal.tsx; employer-jobs.png","current_problem":"Inputs and status select depend on placeholders or implicit context instead of persistent labels.","recommendation":"Add visible labels and programmatic associations.","benefit":"Improves keyboard and screen-reader completion.","effort":"S","break_risk":"Low","skill":"impeccable"},
+    {"id":"H-04","severity":"High","surface":"Mobile navigation and dialog","evidence":"app-shell.tsx; dialog.tsx","current_problem":"Focus state, Escape behavior, and menu semantics are incomplete.","recommendation":"Add aria-expanded/controls, focus trap and return, Escape close, and inert background.","benefit":"Makes keyboard navigation predictable.","effort":"M","break_risk":"Medium","skill":"impeccable + emil-design-eng"},
+    {"id":"H-05","severity":"High","surface":"Candidate recommendations","evidence":"candidate-portal.tsx","current_problem":"Some recommendation content is shown as raw JSON.","recommendation":"Use structured recommendation evidence with optional technical disclosure.","benefit":"Improves comprehension without removing traceability.","effort":"M","break_risk":"Medium","skill":"design-taste-frontend"},
+    {"id":"H-06","severity":"High","surface":"Destructive table actions","evidence":"candidate-portal.tsx; employer-portal.tsx","current_problem":"Icon-only delete actions lack specific accessible names.","recommendation":"Add unique aria-label and tooltip text.","benefit":"Makes destructive actions discoverable and safer.","effort":"S","break_risk":"Low","skill":"impeccable"},
+    {"id":"M-01","severity":"Medium","surface":"Extraction evidence","evidence":"candidate-extraction.png; ai-visualizations.tsx","current_problem":"Highlighted text coexists with Source unavailable and unavailable offsets.","recommendation":"Align response and visualizer evidence contracts or distinguish unavailable subfields clearly.","benefit":"Improves trust in extraction evidence.","effort":"M","break_risk":"Medium","skill":"impeccable"},
+    {"id":"M-02","severity":"Medium","surface":"Matching score","evidence":"candidate-matching.png; ScoreGauge; ScoreBreakdown","current_problem":"Raw precision and scale/state explanations are not prominent enough.","recommendation":"Use documented precision/scale, available weight, and explicit pending/completed states without frontend recomputation.","benefit":"Reduces score misinterpretation.","effort":"M","break_risk":"Medium","skill":"design-taste-frontend + impeccable"},
+    {"id":"M-03","severity":"Medium","surface":"Tooltip","evidence":"tooltip.tsx","current_problem":"All tooltip instances share id tooltip.","recommendation":"Generate unique IDs per instance.","benefit":"Fixes ambiguous assistive-technology associations.","effort":"S","break_risk":"Low","skill":"impeccable"},
+    {"id":"M-04","severity":"Medium","surface":"Extraction and employer review","evidence":"candidate-portal.tsx; employer-portal.tsx","current_problem":"Technical JSON and dense fields dominate small-screen views.","recommendation":"Use summary-first grouped disclosure.","benefit":"Lowers cognitive load while preserving auditability.","effort":"M","break_risk":"Medium","skill":"design-taste-frontend + impeccable"},
+    {"id":"M-05","severity":"Medium","surface":"Roadmap empty state","evidence":"candidate-roadmap.png","current_problem":"No direct action leads to skill-gap confirmation.","recommendation":"Add an authorized link to skill gaps when eligible.","benefit":"Reduces empty-state dead ends.","effort":"S","break_risk":"Low","skill":"impeccable"},
+    {"id":"M-06","severity":"Medium","surface":"Typography","evidence":"globals.css; public landing page","current_problem":"System typography and large heading create limited brand differentiation.","recommendation":"Define deliberate type tokens and responsive line lengths after licensing/bundle review.","benefit":"Improves identity and reading rhythm.","effort":"M","break_risk":"Medium","skill":"design-taste-frontend"},
+    {"id":"M-07","severity":"Medium","surface":"Administrator monitoring","evidence":"administrator-models.png; ModelTransparency","current_problem":"Long repeated component status list can blur runtime verification and quality qualification.","recommendation":"Group models and summarize status categories before detail.","benefit":"Improves operational scanning and interpretation.","effort":"M","break_risk":"Low","skill":"impeccable + design-taste-frontend"},
+    {"id":"M-08","severity":"Medium","surface":"Motion and transitions","evidence":"globals.css; skeleton.tsx; ai-visualizations.tsx","current_problem":"Reduced-motion coverage is incomplete and gauge uses transition-all.","recommendation":"Add reduced-motion overrides and explicit transition properties.","benefit":"Improves vestibular accessibility and performance predictability.","effort":"S-M","break_risk":"Low","skill":"review-animations + animation-performance"},
+    {"id":"M-09","severity":"Medium","surface":"Mobile information architecture","evidence":"app-shell.tsx; candidate navigation","current_problem":"Many links and repeated notices increase scanning cost.","recommendation":"Group secondary tasks and make notices contextual.","benefit":"Improves orientation while preserving warnings.","effort":"M","break_risk":"Medium","skill":"design-taste-frontend + impeccable"},
+    {"id":"L-01","severity":"Low","surface":"Resume file size","evidence":"candidate-portal.tsx; candidate-resumes-mobile.png","current_problem":"Sub-kilobyte files display as 0 KB.","recommendation":"Display bytes or <1 KB for small files.","benefit":"Avoids implying missing file data.","effort":"S","break_risk":"Low","skill":"impeccable"},
+    {"id":"L-02","severity":"Low","surface":"Public landing page","evidence":"landing-desktop.png; landing-mobile-dark.png","current_problem":"Long content-rich page can slow first-visit scanning at tablet widths.","recommendation":"Add stronger summaries and compact anchor navigation after priority fixes.","benefit":"Improves orientation.","effort":"M","break_risk":"Low","skill":"design-taste-frontend"}
+  ],
+  "limitations": [
+    "Chromium only; no Firefox, WebKit, real-device, zoom, high-contrast, or assistive-technology run.",
+    "No axe or equivalent automated WCAG scan executed.",
+    "Representative screenshots do not cover every route.",
+    "Dynamic Codex skill discovery requires a new session or reload.",
+    "Optional Taste/Impeccable launchers were not invoked because they may download engines/assets or enable integrations.",
+    "Tracked Phase 13H screenshot outputs were regenerated by the test harness; the new copies are preserved under the Phase 13I-B folder, while the restricted .git directory prevented automatic binary restoration."
+  ],
+  "application_changes": {
+    "frontend_source_changed": false,
+    "backend_changed": false,
+    "authentication_changed": false,
+    "database_changed": false,
+    "model_artifacts_changed": false,
+    "dependencies_changed": false,
+    "playwright_configuration_changed": false
+  },
+  "verification": {
+    "report_json_validated": true,
+    "screenshot_manifest_created": true,
+    "screenshots_actual_rendered_pages": true,
+    "fictional_data_only": true,
+    "no_application_functionality_changed": true
+  },
+  "next_step": "Review DESIGN_REFINEMENT_PLAN.md and approve a separate implementation phase. Do not begin implementation from this audit automatically."
+}

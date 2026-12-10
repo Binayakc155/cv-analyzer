@@ -7,7 +7,7 @@ const CANDIDATE_EMAIL = "phase13h-candidate@example.com";
 const EMPLOYER_EMAIL = "phase13h-employer@example.com";
 const ADMIN_EMAIL = "phase13h-admin@example.com";
 const root = path.resolve(__dirname, "../..");
-const screenshotDirectory = path.join(root, "samples", "screenshots", "phase13h");
+const screenshotDirectory = process.env.PHASE_SCREENSHOT_DIR ? path.resolve(root, process.env.PHASE_SCREENSHOT_DIR) : path.join(root, "samples", "screenshots", "phase13h");
 
 function screenshot(name: string) {
   fs.mkdirSync(screenshotDirectory, { recursive: true });
@@ -102,8 +102,14 @@ test.describe.serial("Phase 13H browser acceptance", () => {
     expect(cookies.find((cookie) => cookie.name === "cv_refresh_token")?.httpOnly).toBe(true);
     expect(cookies.find((cookie) => cookie.name === "cv_csrf_token")?.httpOnly).toBe(false);
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.getByRole("button", { name: "Open navigation" }).click();
+    const navigationTrigger = page.getByRole("button", { name: "Open navigation" });
+    await navigationTrigger.click();
+    await expect(navigationTrigger).toHaveAttribute("aria-expanded", "true");
     await expect(page.getByRole("navigation", { name: "Primary navigation" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(navigationTrigger).toHaveAttribute("aria-expanded", "false");
+    await expect(navigationTrigger).toBeFocused();
+    await navigationTrigger.click();
     await page.getByRole("link", { name: "My resumes" }).click();
     await expect(page).toHaveURL(/\/candidate\/resumes$/);
     await assertNoHorizontalOverflow(page);
@@ -125,6 +131,7 @@ test.describe.serial("Phase 13H browser acceptance", () => {
     await page.goto("/employer/jobs");
     await expect(page.getByRole("heading", { name: /Job management/i })).toBeVisible();
     await expect(page.getByText("Create job", { exact: true }).first()).toBeVisible();
+    for (const label of ["Job title", "Location", "Employment type", "Status", "Job description"]) await expect(page.getByLabel(label, { exact: true })).toBeVisible();
     await page.getByPlaceholder("Job title").fill("Fictional Browser Analyst");
     await page.getByPlaceholder("Location").fill("Kathmandu");
     await page.getByPlaceholder("Employment type").fill("Full-time");
@@ -132,7 +139,8 @@ test.describe.serial("Phase 13H browser acceptance", () => {
     await page.getByRole("combobox").last().selectOption("published");
     await page.getByRole("button", { name: "Create job" }).click();
     await expect(page.getByText("Fictional Browser Analyst", { exact: true })).toBeVisible({ timeout: 30_000 });
-    await page.getByRole("button", { name: "Fictional Browser Analyst" }).click();
+    await expect(page.getByRole("button", { name: /Delete Fictional Browser Analyst/i })).toBeVisible();
+    await page.getByRole("button", { name: "Fictional Browser Analyst", exact: true }).click();
     await page.getByRole("button", { name: "Extract requirements" }).click();
     await expect(page.getByText(/Requirements for Fictional Browser Analyst/i)).toBeVisible({ timeout: 120_000 });
     for (const route of ["/employer/applications", "/employer/ranking", "/employer/review", "/employer/analytics", "/employer/reports", "/employer/settings"]) {
@@ -190,11 +198,14 @@ test.describe.serial("Phase 13H browser acceptance", () => {
     await expect(page.getByRole("status")).toContainText(/already been uploaded/i, { timeout: 30_000 });
     mark("resume_upload_and_duplicate", started);
     started = Date.now();
-    const extractionResponse = apiResponse(page, "/api/backend/api/v1/resumes/", "POST");
+    const extractionResponsePromise = apiResponse(page, "/api/backend/api/v1/resumes/", "POST");
     await page.getByRole("button", { name: "Extract" }).click();
-    await extractionResponse;
+    const extractionResponse = await extractionResponsePromise;
     await expect(page.getByRole("status")).toContainText(/Extraction completed/i, { timeout: 120_000 });
     await expect(page.getByText(/Review required/i).first()).toBeVisible();
+    expect(await extractionResponse.text()).not.toMatch(/(^|[\\/])models([\\/])/i);
+    await expect(page.getByText(/local artifact paths are withheld/i).first()).toBeVisible();
+    await expect(page.getByRole("button", { name: /Delete phase13h-fictional-resume\.txt/i })).toBeVisible();
     mark("resume_extraction", started);
     await page.screenshot({ path: screenshot("candidate-extraction.png"), fullPage: true });
     await page.goto("/candidate/skills");
@@ -327,6 +338,7 @@ test.describe.serial("Phase 13H browser acceptance", () => {
     await page.getByRole("button", { name: "Run local ranking" }).click();
     await rankingResponse;
     await expect(page.getByText(/Run history|Ranking result|No ranking results/i).first()).toBeVisible({ timeout: 180_000 });
+    await expect(page.getByRole("cell", { name: "0", exact: true })).toHaveCount(0);
     await page.screenshot({ path: screenshot("employer-ranking.png"), fullPage: true });
 
     await page.goto("/employer/review");

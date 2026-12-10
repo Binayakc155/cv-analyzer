@@ -25,10 +25,13 @@ export default async function globalSetup() {
   const frontendOut = fs.openSync(path.join(resultDirectory, "phase13h-frontend.log"), "a");
   const backendUrl = "http://127.0.0.1:18000";
   const frontendUrl = "http://127.0.0.1:13000";
-  const backend = spawn(path.join(projectRoot, ".venv", "Scripts", "python.exe"), [path.join(projectRoot, "scripts", "phase13h_backend.py"), "--server", "--host", "127.0.0.1", "--port", "18000"], { cwd: projectRoot, detached: true, windowsHide: true, stdio: ["ignore", backendOut, backendOut] });
-  const frontend = spawn(process.env.ComSpec ?? "cmd.exe", ["/d", "/s", "/c", "npm.cmd run start -- -H 127.0.0.1 -p 13000"], { cwd: path.join(projectRoot, "frontend"), detached: true, windowsHide: true, env: { ...process.env, BACKEND_API_BASE_URL: backendUrl }, stdio: ["ignore", frontendOut, frontendOut] });
+  const experimentalEnvironment = process.env.PHASE14H2_EXPERIMENTAL === "1"
+    ? { EXPERIMENTAL_CORE_AI_ENABLED: "true", EXPERIMENTAL_SCREENING_ENABLED: "true", EXPERIMENTAL_INTEGRITY_ENABLED: "true" }
+    : {};
+  const backend = spawn(path.join(projectRoot, ".venv", "Scripts", "python.exe"), [path.join(projectRoot, "scripts", "phase13h_backend.py"), "--server", "--host", "127.0.0.1", "--port", "18000"], { cwd: projectRoot, detached: true, windowsHide: true, env: { ...process.env, ...experimentalEnvironment }, stdio: ["ignore", backendOut, backendOut] });
+  const frontend = spawn(process.execPath, [path.join(projectRoot, "frontend", "node_modules", "next", "dist", "bin", "next"), "start", "-H", "127.0.0.1", "-p", "13000"], { cwd: path.join(projectRoot, "frontend"), windowsHide: true, env: { ...process.env, BACKEND_API_BASE_URL: backendUrl }, stdio: ["ignore", frontendOut, frontendOut] });
+  frontend.on("error", (error) => console.error(`[phase13h] frontend server failed to spawn: ${error.message}`));
   backend.unref();
-  frontend.unref();
   fs.writeFileSync(path.join(resultDirectory, "phase13h-servers.json"), JSON.stringify({ backendPid: backend.pid, frontendPid: frontend.pid }), "utf8");
   await waitFor(`${backendUrl}/health`);
   await waitFor(`${frontendUrl}/`);

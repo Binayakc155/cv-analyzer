@@ -1,0 +1,172 @@
+{
+  "schema_version": "screening_final_ranking_evaluation_v3",
+  "selection_split": "validation",
+  "selected_model": "random_forest",
+  "selected_validation_metrics": {
+    "ndcg_at_5": 0.9221620271120624,
+    "ndcg_at_10": 0.9221620271120624,
+    "recall_at_5": 0.9248366013071896,
+    "recall_at_10": 0.9248366013071896,
+    "mrr": 0.9215686274509803,
+    "groups": 306
+  },
+  "historical_test_metrics": {
+    "ndcg_at_5": 0.839473599943035,
+    "ndcg_at_10": 0.839473599943035,
+    "recall_at_5": 0.8398950131233596,
+    "recall_at_10": 0.8398950131233596,
+    "mrr": 0.8398950131233596,
+    "groups": 381
+  },
+  "common_benchmark_models": {
+    "pointwise_logistic": {
+      "validation": {
+        "ndcg_at_5": 0.91538657399023,
+        "ndcg_at_10": 0.91538657399023,
+        "recall_at_5": 0.9248366013071896,
+        "recall_at_10": 0.9248366013071896,
+        "mrr": 0.9128540305010893,
+        "groups": 306
+      },
+      "test": {
+        "ndcg_at_5": 0.8381278236993445,
+        "ndcg_at_10": 0.8381278236993445,
+        "recall_at_5": 0.8398950131233596,
+        "recall_at_10": 0.8398950131233596,
+        "mrr": 0.8385826771653543,
+        "groups": 381
+      }
+    },
+    "random_forest": {
+      "validation": {
+        "ndcg_at_5": 0.9221620271120624,
+        "ndcg_at_10": 0.9221620271120624,
+        "recall_at_5": 0.9248366013071896,
+        "recall_at_10": 0.9248366013071896,
+        "mrr": 0.9215686274509803,
+        "groups": 306
+      },
+      "test": {
+        "ndcg_at_5": 0.839473599943035,
+        "ndcg_at_10": 0.839473599943035,
+        "recall_at_5": 0.8398950131233596,
+        "recall_at_10": 0.8398950131233596,
+        "mrr": 0.8398950131233596,
+        "groups": 381
+      }
+    },
+    "histogram_gradient_boosting": {
+      "validation": {
+        "ndcg_at_5": 0.9216373263875407,
+        "ndcg_at_10": 0.9216373263875407,
+        "recall_at_5": 0.9248366013071896,
+        "recall_at_10": 0.9248366013071896,
+        "mrr": 0.9215686274509803,
+        "groups": 306
+      },
+      "test": {
+        "ndcg_at_5": 0.838668944834419,
+        "ndcg_at_10": 0.838668944834419,
+        "recall_at_5": 0.8398950131233596,
+        "recall_at_10": 0.8398950131233596,
+        "mrr": 0.8385826771653543,
+        "groups": 381
+      }
+    },
+    "mlp_fusion": {
+      "validation": {
+        "ndcg_at_5": 0.9093668119098037,
+        "ndcg_at_10": 0.9093668119098037,
+        "recall_at_5": 0.9248366013071896,
+        "recall_at_10": 0.9248366013071896,
+        "mrr": 0.9060457516339869,
+        "groups": 306
+      },
+      "test": {
+        "ndcg_at_5": 0.8273583927691144,
+        "ndcg_at_10": 0.8273583927691144,
+        "recall_at_5": 0.8398950131233596,
+        "recall_at_10": 0.8398950131233596,
+        "mrr": 0.8241469816272966,
+        "groups": 381
+      }
+    },
+    "fixed_weighted_score": {
+      "validation": {
+        "ndcg_at_5": 0.9069956481757171,
+        "ndcg_at_10": 0.9069956481757171,
+        "recall_at_5": 0.9248366013071896,
+        "recall_at_10": 0.9248366013071896,
+        "mrr": 0.9011437908496732,
+        "groups": 306
+      },
+      "test": {
+        "ndcg_at_5": 0.8216923873969322,
+        "ndcg_at_10": 0.8224961055976593,
+        "recall_at_5": 0.8383639545056867,
+        "recall_at_10": 0.8398950131233596,
+        "mrr": 0.8184601924759405,
+        "groups": 381
+      }
+    },
+    "ranknet": {
+      "validation": {
+        "ndcg_at_5": 0.9105325779555854,
+        "ndcg_at_10": 0.9105325779555854,
+        "recall_at_5": 0.9248366013071896,
+        "recall_at_10": 0.9248366013071896,
+        "mrr": 0.9074074074074073,
+        "groups": 306
+      },
+      "test": {
+        "ndcg_at_5": 0.8251977889058846,
+        "ndcg_at_10": 0.8256365302575019,
+        "recall_at_5": 0.8390201224846893,
+        "recall_at_10": 0.8398950131233596,
+        "mrr": 0.8206474190726158,
+        "groups": 381
+      }
+    }
+  },
+  "ranking_coverage": {
+    "fictional_e2e_cases": 10,
+    "ranked_research_order_count": 10,
+    "evidence_review_count": 10,
+    "automatic_rejection_count": 0,
+    "outside_top_k_policy": "candidates outside Top-K remain visible and are not rejected"
+  },
+  "runtime": {
+    "test_records": 1089,
+    "inference_seconds": 0.054069,
+    "seconds_per_record": 4.965e-05,
+    "rss_delta_bytes": 121950208,
+    "checkpoint": "evaluation/phase14f3/checkpoints/random_forest_v1.joblib",
+    "feature_names": [
+      "lexical_similarity",
+      "frozen_sbert_similarity",
+      "finetuned_sbert_similarity",
+      "mandatory_skill_coverage",
+      "preferred_skill_coverage",
+      "experience_relevance",
+      "education_relevance",
+      "certification_relevance",
+      "project_relevance",
+      "role_title_relevance",
+      "missing_mandatory_rate",
+      "negation_indicator",
+      "aspiration_indicator",
+      "familiarity_indicator",
+      "keyword_stuffing_indicator",
+      "evidence_length_signal",
+      "missing_evidence_rate"
+    ],
+    "cpu_only": true
+  },
+  "synthetic_only": true,
+  "evaluation_eligible": false,
+  "limitations": [
+    "Ranking coverage is measured on fictional research cases only.",
+    "The selected research ranker does not override abstention or human review.",
+    "No rank position is a hiring decision or probability."
+  ]
+}

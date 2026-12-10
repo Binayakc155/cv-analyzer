@@ -1,0 +1,55 @@
+{
+  "phase": "13I-F",
+  "surface": "employer_portal",
+  "status": "verified_locally",
+  "scope": [
+    "grouped employer navigation",
+    "breadcrumb and contextual actions",
+    "job management accessibility",
+    "ranking interpretation and review guardrails",
+    "responsive and theme states"
+  ],
+  "preserved_contracts": [
+    "employer-owned job CRUD",
+    "active application resume authorization",
+    "candidate sharing and withdrawal revocation",
+    "ranking algorithms and score semantics",
+    "report generation and protected downloads",
+    "BFF allowlist and CSRF protection"
+  ],
+  "browser_verification": {
+    "test_file": "frontend/tests/phase13i_f_portals.spec.ts",
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "playwright": "1.55.1",
+    "browser": "Chromium 140.0.7339.186",
+    "frontend_port": 13000,
+    "backend_port": 18000,
+    "database": "cv_analyzer_test",
+    "responsive_widths_verified": [360, 390, 768, 1024, 1440],
+    "theme_states_verified": ["light", "dark"],
+    "overflow_check": "passed",
+    "navigation_focus_return": "passed"
+  },
+  "full_regression": {
+    "playwright_tests_passed": 10,
+    "playwright_tests_failed": 0,
+    "playwright_tests_skipped": 0,
+    "backend_pytest_passed": 40,
+    "backend_pytest_failed": 0,
+    "backend_pytest_skipped": 0,
+    "compileall": "passed",
+    "pip_check": "passed",
+    "json_validation": "passed",
+    "secret_scan": "clean",
+    "git_diff_check": "passed"
+  },
+  "limitations": [
+    "No axe or Lighthouse run",
+    "No Firefox/WebKit or real-device run",
+    "No complete WCAG conformance claim",
+    "Ranking and matching remain experimental review signals, not hiring probabilities"
+  ],
+  "screenshot_manifest": "samples/screenshots/phase13i_f/manifest.json"
+}

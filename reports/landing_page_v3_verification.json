@@ -1,0 +1,74 @@
+{
+  "phase": "15A",
+  "generated_at": "2026-12-10",
+  "status": "passed_with_documented_limitations",
+  "route": "/",
+  "implementation": {
+    "landing_page_redesigned": true,
+    "public_navigation_updated": true,
+    "protected_pages_modified": false,
+    "backend_modified": false,
+    "database_modified": false,
+    "model_artifacts_modified": false,
+    "dependencies_changed": false,
+    "fictional_illustrative_data_only": true
+  },
+  "viewports": [
+    {"width": 1440, "height": 900},
+    {"width": 1280, "height": 900},
+    {"width": 768, "height": 900},
+    {"width": 390, "height": 844},
+    {"width": 360, "height": 844}
+  ],
+  "verification": {
+    "typecheck": {"status": "passed"},
+    "lint": {"status": "passed", "max_warnings": 0},
+    "production_build": {"status": "passed", "routes_generated": 36},
+    "phase15a_playwright": {"status": "passed", "collected": 1, "passed": 1, "failed": 0, "skipped": 0},
+    "frontend_regression_playwright": {"status": "passed", "collected": 18, "passed": 15, "failed": 0, "skipped": 3, "browser": "Chromium"},
+    "horizontal_overflow": {"status": "passed", "tested_widths": [1440, 1280, 768, 390, 360]},
+    "mobile_focus_restore": {"status": "passed"},
+    "reduced_motion": {"status": "passed"},
+    "git_diff_check": {"status": "passed"},
+    "protected_scope_check": {
+      "status": "passed_for_phase15a_changes",
+      "note": "Phase 15A touched only the public landing page, landing navigation/styles, browser test, documentation and screenshot evidence. The pre-existing dirty worktree contains app/config.py and app/main.py changes from earlier phases; they were not modified for Phase 15A."
+    }
+  },
+  "screenshots": {
+    "directory": "samples/screenshots/phase15a",
+    "manifest": "samples/screenshots/phase15a/manifest.json",
+    "before": [
+      "samples/screenshots/phase15a/before/landing-mobile-light.png",
+      "samples/screenshots/phase15a/before/landing-desktop-dark.png"
+    ],
+    "after": [
+      "samples/screenshots/phase15a/after/landing-v3-desktop-light.png",
+      "samples/screenshots/phase15a/after/landing-v3-desktop-dark.png",
+      "samples/screenshots/phase15a/after/landing-v3-1280.png",
+      "samples/screenshots/phase15a/after/landing-v3-tablet.png",
+      "samples/screenshots/phase15a/after/landing-v3-mobile-390.png",
+      "samples/screenshots/phase15a/after/landing-v3-mobile-360.png",
+      "samples/screenshots/phase15a/after/landing-v3-screening.png",
+      "samples/screenshots/phase15a/after/landing-v3-integrity.png",
+      "samples/screenshots/phase15a/after/landing-v3-ranking.png"
+    ],
+    "external_reference": [
+      "samples/screenshots/phase15a/reference-linear-desktop.png",
+      "samples/screenshots/phase15a/reference-linear-mobile.png"
+    ]
+  },
+  "reference_capture": {
+    "linear_reference_inspected": true,
+    "reference_url": "https://linear.app/",
+    "desktop_capture": "passed",
+    "mobile_capture": "passed_with_chromium_390x844",
+    "webkit_iphone_preset": "not_available_without_browser_download"
+  },
+  "limitations": [
+    "Chromium local evidence only; no cross-browser or real-device claim.",
+    "WebKit iPhone preset was unavailable and was not downloaded.",
+    "Illustrative landing data is fictional and does not represent live model output.",
+    "No production-readiness, real-world accuracy, hiring-probability or fraud-detection claim."
+  ]
+}

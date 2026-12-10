@@ -1,0 +1,159 @@
+{
+  "schema_version": "integrity_robustness_v3",
+  "benchmark": "evaluation\\phase14f2\\data\\datasets\\cv_claim_pair_challenge_v1.jsonl",
+  "records": 32,
+  "synthetic_only": true,
+  "evaluation_eligible": false,
+  "ablation": {
+    "rules_only": {
+      "contradiction_precision": 1.0,
+      "contradiction_recall": 0.2857142857142857,
+      "macro_f1_binary": 0.4444444444444444
+    },
+    "fine_tuned_nli_only": {
+      "contradiction_precision": 1.0,
+      "contradiction_recall": 1.0,
+      "macro_f1_binary": 1.0
+    },
+    "rules_plus_nli_hierarchical": {
+      "contradiction_precision": 1.0,
+      "contradiction_recall": 1.0,
+      "macro_f1_binary": 1.0
+    }
+  },
+  "robustness": {
+    "case_and_whitespace_perturbation": {
+      "records": 32,
+      "label_invariance": 0.9375,
+      "base_labels": [
+        "contradiction",
+        "contradiction",
+        "contradiction",
+        "contradiction",
+        "contradiction",
+        "contradiction",
+        "entailment",
+        "entailment",
+        "entailment",
+        "entailment",
+        "entailment",
+        "entailment",
+        "contradiction",
+        "contradiction",
+        "neutral",
+        "neutral",
+        "contradiction",
+        "contradiction",
+        "entailment",
+        "entailment",
+        "contradiction",
+        "contradiction",
+        "contradiction",
+        "contradiction",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ],
+      "perturbed_labels": [
+        "contradiction",
+        "contradiction",
+        "contradiction",
+        "contradiction",
+        "contradiction",
+        "contradiction",
+        "entailment",
+        "entailment",
+        "entailment",
+        "entailment",
+        "entailment",
+        "entailment",
+        "contradiction",
+        "contradiction",
+        "entailment",
+        "entailment",
+        "contradiction",
+        "contradiction",
+        "entailment",
+        "entailment",
+        "contradiction",
+        "contradiction",
+        "contradiction",
+        "contradiction",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+      ]
+    }
+  },
+  "anomaly_ablation": {
+    "status": "executed",
+    "cases": [
+      {
+        "record_id": "challenge:reversed_dates:0028",
+        "status": "executed",
+        "records": 0
+      },
+      {
+        "record_id": "challenge:reversed_dates:0029",
+        "status": "executed",
+        "records": 0
+      },
+      {
+        "record_id": "challenge:duration_contradiction:0028",
+        "status": "executed",
+        "records": 1
+      },
+      {
+        "record_id": "challenge:duration_contradiction:0029",
+        "status": "executed",
+        "records": 1
+      },
+      {
+        "record_id": "challenge:conflicting_experience:0028",
+        "status": "executed",
+        "records": 0
+      },
+      {
+        "record_id": "challenge:conflicting_experience:0029",
+        "status": "executed",
+        "records": 0
+      },
+      {
+        "record_id": "challenge:overlap_consistent:0028",
+        "status": "executed",
+        "records": 0
+      },
+      {
+        "record_id": "challenge:overlap_consistent:0029",
+        "status": "executed",
+        "records": 0
+      },
+      {
+        "record_id": "challenge:freelance_consistent:0028",
+        "status": "executed",
+        "records": 0
+      },
+      {
+        "record_id": "challenge:freelance_consistent:0029",
+        "status": "executed",
+        "records": 0
+      }
+    ],
+    "definitive_decision_use": false
+  },
+  "warnings": [
+    "Robustness and ablation records are synthetic.",
+    "The autoencoder remains an experimental signal and is excluded from definitive contradiction decisions.",
+    "No result is a fraud probability or production qualification."
+  ]
+}

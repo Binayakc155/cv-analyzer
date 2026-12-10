@@ -1,0 +1,78 @@
+{
+  "schema_version": "screening_architecture_completion_v2",
+  "scope": "research_only_screening",
+  "components": {
+    "existing_constrained_bert_ner": {
+      "status": "passed",
+      "evidence": "reports/screening_structured_component_probe_v1.json"
+    },
+    "contextual_skill_possession": {
+      "status": "passed",
+      "evidence": "reports/screening_structured_component_probe_v1.json"
+    },
+    "requirement_classification": {
+      "status": "passed",
+      "note": "Rule classifier executed; BERT priority comparison remains outside the bounded probe."
+    },
+    "experience_interval_reasoning": {
+      "status": "implemented_and_unit_tested",
+      "unknown_values_preserved": true
+    },
+    "education_matching": {
+      "status": "implemented_and_unit_tested",
+      "unknown_values_preserved": true
+    },
+    "certification_matching": {
+      "status": "implemented_and_unit_tested",
+      "unknown_values_preserved": true
+    },
+    "project_relevance": {
+      "status": "implemented_contract_only",
+      "reason": "source benchmark does not provide independent project evidence"
+    },
+    "transferable_occupational_context": {
+      "status": "implemented_local_reference_adapter",
+      "source": "O*NET 31.0 local reference"
+    },
+    "sbert_retrieval_faiss": {
+      "status": "passed_representative_sample",
+      "evidence": "reports/screening_semantic_comparison_v2.json"
+    },
+    "cross_encoder_reranking": {
+      "status": "passed_representative_sample",
+      "evidence": "reports/screening_semantic_comparison_v2.json"
+    },
+    "hybrid_feature_fusion": {
+      "status": "passed_full_synthetic_benchmark",
+      "evidence": "reports/screening_hybrid_experiments_v3.json"
+    },
+    "existing_neural_ranking": {
+      "status": "passed",
+      "ranked_count": 0,
+      "evidence": "reports/screening_neural_ranking_probe_v1.json"
+    },
+    "calibration_uncertainty": {
+      "status": "passed_synthetic_diagnostic",
+      "evidence": "reports/screening_calibration_fairness_v1.json"
+    },
+    "counterfactual_fairness": {
+      "status": "passed_fictional_pair_check_only",
+      "evidence": "reports/screening_calibration_fairness_v1.json"
+    },
+    "explainability_provenance": {
+      "status": "passed",
+      "evidence": "reports/screening_end_to_end_verification_v1.json"
+    }
+  },
+  "blocked_or_unverified": [
+    "full-benchmark deep-model metrics",
+    "independent human-labelled benchmark",
+    "pairwise/listwise learning-to-rank comparison",
+    "XGBoost/LightGBM ranking due uninstalled dependencies and no approval",
+    "real-world calibration or fairness certification",
+    "fine-grained hard-negative labels"
+  ],
+  "production_integration": false,
+  "automatic_rejection": false,
+  "model_registry_modified": false
+}

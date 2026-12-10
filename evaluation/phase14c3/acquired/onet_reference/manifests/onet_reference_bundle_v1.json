@@ -1,0 +1,71 @@
+{
+  "schema_version": "onet_reference_manifest_v1",
+  "source": "O*NET 31.0",
+  "source_page": "https://www.onetcenter.org/database.html",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "acquired_at": "2026-12-09",
+  "total_bytes": 36081902,
+  "tables": [
+    {
+      "table_id": "software_skills",
+      "filename": "software_skills.csv",
+      "source_url": "https://www.onetcenter.org/dl_files/database/db_31_0_csv/software_skills.csv",
+      "bytes": 3557545,
+      "sha256": "6aabb96b464288db849580e6510530efff3f80e25dde2bb23f1fc36bb526b016"
+    },
+    {
+      "table_id": "transferable_skills",
+      "filename": "transferable_skills.csv",
+      "source_url": "https://www.onetcenter.org/dl_files/database/db_31_0_csv/transferable_skills.csv",
+      "bytes": 6081245,
+      "sha256": "f17d0419e818a3bf2f55076510c76c4aef01cc8f5aee2670d2f44f6f44ac60f7"
+    },
+    {
+      "table_id": "essential_skills",
+      "filename": "essential_skills.csv",
+      "source_url": "https://www.onetcenter.org/dl_files/database/db_31_0_csv/essential_skills.csv",
+      "bytes": 2328135,
+      "sha256": "68c4d31d8c55077238395dca40cc4e6d32e6a608b5474bb8264b1f98ae415bd7"
+    },
+    {
+      "table_id": "knowledge",
+      "filename": "knowledge.csv",
+      "source_url": "https://www.onetcenter.org/dl_files/database/db_31_0_csv/knowledge.csv",
+      "bytes": 8013560,
+      "sha256": "88092e17d16096cdebe292fee4389deb460edda24ae8b4637212c69c71562f55"
+    },
+    {
+      "table_id": "work_activities",
+      "filename": "work_activities.csv",
+      "source_url": "https://www.onetcenter.org/dl_files/database/db_31_0_csv/work_activities.csv",
+      "bytes": 11829015,
+      "sha256": "6c266205b2926c0c854a7a577aae29fe492c71bb0df7e197adca830b58fe4ea1"
+    },
+    {
+      "table_id": "education",
+      "filename": "education.csv",
+      "source_url": "https://www.onetcenter.org/dl_files/database/db_31_0_csv/education.csv",
+      "bytes": 1985398,
+      "sha256": "e7a34cc44793ab1d56078fe52414e609b7beb9e276f5e2454df6bd41a8ccb68f"
+    },
+    {
+      "table_id": "related_occupations",
+      "filename": "related_occupations.csv",
+      "source_url": "https://www.onetcenter.org/dl_files/database/db_31_0_csv/related_occupations.csv",
+      "bytes": 2051148,
+      "sha256": "fc2a719a21dbd3805ddfb6d510c013c9e0c366b46273701b88c683a50ef3fe6b"
+    },
+    {
+      "table_id": "content_model_reference",
+      "filename": "content_model_reference.csv",
+      "source_url": "https://www.onetcenter.org/dl_files/database/db_31_0_csv/content_model_reference.csv",
+      "bytes": 235856,
+      "sha256": "370033744006dbd5df048431d42a402f6741a00a229b6d0f4e4f4249b6399c04"
+    }
+  ],
+  "contains_candidate_pii": false,
+  "human_labels": false,
+  "evaluation_eligible": false,
+  "intended_use": "occupational skill, technology, qualification and related-occupation reference"
+}

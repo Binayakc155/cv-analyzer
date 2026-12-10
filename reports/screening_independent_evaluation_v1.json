@@ -1,0 +1,27 @@
+{
+  "schema_version": "screening_independent_evaluation_v1",
+  "track": "screening",
+  "status": "blocked",
+  "evaluation_eligible": false,
+  "records": 0,
+  "metrics": {
+    "macro_f1": null,
+    "per_class_precision_recall": null,
+    "false_positive_rate": null,
+    "ndcg_at_5": null,
+    "ndcg_at_10": null,
+    "recall_at_5": null,
+    "recall_at_10": null,
+    "mrr": null,
+    "ranking_coverage": null,
+    "abstention_rate": null,
+    "evidence_accuracy": null,
+    "inference_latency_seconds": null,
+    "peak_memory_bytes": null
+  },
+  "reason": "No independently approved, consented, anonymized human-labelled benchmark was supplied; synthetic records cannot be used as a substitute.",
+  "human_review_required": true,
+  "synthetic_results_excluded": true,
+  "automatic_rejection": false,
+  "fraud_verdict": "not_applicable"
+}

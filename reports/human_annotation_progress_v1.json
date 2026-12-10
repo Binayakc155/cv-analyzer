@@ -1,0 +1,17 @@
+{
+  "schema_version": "human_annotation_progress_v1",
+  "status": "pending",
+  "annotation_interface_ready": true,
+  "records_presented": 0,
+  "records_completed": 0,
+  "evaluators_registered": 0,
+  "independent_evaluators_required": 2,
+  "screening_targets": {
+    "relevance_pairs": 100,
+    "skill_annotations": 100,
+    "ranking_groups": 10
+  },
+  "integrity_target": 50,
+  "model_predictions_visible_during_initial_annotation": false,
+  "reason": "Human annotation has not started because no approved human-labelled source has been supplied."
+}

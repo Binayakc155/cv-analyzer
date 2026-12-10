@@ -1,0 +1,33 @@
+{
+  "phase": "13I-D",
+  "purpose": "Before and after evidence for the premium public landing page redesign",
+  "captured_at": "2026-12-09",
+  "browser": {"engine": "Chromium", "version": "140.0.7339.186", "playwright": "1.55.1"},
+  "source_run": {
+    "suite": "frontend/tests/phase13h.spec.ts plus frontend/tests/phase13i_d_landing.spec.ts",
+    "result": "7 passed, 0 failed, 0 skipped",
+    "database": "cv_analyzer_test",
+    "frontend_port": 13000,
+    "backend_port": 18000,
+    "application_database_modified": false,
+    "fixture_namespace": "phase13h-*"
+  },
+  "landing_evidence": [
+    {"file":"before-landing-desktop-light.png","kind":"before","route":"/","viewport":"1440x900","theme":"light","source":"Phase 13I-C evidence copied without modification","bytes":270843,"sha256":"03EAB0C583A92D24A13FB5628C0071438E4F2E9DB916FF13C51E1779168EABB7"},
+    {"file":"before-landing-mobile-dark.png","kind":"before","route":"/","viewport":"390x844","theme":"dark","source":"Phase 13I-C evidence copied without modification","bytes":264362,"sha256":"E38703EE0271C9254003AB09A8B8AE99C03C961B967448610D39DF99B9F7519F"},
+    {"file":"landing-desktop.png","kind":"after","route":"/","viewport":"1440x900","theme":"light","source":"Phase 13I-D Playwright run","bytes":496456,"sha256":"9297FE488DF5F4D7BCE20773BF61043BA2F3854FF234AFD4C7985A31DEEE01F5"},
+    {"file":"landing-mobile-light.png","kind":"after","route":"/","viewport":"390x844","theme":"light","source":"Phase 13I-D focused landing test","bytes":456375,"sha256":"A87BDBF4754FDC6410F49501302AD90D23A5E885996CBC558A2B092FE02A7FDB"},
+    {"file":"landing-desktop-dark.png","kind":"after","route":"/","viewport":"1440x900","theme":"dark","source":"Phase 13I-D focused landing test","bytes":488499,"sha256":"E5D1DD40EC519AD439B9663B9769140D741A002F15F9CC5A3E7CA46126D9EF72"},
+    {"file":"landing-mobile-dark.png","kind":"after","route":"/","viewport":"390x844","theme":"dark","source":"Phase 13I-D Playwright run","bytes":455674,"sha256":"223A70B8B2EE43FABB01C0C9B747E0F89B5967E5BC3B44CFEFA10FF78003A677"}
+  ],
+  "regression_evidence": [
+    {"file":"candidate-resumes-mobile.png","route":"/candidate/resumes","bytes":37643,"sha256":"47CB9288563F233493BAC5C3D9B62501BDBB82D5B9AEFAA6871FB40263F5C335"},
+    {"file":"candidate-extraction.png","route":"/candidate/resumes","bytes":222572,"sha256":"84EADEAB546863F0375D92181BED655442A0F000D1CDF45842CD278F5D091C1F"},
+    {"file":"candidate-matching.png","route":"/candidate/matching","bytes":116341,"sha256":"94FFE36D72701A8D4165DADD4C8E388DDE152255DB8699B4C58677027ACCED84"},
+    {"file":"candidate-roadmap.png","route":"/candidate/roadmap","bytes":74313,"sha256":"C46F25A291CBD767C4073650C7E0C025038CC03E1709CF218419184784913167"},
+    {"file":"candidate-reports.png","route":"/candidate/reports","bytes":77737,"sha256":"D9B84CD6316D12EFFD2AF6478AB76F1693121251B69F21FC956B181B138834B4"},
+    {"file":"employer-jobs.png","route":"/employer/jobs","bytes":52448,"sha256":"CBE5EE4C1CEFC9CC50AAF7051F5F581331D053A906FC6A747E98931966EAB412"},
+    {"file":"employer-ranking.png","route":"/employer/ranking","bytes":88733,"sha256":"BC7BCF6DD10AF7D2487D6AE9FDD117E5E978CFBC09A2352E7B5E5BF21D6157C3"},
+    {"file":"administrator-models.png","route":"/admin/models","bytes":192922,"sha256":"7FD0CC6D0F74DBBD84F9E57DA4506E2861EFF458526718E9AC46A397EA473CA0"}
+  ]
+}

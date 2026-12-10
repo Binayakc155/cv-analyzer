@@ -1,0 +1,14 @@
+{
+  "schema_version": "independent_benchmark_validation_v1",
+  "track": "screening",
+  "records": 0,
+  "human_label_records": 0,
+  "exact_duplicate_count": 0,
+  "near_duplicate_pair_count": 0,
+  "candidate_group_split_leakage": 0,
+  "job_group_split_leakage": 0,
+  "evidence_offsets_checked": 0,
+  "errors": [],
+  "status": "blocked",
+  "evaluation_eligible": false
+}

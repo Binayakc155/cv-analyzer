@@ -1,0 +1,43 @@
+{
+  "schema_version": "screening_phase14f3_embedding_cache_v1",
+  "text_records": 2926,
+  "text_set_sha256": "b14301d9ce0c77b055ed57dd3b2724c8f6863b1edb7b644f22b12fc619ad8816",
+  "models": {
+    "frozen_sbert": {
+      "status": "passed",
+      "model_path": "models/matching_sbert_v1/frozen_encoder",
+      "artifact_bytes": 91588738,
+      "records": 2926,
+      "embedding_dimension": 384,
+      "load_seconds": 0.7091,
+      "inference_seconds": 16.0425,
+      "rss_delta_bytes": 165707776,
+      "cache_path": "evaluation/phase14f3/cache/matching_sbert_v1_frozen_encoder_b14301d9ce0c77b055ed.npz",
+      "index_path": "evaluation/phase14f3/cache/matching_sbert_v1_frozen_encoder_b14301d9ce0c77b055ed.index.json",
+      "cache_sha256": "6f0f866ce43f4ff1cce39159b4f3116da101bbf8486f29c7d1651ed11f74a26d",
+      "local_files_only": true,
+      "cpu_only": true
+    },
+    "finetuned_sbert": {
+      "status": "passed",
+      "model_path": "models/matching_sbert_v1/finetuned_encoder",
+      "artifact_bytes": 91588725,
+      "records": 2926,
+      "embedding_dimension": 384,
+      "load_seconds": 0.2329,
+      "inference_seconds": 21.2118,
+      "rss_delta_bytes": 98455552,
+      "cache_path": "evaluation/phase14f3/cache/matching_sbert_v1_finetuned_encoder_b14301d9ce0c77b055ed.npz",
+      "index_path": "evaluation/phase14f3/cache/matching_sbert_v1_finetuned_encoder_b14301d9ce0c77b055ed.index.json",
+      "cache_sha256": "bf94a3f75ad387ccb64a74d562a67b5b72c89a16d35dfd489f6f9763f0b64ab6",
+      "local_files_only": true,
+      "cpu_only": true
+    }
+  },
+  "synthetic_only": true,
+  "evaluation_eligible": false,
+  "warnings": [
+    "Embeddings are research features; no checkpoint was modified or registered.",
+    "Cache does not contain labels or target-derived features."
+  ]
+}

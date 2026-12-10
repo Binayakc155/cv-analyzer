@@ -1,0 +1,91 @@
+{
+  "schema_version": "integrity_ablation_v2",
+  "generated_at": "2026-12-09T20:37:58.202550+00:00",
+  "benchmark": "evaluation\\phase14f2\\data\\datasets\\cv_claim_pair_challenge_v1.jsonl",
+  "records": 32,
+  "synthetic_only": true,
+  "evaluation_eligible": false,
+  "ablation": {
+    "rules_only": {
+      "contradiction_precision": 1.0,
+      "contradiction_recall": 0.2857142857142857,
+      "macro_f1_binary": 0.4444444444444444
+    },
+    "fine_tuned_nli_only": {
+      "contradiction_precision": 1.0,
+      "contradiction_recall": 1.0,
+      "macro_f1_binary": 1.0
+    },
+    "rules_plus_nli_hierarchical": {
+      "contradiction_precision": 1.0,
+      "contradiction_recall": 1.0,
+      "macro_f1_binary": 1.0
+    }
+  },
+  "anomaly_ablation": {
+    "status": "executed",
+    "cases": [
+      {
+        "record_id": "challenge:reversed_dates:0028",
+        "status": "executed",
+        "records": 0
+      },
+      {
+        "record_id": "challenge:reversed_dates:0029",
+        "status": "executed",
+        "records": 0
+      },
+      {
+        "record_id": "challenge:duration_contradiction:0028",
+        "status": "executed",
+        "records": 1
+      },
+      {
+        "record_id": "challenge:duration_contradiction:0029",
+        "status": "executed",
+        "records": 1
+      },
+      {
+        "record_id": "challenge:conflicting_experience:0028",
+        "status": "executed",
+        "records": 0
+      },
+      {
+        "record_id": "challenge:conflicting_experience:0029",
+        "status": "executed",
+        "records": 0
+      },
+      {
+        "record_id": "challenge:overlap_consistent:0028",
+        "status": "executed",
+        "records": 0
+      },
+      {
+        "record_id": "challenge:overlap_consistent:0029",
+        "status": "executed",
+        "records": 0
+      },
+      {
+        "record_id": "challenge:freelance_consistent:0028",
+        "status": "executed",
+        "records": 0
+      },
+      {
+        "record_id": "challenge:freelance_consistent:0029",
+        "status": "executed",
+        "records": 0
+      }
+    ],
+    "definitive_decision_use": false
+  },
+  "interpretation": {
+    "primary_metric": "contradiction precision and recall with binary macro F1 as a compact ablation summary",
+    "decision_policy": "strong deterministic findings remain explainable; weak anomaly signals are not definitive decisions",
+    "autoencoder_use": "experimental signal only; excluded from definitive contradiction decisions"
+  },
+  "warnings": [
+    "Ablation records are synthetic and do not establish real-world performance.",
+    "The autoencoder result is an incremental research observation, not a fraud indicator.",
+    "No ablation result represents a fraud probability, hiring probability or production qualification."
+  ]
+}

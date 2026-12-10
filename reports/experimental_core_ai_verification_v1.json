@@ -1,0 +1,132 @@
+{
+  "schema_version": "experimental_core_ai_verification_v1",
+  "phase": "14H-1",
+  "scope": "fictional local-only backend integration smoke verification",
+  "generated_at_utc": "2026-12-10T03:48:36.477992+00:00",
+  "commands": [
+    "python scripts/verify_experimental_core_ai.py",
+    "python scripts/verify_experimental_core_ai.py --mode baseline",
+    "python scripts/verify_experimental_core_ai.py --mode experimental"
+  ],
+  "baseline": {
+    "result": {
+      "matching": {
+        "classification": "Potential Fit",
+        "semantic_similarity_present": true,
+        "review_required": true,
+        "prototype_only": true,
+        "timing": {
+          "total_seconds": 3.0356,
+          "rss_before_mb": 450.76,
+          "rss_after_mb": 1435.16,
+          "rss_delta_mb": 984.4
+        }
+      },
+      "anomaly": {
+        "status": "insufficient_evidence",
+        "review_required": true,
+        "fraud_verdict_present": false,
+        "timing": {
+          "record_preparation_seconds": 0.0176,
+          "total_seconds": 0.0176,
+          "rss_before_mb": 1435.16,
+          "rss_after_mb": 1435.39
+        }
+      }
+    },
+    "warnings_observed": true,
+    "returncode": 0
+  },
+  "experimental": {
+    "result": {
+      "screening": {
+        "status": "evidence_review",
+        "experimental_score_present": true,
+        "ranking_score_present": true,
+        "available_features": 13,
+        "missing_features": [
+          "experience_relevance",
+          "education_relevance",
+          "certification_relevance",
+          "project_relevance"
+        ],
+        "timing": {
+          "total_seconds": 15.621527,
+          "rss_before_mb": 152.48,
+          "rss_after_mb": 650.39,
+          "rss_delta_mb": 497.9
+        },
+        "fallback_components": [],
+        "review_required": true,
+        "automatic_rejection": false,
+        "production_qualified": false,
+        "independent_evaluation_completed": false
+      },
+      "ranking": {
+        "candidate_count": 2,
+        "faiss_used": true,
+        "ranked_count": 2,
+        "review_required": true,
+        "automatic_rejection": false,
+        "fallback_components": []
+      },
+      "integrity": {
+        "assessment_status": "potential_inconsistency",
+        "claims": 10,
+        "semantic_nli_findings": 8,
+        "temporal_findings": 0,
+        "fraud_verdict": null,
+        "review_required": true,
+        "production_qualified": false,
+        "independent_evaluation_completed": false,
+        "timing": {
+          "total_seconds": 2.869972,
+          "rss_before_mb": 661.58,
+          "rss_after_mb": 1111.05,
+          "rss_delta_mb": 449.47
+        },
+        "retrieval": {
+          "method": "hybrid_structured_lexical_sbert_union",
+          "candidate_pairs": 20,
+          "cross_section_pairs": 14,
+          "reasons": [
+            "structured_lexical_sbert_union"
+          ]
+        },
+        "screening_separation": {
+          "screening_score_changed": false,
+          "ranking_score_changed": false,
+          "automatic_rejection": false
+        }
+      },
+      "loader_status_keys": [
+        "experimental:integrity_final_engine",
+        "experimental:matching_sbert_v1_finetuned",
+        "experimental:matching_sbert_v1_frozen",
+        "experimental:screening_hgb",
+        "experimental:screening_random_forest"
+      ]
+    },
+    "warnings_observed": true,
+    "returncode": 0
+  },
+  "gates": {
+    "experimental_screening_loaded_and_inferred": true,
+    "experimental_ranking_loaded_and_inferred": true,
+    "experimental_integrity_loaded_and_inferred": true,
+    "experimental_faiss_ranking_loaded_and_inferred": true,
+    "screening_review_required": true,
+    "integrity_review_required": true,
+    "no_automatic_rejection": true,
+    "no_fraud_verdict": true,
+    "screening_integrity_separated": true,
+    "production_qualified": false,
+    "independent_evaluation_completed": false
+  },
+  "elapsed_seconds": 50.998,
+  "limitations": [
+    "The Phase 14G manifest and selected checkpoints are synthetic-development evidence and are not independent evaluation evidence.",
+    "The report measures loading and inference behavior only; it does not claim predictive accuracy, fairness, calibration or production readiness.",
+    "Existing production services were executed in a separate process for comparison; their database/API contracts were not altered by this verification."
+  ]
+}

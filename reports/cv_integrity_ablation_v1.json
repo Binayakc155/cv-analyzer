@@ -1,0 +1,64 @@
+{
+  "schema_version": "cv_integrity_ablation_v1",
+  "source": "reports/cv_integrity_robustness_v2.json",
+  "synthetic_only": true,
+  "results": {
+    "full_engine": {
+      "records": 12,
+      "accuracy": 0.4166666666666667,
+      "actual_counts": {
+        "contradicts": 3,
+        "consistent": 3,
+        "unknown": 6
+      },
+      "predicted_counts": {
+        "contradicts": 1,
+        "unknown": 7,
+        "consistent": 4
+      }
+    },
+    "without_temporal_rules": {
+      "records": 12,
+      "accuracy": 0.16666666666666666,
+      "actual_counts": {
+        "contradicts": 3,
+        "consistent": 3,
+        "unknown": 6
+      },
+      "predicted_counts": {
+        "consistent": 7,
+        "unknown": 5
+      }
+    },
+    "without_semantic_layer": {
+      "records": 12,
+      "accuracy": 0.25,
+      "actual_counts": {
+        "contradicts": 3,
+        "consistent": 3,
+        "unknown": 6
+      },
+      "predicted_counts": {
+        "contradicts": 1,
+        "unknown": 5,
+        "consistent": 6
+      }
+    },
+    "without_document_signals": {
+      "records": 12,
+      "accuracy": 0.25,
+      "actual_counts": {
+        "contradicts": 3,
+        "consistent": 3,
+        "unknown": 6
+      },
+      "predicted_counts": {
+        "contradicts": 1,
+        "unknown": 5,
+        "consistent": 6
+      }
+    }
+  },
+  "interpretation": "On the bounded fictional challenge, temporal rules contribute the clearest observed signal; semantic/document layers are incomplete and require human-labelled claim pairs before architectural promotion.",
+  "no_test_tuning": true
+}

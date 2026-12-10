@@ -1,0 +1,33 @@
+{
+  "schema_version": "phase14d_benchmark_manifest_v1",
+  "scope": "screening_only",
+  "source": {
+    "path": "evaluation/phase14c4/screening/screening_relevance_v2.jsonl",
+    "sha256": "625fa3fca6fbfca0407a99a3b56fe6192deba1b7f728bbaa66956a2d56371caf",
+    "bytes": 16101383,
+    "label_status": "synthetic_public_label",
+    "evaluation_eligible": false,
+    "license_and_provenance": "MIT synthetic reference recorded in Phase 14C-4 manifest"
+  },
+  "records": 10118,
+  "split_counts": {
+    "train": 5000,
+    "validation": 2374,
+    "test": 2744
+  },
+  "label_counts": {
+    "1": 5059,
+    "0": 5059
+  },
+  "candidate_group_split_leakage": 0,
+  "job_group_split_leakage": 0,
+  "exact_pair_duplicates": 0,
+  "near_duplicate_prefix_bucket_count": 1254,
+  "near_duplicate_prefix_record_count": 9543,
+  "near_duplicate_policy": "retained_for_diagnostic_review; not used as independent evaluation evidence",
+  "grouping_policy": "candidate_group_id and job_group_id are used for split and ranking grouping",
+  "independent_evaluation_ready": false,
+  "provenance_blockers": [
+    "historical annotation and independent human-labelled test evidence remain unresolved"
+  ]
+}

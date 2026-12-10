@@ -1,0 +1,134 @@
+{
+  "phase": "13I-A",
+  "title": "Codex design skills integration",
+  "status": "completed_with_session_reload_required",
+  "project_root": "C:\\Users\\chitr\\cv-analyzer-ai",
+  "installed_root": ".codex/skills",
+  "repositories": [
+    {
+      "name": "taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "version_evidence": "tasteskill 2.5.1 in upstream README and plugin manifest",
+      "license": "MIT",
+      "selected_paths": ["skills/taste-skill"],
+      "installed_skill": "design-taste-frontend",
+      "installed_path": ".codex/skills/design-taste-frontend",
+      "installed_size_bytes": 36601022,
+      "installation_method": "Codex skill installer with project destination; no upstream install.sh links or hooks",
+      "status": "installed"
+    },
+    {
+      "name": "impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "commit": "5f7b3e4c922757b79124fa13dd83a3defc0f6114",
+      "version_evidence": "package.json version 4.13.1",
+      "license": "Apache-2.0",
+      "selected_paths": [".agents/skills/impeccable"],
+      "excluded_paths": [".codex/hooks.json", "cli", "package.json dependencies", "engine download"],
+      "installed_skill": "impeccable",
+      "installed_path": ".codex/skills/impeccable",
+      "installed_size_bytes": 2321952,
+      "installation_method": "Codex skill installer with project destination; hook configuration intentionally excluded",
+      "status": "installed_no_hook"
+    },
+    {
+      "name": "emilkowalski-skills",
+      "url": "https://github.com/emilkowalski/skills",
+      "commit": "fba220cc17cf5699e925e6b7eac006c36eed0d00",
+      "version_evidence": "commit-pinned repository; no package runtime version declared",
+      "license": "MIT",
+      "selected_paths": [
+        "skills/emil-design-eng",
+        "skills/animate",
+        "skills/review-animations",
+        "skills/improve-animations",
+        "skills/animation-performance"
+      ],
+      "installed_skills": [
+        "emil-design-eng",
+        "animate",
+        "review-animations",
+        "improve-animations",
+        "animation-performance"
+      ],
+      "installed_paths": [
+        ".codex/skills/emil-design-eng",
+        ".codex/skills/animate",
+        ".codex/skills/review-animations",
+        ".codex/skills/improve-animations",
+        ".codex/skills/animation-performance"
+      ],
+      "installed_size_bytes": 100740,
+      "installation_method": "Codex skill installer with selected project paths",
+      "status": "installed"
+    },
+    {
+      "name": "playwright",
+      "url": "https://github.com/microsoft/playwright",
+      "commit": "01d957d00167a1b8c6f43c90299e804747facca1",
+      "license": "Apache-2.0",
+      "installed_package": "@playwright/test@1.55.1",
+      "installed_path": "frontend/node_modules/@playwright/test",
+      "configuration": "frontend/playwright.config.ts",
+      "status": "preserved_no_install_or_upgrade",
+      "verification": {
+        "node": "22.14.0",
+        "npm": "10.9.2",
+        "browser_project": "chromium",
+        "base_url": "http://127.0.0.1:13000",
+        "workers": 1,
+        "test_database": "isolated Phase 13H fixture database"
+      }
+    }
+  ],
+  "verification": {
+    "skill_directory_count": 7,
+    "total_installed_size_bytes": 39023714,
+    "frontmatter_names_verified": true,
+    "project_codex_hooks_json_present": false,
+    "project_agents_hooks_json_present": false,
+    "temporary_audit_clones_removed": true,
+    "application_redesign_performed": false,
+    "backend_or_database_changes": false,
+    "model_or_training_artifact_changes": false,
+    "global_dependency_changes": false,
+    "session_reload_required_for_catalog_refresh": true
+  },
+  "environment_verification": {
+    "os_shell": "Windows PowerShell",
+    "node": "22.14.0",
+    "npm": "10.9.2",
+    "vs_code": "1.135.0",
+    "vs_code_project_directory_present": true,
+    "codex_project_skill_directory_present": true,
+    "codex_project_hook_configuration_present": false,
+    "editor_compatibility": "plain project-local SKILL.md payloads are compatible; reload is required for dynamic catalog refresh"
+  },
+  "regression_verification": {
+    "frontend_typecheck": "passed",
+    "frontend_eslint": "passed",
+    "frontend_production_build": "passed; 36 routes generated",
+    "playwright_package_check": "passed; @playwright/test 1.55.1",
+    "playwright_test_discovery": "passed; 6 Phase 13H tests listed, 0 executed in this phase",
+    "report_json_validation": "passed",
+    "git_diff_check": "passed"
+  },
+  "security_review": {
+    "automatic_hooks_enabled": false,
+    "telemetry_configured": false,
+    "external_ai_api_configured": false,
+    "credentials_or_resume_data_sent": false,
+    "additional_permissions_approved": false,
+    "impeccable_engine_invoked": false,
+    "taste_asset_network_fetch_invoked": false
+  },
+  "limitations": [
+    "The current Codex session cannot refresh its static available-skills catalog; reload or start a new session to confirm dynamic discovery.",
+    "Impeccable reports Node >=22.18.0 as a development advisory; the installed Node 22.14.0 satisfies its declared engine >=18.19.0 but does not satisfy that advisory.",
+    "No browser redesign or visual regression run was part of this integration phase."
+  ],
+  "observed_warnings": [
+    "The VS Code CLI version check emitted a local Crashpad access-denied diagnostic after returning version 1.135.0; no project file or configuration was affected."
+  ]
+}

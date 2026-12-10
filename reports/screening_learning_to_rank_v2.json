@@ -1,0 +1,160 @@
+{
+  "schema_version": "screening_learning_to_rank_v2",
+  "dataset": {
+    "records": 4615,
+    "train_groups": 625,
+    "validation_groups": 306,
+    "test_groups": 381,
+    "synthetic_only": true,
+    "evaluation_eligible": false
+  },
+  "models": {
+    "pointwise_logistic": {
+      "ranking": {
+        "validation": {
+          "ndcg_at_5": 0.91538657399023,
+          "ndcg_at_10": 0.91538657399023,
+          "recall_at_5": 0.9248366013071896,
+          "recall_at_10": 0.9248366013071896,
+          "mrr": 0.9128540305010893,
+          "groups": 306
+        },
+        "test": {
+          "ndcg_at_5": 0.8381278236993445,
+          "ndcg_at_10": 0.8381278236993445,
+          "recall_at_5": 0.8398950131233596,
+          "recall_at_10": 0.8398950131233596,
+          "mrr": 0.8385826771653543,
+          "groups": 381
+        }
+      },
+      "training_seconds": 0.1185,
+      "preference_pairs": null
+    },
+    "random_forest": {
+      "ranking": {
+        "validation": {
+          "ndcg_at_5": 0.9221620271120624,
+          "ndcg_at_10": 0.9221620271120624,
+          "recall_at_5": 0.9248366013071896,
+          "recall_at_10": 0.9248366013071896,
+          "mrr": 0.9215686274509803,
+          "groups": 306
+        },
+        "test": {
+          "ndcg_at_5": 0.839473599943035,
+          "ndcg_at_10": 0.839473599943035,
+          "recall_at_5": 0.8398950131233596,
+          "recall_at_10": 0.8398950131233596,
+          "mrr": 0.8398950131233596,
+          "groups": 381
+        }
+      },
+      "training_seconds": 0.771,
+      "preference_pairs": null
+    },
+    "histogram_gradient_boosting": {
+      "ranking": {
+        "validation": {
+          "ndcg_at_5": 0.9216373263875407,
+          "ndcg_at_10": 0.9216373263875407,
+          "recall_at_5": 0.9248366013071896,
+          "recall_at_10": 0.9248366013071896,
+          "mrr": 0.9215686274509803,
+          "groups": 306
+        },
+        "test": {
+          "ndcg_at_5": 0.838668944834419,
+          "ndcg_at_10": 0.838668944834419,
+          "recall_at_5": 0.8398950131233596,
+          "recall_at_10": 0.8398950131233596,
+          "mrr": 0.8385826771653543,
+          "groups": 381
+        }
+      },
+      "training_seconds": 4.6029,
+      "preference_pairs": null
+    },
+    "mlp_fusion": {
+      "ranking": {
+        "validation": {
+          "ndcg_at_5": 0.9093668119098037,
+          "ndcg_at_10": 0.9093668119098037,
+          "recall_at_5": 0.9248366013071896,
+          "recall_at_10": 0.9248366013071896,
+          "mrr": 0.9060457516339869,
+          "groups": 306
+        },
+        "test": {
+          "ndcg_at_5": 0.8273583927691144,
+          "ndcg_at_10": 0.8273583927691144,
+          "recall_at_5": 0.8398950131233596,
+          "recall_at_10": 0.8398950131233596,
+          "mrr": 0.8241469816272966,
+          "groups": 381
+        }
+      },
+      "training_seconds": 0.2139,
+      "preference_pairs": null
+    },
+    "fixed_weighted_score": {
+      "ranking": {
+        "validation": {
+          "ndcg_at_5": 0.9069956481757171,
+          "ndcg_at_10": 0.9069956481757171,
+          "recall_at_5": 0.9248366013071896,
+          "recall_at_10": 0.9248366013071896,
+          "mrr": 0.9011437908496732,
+          "groups": 306
+        },
+        "test": {
+          "ndcg_at_5": 0.8216923873969322,
+          "ndcg_at_10": 0.8224961055976593,
+          "recall_at_5": 0.8383639545056867,
+          "recall_at_10": 0.8398950131233596,
+          "mrr": 0.8184601924759405,
+          "groups": 381
+        }
+      },
+      "training_seconds": 0.0,
+      "preference_pairs": null
+    },
+    "ranknet": {
+      "ranking": {
+        "validation": {
+          "ndcg_at_5": 0.9105325779555854,
+          "ndcg_at_10": 0.9105325779555854,
+          "recall_at_5": 0.9248366013071896,
+          "recall_at_10": 0.9248366013071896,
+          "mrr": 0.9074074074074073,
+          "groups": 306
+        },
+        "test": {
+          "ndcg_at_5": 0.8251977889058846,
+          "ndcg_at_10": 0.8256365302575019,
+          "recall_at_5": 0.8390201224846893,
+          "recall_at_10": 0.8398950131233596,
+          "mrr": 0.8206474190726158,
+          "groups": 381
+        }
+      },
+      "training_seconds": 0.1578,
+      "preference_pairs": 2554
+    }
+  },
+  "existing_neural_ranking_reference": {
+    "source": "reports/screening_neural_ranking_probe_v1.json",
+    "candidate_count": 8,
+    "ranked_count": 0,
+    "status": "evidence_review",
+    "interpretation": "bounded functional probe, not a ranking-quality result"
+  },
+  "xgboost_lightgbm": {
+    "status": "blocked",
+    "reason": "not installed in the isolated environment; Colab fallback prepared"
+  },
+  "warnings": [
+    "Ranking scores are experimental relevance signals, not hiring probabilities.",
+    "All test metrics are synthetic and evaluation-ineligible."
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "phase": "13I-H",
+  "status": "accepted_locally_with_documented_limitations",
+  "verified_at": "2026-12-09",
+  "scope": "Final UI/UX, functional, security/privacy and accessibility acceptance; no new product feature work",
+  "environment": {
+    "frontend_port": 13000,
+    "backend_port": 18000,
+    "database": "cv_analyzer_test",
+    "browser": "Chromium 140.0.7339.186",
+    "playwright": "1.55.1",
+    "node": "22.14.0",
+    "next": "15.5.29",
+    "fictional_data_only": true
+  },
+  "verification": {
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "production_build": {"status":"passed","static_routes_generated":36},
+    "playwright": {"status":"passed","tests":14,"failed":0,"skipped":0,"existing_tests":12,"additional_acceptance_tests":2},
+    "backend_pytest": {"status":"passed","tests":40,"failed":0,"skipped":0,"warnings":6},
+    "backend_health": {"status":"passed","health":"ok","database":"ok","credentials_exposed":false},
+    "compilation": "passed",
+    "pip_check": "passed",
+    "json_validation": {"status":"passed","validated_files":45},
+    "screenshot_checksums": {"status":"passed","manifest":"samples/screenshots/phase13i_h/manifest.json","files":29},
+    "secret_scan": "passed",
+    "git_diff_check": "passed"
+  },
+  "browser_scope": {
+    "routes": ["landing","login","candidate registration","candidate portal","employer portal","administrator portal","AI visualizations","dashboards","reports","settings/navigation"],
+    "responsive_widths": [360,390,768,1024,1440],
+    "themes": ["light","dark"],
+    "reduced_motion": "verified by Phase 13I-D/E/G tests and final regression",
+    "keyboard": "mobile navigation Escape/focus return and labelled controls verified",
+    "overflow": "no horizontal overflow at required widths",
+    "dialog": "shared dialog implementation inspected; no current production route mounts it for a live browser workflow"
+  },
+  "performance_observations": {
+    "source": "Playwright Navigation Timing from final acceptance run; local observations only",
+    "browser_navigation": [
+      {"surface":"landing-light","dom_content_loaded_ms":52,"load_event_ms":174,"response_ms":10,"transfer_size_bytes":17378},
+      {"surface":"candidate-overview","dom_content_loaded_ms":57,"load_event_ms":66,"response_ms":22,"transfer_size_bytes":300},
+      {"surface":"employer-overview","dom_content_loaded_ms":46,"load_event_ms":93,"response_ms":3,"transfer_size_bytes":4076},
+      {"surface":"administrator-overview","dom_content_loaded_ms":11,"load_event_ms":20,"response_ms":2,"transfer_size_bytes":300}
+    ],
+    "inference_and_workflow_reference": "Existing reports record cold/warm CPU inference and browser workflow timings; these were not reinterpreted as production SLAs.",
+    "production_claim": false
+  },
+  "security_and_privacy": {
+    "status": "passed_in_existing_and_final_regression_evidence",
+    "verified": ["role boundaries","candidate resume ownership","application-scoped employer sharing","withdrawal revocation","administrator aggregate-only privacy","CSRF","HttpOnly session cookies","same-origin BFF allowlist","filesystem path filtering","authorized report access"],
+    "backend_contract_changes": false,
+    "credentials_or_private_resume_data_in_evidence": false
+  },
+  "accessibility": {
+    "status": "passed_locally_with_limits",
+    "verified": ["accessible control names","persistent labels","visible focus styles","heading and landmark inspection","mobile navigation focus return","Escape handling","responsive overflow","reduced motion","neutral review notices"],
+    "not_run": ["axe/Lighthouse","screen reader","Firefox/WebKit","real devices","zoom","high contrast","formal WCAG conformance"]
+  },
+  "limitations": [
+    "Existing six scikit-learn serialization warnings remain.",
+    "Three documented npm audit findings remain and were not force-fixed.",
+    "OCR, antivirus/parser isolation, worker queue deployment, email verification and password reset remain production follow-up work.",
+    "The custom Dialog has no live route in the current application; its focus behavior is code-reviewed but not browser-exercised through a public test route.",
+    "Browser evidence is local integration evidence, not production readiness, load capacity, penetration, cross-browser or complete accessibility certification."
+  ],
+  "phase_14_recommendations": ["run axe/Lighthouse and screen-reader audits without weakening privacy boundaries","execute Firefox/WebKit and real-device responsive checks","perform dependency/security remediation with reviewed major upgrades","add production worker/task-queue topology and observability","complete OCR, antivirus and parser isolation controls","add email verification and password reset through an approved delivery provider","repeat performance testing under production-like concurrency"]
+}

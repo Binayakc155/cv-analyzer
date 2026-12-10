@@ -32,6 +32,13 @@ class Settings(BaseModel):
     max_extraction_concurrency: int = 1
     report_storage_root: str = ".data/reports"
     max_report_bytes: int = 20 * 1024 * 1024
+    # Phase 14H-1 research integration is opt-in and disabled by default.
+    experimental_core_ai_enabled: bool = False
+    experimental_screening_enabled: bool = False
+    experimental_integrity_enabled: bool = False
+    experimental_manifest_path: str = "evaluation/phase14g/manifests/frozen_model_manifest_v1.json"
+    experimental_model_cache_entries: int = 2
+    experimental_max_concurrency: int = 1
 
     def validate_production(self) -> None:
         """Reject unsafe defaults when the API is explicitly started in production mode."""
@@ -95,6 +102,12 @@ class Settings(BaseModel):
             "max_extraction_concurrency": int(os.getenv("MAX_EXTRACTION_CONCURRENCY", "1")),
             "report_storage_root": os.getenv("REPORT_STORAGE_ROOT", ".data/reports"),
             "max_report_bytes": int(os.getenv("MAX_REPORT_BYTES", str(20 * 1024 * 1024))),
+            "experimental_core_ai_enabled": os.getenv("EXPERIMENTAL_CORE_AI_ENABLED", "false").lower() in {"1", "true", "yes", "on"},
+            "experimental_screening_enabled": os.getenv("EXPERIMENTAL_SCREENING_ENABLED", "false").lower() in {"1", "true", "yes", "on"},
+            "experimental_integrity_enabled": os.getenv("EXPERIMENTAL_INTEGRITY_ENABLED", "false").lower() in {"1", "true", "yes", "on"},
+            "experimental_manifest_path": os.getenv("EXPERIMENTAL_MANIFEST_PATH", "evaluation/phase14g/manifests/frozen_model_manifest_v1.json"),
+            "experimental_model_cache_entries": int(os.getenv("EXPERIMENTAL_MODEL_CACHE_ENTRIES", "2")),
+            "experimental_max_concurrency": int(os.getenv("EXPERIMENTAL_MAX_CONCURRENCY", "1")),
         }
         return cls(**values)
 

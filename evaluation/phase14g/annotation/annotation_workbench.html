@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Independent Evaluation Annotation Workbench</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: #f5f7fb; color: #172033; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    .panel { background: white; border: 1px solid #d8dfeb; border-radius: 12px; padding: 16px; margin: 12px 0; }
+    .grid { display: grid; grid-template-columns: 260px 1fr; gap: 16px; }
+    label { display: block; font-weight: 650; margin: 10px 0 5px; }
+    input, select, textarea, button { font: inherit; }
+    input, select, textarea { width: 100%; box-sizing: border-box; padding: 9px; border: 1px solid #aebbd0; border-radius: 7px; background: inherit; color: inherit; }
+    textarea { min-height: 140px; resize: vertical; }
+    button { padding: 9px 12px; border: 1px solid #7890b0; border-radius: 7px; cursor: pointer; margin: 4px 4px 4px 0; }
+    button.primary { background: #1f5eff; color: white; border-color: #1f5eff; }
+    ul { list-style: none; padding: 0; margin: 0; max-height: 540px; overflow: auto; }
+    li button { width: 100%; text-align: left; margin: 3px 0; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #eef2f8; padding: 12px; border-radius: 7px; }
+    .muted { color: #52627a; }
+    @media (prefers-color-scheme: dark) { body { background: #101522; color: #edf2fb; } .panel { background: #171e2d; border-color: #34415b; } pre { background: #202a3d; } .muted { color: #aab7cc; } }
+    @media (max-width: 760px) { main { padding: 12px; } .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Independent Evaluation Annotation Workbench</h1>
+  <p class="muted">Local-only tool. Model predictions are intentionally hidden. Use pseudonymous IDs and approved data only.</p>
+  <section class="panel">
+    <label for="evaluator">Evaluator code</label>
+    <input id="evaluator" autocomplete="off" placeholder="evaluator_01">
+    <label for="taskFile">Approved task JSON/JSONL</label>
+    <input id="taskFile" type="file" accept=".json,.jsonl,application/json">
+    <button id="save">Save progress</button>
+    <button id="exportJson" class="primary">Export JSON</button>
+    <button id="exportCsv">Export CSV</button>
+    <button id="clear">Clear local progress</button>
+    <p id="status" role="status" class="muted">No tasks loaded.</p>
+  </section>
+  <div class="grid">
+    <aside class="panel"><h2>Tasks</h2><ul id="taskList"></ul></aside>
+    <section class="panel"><h2 id="taskTitle">Select a task</h2><div id="taskContent" class="muted">Load an approved task file to begin.</div><div id="form" hidden>
+      <label for="track">Track</label><select id="track"><option value="screening">Screening</option><option value="ranking">Ranking</option><option value="integrity">Integrity</option></select>
+      <label for="label">Primary label</label><select id="label"><option value="insufficient_evidence">Insufficient evidence</option><option value="not_relevant">Not relevant</option><option value="partially_relevant">Partially relevant</option><option value="relevant">Relevant</option><option value="potential_inconsistency">Potential inconsistency</option><option value="evidence_supported_contradiction">Evidence-supported contradiction</option><option value="no_contradiction_detected">No contradiction detected</option></select>
+      <label for="uncertain">Uncertain</label><select id="uncertain"><option value="true">Yes</option><option value="false">No</option></select>
+      <label for="evidence">Evidence span IDs (comma separated)</label><input id="evidence" placeholder="span_001,span_002">
+      <label for="notes">Neutral evidence notes</label><textarea id="notes" placeholder="Describe visible evidence and uncertainty; do not infer fraud or hiring decisions."></textarea>
+      <button id="complete" class="primary">Mark complete</button>
+    </div></section>
+  </div>
+</main>
+<script>
+(() => {
+  const state = { tasks: [], annotations: {}, current: -1 };
+  const $ = (id) => document.getElementById(id);
+  const status = (message) => { $('status').textContent = message; };
+  const text = (value) => String(value ?? '');
+  function render() {
+    $('taskList').innerHTML = '';
+    state.tasks.forEach((task, index) => {
+      const li = document.createElement('li'); const button = document.createElement('button');
+      button.textContent = `${index + 1}. ${task.record_id || task.ranking_group_id || 'task'}${state.annotations[task.record_id]?.annotation_status === 'complete' ? ' ✓' : ''}`;
+      button.addEventListener('click', () => select(index)); li.appendChild(button); $('taskList').appendChild(li);
+    });
+    if (state.current >= 0) select(state.current);
+  }
+  function select(index) {
+    state.current = index; const task = state.tasks[index]; const annotation = state.annotations[task.record_id] || {};
+    $('taskTitle').textContent = task.record_id || task.ranking_group_id || `Task ${index + 1}`;
+    const resume = text(task.resume_text || task.text || ''); const job = text(task.job_text || task.requirements || '');
+    $('taskContent').innerHTML = '';
+    const pre = document.createElement('pre'); pre.textContent = `RESUME / DOCUMENT\n${resume}\n\nJOB DESCRIPTION / CONTEXT\n${job}`; $('taskContent').appendChild(pre);
+    $('form').hidden = false; $('track').value = annotation.track || task.track || 'screening'; $('label').value = annotation.label || 'insufficient_evidence'; $('uncertain').value = annotation.uncertain ? 'true' : 'false'; $('evidence').value = (annotation.evidence_span_ids || []).join(','); $('notes').value = annotation.notes || '';
+  }
+  function collect(statusValue) {
+    if (state.current < 0) return;
+    const task = state.tasks[state.current]; const key = task.record_id || task.ranking_group_id;
+    state.annotations[key] = { record_id: key, evaluator_id: $('evaluator').value.trim(), track: $('track').value, label: $('label').value, uncertain: $('uncertain').value === 'true', evidence_span_ids: $('evidence').value.split(',').map(s => s.trim()).filter(Boolean), notes: $('notes').value.trim(), annotation_status: statusValue, label_source: 'human_independent' };
+    render(); status(`Saved ${key} as ${statusValue}.`);
+  }
+  function download(name, content, type) { const blob = new Blob([content], { type }); const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = name; link.click(); URL.revokeObjectURL(url); }
+  $('taskFile').addEventListener('change', async (event) => { const file = event.target.files[0]; if (!file) return; const raw = await file.text(); try { const parsed = file.name.endsWith('.jsonl') ? raw.split(/\r?\n/).filter(Boolean).map(JSON.parse) : JSON.parse(raw); state.tasks = Array.isArray(parsed) ? parsed : parsed.records || []; state.annotations = {}; state.current = -1; render(); status(`${state.tasks.length} tasks loaded; predictions are hidden.`); } catch (error) { status(`Could not load task file: ${error.message}`); } });
+  $('complete').addEventListener('click', () => collect('complete'));
+  $('save').addEventListener('click', () => { collect('in_progress'); localStorage.setItem('phase14g_annotations', JSON.stringify({ evaluator_id: $('evaluator').value.trim(), annotations: state.annotations })); });
+  $('clear').addEventListener('click', () => { localStorage.removeItem('phase14g_annotations'); state.annotations = {}; render(); status('Local progress cleared.'); });
+  $('exportJson').addEventListener('click', () => download('phase14g_annotations.json', JSON.stringify(Object.values(state.annotations), null, 2), 'application/json'));
+  $('exportCsv').addEventListener('click', () => { const rows = Object.values(state.annotations); const header = ['record_id','evaluator_id','track','label','uncertain','evidence_span_ids','notes','annotation_status','label_source']; const csv = [header, ...rows.map(row => header.map(key => JSON.stringify(key === 'evidence_span_ids' ? (row[key] || []).join('|') : row[key] ?? '')))].map(row => row.join(',')).join('\n'); download('phase14g_annotations.csv', csv, 'text/csv'); });
+  const saved = localStorage.getItem('phase14g_annotations'); if (saved) { try { const parsed = JSON.parse(saved); $('evaluator').value = parsed.evaluator_id || ''; state.annotations = parsed.annotations || {}; status('Saved local progress is available after tasks are loaded.'); } catch (_) {} }
+})();
+</script>
+</body>
+</html>

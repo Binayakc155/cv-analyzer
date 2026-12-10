@@ -1,0 +1,148 @@
+{
+    "phase":  "13I-E",
+    "captured_at":  "2026-12-09",
+    "fixture_scope":  "fictional Phase 13H data in isolated cv_analyzer_test",
+    "capture_method":  "Playwright Chromium via the existing phase13h harness",
+    "before_evidence_source":  "Prior Phase 13I-D candidate screenshots; only files that actually existed were copied and labelled before.",
+    "screenshots":  [
+                        {
+                            "file":  "after-candidate-dashboard-desktop-light.png",
+                            "surface":  "candidate dashboard",
+                            "viewport":  "1280x900",
+                            "theme":  "light",
+                            "capture":  "Phase 13I-E Playwright",
+                            "bytes":  175716,
+                            "sha256":  "b3daa9998f2800be9733276c9461755603ef01258c9d1e7660c0e3e81e2dd050"
+                        },
+                        {
+                            "file":  "after-candidate-resumes-desktop-light.png",
+                            "surface":  "resume management and extraction",
+                            "viewport":  "1280x900",
+                            "theme":  "light",
+                            "capture":  "Phase 13I-E Playwright",
+                            "bytes":  106364,
+                            "sha256":  "dcf7912550a2341ba41e68ae283fc69f023ed386b8dd04500724d79b8525c9ed"
+                        },
+                        {
+                            "file":  "after-candidate-resumes-mobile-dark.png",
+                            "surface":  "resume management",
+                            "viewport":  "390x844",
+                            "theme":  "dark",
+                            "capture":  "Phase 13I-E Playwright",
+                            "bytes":  131372,
+                            "sha256":  "665aafd9e4170270593e3cd925c88de02f980ca842d9935ac3f3831ac28245db"
+                        },
+                        {
+                            "file":  "after-candidate-skills-desktop-light.png",
+                            "surface":  "skill intelligence",
+                            "viewport":  "1280x900",
+                            "theme":  "light",
+                            "capture":  "Phase 13I-E Playwright",
+                            "bytes":  120968,
+                            "sha256":  "2cef996ab272abdb8e184eac2191ececefa91fd53f80ebde6952eca1ecc320af"
+                        },
+                        {
+                            "file":  "after-candidate-matching-desktop-light.png",
+                            "surface":  "resume and job matching",
+                            "viewport":  "1280x900",
+                            "theme":  "light",
+                            "capture":  "Phase 13I-E Playwright",
+                            "bytes":  147726,
+                            "sha256":  "a813e09457727e4791bae9f1c1295f131e02dfbecc217faa3af69c31b68f4cba"
+                        },
+                        {
+                            "file":  "after-candidate-recommendations-desktop-light.png",
+                            "surface":  "job recommendations",
+                            "viewport":  "1280x900",
+                            "theme":  "light",
+                            "capture":  "Phase 13I-E Playwright",
+                            "bytes":  253305,
+                            "sha256":  "d26ded31a34e4a24c014834fc42a70a5f271c2572a96c159461ef67137dec7b9"
+                        },
+                        {
+                            "file":  "after-candidate-gaps-desktop-light.png",
+                            "surface":  "skill gaps",
+                            "viewport":  "1280x900",
+                            "theme":  "light",
+                            "capture":  "Phase 13I-E Playwright",
+                            "bytes":  130728,
+                            "sha256":  "8a07186e016dc35c684201c633ea0dd0365a894d8ab7bde3a3431b9b990f6038"
+                        },
+                        {
+                            "file":  "after-candidate-roadmap-desktop-light.png",
+                            "surface":  "learning roadmap",
+                            "viewport":  "1280x900",
+                            "theme":  "light",
+                            "capture":  "Phase 13I-E Playwright",
+                            "bytes":  74816,
+                            "sha256":  "c1a51f37b422f0df593f3eff95c29859401bf7aab5e732d74744e8be0c7a16e7"
+                        },
+                        {
+                            "file":  "after-candidate-roadmap-mobile-dark.png",
+                            "surface":  "learning roadmap",
+                            "viewport":  "390x844",
+                            "theme":  "dark",
+                            "capture":  "Phase 13I-E Playwright",
+                            "bytes":  45503,
+                            "sha256":  "03f28bb1a6b2f1010521f0f5428ce441a4a4f94808ef76b6d8ee3d20be9307c5"
+                        },
+                        {
+                            "file":  "after-candidate-reports-desktop-light.png",
+                            "surface":  "reports",
+                            "viewport":  "1280x900",
+                            "theme":  "light",
+                            "capture":  "Phase 13I-E Playwright",
+                            "bytes":  90837,
+                            "sha256":  "4c559fbd77168e0050f459e586acfe652ce78644a50867107e5cbb6c54899dcc"
+                        },
+                        {
+                            "file":  "before-candidate-extraction.png",
+                            "surface":  "resume and extraction",
+                            "viewport":  "1280x900",
+                            "theme":  "light",
+                            "capture":  "copied from Phase 13I-D evidence",
+                            "bytes":  222572,
+                            "sha256":  "84eadeab546863f0375d92181bed655442a0f000d1cdf45842cd278f5d091c1f"
+                        },
+                        {
+                            "file":  "before-candidate-matching.png",
+                            "surface":  "resume and job matching",
+                            "viewport":  "1280x900",
+                            "theme":  "light",
+                            "capture":  "copied from Phase 13I-D evidence",
+                            "bytes":  116341,
+                            "sha256":  "94ffe36d72701a8d4165dadd4c8e388dde152255db8699b4c58677027acced84"
+                        },
+                        {
+                            "file":  "before-candidate-reports.png",
+                            "surface":  "reports",
+                            "viewport":  "1280x900",
+                            "theme":  "light",
+                            "capture":  "copied from Phase 13I-D evidence",
+                            "bytes":  77737,
+                            "sha256":  "d9b84cd6316d12effd2af6478ab76f1693121251b69f21fc956b181b138834b4"
+                        },
+                        {
+                            "file":  "before-candidate-resumes-mobile.png",
+                            "surface":  "resume management",
+                            "viewport":  "390x844",
+                            "theme":  "light",
+                            "capture":  "copied from Phase 13I-D evidence",
+                            "bytes":  37643,
+                            "sha256":  "47cb9288563f233493bac5c3d9b62501bdbb82d5b9aefaa6871fb40263f5c335"
+                        },
+                        {
+                            "file":  "before-candidate-roadmap.png",
+                            "surface":  "learning roadmap",
+                            "viewport":  "1280x900",
+                            "theme":  "light",
+                            "capture":  "copied from Phase 13I-D evidence",
+                            "bytes":  74313,
+                            "sha256":  "c46f25a291cbd767c4073650c7e0c025038cc03e1709cf218419184784913167"
+                        }
+                    ],
+    "historical_comparison_limitations":  [
+                                              "No prior dashboard, skill-intelligence, recommendation or skill-gap screenshot existed in the preserved Phase 13I-D evidence folder, so those surfaces have verified after captures only.",
+                                              "Screenshots are local Chromium integration evidence, not cross-browser, real-device, load, penetration or production verification."
+                                          ]
+}

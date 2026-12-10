@@ -1,0 +1,102 @@
+{
+  "schema_version": "screening_hybrid_experiments_v3",
+  "dataset": {
+    "records": 10118,
+    "synthetic": true,
+    "independent_evaluation": false
+  },
+  "models": {
+    "logistic_hybrid": {
+      "training_seconds": 0.0217,
+      "metrics": {
+        "macro_f1": 0.9492137042681201,
+        "precision": 0.9080079417604235,
+        "recall": 1.0,
+        "ndcg_at_10": 0.9751786133628597,
+        "recall_at_5": 0.972080136402387,
+        "threshold_from_validation": 0.44999999999999996,
+        "groups": 391
+      },
+      "feature_names": [
+        "lexical_similarity",
+        "semantic_similarity",
+        "mandatory_skill_coverage",
+        "preferred_skill_coverage",
+        "experience_relevance",
+        "education_relevance",
+        "certification_relevance",
+        "project_relevance",
+        "occupational_relevance",
+        "evidence_quality",
+        "ambiguity_indicator"
+      ]
+    },
+    "random_forest_hybrid": {
+      "training_seconds": 0.211,
+      "metrics": {
+        "macro_f1": 0.9580166387473855,
+        "precision": 0.9226630800268998,
+        "recall": 1.0,
+        "ndcg_at_10": 0.984169504224043,
+        "recall_at_5": 0.9838022165387895,
+        "threshold_from_validation": 0.25,
+        "groups": 391
+      }
+    },
+    "hist_gradient_boosting_hybrid": {
+      "training_seconds": 2.6142,
+      "metrics": {
+        "macro_f1": 0.9580166387473855,
+        "precision": 0.9226630800268998,
+        "recall": 1.0,
+        "ndcg_at_10": 0.9855127344239759,
+        "recall_at_5": 0.9833759590792839,
+        "threshold_from_validation": 0.05,
+        "groups": 391
+      }
+    },
+    "weighted_fusion_baseline": {
+      "training_seconds": 0.0,
+      "metrics": {
+        "macro_f1": 0.921257688073081,
+        "precision": 0.8696485623003195,
+        "recall": 0.9919825072886297,
+        "ndcg_at_10": 0.9705045654896106,
+        "recall_at_5": 0.9627024722932652,
+        "threshold_from_validation": 0.3,
+        "groups": 391
+      },
+      "weights": {
+        "lexical_similarity": 0.2,
+        "semantic_similarity": 0.25,
+        "mandatory_skill_coverage": 0.2,
+        "preferred_skill_coverage": 0.08,
+        "experience_relevance": 0.1,
+        "education_relevance": 0.05,
+        "certification_relevance": 0.04,
+        "project_relevance": 0.04,
+        "occupational_relevance": 0.02,
+        "evidence_quality": 0.02
+      },
+      "semantic_component": "null"
+    }
+  },
+  "available_feature_rates": {
+    "lexical_similarity": 1.0,
+    "semantic_similarity": 0.0,
+    "mandatory_skill_coverage": 1.0,
+    "preferred_skill_coverage": 1.0,
+    "experience_relevance": 1.0,
+    "education_relevance": 1.0,
+    "certification_relevance": 0.0,
+    "project_relevance": 0.0,
+    "occupational_relevance": 1.0,
+    "evidence_quality": 0.0,
+    "ambiguity_indicator": 1.0
+  },
+  "interpretation": [
+    "Learned hybrid models use lexical and structured fields available at inference; semantic similarity is null in this full synthetic run.",
+    "Weighted fusion is fixed and not learned, so its underperformance is evidence that its weights/features are not validated for this corpus; it does not prove a production weakness.",
+    "Neural fusion was not trained because no independent labelled benchmark or approved training gate exists."
+  ]
+}

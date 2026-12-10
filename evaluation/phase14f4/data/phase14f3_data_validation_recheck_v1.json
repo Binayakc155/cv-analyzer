@@ -1,0 +1,33 @@
+{
+  "schema_version": "screening_phase14f3_data_validation_v1",
+  "clean_records": 4615,
+  "clean_split_counts": {
+    "train": 2536,
+    "test": 1089,
+    "validation": 990
+  },
+  "clean_candidate_group_cross_split": 0,
+  "clean_job_group_cross_split": 0,
+  "clean_exact_duplicate_count": 0,
+  "augmentation_records": 640,
+  "augmentation_split_counts": {
+    "train": 640
+  },
+  "challenge_records": 56,
+  "challenge_label_counts": {
+    "0": 36,
+    "1": 20
+  },
+  "challenge_template_families": [
+    "phase14f3_bullet_challenge",
+    "phase14f3_memo_challenge",
+    "phase14f3_narrative_challenge",
+    "phase14f3_profile_challenge"
+  ],
+  "challenge_clean_overlap": 0,
+  "challenge_exact_duplicate_count": 0,
+  "errors": [],
+  "status": "passed",
+  "synthetic_only": true,
+  "evaluation_eligible": false
+}

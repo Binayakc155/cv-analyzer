@@ -1,0 +1,107 @@
+{
+  "schema_version": "screening_retrieval_optimization_v2",
+  "scope": "grouped_clean_test_retrieval",
+  "data": {
+    "train_records": 2536,
+    "validation_records": 990,
+    "test_records": 1089,
+    "test_job_groups": 381,
+    "synthetic_only": true,
+    "evaluation_eligible": false,
+    "candidate_group_cross_split_leakage": 0,
+    "job_group_cross_split_leakage": 0
+  },
+  "models": {
+    "tfidf_cosine": {
+      "validation": {
+        "ndcg_at_5": 0.8992787109871623,
+        "ndcg_at_10": 0.8997331429463479,
+        "recall_at_5": 0.9240196078431373,
+        "recall_at_10": 0.9248366013071896,
+        "mrr": 0.8902505446623095,
+        "groups": 306
+      },
+      "test": {
+        "ndcg_at_5": 0.8202762550828143,
+        "ndcg_at_10": 0.8206412319319242,
+        "recall_at_5": 0.839238845144357,
+        "recall_at_10": 0.8398950131233596,
+        "mrr": 0.8153980752405948,
+        "groups": 381
+      }
+    },
+    "frozen_sbert": {
+      "validation": {
+        "ndcg_at_5": 0.8301593638370557,
+        "ndcg_at_10": 0.8352676579577315,
+        "recall_at_5": 0.9142156862745098,
+        "recall_at_10": 0.9248366013071896,
+        "mrr": 0.8120915032679739,
+        "groups": 306
+      },
+      "test": {
+        "ndcg_at_5": 0.7541048114637469,
+        "ndcg_at_10": 0.7552735065135834,
+        "recall_at_5": 0.8377077865266841,
+        "recall_at_10": 0.8398950131233596,
+        "mrr": 0.7353455818022747,
+        "groups": 381
+      }
+    },
+    "finetuned_sbert": {
+      "validation": {
+        "ndcg_at_5": 0.8534745507176941,
+        "ndcg_at_10": 0.8553841225918721,
+        "recall_at_5": 0.9212962962962964,
+        "recall_at_10": 0.9248366013071896,
+        "mrr": 0.832244008714597,
+        "groups": 306
+      },
+      "test": {
+        "ndcg_at_5": 0.7689055386922058,
+        "ndcg_at_10": 0.7704392105911522,
+        "recall_at_5": 0.8370516185476814,
+        "recall_at_10": 0.8398950131233596,
+        "mrr": 0.7445319335083114,
+        "groups": 381
+      }
+    },
+    "hybrid_sbert_mean": {
+      "validation": {
+        "ndcg_at_5": 0.8491579960490654,
+        "ndcg_at_10": 0.8530062643795961,
+        "recall_at_5": 0.9169389978213507,
+        "recall_at_10": 0.9248366013071896,
+        "mrr": 0.8312091503267973,
+        "groups": 306
+      },
+      "test": {
+        "ndcg_at_5": 0.7700891320140947,
+        "ndcg_at_10": 0.7716228039130409,
+        "recall_at_5": 0.8370516185476814,
+        "recall_at_10": 0.8398950131233596,
+        "mrr": 0.749562554680665,
+        "groups": 381
+      }
+    }
+  },
+  "faiss": {
+    "status": "available_index_flat_ip",
+    "index": "IndexFlatIP",
+    "all_candidates_preserved": true
+  },
+  "bm25": {
+    "status": "not_installed",
+    "reason": "No additional dependency was installed in Phase 14F-3; TF-IDF is the reproducible lexical baseline."
+  },
+  "cache_provenance": {
+    "text_set_sha256": "b14301d9ce0c77b055ed57dd3b2724c8f6863b1edb7b644f22b12fc619ad8816",
+    "frozen_cache_sha256": "6f0f866ce43f4ff1cce39159b4f3116da101bbf8486f29c7d1651ed11f74a26d",
+    "finetuned_cache_sha256": "bf94a3f75ad387ccb64a74d562a67b5b72c89a16d35dfd489f6f9763f0b64ab6"
+  },
+  "limitations": [
+    "All benchmark labels are synthetic and not evaluation eligible.",
+    "Retrieval scores are relevance diagnostics and do not reject or select candidates automatically.",
+    "Hybrid is an uncalibrated arithmetic research baseline, not a new production scoring formula."
+  ]
+}

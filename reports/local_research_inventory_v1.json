@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "phase": "14C-1B",
+  "recovered_at": "2026-12-09",
+  "scope": "Targeted read-only local-laptop recovery for CV screening and CV consistency research",
+  "search_locations": {
+    "C:/Users/chitr/cv-analyzer-ai": "accessible; existing project evidence inspected",
+    "C:/Users/chitr/Downloads": "accessible; relevant notebooks and documents recovered",
+    "C:/Users/chitr/Documents": "accessible; no relevant target files found",
+    "C:/Users/chitr/Desktop": "not present",
+    "D:/": "not available as a filesystem drive in the current session",
+    "E:/": "not available as a filesystem drive in the current session",
+    "G:/My Drive/CV_Analyzer": "blocked by Access is denied; not bypassed"
+  },
+  "recovery_summary": {
+    "copied_files": 26,
+    "copied_bytes": 691313,
+    "destination": "evaluation/recovered_research",
+    "datasets_copied": false,
+    "model_checkpoints_copied": false,
+    "zip_archives_copied": false,
+    "originals_modified": false,
+    "all_source_destination_hashes_match": true
+  },
+  "files": [
+    {"source":"C:/Users/chitr/Downloads/03C_Recover_Failed_Datasets.ipynb","destination":"evaluation/recovered_research/notebooks/03C_Recover_Failed_Datasets.ipynb","bytes":5635,"sha256":"c73aa5cacb821ce59f56e5b726b5b19c81470040d87b1d8a2e9eae549c8b5f38","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/04D_Annotation_and_Readiness_Audit.ipynb","destination":"evaluation/recovered_research/notebooks/04D_Annotation_and_Readiness_Audit.ipynb","bytes":5075,"sha256":"97b44dd26124c22f39ab7ba4fa17da45224253eae024610f8227459142203d87","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/04E_Candidate_Diversity_Audit.ipynb","destination":"evaluation/recovered_research/notebooks/04E_Candidate_Diversity_Audit.ipynb","bytes":3257,"sha256":"b94c84539126abafd9d3a404a2a55d596f1e14960e90638e78c8790b4158ebe5","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/05A_Dataset_Approval.ipynb","destination":"evaluation/recovered_research/notebooks/05A_Dataset_Approval.ipynb","bytes":5210,"sha256":"6781e593d94f3e0e343e8948a25bf54994b391d770fa685b523502f2abc503a9","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/05B_Anomaly_Feature_Engineering.ipynb","destination":"evaluation/recovered_research/notebooks/05B_Anomaly_Feature_Engineering.ipynb","bytes":6907,"sha256":"a480d727258b1d86df3baf19fb7248fb65d4b95e62a4cfb3bd0bd984fe32fb22","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/06A_Anomaly_ML_Model_Training.ipynb","destination":"evaluation/recovered_research/notebooks/06A_Anomaly_ML_Model_Training.ipynb","bytes":8333,"sha256":"5c38817fee1d14e7c5bfe54e1a6aeb2080ffe0f96afc66f8cd18d20fa7a016a6","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/06B_Anomaly_Model_Finalization.ipynb","destination":"evaluation/recovered_research/notebooks/06B_Anomaly_Model_Finalization.ipynb","bytes":8421,"sha256":"ba1fcef751332146f0d9d705490c920a7b895ba539ea4bddd3127aa06282ecc4","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/07A_Resume_JD_Matching_Preparation.ipynb","destination":"evaluation/recovered_research/notebooks/07A_Resume_JD_Matching_Preparation.ipynb","bytes":6476,"sha256":"699240100a35fdef18b4cf562a004073dc4da91762184d7fccfbc88bcd51834c","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/07G_Final_Matching_Evaluation.ipynb","destination":"evaluation/recovered_research/notebooks/07G_Final_Matching_Evaluation.ipynb","bytes":13460,"sha256":"c45221872699e0ef41d55301e9bfe4aaf920f05a0d587b6c96eb2ad0b8b7d7d9","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/07H_Context_Aware_Matching.ipynb","destination":"evaluation/recovered_research/notebooks/07H_Context_Aware_Matching.ipynb","bytes":11995,"sha256":"074f62ef575bceffdd825b9b39df4b855a94464a0742126509d432753b4d809f","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/08A_NER_Dataset_Inspection_and_Preparation.ipynb","destination":"evaluation/recovered_research/notebooks/08A_NER_Dataset_Inspection_and_Preparation.ipynb","bytes":7085,"sha256":"c3646ebc5c5cd4e0b293f4e38d7d66d7fd9ae6175c87c9cb8f285258506db6e2","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/08A2_NER_Annotation_Recovery.ipynb","destination":"evaluation/recovered_research/notebooks/08A2_NER_Annotation_Recovery.ipynb","bytes":8852,"sha256":"1c121043793a01eb63c846fd4aec15cae1b75b8d73d24bc96bcce592ebaa616a","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/08A3_NER_Dataset_Investigation_and_Collection.ipynb","destination":"evaluation/recovered_research/notebooks/08A3_NER_Dataset_Investigation_and_Collection.ipynb","bytes":10512,"sha256":"03dc71871549b7edb38eaaf334f6312ffcf9eccd0d7dd4e4a4099aef9e7cd40c","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/08A4_Selected_NER_Dataset_Collection_and_Audit.ipynb","destination":"evaluation/recovered_research/notebooks/08A4_Selected_NER_Dataset_Collection_and_Audit.ipynb","bytes":10588,"sha256":"390add1bc85613a6a13e3eb6b08adb2e07105afab0bf0f6f1a4d4ef32be92b86","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/08F_Final_NER_Model_Evaluation.ipynb","destination":"evaluation/recovered_research/notebooks/08F_Final_NER_Model_Evaluation.ipynb","bytes":14415,"sha256":"902e98c512287a9d33e05fbd1f1b22aef4ec4d2385366a46f0fae10dfaef6be0","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/09A_Skill_Taxonomy_Preparation.ipynb","destination":"evaluation/recovered_research/notebooks/09A_Skill_Taxonomy_Preparation.ipynb","bytes":9752,"sha256":"a50d4045085c3f16fc8441d1d47aa27b040d8cdc1e27975589bc7860caa98612","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/09A2_Skill_Taxonomy_Expansion_and_Audit.ipynb","destination":"evaluation/recovered_research/notebooks/09A2_Skill_Taxonomy_Expansion_and_Audit.ipynb","bytes":14816,"sha256":"49f6e2fae171ee1e14d3cfc4229f02ef022895d1ac6dd47484ef9d52740b843f","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/09A3_Automated_Skill_Taxonomy_Collection.ipynb","destination":"evaluation/recovered_research/notebooks/09A3_Automated_Skill_Taxonomy_Collection.ipynb","bytes":18247,"sha256":"19c41cca8b0294d94e69d8f68ccbfe9d8b141ea3668665285f537957653db203","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/09E_Final_Skill_Extraction_Evaluation.ipynb","destination":"evaluation/recovered_research/notebooks/09E_Final_Skill_Extraction_Evaluation.ipynb","bytes":11436,"sha256":"ef89ab88618843932a76a746a1f26fec04818515692e55ede4085562064a73eb","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/10E_Candidate_Ranking_Models.ipynb","destination":"evaluation/recovered_research/notebooks/10E_Candidate_Ranking_Models.ipynb","bytes":11967,"sha256":"13d7e4f0cb1ac2991d71102fdafc6445032f2ed0484de95cda737835fbe82871","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/10F_Ranking_Evaluation_and_Calibration.ipynb","destination":"evaluation/recovered_research/notebooks/10F_Ranking_Evaluation_and_Calibration.ipynb","bytes":10328,"sha256":"96036e5ae86ad3123e09f92981342f070fb8a14d9f9b7053670e065edd4d6bea","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/10G_Final_Matching_and_Ranking_Engine.ipynb","destination":"evaluation/recovered_research/notebooks/10G_Final_Matching_and_Ranking_Engine.ipynb","bytes":10372,"sha256":"5900be06aca6c690501d623770e5e99c6f3db24e56304ab72eea2971a63d1c0e","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/12A2_Model_Artifact_Audit_SELF_CONTAINED.ipynb","destination":"evaluation/recovered_research/notebooks/12A2_Model_Artifact_Audit_SELF_CONTAINED.ipynb","bytes":9273,"sha256":"d574dcc74227ae3cdd6db027e17df2d6a4f6b9ab9d9b91590c7d67bab57edd66","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/12A3_Selective_Model_Export_and_Integrity_Verification.ipynb","destination":"evaluation/recovered_research/notebooks/12A3_Selective_Model_Export_and_Integrity_Verification.ipynb","bytes":20448,"sha256":"c21047e19e2a844a3bd832ea5a4a2126c5fee3f08c035dc9ac4f74ca374b2f9d","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/model_export_plan_v1.json","destination":"evaluation/recovered_research/documents/model_export_plan_v1.json","bytes":22185,"sha256":"11c5e7d4060a23368b591aca8f6ec3692f14fa7a4f34556ae025393bbe6abd97","hash_verified":true},
+    {"source":"C:/Users/chitr/Downloads/CV_Analyzer_Complete_AI_ML_Progress_With_Architecture.docx","destination":"evaluation/recovered_research/documents/CV_Analyzer_Complete_AI_ML_Progress_With_Architecture.docx","bytes":426268,"sha256":"63baa558cfb6ebd0cfc2f8544cb98bca9e10f3e3e468f3d87765f5b308dcffab","hash_verified":true}
+  ],
+  "duplicates_found_not_copied": [
+    {"sha256":"ffb88fb2be2f37f7a9df31670690523be832aac4df0be6627998f676e97c9846","files":["C:/Users/chitr/Downloads/02_Exploratory_Data_Analysis.ipynb","C:/Users/chitr/Downloads/02_Exploratory_Data_Analysis (1).ipynb"]},
+    {"sha256":"b744d29491f02fc6cdb40dea8d303f1e2a9ac12ffa7c20c81c899260670adfea","files":["C:/Users/chitr/Downloads/CV_Analyzer_Team_Progress_and_Roadmap.pdf","C:/Users/chitr/Downloads/CV_Analyzer_Team_Progress_and_Roadmap (1).pdf"]}
+  ],
+  "evidence_findings": {
+    "model_export_plan": "69 proposed files; 2,808,649,967 bytes; missing and errors arrays empty; approved=false; runtime_verified=false; notes explicitly state no deserialization/compatibility testing and Python 3.13 Windows compatibility unverified",
+    "screening": "Recovered notebooks describe synthetic/controlled resume-JD matching, NER, skills, retrieval, ranking and calibration experiments; they preserve split and human-review cautions but do not establish a licensed human benchmark",
+    "consistency": "Recovered anomaly notebooks describe a synthetic chronology benchmark and experimental autoencoder; they explicitly state not fraud detection and retain rules as primary",
+    "provenance": "Dataset approval and collection notebooks contain source/license review gates and reported source hints, but no complete verified license/consent ledger or raw dataset was recovered",
+    "privacy_scan": "No credential-assignment or raw-resume-field pattern was found in the copied evidence files"
+  },
+  "remaining_blockers": [
+    "Google Drive source remains inaccessible",
+    "Original raw datasets and processed Parquet files are not locally recovered",
+    "Complete license, consent, provenance and annotation records remain unverified",
+    "Frozen train/development/test split manifests and duplicate reports are missing",
+    "Original evaluation output files and training lockfile are not recovered",
+    "No human gold labels or frozen independent test set exists in the recovered set"
+  ],
+  "phase_14c2_ready": false,
+  "phase_14c2_reason": "The local evidence is sufficient to continue schema/provenance planning, but not to begin trustworthy model comparison or training without verified data provenance and independent labels."
+}

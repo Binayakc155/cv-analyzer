@@ -1,0 +1,54 @@
+{
+  "schema_version": "core_ai_final_research_acceptance_v1",
+  "implemented": [
+    "isolated claim-pair retrieval comparison",
+    "offline final integrity adapter",
+    "frozen synthetic integrity challenge",
+    "screening model and ranker selection reports",
+    "research model manifest",
+    "independent evaluation handoff templates"
+  ],
+  "executed": [
+    "integrity_retrieval_validation_target_reached",
+    "integrity_final_engine_offline",
+    "integrity_offsets_valid",
+    "integrity_review_required",
+    "integrity_fraud_verdicts_absent",
+    "screening_feature_contract_inference_only",
+    "screening_e2e_review_preserved",
+    "screening_no_automatic_rejection",
+    "screening_research_selection_only",
+    "manifest_production_qualified_false"
+  ],
+  "verified": [
+    "integrity_retrieval_validation_target_reached",
+    "integrity_final_engine_offline",
+    "integrity_offsets_valid",
+    "integrity_review_required",
+    "integrity_fraud_verdicts_absent",
+    "screening_feature_contract_inference_only",
+    "screening_e2e_review_preserved",
+    "screening_no_automatic_rejection",
+    "screening_research_selection_only",
+    "manifest_production_qualified_false"
+  ],
+  "research_selected": [
+    "TF-IDF primary retrieval with SBERT/FAISS fallback",
+    "HGB screening fusion",
+    "Random Forest screening ranking",
+    "hybrid claim-pair retrieval",
+    "fine-tuned MiniLM semantic integrity component"
+  ],
+  "production_qualified": [],
+  "blocked_or_pending": [
+    "independent human-labelled evaluation",
+    "license/consent approval",
+    "real-world calibration",
+    "production application integration",
+    "Phase 14G handoff execution"
+  ],
+  "synthetic_only": true,
+  "evaluation_eligible": false,
+  "no_automatic_rejection": true,
+  "no_fraud_verdict": true
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "screening_neural_ranking_probe_v1",
+  "status": "passed",
+  "job_group_id": "J_000604",
+  "candidate_count": 8,
+  "device": "cpu",
+  "local_artifacts_only": true,
+  "rss_before_bytes": 73269248,
+  "load_and_init_seconds": 9.8499,
+  "inference_seconds": 1.8654,
+  "rss_after_bytes": 1543692288,
+  "rss_delta_bytes": 1470423040,
+  "status_counts": {
+    "evidence_review": 8
+  },
+  "ranked_count": 0,
+  "candidate_output_count": 8,
+  "prototype_only": true,
+  "review_required": true,
+  "warnings": [
+    "Single-job bounded probe; not a ranking quality benchmark.",
+    "Existing synthetic calibration output is not a hiring probability."
+  ]
+}

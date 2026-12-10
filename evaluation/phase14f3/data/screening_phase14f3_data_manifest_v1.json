@@ -1,0 +1,41 @@
+{
+  "schema_version": "screening_phase14f3_data_manifest_v1",
+  "source_clean_dataset": {
+    "path": "evaluation/phase14d2/data/screening_relevance_v2_clean_candidate_split_v1.jsonl",
+    "records": 4615,
+    "sha256": "e74c818f59b776682b656345f292a4c05c60ef725b42b8cbfbac10198239608b"
+  },
+  "files": {
+    "clean_reference": {
+      "path": "evaluation/phase14d2/data/screening_relevance_v2_clean_candidate_split_v1.jsonl",
+      "records": 4615,
+      "sha256": "e74c818f59b776682b656345f292a4c05c60ef725b42b8cbfbac10198239608b"
+    },
+    "augmentation": {
+      "path": "evaluation/phase14f3/data/screening_hard_negative_augmentation_v1.jsonl",
+      "records": 640,
+      "sha256": "14b197e260ae8d491d1e2432d212d79843df101f4c6d5af0ff0267d97ee5e049"
+    },
+    "final_challenge": {
+      "path": "evaluation/phase14f3/data/screening_final_challenge_v1.jsonl",
+      "records": 56,
+      "sha256": "f061855d42cc3a3c77a9be1f882df08a83fe13007de8c1b2a727f366f12d1707"
+    },
+    "fairness": {
+      "path": "evaluation/phase14f3/data/screening_fairness_counterfactual_v1.jsonl",
+      "records": 12,
+      "sha256": "990973e80f547efbc359ee41be81970717bb37eb586d56105d8d672e31a015d3"
+    },
+    "end_to_end": {
+      "path": "evaluation/phase14f3/data/screening_end_to_end_fictional_v1.jsonl",
+      "records": 10,
+      "sha256": "bc23e389e6a3f9b9d8de24453b25eca7d741a1a8c6e9f080303718b3c25a0429"
+    }
+  },
+  "synthetic_only": true,
+  "human_labels": false,
+  "evaluation_eligible": false,
+  "augmentation_policy": "train-only synthetic hard examples with explicit source lineage and construction reason",
+  "challenge_policy": "untouched four-style synthetic challenge; no model or threshold selection may use it",
+  "fairness_policy": "fictional paired resumes with job-relevant evidence held constant and irrelevant identity fields varied"
+}

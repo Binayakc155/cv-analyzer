@@ -1,0 +1,64 @@
+{
+  "schema_version": "experimental_frontend_verification_v1",
+  "phase": "14H-2",
+  "status": "passed_with_limitations",
+  "generated_at": "2026-12-10",
+  "implementation": {
+    "api_client": "frontend/src/lib/api/experimental.ts",
+    "visualizations": "frontend/src/components/visualizations/experimental-ai.tsx",
+    "bff_allowlist": "frontend/src/app/api/backend/[...path]/route.ts",
+    "portal_surfaces": ["frontend/src/components/candidate/candidate-portal.tsx", "frontend/src/components/employer/employer-portal.tsx", "frontend/src/components/administrator/administrator-portal.tsx"],
+    "model_registry_changed": false,
+    "backend_api_contract_changed": false,
+    "database_schema_changed": false,
+    "model_artifacts_changed": false
+  },
+  "endpoints": {
+    "screening_preview": "POST /api/v1/experimental/core-ai/screening/preview",
+    "integrity_preview": "POST /api/v1/experimental/core-ai/integrity/preview",
+    "ranking_preview": "POST /api/v1/experimental/core-ai/ranking/{job_id}"
+  },
+  "feature_flags": {
+    "default_application_state": "disabled",
+    "browser_verification_override": "enabled only in the isolated Phase 14H-2 harness",
+    "server_authoritative": true
+  },
+  "browser_verification": {
+    "command": "PHASE14H2_EXPERIMENTAL=1 npx.cmd playwright test tests/phase14h2.spec.ts",
+    "test_count": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "database": "cv_analyzer_test",
+    "frontend_port": 13000,
+    "backend_port": 18000,
+    "browser": "Chromium",
+    "fixtures": "fictional only",
+    "screenshots": "samples/screenshots/phase14h2/manifest.json"
+  },
+  "frontend_regression_verification": {
+    "command": "npm.cmd run test:e2e",
+    "collected": 17,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 3,
+    "skip_reason": "Phase 14H-2 tests are explicit opt-in and require PHASE14H2_EXPERIMENTAL=1"
+  },
+  "static_verification": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "production_build": "passed",
+    "json_validation": "passed",
+    "secret_pattern_scan": "passed",
+    "git_diff_check": "passed",
+    "model_registry_unchanged": true,
+    "database_migrations_unchanged": true
+  },
+  "verified_behaviors": ["candidate opt-in screening preview", "candidate opt-in integrity preview", "employer-owned job ranking preview", "authorized employer integrity preview", "unauthenticated BFF rejection", "desktop and mobile rendering", "null and unavailable result states", "review-required and no-fraud-verdict messaging"],
+  "observed_prototype_outputs": {
+    "screening_experimental_score": 0.0,
+    "screening_ranking_score": 0.489,
+    "interpretation": "Observed fictional local response values only; not accuracy, calibration or hiring probabilities"
+  },
+  "limitations": ["Independent human-labelled evaluation is pending.", "Experimental models remain production-unqualified.", "Chromium local browser evidence is not cross-browser, device, load, penetration or deployment verification.", "Existing model serialization and runtime warnings remain documented.", "The Impeccable launcher was not used because its user-level engine download was not enabled; inspected guidance was applied manually."]
+}

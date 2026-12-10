@@ -1,0 +1,54 @@
+{
+  "screening": {
+    "records": 10118,
+    "label_counts": {
+      "1": 5059,
+      "0": 5059
+    },
+    "split_counts": {
+      "train": 5000,
+      "validation": 2374,
+      "test": 2744
+    },
+    "candidate_group_leaks": 0,
+    "job_group_leaks": 0,
+    "exact_duplicate_records": 0,
+    "near_duplicate_bucket_records_for_review": 847,
+    "errors": []
+  },
+  "integrity": {
+    "records": 5000,
+    "relation_counts": {
+      "contradicts": 2191,
+      "consistent": 937,
+      "unknown": 1872
+    },
+    "category_counts": {
+      "employment_duration_contradiction": 313,
+      "reversed_dates": 313,
+      "overlapping_employment_consistent": 313,
+      "conflicting_experience_claims": 313,
+      "skill_possession_contradiction": 313,
+      "education_inconsistency": 313,
+      "certification_inconsistency": 313,
+      "project_timeline_contradiction": 313,
+      "technology_timeline_contradiction": 312,
+      "cross_section_contradiction": 312,
+      "duplicate_content_signal": 312,
+      "misleading_keyword_overlap": 312,
+      "ambiguous_claim": 312,
+      "insufficient_evidence": 312,
+      "unusual_career_history_consistent": 312,
+      "consistent_claims": 312
+    },
+    "split_counts": {
+      "validation": 790,
+      "train": 3520,
+      "test": 690
+    },
+    "document_group_leaks": 0,
+    "exact_duplicate_records": 0,
+    "errors": []
+  },
+  "status": "passed"
+}

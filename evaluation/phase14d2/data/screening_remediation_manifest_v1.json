@@ -1,0 +1,54 @@
+{
+  "schema_version": "phase14d2_screening_remediation_manifest_v1",
+  "original_source": {
+    "path": "evaluation/phase14c4/screening/screening_relevance_v2.jsonl",
+    "sha256": "625fa3fca6fbfca0407a99a3b56fe6192deba1b7f728bbaa66956a2d56371caf",
+    "records": 10118
+  },
+  "original_hard_negative_source": {
+    "path": "evaluation/phase14c4/screening/screening_hard_negatives_v2.jsonl",
+    "sha256": "a81116bb8a6aed572ec120febc6fdb2d2aef781f01ae913b763d6033cd40053e",
+    "records": 2000
+  },
+  "prefix_heuristic": {
+    "normalization": "lowercase whitespace collapse; first 120 characters",
+    "bucket_count": 1829,
+    "cross_split_bucket_count": 606,
+    "cross_split_record_count": 5503
+  },
+  "files": {
+    "repaired_hard_negatives": {
+      "path": "evaluation/phase14d2/data/screening_hard_negatives_v3_repaired.jsonl",
+      "records": 2000,
+      "bytes": 3931716,
+      "sha256": "72090aa706e00f0d63900a42de8a276e0c5dcea3670920eaed68954e0ca34664"
+    },
+    "cross_split_quarantine": {
+      "path": "evaluation/phase14d2/data/screening_near_duplicate_cross_split_quarantine_v1.jsonl",
+      "records": 5503,
+      "bytes": 9327382,
+      "sha256": "4751efa005611a6ee36004365d09fcddd1f9a436988a53110d82d8fcb629c6f0"
+    },
+    "clean_candidate_split": {
+      "path": "evaluation/phase14d2/data/screening_relevance_v2_clean_candidate_split_v1.jsonl",
+      "records": 4615,
+      "bytes": 7648952,
+      "sha256": "e74c818f59b776682b656345f292a4c05c60ef725b42b8cbfbac10198239608b"
+    }
+  },
+  "hard_negative_metadata": {
+    "recovered_fields": [
+      "source_record_id",
+      "construction_method",
+      "reason",
+      "label_status"
+    ],
+    "unrecovered_fields": [
+      "reason_detail",
+      "overlap_type"
+    ],
+    "unrecovered_policy": "null; not fabricated"
+  },
+  "independent_evaluation_ready": false,
+  "original_files_modified": false
+}

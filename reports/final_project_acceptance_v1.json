@@ -1,0 +1,40 @@
+{
+  "schema_version": "final_project_acceptance_v1",
+  "phase": "14I",
+  "generated_at": "2026-12-10",
+  "status": "technically_complete_local_academic_prototype",
+  "classification": {
+    "local_software_functionality": "complete_for_supported_workflows",
+    "academic_demonstration_readiness": "ready_with_fictional_data_and_limitations",
+    "research_prototype_readiness": "integrated_but_not_independently_qualified",
+    "independent_model_evaluation": "pending",
+    "production_qualification": "not_qualified"
+  },
+  "verification": {
+    "backend_pytest": {"collected": 44,"passed": 44,"failed": 0,"skipped": 0,"warnings": 6},
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "frontend_build": {"status":"passed","routes_generated":36},
+    "normal_playwright": {"collected":17,"passed":14,"failed":0,"skipped":3},
+    "experimental_playwright": {"collected":3,"passed":3,"failed":0,"skipped":0},
+    "python_compileall": "passed",
+    "pip_check": "passed",
+    "json_validation": "passed",
+    "secret_pattern_scan": "passed",
+    "git_diff_check": "passed",
+    "database": "isolated PostgreSQL workflow evidence passed; no destructive migration performed",
+    "database_migration_revision": "20261208_09",
+    "sqlalchemy_application_table_count": 21,
+    "original_artifacts": {"files":71,"bytes":2808658752,"size_sha256_verification":"passed from transfer report"},
+    "experimental_artifacts":"local frozen manifest verification retained"
+  },
+  "safety": {
+    "automatic_rejection": false,
+    "fraud_verdicts": false,
+    "hiring_probabilities": false,
+    "human_review_required": true,
+    "experimental_production_qualified": false,
+    "independent_evaluation_completed": false
+  },
+  "source_reports":["reports/model_runtime_verification_v1.json","reports/backend_performance_v1.json","reports/experimental_core_ai_verification_v1.json","reports/advanced_ai_browser_acceptance_v1.json","reports/independent_dataset_readiness_v1.json"]
+}

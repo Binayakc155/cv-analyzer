@@ -1,0 +1,12 @@
+{
+  "schema_version": "inter_annotator_agreement_v1",
+  "status": "pending",
+  "units_received": 0,
+  "paired_units": 0,
+  "evaluators": [],
+  "raw_agreement": null,
+  "cohen_kappa": null,
+  "weighted_kappa": null,
+  "krippendorff_alpha": null,
+  "reason": "No independent annotations available."
+}

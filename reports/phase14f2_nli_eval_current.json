@@ -1,0 +1,184 @@
+{
+  "schema_version": "nli_finetuning_experiments_v1",
+  "selection_rule": "validation only; final challenge untouched",
+  "synthetic_only": true,
+  "evaluation_eligible": false,
+  "results": {
+    "pretrained_validation": {
+      "status": "passed",
+      "model": "cross-encoder/nli-MiniLM2-L6-H768",
+      "kind": "pretrained",
+      "model_dir": "evaluation\\phase14f1\\models\\nli-MiniLM2-L6-H768",
+      "records": 2048,
+      "metrics": {
+        "labels": [
+          "entailment",
+          "contradiction",
+          "neutral"
+        ],
+        "macro_f1": 0.16835903031992297,
+        "contradiction_precision": 0.18233618233618235,
+        "contradiction_recall": 0.14285714285714285,
+        "neutral_precision": 0.11490125673249552,
+        "neutral_recall": 0.2,
+        "confusion_matrix": [
+          [
+            74,
+            62,
+            376
+          ],
+          [
+            158,
+            128,
+            610
+          ],
+          [
+            0,
+            512,
+            128
+          ]
+        ]
+      },
+      "load_seconds": 8.154737099997874,
+      "inference_seconds": 153.938577,
+      "inference_seconds_per_pair": 0.075165,
+      "rss_before_bytes": 178282496,
+      "rss_after_bytes": 850927616,
+      "rss_delta_bytes": 672645120,
+      "cpu_only": true,
+      "offline": true
+    },
+    "pretrained_final_challenge": {
+      "status": "passed",
+      "model": "cross-encoder/nli-MiniLM2-L6-H768",
+      "kind": "pretrained",
+      "model_dir": "evaluation\\phase14f1\\models\\nli-MiniLM2-L6-H768",
+      "records": 32,
+      "metrics": {
+        "labels": [
+          "entailment",
+          "contradiction",
+          "neutral"
+        ],
+        "macro_f1": 0.25555555555555554,
+        "contradiction_precision": 0.2,
+        "contradiction_recall": 0.14285714285714285,
+        "neutral_precision": 0.2,
+        "neutral_recall": 0.2,
+        "confusion_matrix": [
+          [
+            4,
+            0,
+            4
+          ],
+          [
+            8,
+            2,
+            4
+          ],
+          [
+            0,
+            8,
+            2
+          ]
+        ]
+      },
+      "load_seconds": 1.3674356999981683,
+      "inference_seconds": 3.333253,
+      "inference_seconds_per_pair": 0.104165,
+      "rss_before_bytes": 504700928,
+      "rss_after_bytes": 863862784,
+      "rss_delta_bytes": 359161856,
+      "cpu_only": true,
+      "offline": true
+    },
+    "finetuned_validation": {
+      "status": "passed",
+      "model": "phase14f2_minilm_finetuned",
+      "kind": "fine_tuned",
+      "model_dir": "evaluation\\phase14f2\\checkpoints\\minilm_cv_nli\\best",
+      "records": 2048,
+      "metrics": {
+        "labels": [
+          "entailment",
+          "contradiction",
+          "neutral"
+        ],
+        "macro_f1": 1.0,
+        "contradiction_precision": 1.0,
+        "contradiction_recall": 1.0,
+        "neutral_precision": 1.0,
+        "neutral_recall": 1.0,
+        "confusion_matrix": [
+          [
+            512,
+            0,
+            0
+          ],
+          [
+            0,
+            896,
+            0
+          ],
+          [
+            0,
+            0,
+            640
+          ]
+        ]
+      },
+      "load_seconds": 1.434863200000109,
+      "inference_seconds": 97.468579,
+      "inference_seconds_per_pair": 0.047592,
+      "rss_before_bytes": 514490368,
+      "rss_after_bytes": 870432768,
+      "rss_delta_bytes": 355942400,
+      "cpu_only": true,
+      "offline": true
+    },
+    "finetuned_final_challenge": {
+      "status": "passed",
+      "model": "phase14f2_minilm_finetuned",
+      "kind": "fine_tuned",
+      "model_dir": "evaluation\\phase14f2\\checkpoints\\minilm_cv_nli\\best",
+      "records": 32,
+      "metrics": {
+        "labels": [
+          "entailment",
+          "contradiction",
+          "neutral"
+        ],
+        "macro_f1": 1.0,
+        "contradiction_precision": 1.0,
+        "contradiction_recall": 1.0,
+        "neutral_precision": 1.0,
+        "neutral_recall": 1.0,
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            14,
+            0
+          ],
+          [
+            0,
+            0,
+            10
+          ]
+        ]
+      },
+      "load_seconds": 1.166121700000076,
+      "inference_seconds": 2.374607,
+      "inference_seconds_per_pair": 0.074207,
+      "rss_before_bytes": 521048064,
+      "rss_after_bytes": 878518272,
+      "rss_delta_bytes": 357470208,
+      "cpu_only": true,
+      "offline": true
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "integrity_annotation_template_v1",
+  "record_id": "assigned_by_study_manager",
+  "annotator_id": "pseudonymous_code_only",
+  "document_group_id": "anonymized_document_group_id",
+  "claim_annotations": [{"claim_id": "", "category": "employment,education,skill,certification,project,other", "start": null, "end": null, "normalized_claim": "", "scope": "", "time_scope": "", "evidence_quality": "explicit,ambiguous,missing"}],
+  "claim_pair_annotations": [{"left_claim_id": "", "right_claim_id": "", "relation": "contradiction,consistent,neutral,insufficient_evidence", "reason_category": "", "evidence_span_ids": []}],
+  "document_outcome": "contradiction_observed,consistent,insufficient_evidence,uncertain",
+  "fraud_verdict": null,
+  "review_required": true,
+  "annotator_notes": "An anomaly is not proof of fraud; do not infer intent or dishonesty.",
+  "adjudication_status": "pending"
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "final_browser_acceptance_v1",
+  "phase": "14I",
+  "generated_at": "2026-12-10",
+  "environment":{"frontend_port":13000,"backend_port":18000,"database":"cv_analyzer_test","browser":"Chromium via Playwright","data":"fictional only"},
+  "normal_suite":{"command":"npm.cmd run test:e2e","collected":17,"passed":14,"failed":0,"skipped":3,"skip_reason":"Phase 14H-2 tests are explicit opt-in"},
+  "experimental_suite":{"command":"$env:PHASE14H2_EXPERIMENTAL='1'; npx.cmd playwright test tests/phase14h2.spec.ts","collected":3,"passed":3,"failed":0,"skipped":0},
+  "coverage":["public landing and authentication","candidate portal workflows","employer portal workflows","administrator operational workflows","resume upload and extraction","matching and ranking","recommendations and skill gaps","roadmap and reports","experimental screening/ranking/integrity","desktop and mobile layouts","theme and reduced-motion regression","keyboard/mobile navigation and privacy boundaries"],
+  "screenshots":{"existing_phase13i":"samples/screenshots/phase13i_h/","experimental_phase14h2":"samples/screenshots/phase14h2/","phase14i_manifest":"samples/screenshots/phase14i/manifest.json"},
+  "safety_assertions":{"fictional_data_only":true,"tokens_in_browser_storage":false,"automatic_rejection":false,"fraud_verdict":null,"production_qualified":false,"independent_evaluation_completed":false},
+  "limitations":["Chromium-only local evidence","not a real-device, cross-browser, load, penetration or production certification","existing scikit-learn serialization warnings remain"]
+}

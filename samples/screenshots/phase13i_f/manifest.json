@@ -1,0 +1,40 @@
+{
+  "phase": "13I-F",
+  "data_policy": "All screenshots use fictional phase13h fixture accounts and isolated cv_analyzer_test data.",
+  "generated_by": "frontend/tests/phase13i_f_portals.spec.ts",
+  "browser": "Chromium 140.0.7339.186",
+  "entries": [
+    {
+      "file": "employer-ranking-mobile-light.png",
+      "viewport": "360x844",
+      "theme": "light",
+      "surface": "employer ranking",
+      "bytes": 38592,
+      "sha256": "2d54c5f7963b5e6fcaf51b0697739b88c7251d4c952f548c9520e43a87a0b9e5"
+    },
+    {
+      "file": "employer-jobs-desktop-dark.png",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "surface": "employer job management",
+      "bytes": 75991,
+      "sha256": "02c2adf95e43858d096666ecc73705e5edfa6444b62762be8d43066a97546020"
+    },
+    {
+      "file": "administrator-users-mobile-light.png",
+      "viewport": "390x844",
+      "theme": "light",
+      "surface": "administrator user management",
+      "bytes": 382872,
+      "sha256": "9592f9cc154c203f07c44bfe185c6ec9980ef0766d506d6d82fcca75a346c8f7"
+    },
+    {
+      "file": "administrator-models-mobile-light.png",
+      "viewport": "390x844",
+      "theme": "light",
+      "surface": "administrator model monitoring",
+      "bytes": 192193,
+      "sha256": "7a3919b3fde70d8a975e058290b81a74ca3c3f022870c288d95af4b0867c6000"
+    }
+  ]
+}

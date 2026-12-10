@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "phase": "14C-1",
+  "reviewed_at": "2026-12-09",
+  "scope": "Read-only evidence recovery and isolated benchmark foundation for CV screening and CV consistency detection",
+  "drive_diagnostics": {
+    "google_drive_file_stream_process_observed": true,
+    "g_drive_registered": true,
+    "g_drive_root_accessible": false,
+    "cv_analyzer_folder_accessible": false,
+    "observed_error": "Access is denied",
+    "permissions_changed": false,
+    "bypass_attempted": false,
+    "manual_recovery_document": "RESEARCH_RECOVERY_STATUS_V2.md"
+  },
+  "local_evidence": {
+    "model_registry_available": true,
+    "transferred_model_inventory_available": true,
+    "runtime_reports_available": true,
+    "phase_12a2_audit_notebook_available": true,
+    "original_training_notebooks_verified": false,
+    "dataset_manifests_verified": false,
+    "annotation_guidelines_verified": false,
+    "license_consent_records_verified": false,
+    "leakage_safe_split_manifests_verified": false,
+    "autoencoder_provenance_verified": false
+  },
+  "foundation": {
+    "evaluation_root": "evaluation/phase14c1",
+    "screening_schema": "evaluation/phase14c1/schemas/screening_annotation_schema_v1.json",
+    "consistency_schema": "evaluation/phase14c1/schemas/consistency_annotation_schema_v1.json",
+    "data_dictionary": "evaluation/phase14c1/schemas/data_dictionary_v1.json",
+    "manifest": "evaluation/phase14c1/manifests/benchmark_manifest_v1.json",
+    "screening_template_records": 2,
+    "consistency_template_records": 2,
+    "human_gold_records": 0,
+    "frozen_test_set": false,
+    "validation_script": "evaluation/phase14c1/scripts/validate_benchmark.py",
+    "focused_tests": "evaluation/phase14c1/tests/test_validate_benchmark.py"
+  },
+  "readiness": {
+    "schemas_ready_for_pilot": true,
+    "templates_validated": true,
+    "provenance_ready_for_acquisition": false,
+    "benchmark_ready_for_model_comparison": false,
+    "training_authorized": false,
+    "overall_status": "foundation_ready_provenance_and_data_blocked"
+  },
+  "restrictions_observed": [
+    "no_training",
+    "no_dataset_download",
+    "no_private_data_collection",
+    "no_dependency_installation",
+    "no_model_artifact_change",
+    "no_backend_or_frontend_change",
+    "human_review_preserved"
+  ]
+}

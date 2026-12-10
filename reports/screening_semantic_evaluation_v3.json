@@ -1,0 +1,218 @@
+{
+  "schema_version": "screening_semantic_evaluation_v3",
+  "scope": "full_clean_sbert_tfidf_and_bounded_cross_encoder",
+  "data": {
+    "records": 4615,
+    "train": 2536,
+    "validation": 990,
+    "test": 1089,
+    "source_template_family": "public_matching_v1",
+    "synthetic_only": true,
+    "evaluation_eligible": false,
+    "candidate_group_cross_split_leakage": 0,
+    "job_group_cross_split_leakage": 0
+  },
+  "models": {
+    "lexical_similarity": {
+      "status": "passed",
+      "source": "feature_matrix",
+      "metrics": {
+        "classification": {
+          "macro_f1": 0.9194308121038743,
+          "precision": 0.8959349593495934,
+          "recall": 0.9599303135888502,
+          "false_positive_rate": 0.12427184466019417,
+          "positive_rate": 0.5647382920110193,
+          "threshold": 0.09547355445101857
+        },
+        "ranking": {
+          "ndcg_at_5": 0.8202762550828143,
+          "ndcg_at_10": 0.8206412319319242,
+          "recall_at_5": 0.839238845144357,
+          "recall_at_10": 0.8398950131233596,
+          "mrr": 0.8153980752405948,
+          "groups": 381
+        },
+        "threshold_from_validation": 0.09547355445101857,
+        "validation_records": 990,
+        "test_records": 1089
+      }
+    },
+    "frozen_sbert_similarity": {
+      "status": "passed",
+      "source": "local_phase14f3_embedding_cache",
+      "metrics": {
+        "classification": {
+          "macro_f1": 0.6023392256722807,
+          "precision": 0.6401590457256461,
+          "recall": 0.5609756097560976,
+          "false_positive_rate": 0.35145631067961164,
+          "positive_rate": 0.46189164370982555,
+          "threshold": 0.5842585533857345
+        },
+        "ranking": {
+          "ndcg_at_5": 0.7541048114637469,
+          "ndcg_at_10": 0.7552735065135834,
+          "recall_at_5": 0.8377077865266841,
+          "recall_at_10": 0.8398950131233596,
+          "mrr": 0.7353455818022747,
+          "groups": 381
+        },
+        "threshold_from_validation": 0.5842585533857345,
+        "validation_records": 990,
+        "test_records": 1089
+      }
+    },
+    "finetuned_sbert_similarity": {
+      "status": "passed",
+      "source": "local_phase14f3_embedding_cache",
+      "metrics": {
+        "classification": {
+          "macro_f1": 0.6549289330811932,
+          "precision": 0.6694915254237288,
+          "recall": 0.6881533101045296,
+          "false_positive_rate": 0.3786407766990291,
+          "positive_rate": 0.54178145087236,
+          "threshold": 0.4789238165598363
+        },
+        "ranking": {
+          "ndcg_at_5": 0.7689055386922058,
+          "ndcg_at_10": 0.7704392105911522,
+          "recall_at_5": 0.8370516185476814,
+          "recall_at_10": 0.8398950131233596,
+          "mrr": 0.7445319335083114,
+          "groups": 381
+        },
+        "threshold_from_validation": 0.4789238165598363,
+        "validation_records": 990,
+        "test_records": 1089
+      }
+    },
+    "tfidf_cosine": {
+      "status": "passed",
+      "feature_count": 1386,
+      "metrics": {
+        "classification": {
+          "macro_f1": 0.9194308121038743,
+          "precision": 0.8959349593495934,
+          "recall": 0.9599303135888502,
+          "false_positive_rate": 0.12427184466019417,
+          "positive_rate": 0.5647382920110193,
+          "threshold": 0.09547355445101857
+        },
+        "ranking": {
+          "ndcg_at_5": 0.8202762550828143,
+          "ndcg_at_10": 0.8206412319319242,
+          "recall_at_5": 0.839238845144357,
+          "recall_at_10": 0.8398950131233596,
+          "mrr": 0.8153980752405948,
+          "groups": 381
+        },
+        "threshold_from_validation": 0.09547355445101857,
+        "validation_records": 990,
+        "test_records": 1089
+      }
+    },
+    "original_bert_cross_encoder": {
+      "path": "models/matching_bert_v1/best_model",
+      "status": "passed",
+      "device": "cpu",
+      "local_files_only": true,
+      "bounded": true,
+      "synthetic_only": true,
+      "load_seconds": 9.0924,
+      "label_schema": {
+        "0": "No Fit",
+        "1": "Potential Fit",
+        "2": "Good Fit"
+      },
+      "inference_seconds": 16.427,
+      "peak_rss_bytes": 957603840,
+      "rss_delta_bytes": 772390912,
+      "validation_records": 32,
+      "test_records": 32,
+      "metrics": {
+        "classification": {
+          "macro_f1": 0.41818181818181815,
+          "precision": 0.71875,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "positive_rate": 1.0,
+          "threshold": 0.9999999448657035
+        },
+        "ranking": {
+          "ndcg_at_5": 0.7096774193548387,
+          "ndcg_at_10": 0.7096774193548387,
+          "recall_at_5": 0.7096774193548387,
+          "recall_at_10": 0.7096774193548387,
+          "mrr": 0.7096774193548387,
+          "groups": 31
+        },
+        "threshold_from_validation": 0.9999999448657035,
+        "validation_records": 32,
+        "test_records": 32
+      },
+      "output_schema": "positive-class probability adapter for bounded synthetic evaluation only",
+      "warnings": [
+        "Cross-encoder result is bounded and synthetic; it is not a full-benchmark or hiring probability."
+      ]
+    },
+    "contextual_bert_cross_encoder": {
+      "path": "models/matching_context_v1/best_model",
+      "status": "passed",
+      "device": "cpu",
+      "local_files_only": true,
+      "bounded": true,
+      "synthetic_only": true,
+      "load_seconds": 0.7836,
+      "label_schema": {
+        "0": "No Fit",
+        "1": "Potential Fit",
+        "2": "Good Fit"
+      },
+      "inference_seconds": 17.023,
+      "peak_rss_bytes": 962203648,
+      "rss_delta_bytes": 447700992,
+      "validation_records": 32,
+      "test_records": 32,
+      "metrics": {
+        "classification": {
+          "macro_f1": 0.4074074074074074,
+          "precision": 0.7096774193548387,
+          "recall": 0.9565217391304348,
+          "false_positive_rate": 1.0,
+          "positive_rate": 0.96875,
+          "threshold": 0.9999999463558197
+        },
+        "ranking": {
+          "ndcg_at_5": 0.7096774193548387,
+          "ndcg_at_10": 0.7096774193548387,
+          "recall_at_5": 0.7096774193548387,
+          "recall_at_10": 0.7096774193548387,
+          "mrr": 0.7096774193548387,
+          "groups": 31
+        },
+        "threshold_from_validation": 0.9999999463558197,
+        "validation_records": 32,
+        "test_records": 32
+      },
+      "output_schema": "positive-class probability adapter for bounded synthetic evaluation only",
+      "warnings": [
+        "Cross-encoder result is bounded and synthetic; it is not a full-benchmark or hiring probability."
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+    "cpu_count": 22,
+    "ram_available_before_bytes": 2471092224,
+    "gpu_verified": false,
+    "local_files_only": true
+  },
+  "limitations": [
+    "The clean source is a synthetic public-reference copy and is not independently evaluation eligible.",
+    "Cross-encoder measurements are bounded to deterministic prefixes to control CPU/RAM.",
+    "Scores are experimental relevance diagnostics, not hiring probabilities.",
+    "No checkpoint was modified or registered."
+  ]
+}

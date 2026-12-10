@@ -1,0 +1,25 @@
+{
+  "phase": "13I-H",
+  "verified_at": "2026-12-09",
+  "fixture_scope": "fictional data in cv_analyzer_test",
+  "overall": "accepted_locally_with_documented_limitations",
+  "human_review_required": true,
+  "production_readiness_claimed": false,
+  "features": [
+    {"feature":"Resume upload","status":"browser_verified","evidence":["Phase 13H browser upload and duplicate workflow","resume_processing_verification_v1.json","candidate-resumes.png"]},
+    {"feature":"Resume information extraction","status":"browser_verified","evidence":["offline constrained BERT NER and regex integration","persisted extraction workflow","candidate-extraction.png from Phase 13H"],"limitation":"Extraction remains review-required and is not a verified probability."},
+    {"feature":"Context-aware skill extraction","status":"browser_verified","evidence":["offline skill extraction integration","persisted evidence states","candidate-skills.png"]},
+    {"feature":"Resume and job-description matching","status":"browser_verified","evidence":["offline BERT/SBERT matching","candidate matching workflow","candidate-matching.png"]},
+    {"feature":"Explainable match scoring","status":"browser_verified_with_review_state","evidence":["weighted score breakdown and null-aware UI","match scoring integration tests","candidate-matching.png"],"limitation":"Scores are experimental signals, not hiring probabilities."},
+    {"feature":"Candidate ranking","status":"browser_verified_with_review_state","evidence":["employer ranking workflow","ranking abstention/evidence-review states","employer-ranking.png"],"limitation":"Ranking values are not calibrated hiring probabilities and do not auto-reject candidates."},
+    {"feature":"Resume inconsistency detection","status":"browser_verified","evidence":["authorized anomaly review workflow","neutral timeline and review notices","candidate-review.png"],"limitation":"Findings are not proof of fraud or dishonesty; the autoencoder remains experimental."},
+    {"feature":"Job recommendations","status":"browser_verified","evidence":["offline SBERT/FAISS recommendation verification","candidate recommendation workflow","candidate-recommendations.png"],"limitation":"Relevance is experimental and candidate-private."},
+    {"feature":"Skill gap analysis","status":"browser_verified_with_prototype_limitations","evidence":["offline contextual BERT workflow","qualified=false and review state","candidate-gaps.png"],"limitation":"Missing resume evidence does not establish lack of skill."},
+    {"feature":"Screening dashboards and report generation","status":"browser_verified","evidence":["candidate/employer/administrator route sweep","persisted aggregate dashboards","JSON/PDF/CSV report tests","candidate-reports.png","employer-reports.png","administrator-reports.png"]}
+  ],
+  "supplemental_workflows": [
+    {"feature":"Personalized learning roadmap","status":"browser_verified_with_empty_state_support","evidence":["roadmap route and backend roadmap tests","candidate-reported progress language","candidate-roadmap.png"],"limitation":"The fictional run did not invent confirmed learning needs, prerequisites, durations, or mastery."}
+  ],
+  "security_scope": ["role authorization","candidate ownership","active application sharing","withdrawal revocation","administrator privacy boundary","CSRF and HttpOnly session handling","BFF allowlist","sanitized model provenance","authorized reports"],
+  "limitations": ["No complete WCAG conformance claim.","No axe/Lighthouse, screen-reader, Firefox/WebKit, real-device, zoom or high-contrast run.","Local browser timings are not production performance guarantees.","Existing scikit-learn serialization warnings and npm audit findings remain."]
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "phase": "14B",
+  "verified_at": "2026-12-09",
+  "scope": "Local recovery inventory only; no large data or checkpoint transfer",
+  "sources": {
+    "local_workspace": {"path": "C:/Users/chitr/cv-analyzer-ai", "accessible": true},
+    "mounted_google_drive": {"path": "G:/My Drive/CV_Analyzer", "accessible": false, "error": "Access is denied"},
+    "colab_path": {"path": "/content/drive/MyDrive/CV_Analyzer", "accessible": false, "note": "Not mounted in the Windows workspace"}
+  },
+  "recovered": {
+    "model_registry": "MODEL_REGISTRY.json",
+    "model_transfer_report": "reports/model_transfer_verification_20261208.json",
+    "runtime_reports": [
+      "reports/model_runtime_verification_v1.json",
+      "reports/model_compatibility_verification_v1.json",
+      "reports/model_dependency_compatibility_v1.json"
+    ],
+    "feature_reports": [
+      "reports/skill_matching_verification_v1.json",
+      "reports/scoring_ranking_verification_v1.json",
+      "reports/anomaly_detection_verification_v1.json",
+      "reports/job_recommendation_verification_v1.json",
+      "reports/skill_gap_roadmap_verification_v1.json",
+      "reports/resume_processing_verification_v1.json"
+    ],
+    "local_notebooks": ["notebooks/phase_12a2_colab_artifact_audit.ipynb"],
+    "model_artifact_count": 71,
+    "offline_runtime_cases_passed": 13,
+    "offline_runtime_cases_total": 13
+  },
+  "missing_or_unverified": [
+    "original training notebooks",
+    "dataset manifests and versions",
+    "annotation guidelines and adjudication records",
+    "dataset licenses and consent records",
+    "leakage-safe split manifests",
+    "original training dependency lockfile",
+    "original evaluation reference outputs",
+    "autoencoder training population and threshold provenance",
+    "local taxonomy redistribution license evidence"
+  ],
+  "actions_taken": [
+    "Inspected local source, reports, model configurations, tests, and top-level research files",
+    "Attempted read-only access check for the mounted Drive path",
+    "Did not change permissions, copy large files, download data, install dependencies, or modify models"
+  ],
+  "status": "partial_recovery_drive_access_blocked",
+  "training_authorized": false,
+  "large_download_authorized": false
+}

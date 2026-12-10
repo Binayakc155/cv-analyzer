@@ -1,0 +1,28 @@
+{
+  "schema_version": "integrity_training_data_validation_v2",
+  "base_records": 5760,
+  "augmented_records": 448,
+  "challenge_records": 32,
+  "base_split_counts": {
+    "train": 1920,
+    "validation": 1920,
+    "test": 1920
+  },
+  "augmented_split_counts": {
+    "train": 320,
+    "validation": 128
+  },
+  "challenge_label_counts": {
+    "contradiction": 14,
+    "entailment": 8,
+    "neutral": 10
+  },
+  "development_family_cross_split": 0,
+  "development_exact_duplicate_groups": 0,
+  "challenge_development_id_overlap": 0,
+  "challenge_sha256": "a3ffd770403d1e524c22259186c1976d735a40bbf348def0b41f1604be060cb5",
+  "errors": [],
+  "status": "passed",
+  "synthetic_only": true,
+  "evaluation_eligible": false
+}

@@ -1,0 +1,6 @@
+{
+  "schema_version": "independent_provenance_register_v1",
+  "records": [],
+  "required_fields": ["source_id", "provider", "source_url", "version", "license", "consent_or_lawful_basis", "allowed_use", "file_hashes", "pii_review", "anonymization_method", "group_keys", "split_manifest_hash", "retention_date", "approval_owner"],
+  "approval_rule": "A record cannot enter the frozen independent benchmark until every required field is complete and approved."
+}

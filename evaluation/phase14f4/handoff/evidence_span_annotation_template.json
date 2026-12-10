@@ -1,0 +1,10 @@
+{
+  "schema_version": "evidence_span_annotation_template_v1",
+  "record_id": "assigned_by_study_manager",
+  "annotator_id": "pseudonymous_code_only",
+  "text_hash": "sha256_of_anonymized_document",
+  "spans": [{"span_id": "", "start": null, "end": null, "text_not_exported": true, "category": "skill,experience,education,certification,project,contradiction_support,other", "supports_claim_ids": [], "quality": "direct,indirect,ambiguous"}],
+  "offset_validation": "required_before_export",
+  "annotator_notes": "Store source text only in the approved protected annotation system, not in reports.",
+  "adjudication_status": "pending"
+}

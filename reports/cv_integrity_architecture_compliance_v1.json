@@ -1,0 +1,41 @@
+{
+  "schema_version": "cv_integrity_architecture_compliance_v1",
+  "architecture": [
+    "document parsing boundary",
+    "information/claim extraction",
+    "claim normalization",
+    "claim-pair generation",
+    "temporal reasoning",
+    "semantic review adapter",
+    "cross-section reasoning",
+    "knowledge reference",
+    "anomaly/document signals",
+    "hybrid aggregation",
+    "evidence validation",
+    "uncertainty/abstention",
+    "explainable output"
+  ],
+  "implemented": [
+    "claim offsets and normalized claim contracts",
+    "bounded claim pairs",
+    "temporal reversed/duration/overlap rules",
+    "technology release reference layer",
+    "cross-section skill/qualification/evidence rules",
+    "document duplicate and keyword signals",
+    "existing autoencoder research adapter",
+    "unified AdvancedCVIntegrityEngineV2",
+    "fictional end-to-end verification"
+  ],
+  "partial_or_blocked": [
+    "pretrained NLI: blocked by missing local checkpoint/acquired corpus",
+    "document authenticity: not implemented; metadata alone is insufficient",
+    "external claim verification: intentionally not performed",
+    "human evaluation/fairness/calibration: blocked by missing approved labels",
+    "production API integration: prohibited in Phase 14E"
+  ],
+  "application_files_changed": false,
+  "model_registry_changed": false,
+  "original_artifacts_changed": false,
+  "automatic_rejection": false,
+  "fraud_verdict": false
+}

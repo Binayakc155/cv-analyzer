@@ -74,3 +74,21 @@ This repository contains the local backend and frontend prototype for the CV Ana
 - Use small, focused modules with clear boundaries between API, services, persistence, and ML inference.
 - Update `PROJECT_STATUS.md`, `MODEL_REGISTRY.json`, and `CHANGELOG.md` after each approved phase.
 - Run the test suite before reporting completion and report actual failures.
+
+## Phase 14C-3 research authorization
+
+- The current research scope is frozen to advanced CV screening and CV integrity/contradiction detection.
+- Public dataset acquisition is permitted only when source URL, license, provenance, privacy review, hashes and intended use are recorded.
+- O*NET reference data may support occupational context and feature preparation, but is not applicant evidence or an evaluation label set.
+- Synthetic pilots are development fixtures only and must never be reported as human ground truth or real-world model performance.
+- Preserve independent evaluation boundaries, candidate/job/document grouping, duplicate checks and annotator disagreement.
+- Do not train or integrate models without an approved, licensed dataset and an independently annotated, frozen evaluation set.
+- Anomalies and contradictions are neutral review signals; they never establish fraud, dishonesty or automatic rejection.
+
+## Phase 14C-4 development-experiment controls
+
+- Keep acquired public data and generated development data under isolated `evaluation/phase14c4/` paths with manifests, hashes, license/provenance and explicit human-label/evaluation-eligibility flags.
+- Synthetic held-out measurements are feasibility evidence only; do not describe them as independent benchmarks, real-world accuracy or hiring/fraud probabilities.
+- Split screening data by candidate and job groups and integrity data by document groups; retain near-duplicate findings for review rather than hiding them.
+- Save experimental checkpoints only under versioned evaluation directories. Never overwrite or register them as application production candidates without a separately approved evaluation phase.
+- Prefer bounded CPU experiments when GPU is unavailable. Record memory, duration, unavailable dependencies and failed runs honestly.

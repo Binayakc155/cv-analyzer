@@ -1,0 +1,18 @@
+{
+  "schema_version": "screening_end_to_end_verification_v1",
+  "workflow": "local lexical retrieval -> structured feature extraction -> weighted fusion -> evidence-preserving ranking -> explanation",
+  "retrieval_count": 10,
+  "ranked_count": 10,
+  "all_ranked_have_review_state": true,
+  "semantic_component_values": [
+    null
+  ],
+  "explanations_available": true,
+  "elapsed_seconds": 0.093,
+  "passed": true,
+  "limitations": [
+    "fictional/synthetic inputs only",
+    "not an application integration test",
+    "not a hiring decision test"
+  ]
+}

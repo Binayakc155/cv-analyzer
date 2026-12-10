@@ -1,0 +1,19 @@
+{
+  "schema_version": "screening_architecture_compliance_v1",
+  "checks": {
+    "isolated_under_evaluation": true,
+    "application_imports_changed": false,
+    "production_model_registry_changed": false,
+    "semantic_scores_null_when_unavailable": true,
+    "missing_values_renormalized": true,
+    "review_required_preserved": true,
+    "automatic_rejection": false,
+    "integrity_features_used_as_penalty": false,
+    "provenance_attached": true
+  },
+  "blocked": [
+    "independent human-labelled benchmark",
+    "semantic SBERT comparison under safe resource/provenance gate",
+    "cross-encoder and LambdaMART comparison"
+  ]
+}

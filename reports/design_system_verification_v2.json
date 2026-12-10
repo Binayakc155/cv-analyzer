@@ -1,0 +1,70 @@
+{
+  "phase": "13I-C",
+  "status": "completed_with_documented_accessibility_limits",
+  "captured_at": "2026-12-09",
+  "design_system": {
+    "direction": "evidence-led recruitment workspace",
+    "tokens": ["semantic surfaces", "light/dark status colors", "chart colors", "focus ring", "reduced motion", "explicit transitions"],
+    "shared_components_improved": ["Button", "Input", "Select", "Label", "Card", "Badge", "Tabs", "Skeleton", "Dialog", "AppShell", "EntityHighlighter", "ModelProvenance", "ScoreGauge", "RankingResultsTable", "RecommendationEvidence"],
+    "dependencies_added": false
+  },
+  "priority_findings": {
+    "ranking_position_zero": {"status":"resolved_locally","evidence":"browser assertion and employer-ranking.png"},
+    "filesystem_path_exposure": {"status":"resolved_locally","evidence":"BFF response assertion and candidate-extraction.png","backend_contract_changed":false},
+    "persistent_form_labels": {"status":"resolved_locally","evidence":"browser label assertions and employer-jobs.png"},
+    "focus_management": {"status":"implemented","evidence":"mobile navigation keyboard assertion; dialog code inspection","dedicated_dialog_browser_test":false},
+    "raw_json_recommendations": {"status":"resolved_locally","evidence":"structured recommendation cards and passing workflow"},
+    "destructive_action_accessibility": {"status":"resolved_locally","evidence":"accessible-control scan and direct browser assertions"}
+  },
+  "browser": {
+    "suite": "frontend/tests/phase13h.spec.ts",
+    "result": {"passed":6,"failed":0,"skipped":0},
+    "browser": "Chromium 140.0.7339.186",
+    "playwright": "1.55.1",
+    "ports": {"frontend":13000,"backend":18000},
+    "workers": 1,
+    "database": "cv_analyzer_test",
+    "fixture_namespace": "phase13h-*",
+    "responsive_widths_checked": [360,390,768,1024,1440],
+    "theme_checks": ["light", "dark"],
+    "screenshot_directory": "samples/screenshots/phase13i_c",
+    "screenshot_manifest": "samples/screenshots/phase13i_c/manifest.json",
+    "screenshot_count": 10
+  },
+  "backend": {
+    "pytest": {"passed":40,"failed":0,"skipped":0,"warnings":6,"warning_type":"scikit-learn serialization compatibility"},
+    "compileall": "passed",
+    "pip_check": "passed",
+    "database_scope": "isolated cv_analyzer_test"
+  },
+  "frontend": {
+    "typecheck": "passed",
+    "eslint": "passed",
+    "production_build": "passed; 36 routes generated",
+    "json_validation": "passed; 35 report JSON files plus screenshot manifest",
+    "tracked_secret_scan": "passed",
+    "git_diff_check": "passed"
+  },
+  "accessibility": {
+    "automated_wcag_or_axe": false,
+    "manual_code_and_screenshot_review": true,
+    "complete_wcag_claim": false,
+    "remaining": ["axe/Lighthouse scan", "screen reader", "Firefox/WebKit", "real device", "zoom/high contrast", "dedicated dialog workflow"]
+  },
+  "scope_controls": {
+    "backend_api_contract_changed": false,
+    "database_schema_changed": false,
+    "authentication_changed": false,
+    "authorization_changed": false,
+    "model_artifacts_changed": false,
+    "ranking_or_scoring_algorithm_changed": false,
+    "dependencies_changed": false,
+    "external_design_engine_or_hook_used": false,
+    "development_database_modified": false
+  },
+  "known_blockers": [
+    "Dynamic project-skill discovery requires a new Codex session or reload.",
+    "Formal accessibility automation and cross-browser/device verification remain pending.",
+    "The restricted .git directory previously prevented automatic restoration of regenerated Phase 13H binary screenshots; Phase 13I-C evidence is isolated in a new directory."
+  ]
+}

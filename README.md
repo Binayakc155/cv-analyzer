@@ -112,6 +112,27 @@ Phase 13G adds advanced persisted dashboards and professional reports for all th
 
 ## Phase 13H final frontend integration
 
-Phase 13H adds the dedicated Playwright browser harness, isolated fictional fixtures, responsive and accessibility checks, full role-route coverage, actual candidate/employer/administrator workflows, screenshot evidence, and PDF visual inspection. The final Chromium suite passed 6/6 tests; backend regression remained 40 passed with zero failures or skips. See [FRONTEND_ACCEPTANCE_REPORT.md](FRONTEND_ACCEPTANCE_REPORT.md), [FRONTEND_TESTING_GUIDE.md](FRONTEND_TESTING_GUIDE.md), [UI_UX_AUDIT.md](UI_UX_AUDIT.md), [CANDIDATE_PORTAL.md](CANDIDATE_PORTAL.md), and `reports/frontend_final_verification_v1.json`.
+Phase 13H adds the dedicated Playwright browser harness, isolated fictional fixtures, responsive and accessibility checks, full role-route coverage, actual candidate/employer/administrator workflows, screenshot evidence, and PDF visual inspection. Its dedicated Chromium suite passed 6/6 tests; backend regression remained 40 passed with zero failures or skips. The final Phase 13I-H acceptance suite passed 14/14 tests. See [FRONTEND_ACCEPTANCE_REPORT.md](FRONTEND_ACCEPTANCE_REPORT.md), [FRONTEND_TESTING_GUIDE.md](FRONTEND_TESTING_GUIDE.md), [FINAL_UI_UX_ACCEPTANCE_REPORT.md](FINAL_UI_UX_ACCEPTANCE_REPORT.md), [CANDIDATE_PORTAL.md](CANDIDATE_PORTAL.md), and `reports/ui_ux_final_verification_v1.json`.
 
-The project is not claimed production-ready. Three npm audit findings remain pending safe Next 16/PostCSS and Zod 4 major migrations; scikit-learn serialization warnings remain; cross-browser/device/load/penetration/deployment checks are pending. Phase 13I/14 work has not started.
+The project is not claimed production-ready. Three npm audit findings remain pending safe Next 16/PostCSS and Zod 4 major migrations; scikit-learn serialization warnings remain; cross-browser/device/load/penetration/deployment checks are pending. Phase 14I local technical acceptance is complete for the academic prototype, while independent evaluation and production qualification remain pending.
+
+## Phase 13I final UI/UX acceptance
+
+Phase 13I-H completed the final local UI/UX and functional acceptance. The verification used fictional data, Chromium 140.0.7339.186, frontend port 13000, backend port 18000, and the isolated `cv_analyzer_test` database. It verified the public landing/authentication surfaces, all three portals, AI visualizations, dashboards, reports, responsive widths, themes, reduced motion, mobile navigation focus, role/privacy boundaries, and sanitized AI limitation language. Evidence is in [FINAL_UI_UX_ACCEPTANCE_REPORT.md](FINAL_UI_UX_ACCEPTANCE_REPORT.md), [UI_UX_COMPLETION_REPORT.md](UI_UX_COMPLETION_REPORT.md), `reports/ui_ux_final_verification_v1.json`, `reports/core_feature_acceptance_matrix_v2.json`, and `samples/screenshots/phase13i_h/manifest.json`.
+
+## Phase 14H experimental core-AI frontend integration
+
+Phase 14H-2 adds opt-in frontend previews for the isolated experimental screening, integrity and ranking services. Candidate and employer previews use authorized same-origin BFF requests and render actual evidence, unavailable values, review-required states and sanitized provenance. They do not replace the existing workflows, create hiring probabilities, produce fraud verdicts or automatically reject candidates. Administrator monitoring remains metadata-only.
+
+Run the focused fictional browser verification from `frontend/` with the isolated test database:
+
+```powershell
+$env:PHASE14H2_EXPERIMENTAL = "1"
+npx.cmd playwright test tests/phase14h2.spec.ts
+```
+
+The local Phase 14H-2 run passed 3/3 tests on ports 13000/18000. Evidence is in [ADVANCED_AI_FRONTEND_INTEGRATION_V1.md](ADVANCED_AI_FRONTEND_INTEGRATION_V1.md), [EXPERIMENTAL_DASHBOARD_VERIFICATION_V1.md](EXPERIMENTAL_DASHBOARD_VERIFICATION_V1.md), the two Phase 14H-2 reports under `reports/`, and `samples/screenshots/phase14h2/manifest.json`. This remains Chromium-only local integration evidence; independent evaluation and production qualification are pending.
+
+## Phase 14I final acceptance
+
+The local academic prototype has completed final technical acceptance for supported workflows. See [FINAL_PROJECT_ACCEPTANCE_REPORT.md](FINAL_PROJECT_ACCEPTANCE_REPORT.md), [FINAL_TECHNICAL_DOCUMENTATION.md](FINAL_TECHNICAL_DOCUMENTATION.md), [FINAL_AI_MODEL_INVENTORY.md](FINAL_AI_MODEL_INVENTORY.md), [FINAL_SYSTEM_ARCHITECTURE.md](FINAL_SYSTEM_ARCHITECTURE.md), [ACADEMIC_DEMONSTRATION_GUIDE.md](ACADEMIC_DEMONSTRATION_GUIDE.md), and [PROJECT_LIMITATIONS_AND_FUTURE_WORK.md](PROJECT_LIMITATIONS_AND_FUTURE_WORK.md). The exact acceptance evidence is in `reports/final_project_acceptance_v1.json`, `reports/final_feature_acceptance_matrix_v3.json`, `reports/final_security_verification_v1.json`, `reports/final_performance_verification_v1.json`, and `reports/final_browser_acceptance_v1.json`.

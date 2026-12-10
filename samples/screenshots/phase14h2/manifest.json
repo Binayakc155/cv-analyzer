@@ -1,0 +1,25 @@
+{
+  "schema_version": "phase14h2_screenshot_manifest_v1",
+  "phase": "14H-2",
+  "data_policy": "fictional_data_only",
+  "environment": {
+    "frontend_port": 13000,
+    "backend_port": 18000,
+    "database": "cv_analyzer_test",
+    "browser": "Chromium via Playwright",
+    "experimental_flags": "enabled only by the Phase 14H-2 test harness"
+  },
+  "screenshots": [
+    { "file": "candidate-screening-desktop.png", "viewport": "desktop", "test": "candidate preview opt-in, screening and integrity evidence", "source": "actual authorized candidate workflow" },
+    { "file": "candidate-screening-mobile.png", "viewport": "mobile", "test": "candidate preview opt-in, screening and integrity evidence", "source": "actual authorized candidate workflow" },
+    { "file": "candidate-integrity-desktop.png", "viewport": "desktop", "test": "candidate preview opt-in, screening and integrity evidence", "source": "actual authorized candidate workflow" },
+    { "file": "employer-ranking-desktop.png", "viewport": "desktop", "test": "employer ranking and authorized integrity preview", "source": "actual employer-owned job workflow" },
+    { "file": "employer-ranking-mobile.png", "viewport": "mobile", "test": "employer ranking and authorized integrity preview", "source": "actual employer-owned job workflow" },
+    { "file": "employer-integrity-desktop.png", "viewport": "desktop", "test": "employer ranking and authorized integrity preview", "source": "actual active submitted-application authorization workflow" }
+  ],
+  "privacy": {
+    "real_personal_data": false,
+    "credentials_or_tokens": false,
+    "resume_fixture": "samples/phase13h-fictional-resume.txt"
+  }
+}

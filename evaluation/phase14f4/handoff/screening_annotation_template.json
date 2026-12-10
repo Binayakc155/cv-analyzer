@@ -1,0 +1,17 @@
+{
+  "schema_version": "screening_annotation_template_v1",
+  "record_id": "assigned_by_study_manager",
+  "annotator_id": "pseudonymous_code_only",
+  "resume_id": "anonymized_group_id",
+  "job_id": "anonymized_job_group_id",
+  "relevance_label": "one_of: not_relevant, partially_relevant, relevant, insufficient_evidence",
+  "mandatory_requirement_labels": [{"requirement_id": "", "status": "met,not_met,uncertain,not_applicable", "evidence_span_ids": []}],
+  "preferred_requirement_labels": [{"requirement_id": "", "status": "met,not_met,uncertain,not_applicable", "evidence_span_ids": []}],
+  "experience_relevance": "relevant,partially_relevant,not_relevant,uncertain",
+  "education_relevance": "meets,does_not_meet,uncertain,not_stated",
+  "certification_relevance": "meets,does_not_meet,uncertain,not_stated",
+  "project_relevance": "relevant,partially_relevant,not_relevant,uncertain,not_stated",
+  "overall_evidence_quality": "sufficient,partial,insufficient",
+  "annotator_notes": "Do not record contact details or unnecessary personal information.",
+  "adjudication_status": "pending"
+}

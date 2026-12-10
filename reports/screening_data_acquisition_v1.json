@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "phase": "14C-2B",
+  "reviewed_at": "2026-12-09",
+  "scope": "Small, approved public-source acquisition for CV screening dataset development",
+  "historical_provenance_recovered": false,
+  "source_approval_document": "SCREENING_DATA_SOURCE_APPROVAL.md",
+  "approved_sources": [
+    {
+      "source_id": "onet_31_0_occupation_data",
+      "status": "acquired_limited_reference_only",
+      "source_url": "https://www.onetcenter.org/dl_files/database/db_31_0_csv/occupation_data.csv",
+      "source_page": "https://www.onetcenter.org/database.html",
+      "release": "O*NET 31.0",
+      "license": "CC BY 4.0",
+      "raw_bytes": 268030,
+      "raw_sha256": "a09eae1d6609686e44e05b7290993a1c8b523d8ca224bc0eedc194c855c3ee02",
+      "source_rows": 1016,
+      "prepared_rows": 20,
+      "prepared_sha256": "993ac5a9eae1180d27623346391d3ebcc346cd3c2c617cb08a553028bd1fe4ca",
+      "contains_candidate_pii": false,
+      "human_labels": 0,
+      "evaluation_eligible": false,
+      "use": "occupational normalization/reference only"
+    }
+  ],
+  "not_acquired_sources": [
+    {"source_id": "esco_1_2_1", "status": "requires_explicit_acquisition_approval"},
+    {"source_id": "djinni_recruitment_dataset", "status": "requires_privacy_provider_and_project_approval"},
+    {"source_id": "resume_job_fit_merged_v1", "status": "unverified_license_and_model_generated_labels"},
+    {"source_id": "batuhanmtl_job_resume_fit", "status": "unverified_combined_license_and_nonhuman_scores"},
+    {"source_id": "candidate_matching_synthetic", "status": "synthetic_development_only"}
+  ],
+  "validation": {
+    "acquisition_script": "evaluation/phase14c2/scripts/acquire_onet_occupation_sample.py",
+    "occupational_validator": "evaluation/phase14c2/scripts/validate_occupational_sample.py",
+    "raw_header_check": "passed",
+    "prepared_schema_check": "passed",
+    "exact_duplicate_records": 0,
+    "near_duplicate_pairs": 0,
+    "group_split_conflicts": 0,
+    "label_fabrication_check": "passed",
+    "focused_tests": "4 passed",
+    "screening_pilot_preparation": "passed: 21 records, 4 hard negatives, 0 duplicate/leakage conflicts",
+    "script_compilation": "passed",
+    "json_validation": "passed",
+    "git_diff_check": "passed",
+    "independent_evaluation_preserved": true
+  },
+  "readiness": {
+    "occupational_reference_ready": true,
+    "resume_jd_matching_ready": false,
+    "candidate_ranking_ready": false,
+    "contextual_skill_possession_ready": false,
+    "human_evaluation_ready": false,
+    "training_ready": false,
+    "status": "limited_reference_acquired_resume_and_human_label_gates_blocked"
+  },
+  "restrictions_observed": [
+    "no_training",
+    "no_model_comparison",
+    "no_unapproved_resume_download",
+    "no_private_data_collection",
+    "no_model_artifact_change",
+    "no_backend_frontend_database_api_change",
+    "no_automatic_candidate_rejection"
+  ]
+}

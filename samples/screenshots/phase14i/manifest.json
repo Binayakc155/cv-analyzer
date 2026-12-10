@@ -1,0 +1,11 @@
+{
+  "schema_version": "phase14i_screenshot_manifest_v1",
+  "phase": "14I",
+  "policy": "fictional_data_only",
+  "note": "Existing verified screenshots were reused; no additional PNG capture was required because Phase 13I-H and Phase 14H-2 already cover the required final states.",
+  "sources": [
+    {"directory":"samples/screenshots/phase13i_h","coverage":["public","candidate","employer","administrator","AI visualizations","dashboards","reports","themes","responsive","reduced motion"]},
+    {"directory":"samples/screenshots/phase14h2","coverage":["candidate experimental screening","candidate experimental integrity","employer experimental ranking","employer authorized integrity","desktop","mobile"]}
+  ],
+  "data_policy":{"real_personal_data":false,"credentials_or_tokens":false,"database":"cv_analyzer_test"}
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "final_model_inventory_v1",
+  "phase": "14I",
+  "generated_at": "2026-12-10",
+  "artifact_inventory":{"verified_files":71,"total_size_bytes":2808658752,"checksum_algorithm":"sha256","transfer_verification":"reports/model_transfer_verification_20261208.json"},
+  "default_runtime":{"runtime_verified_components":13,"runtime_failed_components":0,"offline":true,"cpu_only":true,"registry":"MODEL_REGISTRY.json"},
+  "selected_production_candidate_prototypes":["resume_parser_pypdf_python_docx","constrained_bert_ner_viterbi_regex","skill_taxonomy_contextual_normalization","bert_cross_encoder_contextual_matching","sentence_bert_embeddings","weighted_feature_fusion_match_score","finetuned_sbert_faiss_retrieval","neural_pointwise_candidate_ranking","rule_based_inconsistency_validation","weighted_sbert_skill_job_recommendation","contextual_bert_skill_gap_classifiers","skill_knowledge_graph_learning_roadmap"],
+  "experimental_phase14h":[{"id":"screening_retrieval_tfidf_v1","role":"primary lexical retrieval","qualified":false},{"id":"screening_fusion_hgb_phase14f3","role":"screening feature fusion","qualified":false},{"id":"screening_ranking_random_forest_phase14f3","role":"grouped research ranking","qualified":false},{"id":"integrity_nli_phase14f2_minilm_finetuned","role":"semantic integrity review signal","qualified":false}],
+  "research_only_alternatives":["autoencoder_inconsistency_detection","logistic_regression","svm","random_forest","decision_tree","xgboost","isolation_forest","ridge_regression","crf","bilstm_crf","siamese_bilstm","lightgbm_lambdamart","histogram_gradient_boosting"],
+  "original_artifacts_modified":false,
+  "model_registry_modified":false,
+  "independent_evaluation_completed":false,
+  "production_qualified":false,
+  "source_evidence":["MODEL_REGISTRY.json","reports/model_runtime_verification_v1.json","reports/core_ai_research_model_manifest_v1.json","evaluation/phase14g/manifests/frozen_model_manifest_v1.json"]
+}

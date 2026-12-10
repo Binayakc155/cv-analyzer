@@ -1,0 +1,89 @@
+{
+  "phase": "13I-D",
+  "status": "completed_with_documented_limits",
+  "captured_at": "2026-12-09",
+  "direction": {
+    "mode": "persuade",
+    "kind": "software",
+    "visual_language": "evidence-led recruitment SaaS; navy/slate surfaces, blue actions, thin borders, restrained elevation",
+    "hero_mechanism": "fictional resume evidence workspace with provenance, unavailable score, and review-required state",
+    "skills_used": ["design-taste-frontend", "impeccable", "emil-design-eng"],
+    "hooks_or_external_engines_used": false,
+    "new_dependencies": false
+  },
+  "sections": [
+    "responsive public navigation",
+    "hero and fictional product preview",
+    "ten core capability evidence trail plus roadmap support",
+    "five-step workflow",
+    "candidate journey",
+    "employer journey",
+    "responsible AI principles",
+    "FAQ",
+    "candidate and employer final CTA",
+    "footer navigation"
+  ],
+  "components_modified": [
+    "frontend/src/app/page.tsx",
+    "frontend/src/components/landing/landing-nav.tsx",
+    "frontend/src/app/globals.css",
+    "frontend/tests/phase13i_d_landing.spec.ts"
+  ],
+  "scope_controls": {
+    "backend_api_changed": false,
+    "database_schema_changed": false,
+    "authentication_changed": false,
+    "authorization_changed": false,
+    "model_artifacts_changed": false,
+    "ai_algorithms_changed": false,
+    "portal_pages_changed": false,
+    "dependencies_changed": false,
+    "development_database_modified": false,
+    "real_personal_data_used": false,
+    "fabricated_metrics_or_social_proof_added": false
+  },
+  "browser": {
+    "suite": "frontend/tests/phase13h.spec.ts plus frontend/tests/phase13i_d_landing.spec.ts",
+    "result": {"passed": 7, "failed": 0, "skipped": 0},
+    "chromium": "140.0.7339.186",
+    "playwright": "1.55.1",
+    "ports": {"frontend": 13000, "backend": 18000},
+    "database": "cv_analyzer_test",
+    "fixture_namespace": "phase13h-*",
+    "responsive_widths": [360, 390, 768, 1024, 1440],
+    "themes": ["light", "dark"],
+    "checks": ["public navigation", "candidate CTA", "employer CTA", "mobile menu", "Escape and focus return", "reduced motion", "horizontal overflow", "protected portal regression"]
+  },
+  "frontend": {
+    "typecheck": "passed",
+    "eslint": "passed",
+    "production_build": "passed; 36 routes generated; public route 3.81 kB",
+    "playwright": "7 passed, 0 failed, 0 skipped",
+    "secret_scan": "passed",
+    "json_validation": "passed; 36 report JSON files plus screenshot manifest"
+  },
+  "local_performance_observation": {
+    "source": "Chromium PerformanceNavigationTiming and first-contentful-paint",
+    "first_contentful_paint_ms": 156,
+    "dom_content_loaded_ms": 37,
+    "load_event_ms": 192,
+    "transfer_size_bytes": 17322,
+    "interpretation": "single local CPU/browser observation; not Lighthouse, field data, or a production guarantee"
+  },
+  "content_integrity": {
+    "actual_product_capabilities_described": true,
+    "synthetic_data_label_visible": true,
+    "automatic_hiring_claim": false,
+    "fraud_detection_claim": false,
+    "hiring_probability_claim": false,
+    "prototype_limitations_visible": true,
+    "human_review_language_visible": true
+  },
+  "known_limitations": [
+    "No axe or Lighthouse run was performed.",
+    "No screen-reader, Firefox, WebKit, real-device, zoom, high-contrast, load, or production deployment verification was performed.",
+    "Chromium screenshots are local integration evidence only.",
+    "Existing scikit-learn serialization warnings remain in the backend suite.",
+    "The public mobile menu is browser-tested; full assistive-technology verification remains pending."
+  ]
+}

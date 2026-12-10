@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "entity_count": 8,
+  "offsets_valid": true,
+  "labels": [
+    "DATE",
+    "EMAIL",
+    "NAME",
+    "PROJECT",
+    "SKILL"
+  ],
+  "review_required": true,
+  "warnings": [
+    "Prototype; contextual extraction is not verified on real resumes.",
+    "Education and employment relationships are not inferred."
+  ],
+  "model": "ner_bert_v1",
+  "pipeline": "ner_pipeline_v1",
+  "offline_local_only": true,
+  "schema_version": "cv_integrity_ner_adapter_verification_v1",
+  "fictional_input": true,
+  "credentials_or_private_data": false
+}

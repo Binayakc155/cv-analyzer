@@ -1,0 +1,96 @@
+{
+  "schema_version": "advanced_screening_experiments_v2",
+  "scope": "research_only_screening",
+  "dataset": {
+    "path": "evaluation/phase14c4/screening/screening_relevance_v2.jsonl",
+    "records": 10118,
+    "splits": {
+      "train": 5000,
+      "validation": 2374,
+      "test": 2744
+    },
+    "synthetic": true,
+    "independent_evaluation": false
+  },
+  "environment": {
+    "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+    "cpu_count": 22,
+    "rss_before_bytes": 216530944,
+    "device": "cpu",
+    "rss_after_bytes": 1090486272
+  },
+  "models": {
+    "tfidf_logistic_baseline": {
+      "training_seconds": 0.1156,
+      "feature_count": 1451,
+      "metrics": {
+        "macro_f1": 0.9755781570573385,
+        "precision": 0.9894973743435859,
+        "recall": 0.9613702623906706,
+        "ndcg_at_10": 0.9880339752187096,
+        "recall_at_5": 0.9761295822676898,
+        "threshold_from_validation": 0.49999999999999994
+      },
+      "checkpoint": "evaluation/phase14d/checkpoints/tfidf_logistic_v2.joblib"
+    },
+    "hybrid_weighted_fusion": {
+      "training_seconds": 0.0,
+      "metrics": {
+        "macro_f1": 0.9208707971822878,
+        "precision": 0.8681528662420382,
+        "recall": 0.9934402332361516,
+        "ndcg_at_10": 0.9705917044654813,
+        "recall_at_5": 0.9648337595907929,
+        "threshold_from_validation": 0.3
+      },
+      "feature_version": "screening_features_v2",
+      "missingness": "available-weight renormalization; semantic component null"
+    },
+    "structured_random_forest": {
+      "training_seconds": 0.2325,
+      "metrics": {
+        "macro_f1": 0.9580166387473855,
+        "precision": 0.9226630800268998,
+        "recall": 1.0,
+        "ndcg_at_10": 0.9801619196689696,
+        "recall_at_5": 0.9806052855924979,
+        "threshold_from_validation": 0.3
+      },
+      "feature_names": [
+        "lexical",
+        "semantic",
+        "mandatory",
+        "preferred",
+        "experience",
+        "education",
+        "certification",
+        "project",
+        "occupation",
+        "evidence",
+        "ambiguity"
+      ]
+    }
+  },
+  "blocked_or_not_run": [
+    {
+      "name": "existing_sbert_new_benchmark",
+      "status": "not_run",
+      "reason": "large local artifact plus bounded available RAM; historical overlap and independent evaluation remain unresolved"
+    },
+    {
+      "name": "cross_encoder_reranker",
+      "status": "not_run",
+      "reason": "no approved independent claim-pair/relevance benchmark for this phase"
+    },
+    {
+      "name": "lambdamart",
+      "status": "blocked",
+      "reason": "lightgbm is not installed and dependency installation was not approved"
+    }
+  ],
+  "limitations": [
+    "All reported labels and metrics are from a public synthetic development reference; they are not hiring accuracy.",
+    "The current benchmark contains template regularities and 847 near-duplicate prefix buckets.",
+    "No model is registered for application use."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": "ranking_annotation_template_v1",
+  "job_group_id": "anonymized_job_group_id",
+  "annotator_id": "pseudonymous_code_only",
+  "candidate_group_ids": [],
+  "pairwise_preferences": [{"preferred_candidate_group_id": "", "other_candidate_group_id": "", "preference": "preferred,indistinguishable,insufficient_evidence", "evidence_span_ids": [], "reason": ""}],
+  "listwise_relevance": [{"candidate_group_id": "", "label": "high,medium,low,insufficient_evidence"}],
+  "review_flags": [],
+  "annotator_notes": "Do not infer hiring probability or automatic rejection.",
+  "adjudication_status": "pending"
+}

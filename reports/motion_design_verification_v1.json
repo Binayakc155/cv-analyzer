@@ -1,0 +1,50 @@
+{
+  "phase": "13I-G",
+  "status": "completed_locally",
+  "scope": "Animation and micro-interaction refinement only",
+  "implementation": {
+    "dependencies_added": [],
+    "backend_files_changed": false,
+    "model_artifacts_changed": false,
+    "database_schema_changed": false,
+    "components_refined": [
+      "shared Button",
+      "mobile AppShell navigation",
+      "Dialog",
+      "Tabs",
+      "Toast",
+      "registration role cards",
+      "candidate resume upload dropzone",
+      "analytics charts and progress summaries",
+      "AI score gauge"
+    ],
+    "motion_tokens": ["--ease-out", "--ease-in-out", "--ease-drawer", "--motion-fast", "--motion-standard", "--motion-toast"],
+    "reduced_motion": {
+      "global_css": true,
+      "recharts_animation_disabled": true,
+      "component_transitions_removed": true
+    }
+  },
+  "verification": {
+    "frontend_typecheck": { "status": "passed", "command": "npm.cmd run typecheck" },
+    "frontend_lint": { "status": "passed", "command": "npm.cmd run lint" },
+    "frontend_build": { "status": "passed", "command": "npm.cmd run build", "static_routes_generated": 36 },
+    "targeted_motion_playwright": { "status": "passed", "tests": 2, "failed": 0, "skipped": 0, "command": "npm.cmd run test:e2e -- tests/phase13i_g_motion.spec.ts", "note": "The final targeted assertions passed within the complete ordered harness; the authenticated check relies on the established Phase 13H candidate fixture." },
+    "full_playwright": { "status": "passed", "tests": 12, "failed": 0, "skipped": 0, "command": "npm.cmd run test:e2e", "coverage": "10 existing Phase 13H–F workflows plus 2 Phase 13I-G motion tests" },
+    "screenshots": { "status": "passed", "manifest": "samples/screenshots/phase13i_g/manifest.json", "files": 4, "sha256_verified": true },
+    "backend_tests": { "status": "not_rerun", "reason": "No backend files changed in Phase 13I-G; prior isolated baseline remains 40 passed, 0 failed, 0 skipped." },
+    "compilation": { "status": "passed", "command": ".\\.venv\\Scripts\\python.exe -m compileall -q app scripts" },
+    "pip_check": { "status": "passed", "command": ".\\.venv\\Scripts\\python.exe -m pip check" },
+    "json_validation": { "status": "passed", "validated_files": 42 },
+    "secret_pattern_scan": { "status": "passed", "credentials_excluded": true },
+    "git_diff_check": { "status": "passed", "command": "git diff --check" }
+  },
+  "warnings_and_limits": [
+    "Existing scikit-learn serialization warnings are unchanged.",
+    "Existing npm audit findings are unchanged; no dependency update or forced fix was used.",
+    "Formal axe/Lighthouse, screen-reader, Firefox/WebKit, real-device, zoom/high-contrast, load, and production deployment verification remain pending.",
+    "The initial standalone motion-only browser attempt could not authenticate because the shared global setup intentionally provisions only the administrator; the final ordered harness passed with the established fictional candidate fixture."
+  ],
+  "design_skills_used": ["animate", "review-animations", "improve-animations", "animation-performance"],
+  "evidence_policy": "Screenshots and results contain only fictional isolated test data; no credentials, resume binaries or model paths are included."
+}

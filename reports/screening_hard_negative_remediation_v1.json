@@ -1,0 +1,36 @@
+{
+  "schema_version": "screening_hard_negative_remediation_v1",
+  "original_records": 2000,
+  "repaired_records": 2000,
+  "recovered_metadata": [
+    "source_record_id",
+    "construction_method",
+    "reason",
+    "label_status"
+  ],
+  "unrecovered_metadata": [
+    "reason_detail",
+    "overlap_type"
+  ],
+  "baseline_false_positive_rate": 0.148,
+  "replacement_model_evaluation": "not run; metadata repair does not change labels and no test tuning was performed",
+  "quarantine": {
+    "path": "evaluation/phase14d2/data/screening_near_duplicate_cross_split_quarantine_v1.jsonl",
+    "records": 5503,
+    "bytes": 9327382,
+    "sha256": "4751efa005611a6ee36004365d09fcddd1f9a436988a53110d82d8fcb629c6f0"
+  },
+  "clean_candidate_split": {
+    "path": "evaluation/phase14d2/data/screening_relevance_v2_clean_candidate_split_v1.jsonl",
+    "records": 4615,
+    "bytes": 7648952,
+    "sha256": "e74c818f59b776682b656345f292a4c05c60ef725b42b8cbfbac10198239608b"
+  },
+  "original_files_modified": false,
+  "independent_evaluation_ready": false,
+  "limitations": [
+    "Generic same_group_hard_negative is the only source-supported reason.",
+    "Fine-grained keyword stuffing, negation, aspiration and transferable-skill labels require new approved annotation.",
+    "All records remain synthetic and evaluation-ineligible."
+  ]
+}

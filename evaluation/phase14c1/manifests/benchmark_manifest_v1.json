@@ -1,0 +1,39 @@
+{
+  "manifest_version": "benchmark_manifest_v1",
+  "benchmark_id": "cv-analyzer-core-benchmark",
+  "created_at": "2026-12-09",
+  "status": "foundation_templates_only",
+  "data_present": false,
+  "human_gold_labels_present": false,
+  "frozen_test_set": false,
+  "domains": ["cv_screening", "cv_consistency"],
+  "records": {
+    "screening_template": "templates/screening_examples_v1.jsonl",
+    "consistency_template": "templates/consistency_examples_v1.jsonl"
+  },
+  "schemas": {
+    "screening": "schemas/screening_annotation_schema_v1.json",
+    "consistency": "schemas/consistency_annotation_schema_v1.json",
+    "data_dictionary": "schemas/data_dictionary_v1.json"
+  },
+  "provenance": [],
+  "split_policy": {
+    "group_keys": ["candidate_group_id", "document_group_id", "job_group_id"],
+    "near_duplicate_policy": "same split or excluded until reviewed",
+    "time_split": "required when source timestamps are available",
+    "test_lock": "hash and access-control the final test manifest before model selection"
+  },
+  "annotation_policy": {
+    "minimum_independent_annotators": 2,
+    "adjudication_required_for_high_impact_labels": true,
+    "preserve_disagreement": true,
+    "unknown_and_insufficient_evidence_are_valid": true
+  },
+  "privacy_policy": {
+    "allowed_sources": ["fictional", "consented", "lawfully licensed"],
+    "direct_identifiers": "prohibited",
+    "sensitive_attributes": "separate restricted audit table only when lawful and necessary",
+    "retention_and_deletion": "must be approved before data acquisition"
+  },
+  "provenance_register": "DATA_PROVENANCE_REGISTER_V1.md"
+}

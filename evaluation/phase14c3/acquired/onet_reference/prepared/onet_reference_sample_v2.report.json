@@ -1,0 +1,23 @@
+{
+  "schema_version": "onet_reference_preparation_v1",
+  "source": "O*NET 31.0",
+  "occupation_records": 1016,
+  "table_row_counts_for_sample": {
+    "software_skills": 31821,
+    "transferable_skills": 45500,
+    "essential_skills": 18200,
+    "knowledge": 60060,
+    "work_activities": 74702,
+    "education": 11495,
+    "related_occupations": 18460
+  },
+  "global_reference_row_counts": {
+    "content_model_reference": 3006
+  },
+  "prepared_records": 1016,
+  "prepared_path": "evaluation/phase14c3/acquired/onet_reference/prepared/onet_reference_sample_v2.jsonl",
+  "prepared_sha256": "1b33f08accba67ba3280a92b018395c1c11c3727cff2812074d2116654a4dd15",
+  "human_labels": 0,
+  "evaluation_eligible_records": 0,
+  "status": "passed"
+}

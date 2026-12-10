@@ -1,0 +1,188 @@
+{
+  "schema_version": "cv_integrity_robustness_v2",
+  "dataset": "evaluation\\phase14e\\data\\challenge\\cv_integrity_challenge_v1.jsonl",
+  "synthetic_only": true,
+  "robustness_slices": {
+    "ambiguous_claim": {
+      "records": 1,
+      "accuracy": 1.0,
+      "actual_counts": {
+        "unknown": 1
+      },
+      "predicted_counts": {
+        "unknown": 1
+      }
+    },
+    "aspiration_not_possession": {
+      "records": 1,
+      "accuracy": 1.0,
+      "actual_counts": {
+        "unknown": 1
+      },
+      "predicted_counts": {
+        "unknown": 1
+      }
+    },
+    "career_gap": {
+      "records": 1,
+      "accuracy": 1.0,
+      "actual_counts": {
+        "consistent": 1
+      },
+      "predicted_counts": {
+        "consistent": 1
+      }
+    },
+    "duplicate_signal": {
+      "records": 1,
+      "accuracy": 0.0,
+      "actual_counts": {
+        "unknown": 1
+      },
+      "predicted_counts": {
+        "consistent": 1
+      }
+    },
+    "education_conflict": {
+      "records": 1,
+      "accuracy": 0.0,
+      "actual_counts": {
+        "contradicts": 1
+      },
+      "predicted_counts": {
+        "unknown": 1
+      }
+    },
+    "legitimate_overlap": {
+      "records": 1,
+      "accuracy": 0.0,
+      "actual_counts": {
+        "consistent": 1
+      },
+      "predicted_counts": {
+        "unknown": 1
+      }
+    },
+    "missing_evidence": {
+      "records": 1,
+      "accuracy": 1.0,
+      "actual_counts": {
+        "unknown": 1
+      },
+      "predicted_counts": {
+        "unknown": 1
+      }
+    },
+    "numerical_claim": {
+      "records": 1,
+      "accuracy": 0.0,
+      "actual_counts": {
+        "unknown": 1
+      },
+      "predicted_counts": {
+        "consistent": 1
+      }
+    },
+    "reversed_dates": {
+      "records": 1,
+      "accuracy": 1.0,
+      "actual_counts": {
+        "contradicts": 1
+      },
+      "predicted_counts": {
+        "contradicts": 1
+      }
+    },
+    "skill_possession_contradiction": {
+      "records": 1,
+      "accuracy": 0.0,
+      "actual_counts": {
+        "contradicts": 1
+      },
+      "predicted_counts": {
+        "unknown": 1
+      }
+    },
+    "technology_timeline": {
+      "records": 1,
+      "accuracy": 0.0,
+      "actual_counts": {
+        "unknown": 1
+      },
+      "predicted_counts": {
+        "consistent": 1
+      }
+    },
+    "unusual_consistent": {
+      "records": 1,
+      "accuracy": 0.0,
+      "actual_counts": {
+        "consistent": 1
+      },
+      "predicted_counts": {
+        "unknown": 1
+      }
+    }
+  },
+  "ablation": {
+    "full_engine": {
+      "records": 12,
+      "accuracy": 0.4166666666666667,
+      "actual_counts": {
+        "contradicts": 3,
+        "consistent": 3,
+        "unknown": 6
+      },
+      "predicted_counts": {
+        "contradicts": 1,
+        "unknown": 7,
+        "consistent": 4
+      }
+    },
+    "without_temporal_rules": {
+      "records": 12,
+      "accuracy": 0.16666666666666666,
+      "actual_counts": {
+        "contradicts": 3,
+        "consistent": 3,
+        "unknown": 6
+      },
+      "predicted_counts": {
+        "consistent": 7,
+        "unknown": 5
+      }
+    },
+    "without_semantic_layer": {
+      "records": 12,
+      "accuracy": 0.25,
+      "actual_counts": {
+        "contradicts": 3,
+        "consistent": 3,
+        "unknown": 6
+      },
+      "predicted_counts": {
+        "contradicts": 1,
+        "unknown": 5,
+        "consistent": 6
+      }
+    },
+    "without_document_signals": {
+      "records": 12,
+      "accuracy": 0.25,
+      "actual_counts": {
+        "contradicts": 3,
+        "consistent": 3,
+        "unknown": 6
+      },
+      "predicted_counts": {
+        "contradicts": 1,
+        "unknown": 5,
+        "consistent": 6
+      }
+    }
+  },
+  "warnings": [
+    "Challenge labels are synthetic development labels.",
+    "Ablation is a bounded functional contribution study, not an independent model evaluation."
+  ]
+}

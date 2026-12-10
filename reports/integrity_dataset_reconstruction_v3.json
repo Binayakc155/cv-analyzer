@@ -1,0 +1,41 @@
+{
+  "schema_version": "integrity_dataset_validation_v3",
+  "records": 5760,
+  "sha256": "69b661e01864a830a08c57a42de4518691dcd19c533605cef8d0d4ccc3902b1b",
+  "split_counts": {
+    "train": 1920,
+    "validation": 1920,
+    "test": 1920
+  },
+  "relation_counts": {
+    "contradicts": 2520,
+    "consistent": 1440,
+    "unknown": 1800
+  },
+  "category_counts": {
+    "reversed_dates": 360,
+    "duration_contradiction": 360,
+    "conflicting_experience": 360,
+    "overlap_consistent": 360,
+    "freelance_consistent": 360,
+    "unusual_consistent": 360,
+    "skill_contradiction": 360,
+    "skill_aspiration": 360,
+    "education_conflict": 360,
+    "education_consistent": 360,
+    "certification_conflict": 360,
+    "project_conflict": 360,
+    "technology_timeline_unknown": 360,
+    "numerical_conflict": 360,
+    "ambiguous_claim": 360,
+    "insufficient_evidence": 360
+  },
+  "template_families": 48,
+  "template_family_cross_split": 0,
+  "document_group_cross_split": 0,
+  "claim_pair_group_cross_split": 0,
+  "exact_duplicate_groups": 0,
+  "evidence_offsets_checked": 9360,
+  "errors": [],
+  "status": "passed"
+}

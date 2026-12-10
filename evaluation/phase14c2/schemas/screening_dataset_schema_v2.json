@@ -1,0 +1,29 @@
+{
+  "schema_version": "screening_dataset_v2",
+  "record_format": "jsonl",
+  "tracks": ["relevance", "skill_possession", "requirements", "ranking"],
+  "required_core_fields": ["schema_version", "record_id", "candidate_group_id", "document_group_id", "job_group_id", "split", "source_type", "label_status", "human_label", "evaluation_eligible", "provenance_ref", "review_required"],
+  "enums": {
+    "split": ["development", "train", "validation", "test", "external", "illustrative"],
+    "source_type": ["fictional", "consented", "licensed_public", "derived"],
+    "label_status": ["synthetic_development", "human_single", "human_adjudicated", "frozen", "unlabeled"],
+    "skill_status": ["applied", "experienced", "familiar", "aspirational", "negated", "unspecified"],
+    "requirement_priority": ["mandatory", "preferred", "optional", "not_required", "unspecified"],
+    "evidence_status": ["supported", "not_supported", "ambiguous", "contradictory", "not_available"],
+    "ranking_state": ["experimental_ranked", "evidence_review", "not_reranked", "withdrawn"]
+  },
+  "label_rules": [
+    "synthetic_development requires human_label=false and evaluation_eligible=false",
+    "relevance_grade is null or an ordinal integer from 0 through 4",
+    "ranking_position is null unless a complete reviewed job candidate group exists",
+    "model scores and probabilities are not annotation labels",
+    "hard negatives retain source_record_id and construction method",
+    "original evidence offsets are measured against the stored text and must be validated"
+  ],
+  "metric_views": {
+    "relevance": ["macro_f1", "missingness_error_analysis", "mandatory_preferred_coverage"],
+    "skill_possession": ["macro_f1", "per_status_precision_recall", "negation_aspiration_error_analysis"],
+    "requirements": ["macro_f1", "unknown_recall", "priority_confusion_matrix"],
+    "ranking": ["ndcg_at_10", "recall_at_k", "mrr", "pairwise_accuracy", "hard_negative_false_positive_rate"]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "schema_version": "nli_model_acquisition_v1",
+  "repository": "cross-encoder/nli-MiniLM2-L6-H768",
+  "requested_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+  "status": "acquired",
+  "offline_inference": true,
+  "trust_remote_code": false,
+  "resolved_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+  "source_url": "https://huggingface.co/cross-encoder/nli-MiniLM2-L6-H768",
+  "license": "apache-2.0",
+  "pipeline_tag": "zero-shot-classification",
+  "library_name": "sentence-transformers",
+  "tags": [
+    "sentence-transformers",
+    "pytorch",
+    "onnx",
+    "safetensors",
+    "openvino",
+    "roberta",
+    "text-classification",
+    "transformers",
+    "zero-shot-classification",
+    "en",
+    "dataset:nyu-mll/multi_nli",
+    "dataset:stanfordnlp/snli",
+    "base_model:nreimers/MiniLMv2-L6-H768-distilled-from-RoBERTa-Large",
+    "base_model:quantized:nreimers/MiniLMv2-L6-H768-distilled-from-RoBERTa-Large",
+    "license:apache-2.0",
+    "deploy:sagemaker",
+    "deploy:azure",
+    "region:us"
+  ],
+  "files": [
+    {
+      "path": "config.json",
+      "size_bytes": 875,
+      "sha256": "8b0e41caff7567c0f53e6983f35591c3dec59507c9173ab125c5823394fb57f3"
+    },
+    {
+      "path": "merges.txt",
+      "size_bytes": 456356,
+      "sha256": "fe36cab26d4f4421ed725e10a2e9ddb7f799449c603a96e7f29b5a3c82a95862"
+    },
+    {
+      "path": "model.safetensors",
+      "size_bytes": 328499560,
+      "sha256": "ec9c5b6a08b60d7a01b465c7ed44b496244dfd1bed3274c95875a74cea89ab35"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 2695,
+      "sha256": "1a6e3f880df3584acc1b209c7c667eb22cb7ddd98ab56a5905dda5cfc446ddd1"
+    },
+    {
+      "path": "special_tokens_map.json",
+      "size_bytes": 239,
+      "sha256": "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d"
+    },
+    {
+      "path": "tokenizer.json",
+      "size_bytes": 1356048,
+      "sha256": "82139106e603ee4e1d5bc99d056ccbed5a92bc24848b1b5a7137c26e00d0dbf6"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "size_bytes": 330,
+      "sha256": "e06f5c3c435fc0255b08b5574cd574eec685390f60c85b27f83d785eb8ecaaa1"
+    },
+    {
+      "path": "vocab.json",
+      "size_bytes": 798293,
+      "sha256": "ed19656ea1707df69134c4af35c8ceda2cc9860bf2c3495026153a133670ab5e"
+    }
+  ],
+  "total_size_bytes": 331114396,
+  "required_files": [
+    "config.json",
+    "model.safetensors",
+    "special_tokens_map.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.json"
+  ],
+  "missing_required_files": [],
+  "architecture": [
+    "RobertaForSequenceClassification"
+  ],
+  "model_type": "roberta",
+  "num_labels": 3,
+  "id2label": {
+    "0": "contradiction",
+    "1": "entailment",
+    "2": "neutral"
+  },
+  "label_mapping_verified": true,
+  "elapsed_seconds": 1.602,
+  "python": "3.13.2",
+  "download_policy": "bounded allowlist; no custom code; no dataset download"
+}

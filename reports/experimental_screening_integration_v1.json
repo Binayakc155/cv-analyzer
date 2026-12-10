@@ -1,0 +1,50 @@
+{
+  "schema_version": "experimental_screening_integration_v1",
+  "generated_at_utc": "2026-12-10T03:48:36.477992+00:00",
+  "verification": {
+    "status": "evidence_review",
+    "experimental_score_present": true,
+    "ranking_score_present": true,
+    "available_features": 13,
+    "missing_features": [
+      "experience_relevance",
+      "education_relevance",
+      "certification_relevance",
+      "project_relevance"
+    ],
+    "timing": {
+      "total_seconds": 15.621527,
+      "rss_before_mb": 152.48,
+      "rss_after_mb": 650.39,
+      "rss_delta_mb": 497.9
+    },
+    "fallback_components": [],
+    "review_required": true,
+    "automatic_rejection": false,
+    "production_qualified": false,
+    "independent_evaluation_completed": false
+  },
+  "ranking_verification": {
+    "candidate_count": 2,
+    "faiss_used": true,
+    "ranked_count": 2,
+    "review_required": true,
+    "automatic_rejection": false,
+    "fallback_components": []
+  },
+  "existing_baseline": {
+    "classification": "Potential Fit",
+    "semantic_similarity_present": true,
+    "review_required": true,
+    "prototype_only": true,
+    "timing": {
+      "total_seconds": 3.0356,
+      "rss_before_mb": 450.76,
+      "rss_after_mb": 1435.16,
+      "rss_delta_mb": 984.4
+    }
+  },
+  "comparison_scope": "same fictional resume/JD text; experimental result is additive and opt-in",
+  "production_qualified": false,
+  "independent_evaluation_completed": false
+}

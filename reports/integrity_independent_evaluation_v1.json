@@ -1,0 +1,29 @@
+{
+  "schema_version": "integrity_independent_evaluation_v1",
+  "track": "integrity",
+  "status": "blocked",
+  "evaluation_eligible": false,
+  "records": 0,
+  "metrics": {
+    "claim_extraction_precision": null,
+    "claim_extraction_recall": null,
+    "evidence_offset_accuracy": null,
+    "relevant_claim_pair_recall": null,
+    "recall_at_k": null,
+    "contradiction_precision": null,
+    "contradiction_recall": null,
+    "false_positive_rate": null,
+    "review_signal_precision": null,
+    "review_signal_recall": null,
+    "insufficient_evidence_handling": null,
+    "document_level_performance": null,
+    "abstention_coverage": null,
+    "inference_latency_seconds": null,
+    "peak_memory_bytes": null
+  },
+  "reason": "No independently approved, consented, anonymized human-labelled benchmark was supplied; synthetic records cannot be used as a substitute.",
+  "human_review_required": true,
+  "synthetic_results_excluded": true,
+  "automatic_rejection": false,
+  "fraud_verdict": null
+}

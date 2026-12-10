@@ -1,0 +1,18 @@
+{
+  "schema_version": "cv_claim_pair_nli_v1",
+  "records": 5760,
+  "split_counts": {
+    "train": 1920,
+    "validation": 1920,
+    "test": 1920
+  },
+  "label_counts": {
+    "entailment": 1440,
+    "contradiction": 2520,
+    "neutral": 1800
+  },
+  "template_family_cross_split": 0,
+  "sha256": "a9587a2f96caf7d74f5ed641b6c3e2a435f98dd356f472cf0b66642be58924f7",
+  "synthetic_only": true,
+  "evaluation_eligible": false
+}

@@ -1,0 +1,532 @@
+{
+  "schema_version": "nli_semantic_evaluation_v1",
+  "model": {
+    "path": "evaluation\\phase14f1\\models\\nli-MiniLM2-L6-H768",
+    "offline": true,
+    "batch_size": 4,
+    "load_seconds": 7.336722699999882,
+    "id_to_label": {
+      "0": "contradiction",
+      "1": "entailment",
+      "2": "neutral"
+    }
+  },
+  "dataset": {
+    "path": "evaluation\\phase14f1\\data\\datasets\\cv_claim_pair_nli_v1.jsonl",
+    "total_records": 5760,
+    "test_records": 1920,
+    "synthetic_only": true,
+    "human_labels": false,
+    "evaluation_eligible": false,
+    "template_family_separated": true
+  },
+  "test_metrics": {
+    "labels": [
+      "entailment",
+      "contradiction",
+      "neutral"
+    ],
+    "macro_f1": 0.4627378465712588,
+    "contradiction_precision": 0.3342579750346741,
+    "contradiction_recall": 0.2869047619047619,
+    "neutral_precision": 0.19769357495881384,
+    "neutral_recall": 0.2,
+    "confusion_matrix": [
+      [
+        472,
+        0,
+        8
+      ],
+      [
+        120,
+        241,
+        479
+      ],
+      [
+        0,
+        480,
+        120
+      ]
+    ]
+  },
+  "category_metrics": {
+    "ambiguous_claim": {
+      "labels": [
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "macro_f1": 0.0,
+      "contradiction_precision": 0.0,
+      "contradiction_recall": 0.0,
+      "neutral_precision": 0.0,
+      "neutral_recall": 0.0,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          120,
+          0
+        ]
+      ]
+    },
+    "certification_conflict": {
+      "labels": [
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "macro_f1": 0.005509641873278237,
+      "contradiction_precision": 1.0,
+      "contradiction_recall": 0.008333333333333333,
+      "neutral_precision": 0.0,
+      "neutral_recall": 0.0,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          119
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "conflicting_experience": {
+      "labels": [
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "macro_f1": 0.0,
+      "contradiction_precision": 0.0,
+      "contradiction_recall": 0.0,
+      "neutral_precision": 0.0,
+      "neutral_recall": 0.0,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          120
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "duration_contradiction": {
+      "labels": [
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "macro_f1": 0.0,
+      "contradiction_precision": 0.0,
+      "contradiction_recall": 0.0,
+      "neutral_precision": 0.0,
+      "neutral_recall": 0.0,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          120
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "education_conflict": {
+      "labels": [
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "macro_f1": 0.3333333333333333,
+      "contradiction_precision": 1.0,
+      "contradiction_recall": 1.0,
+      "neutral_precision": 0.0,
+      "neutral_recall": 0.0,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          120,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "education_consistent": {
+      "labels": [
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "macro_f1": 0.3333333333333333,
+      "contradiction_precision": 0.0,
+      "contradiction_recall": 0.0,
+      "neutral_precision": 0.0,
+      "neutral_recall": 0.0,
+      "confusion_matrix": [
+        [
+          120,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "freelance_consistent": {
+      "labels": [
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "macro_f1": 0.32911392405063294,
+      "contradiction_precision": 0.0,
+      "contradiction_recall": 0.0,
+      "neutral_precision": 0.0,
+      "neutral_recall": 0.0,
+      "confusion_matrix": [
+        [
+          117,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "insufficient_evidence": {
+      "labels": [
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "macro_f1": 0.3333333333333333,
+      "contradiction_precision": 0.0,
+      "contradiction_recall": 0.0,
+      "neutral_precision": 1.0,
+      "neutral_recall": 1.0,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          120
+        ]
+      ]
+    },
+    "numerical_conflict": {
+      "labels": [
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "macro_f1": 0.0,
+      "contradiction_precision": 0.0,
+      "contradiction_recall": 0.0,
+      "neutral_precision": 0.0,
+      "neutral_recall": 0.0,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          120,
+          0
+        ]
+      ]
+    },
+    "overlap_consistent": {
+      "labels": [
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "macro_f1": 0.33193863319386335,
+      "contradiction_precision": 0.0,
+      "contradiction_recall": 0.0,
+      "neutral_precision": 0.0,
+      "neutral_recall": 0.0,
+      "confusion_matrix": [
+        [
+          119,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "project_conflict": {
+      "labels": [
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "macro_f1": 0.3333333333333333,
+      "contradiction_precision": 1.0,
+      "contradiction_recall": 1.0,
+      "neutral_precision": 0.0,
+      "neutral_recall": 0.0,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          120,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "reversed_dates": {
+      "labels": [
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "macro_f1": 0.0,
+      "contradiction_precision": 0.0,
+      "contradiction_recall": 0.0,
+      "neutral_precision": 0.0,
+      "neutral_recall": 0.0,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          120,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "skill_aspiration": {
+      "labels": [
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "macro_f1": 0.0,
+      "contradiction_precision": 0.0,
+      "contradiction_recall": 0.0,
+      "neutral_precision": 0.0,
+      "neutral_recall": 0.0,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          120,
+          0
+        ]
+      ]
+    },
+    "skill_contradiction": {
+      "labels": [
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "macro_f1": 0.0,
+      "contradiction_precision": 0.0,
+      "contradiction_recall": 0.0,
+      "neutral_precision": 0.0,
+      "neutral_recall": 0.0,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          120
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "technology_timeline_unknown": {
+      "labels": [
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "macro_f1": 0.0,
+      "contradiction_precision": 0.0,
+      "contradiction_recall": 0.0,
+      "neutral_precision": 0.0,
+      "neutral_recall": 0.0,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          120,
+          0
+        ]
+      ]
+    },
+    "unusual_consistent": {
+      "labels": [
+        "entailment",
+        "contradiction",
+        "neutral"
+      ],
+      "macro_f1": 0.3276836158192091,
+      "contradiction_precision": 0.0,
+      "contradiction_recall": 0.0,
+      "neutral_precision": 0.0,
+      "neutral_recall": 0.0,
+      "confusion_matrix": [
+        [
+          116,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "resource_observation": {
+    "inference_seconds": 76.117181,
+    "inference_seconds_per_pair": 0.039644,
+    "rss_before_bytes": 177524736,
+    "rss_after_bytes": 855535616,
+    "rss_delta_bytes": 678010880,
+    "cpu_only": true,
+    "gpu_verified": false
+  },
+  "warnings": [
+    "This is a synthetic development benchmark, not human-labelled evidence.",
+    "NLI scores are model outputs for research analysis, not fraud probabilities or hiring decisions.",
+    "Contradiction output remains a review signal and requires contextual and human verification."
+  ]
+}

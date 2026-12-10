@@ -1,0 +1,654 @@
+{
+  "schema_version": "screening_hard_negative_evaluation_v2",
+  "benchmark": "phase14f3_four_style_synthetic_challenge",
+  "records": 56,
+  "models": {
+    "pointwise_logistic": {
+      "threshold_from_validation": 0.476250670574986,
+      "records": 56,
+      "overall_false_positive_rate": 0.9444444444444444,
+      "overall_positive_recall": 0.95,
+      "category_results": {
+        "high_keyword_low_relevance": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 0.665706550557393
+        },
+        "low_keyword_high_relevance": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 1.0,
+          "mean_score": 0.8826532640404536
+        },
+        "negated_skill": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 0.8406584900067202
+        },
+        "aspirational_skill": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 0.6570930404068913
+        },
+        "familiarity_only": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 0.6086104414628878
+        },
+        "irrelevant_experience": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 0.9686194342787433
+        },
+        "missing_mandatory": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 0.8808400396402583
+        },
+        "transferable_positive": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 1.0,
+          "mean_score": 0.9167547503645666
+        },
+        "career_transition_positive": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 1.0,
+          "mean_score": 0.6240301089335114
+        },
+        "misleading_title": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 0.9560575320896477
+        },
+        "keyword_stuffing": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.75,
+          "positive_recall": null,
+          "mean_score": 0.5653513325550352
+        },
+        "project_positive": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 1.0,
+          "mean_score": 0.7695692764267767
+        },
+        "team_scope": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 0.75,
+          "mean_score": 0.5515903506872765
+        },
+        "ambiguous_requirement": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.75,
+          "positive_recall": null,
+          "mean_score": 0.5758088673840552
+        }
+      }
+    },
+    "random_forest": {
+      "threshold_from_validation": 0.5,
+      "records": 56,
+      "overall_false_positive_rate": 0.3333333333333333,
+      "overall_positive_recall": 0.15,
+      "category_results": {
+        "high_keyword_low_relevance": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.0,
+          "positive_recall": null,
+          "mean_score": 0.48055555555555557
+        },
+        "low_keyword_high_relevance": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 0.25,
+          "mean_score": 0.4930555555555556
+        },
+        "negated_skill": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.0,
+          "positive_recall": null,
+          "mean_score": 0.47373529899938355
+        },
+        "aspirational_skill": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.0,
+          "positive_recall": null,
+          "mean_score": 0.4560131789718946
+        },
+        "familiarity_only": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.0,
+          "positive_recall": null,
+          "mean_score": 0.40700653838858064
+        },
+        "irrelevant_experience": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 0.5277777777777778
+        },
+        "missing_mandatory": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.75,
+          "positive_recall": null,
+          "mean_score": 0.5222222222222221
+        },
+        "transferable_positive": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 0.0,
+          "mean_score": 0.48333333333333334
+        },
+        "career_transition_positive": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 0.0,
+          "mean_score": 0.4458333333333333
+        },
+        "misleading_title": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 0.5152777777777777
+        },
+        "keyword_stuffing": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.25,
+          "positive_recall": null,
+          "mean_score": 0.48611111111111116
+        },
+        "project_positive": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 0.5,
+          "mean_score": 0.4930555555555556
+        },
+        "team_scope": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 0.0,
+          "mean_score": 0.4233682657226832
+        },
+        "ambiguous_requirement": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.0,
+          "positive_recall": null,
+          "mean_score": 0.4407354011941168
+        }
+      }
+    },
+    "histogram_gradient_boosting": {
+      "threshold_from_validation": 0.20000019735743452,
+      "records": 56,
+      "overall_false_positive_rate": 0.0,
+      "overall_positive_recall": 0.0,
+      "category_results": {
+        "high_keyword_low_relevance": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.0,
+          "positive_recall": null,
+          "mean_score": 0.0035111912790050364
+        },
+        "low_keyword_high_relevance": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 0.0,
+          "mean_score": 7.368036708598335e-05
+        },
+        "negated_skill": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.0,
+          "positive_recall": null,
+          "mean_score": 0.0028375947839236757
+        },
+        "aspirational_skill": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.0,
+          "positive_recall": null,
+          "mean_score": 0.00011772016078643492
+        },
+        "familiarity_only": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.0,
+          "positive_recall": null,
+          "mean_score": 9.333824127244897e-05
+        },
+        "irrelevant_experience": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.0,
+          "positive_recall": null,
+          "mean_score": 8.749131989642602e-05
+        },
+        "missing_mandatory": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.0,
+          "positive_recall": null,
+          "mean_score": 0.002074530597054123
+        },
+        "transferable_positive": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 0.0,
+          "mean_score": 0.0035700389121224112
+        },
+        "career_transition_positive": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 0.0,
+          "mean_score": 0.0033009609799662977
+        },
+        "misleading_title": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.0,
+          "positive_recall": null,
+          "mean_score": 8.749131989642602e-05
+        },
+        "keyword_stuffing": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.0,
+          "positive_recall": null,
+          "mean_score": 0.0010074835987785274
+        },
+        "project_positive": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 0.0,
+          "mean_score": 0.0001168151105573182
+        },
+        "team_scope": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 0.0,
+          "mean_score": 9.795003162220787e-05
+        },
+        "ambiguous_requirement": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.0,
+          "positive_recall": null,
+          "mean_score": 0.00010674314839196613
+        }
+      }
+    },
+    "mlp_fusion": {
+      "threshold_from_validation": 0.4986031726002693,
+      "records": 56,
+      "overall_false_positive_rate": 1.0,
+      "overall_positive_recall": 1.0,
+      "category_results": {
+        "high_keyword_low_relevance": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 0.5429757684469223
+        },
+        "low_keyword_high_relevance": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 1.0,
+          "mean_score": 0.5457191169261932
+        },
+        "negated_skill": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 0.5868770182132721
+        },
+        "aspirational_skill": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 0.6548546999692917
+        },
+        "familiarity_only": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 0.5467469841241837
+        },
+        "irrelevant_experience": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 0.5648271888494492
+        },
+        "missing_mandatory": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 0.6632347255945206
+        },
+        "transferable_positive": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 1.0,
+          "mean_score": 0.5797607749700546
+        },
+        "career_transition_positive": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 1.0,
+          "mean_score": 0.5432049483060837
+        },
+        "misleading_title": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 0.5457550883293152
+        },
+        "keyword_stuffing": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 0.6055669486522675
+        },
+        "project_positive": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 1.0,
+          "mean_score": 0.5349811613559723
+        },
+        "team_scope": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 1.0,
+          "mean_score": 0.5591441839933395
+        },
+        "ambiguous_requirement": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 0.6292938739061356
+        }
+      }
+    },
+    "fixed_weighted_score": {
+      "threshold_from_validation": 0.3839135402813554,
+      "records": 56,
+      "overall_false_positive_rate": 0.1111111111111111,
+      "overall_positive_recall": 0.2,
+      "category_results": {
+        "high_keyword_low_relevance": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.75,
+          "positive_recall": null,
+          "mean_score": 0.39056041091680527
+        },
+        "low_keyword_high_relevance": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 0.0,
+          "mean_score": 0.21225206553936005
+        },
+        "negated_skill": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.0,
+          "positive_recall": null,
+          "mean_score": 0.3405205011367798
+        },
+        "aspirational_skill": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.0,
+          "positive_recall": null,
+          "mean_score": 0.24416924640536308
+        },
+        "familiarity_only": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.0,
+          "positive_recall": null,
+          "mean_score": 0.324666827917099
+        },
+        "irrelevant_experience": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.0,
+          "positive_recall": null,
+          "mean_score": 0.07848888635635376
+        },
+        "missing_mandatory": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.0,
+          "positive_recall": null,
+          "mean_score": 0.26909229159355164
+        },
+        "transferable_positive": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 1.0,
+          "mean_score": 0.4596250429749489
+        },
+        "career_transition_positive": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 0.0,
+          "mean_score": 0.34446555376052856
+        },
+        "misleading_title": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.0,
+          "positive_recall": null,
+          "mean_score": 0.11291134543716908
+        },
+        "keyword_stuffing": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.25,
+          "positive_recall": null,
+          "mean_score": 0.37510716915130615
+        },
+        "project_positive": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 0.0,
+          "mean_score": 0.2524837404489517
+        },
+        "team_scope": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 0.0,
+          "mean_score": 0.29273803532123566
+        },
+        "ambiguous_requirement": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 0.0,
+          "positive_recall": null,
+          "mean_score": 0.26204153150320053
+        }
+      }
+    },
+    "ranknet": {
+      "threshold_from_validation": 0.5,
+      "records": 56,
+      "overall_false_positive_rate": 1.0,
+      "overall_positive_recall": 1.0,
+      "category_results": {
+        "high_keyword_low_relevance": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 1.659392923116684
+        },
+        "low_keyword_high_relevance": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 1.0,
+          "mean_score": 1.1722045540809631
+        },
+        "negated_skill": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 1.4198027849197388
+        },
+        "aspirational_skill": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 1.1573290526866913
+        },
+        "familiarity_only": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 1.5042167007923126
+        },
+        "irrelevant_experience": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 0.7318917363882065
+        },
+        "missing_mandatory": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 1.9174319505691528
+        },
+        "transferable_positive": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 1.0,
+          "mean_score": 1.938402682542801
+        },
+        "career_transition_positive": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 1.0,
+          "mean_score": 1.4885814487934113
+        },
+        "misleading_title": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 0.933314710855484
+        },
+        "keyword_stuffing": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 1.6658333837985992
+        },
+        "project_positive": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 1.0,
+          "mean_score": 1.2714530527591705
+        },
+        "team_scope": {
+          "records": 4,
+          "label": "positive",
+          "false_positive_rate": null,
+          "positive_recall": 1.0,
+          "mean_score": 1.5030473470687866
+        },
+        "ambiguous_requirement": {
+          "records": 4,
+          "label": "negative",
+          "false_positive_rate": 1.0,
+          "positive_recall": null,
+          "mean_score": 1.4667978882789612
+        }
+      }
+    }
+  },
+  "historical_comparison": {
+    "phase14d2_reported_rate": 0.148,
+    "comparable": false,
+    "reason": "The historical 14.8% rate used a different source, construction metadata and evaluation definition; it is not merged with this challenge result."
+  },
+  "synthetic_only": true,
+  "evaluation_eligible": false,
+  "warnings": [
+    "Challenge labels are synthetic and not human ground truth.",
+    "False-positive rates are research diagnostics, not candidate rejection rules."
+  ]
+}

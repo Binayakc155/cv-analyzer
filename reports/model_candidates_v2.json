@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "phase": "14B",
+  "reviewed_at": "2026-12-09",
+  "status": "research_candidates_not_approved",
+  "selection_policy": "Existing local artifacts remain immutable baselines. Candidate models require license, provenance, CPU memory/latency, domain evaluation, calibration, abstention, fairness, and robustness review.",
+  "candidates": [
+    {"name": "existing_local_stack", "tasks": ["NER", "skill extraction", "matching", "retrieval", "ranking", "chronology anomaly"], "status": "frozen_baseline", "license_or_provenance": "local provenance incomplete; recover original records before retraining", "recommendation": "retain and evaluate first"},
+    {"name": "cross-encoder/nli-deberta-v3-base", "tasks": ["claim-pair NLI", "requirement classification"], "architecture": "DeBERTa-v3 base cross-encoder", "approximate_parameters": "~0.2B per model card", "license": "Apache-2.0", "source_url": "https://huggingface.co/cross-encoder/nli-deberta-v3-base", "recommendation": "first NLI transfer candidate after domain labels; CPU feasible at low volume"},
+    {"name": "intfloat/e5-base-v2", "tasks": ["bi-encoder retrieval", "resume/JD similarity"], "architecture": "BERT-style embedding model", "approximate_parameters": "~0.1B per model card", "license": "MIT", "source_url": "https://huggingface.co/intfloat/e5-base-v2", "recommendation": "compare against existing SBERT on locked retrieval benchmark"},
+    {"name": "BAAI/bge-base-en-v1.5", "tasks": ["bi-encoder retrieval", "semantic similarity"], "architecture": "768-dimensional embedding model; 512-token context", "license": "MIT", "source_url": "https://huggingface.co/BAAI/bge-base-en-v1.5", "recommendation": "retrieval ablation; measure truncation and CPU cost"},
+    {"name": "answerdotai/ModernBERT-base", "tasks": ["long-document encoding", "NER", "claim classification"], "architecture": "22-layer encoder; 149M parameters; 8192-token context", "license": "Apache-2.0", "source_url": "https://huggingface.co/answerdotai/ModernBERT-base", "recommendation": "defer until long-context error and memory budget are measured"},
+    {"name": "cross-encoder/ms-marco-MiniLM-L6-v2", "tasks": ["passage reranking"], "architecture": "compact cross-encoder", "license": "Apache-2.0", "source_url": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2", "recommendation": "efficient reranking baseline; domain mismatch requires evaluation"},
+    {"name": "XGBoost LambdaMART", "tasks": ["structured candidate reranking"], "architecture": "grouped-query gradient-boosted ranking", "license_or_provenance": "software license/version must be pinned", "source_url": "https://xgboost.readthedocs.io/en/stable/tutorials/learning_to_rank.html", "recommendation": "highest-value first ranking ablation because it is interpretable and CPU-friendly"},
+    {"name": "claim-graph NLI plus rules", "tasks": ["cross-section contradiction", "temporal consistency", "review evidence"], "architecture": "claim extraction, relation graph, NLI, temporal rules, abstention", "license_or_provenance": "new project architecture; no model downloaded", "recommendation": "preferred fake-CV research architecture; keep anomaly reasons separate from fraud claims"}
+  ],
+  "published_metrics_policy": "Model-card and paper metrics are publisher evidence only and must not be reported as CV Analyzer performance.",
+  "next_experiment_order": ["frozen baseline evaluation", "structured LambdaMART ablation", "domain NLI pilot", "retrieval hard-negative comparison", "fairness/calibration/abstention review", "long-context model only if justified"]
+}

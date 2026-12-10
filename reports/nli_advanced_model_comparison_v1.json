@@ -1,0 +1,98 @@
+{
+  "schema_version": "nli_advanced_model_comparison_v1",
+  "benchmark": "evaluation\\phase14f2\\data\\datasets\\cv_claim_pair_challenge_v1.jsonl",
+  "records": 32,
+  "synthetic_only": true,
+  "evaluation_eligible": false,
+  "selection": "bounded pretrained comparison; no fine-tuning or final application selection",
+  "models": {
+    "minilm": {
+      "model": "cross-encoder/nli-MiniLM2-L6-H768",
+      "path": "evaluation\\phase14f1\\models\\nli-MiniLM2-L6-H768",
+      "records": 32,
+      "metrics": {
+        "labels": [
+          "entailment",
+          "contradiction",
+          "neutral"
+        ],
+        "macro_f1": 0.25555555555555554,
+        "contradiction_precision": 0.2,
+        "contradiction_recall": 0.14285714285714285,
+        "neutral_precision": 0.2,
+        "neutral_recall": 0.2,
+        "confusion_matrix": [
+          [
+            4,
+            0,
+            4
+          ],
+          [
+            8,
+            2,
+            4
+          ],
+          [
+            0,
+            8,
+            2
+          ]
+        ]
+      },
+      "load_seconds": 7.03500410000197,
+      "inference_seconds": 17.653454,
+      "inference_seconds_per_pair": 0.55167,
+      "rss_before_bytes": 153432064,
+      "rss_after_bytes": 808058880,
+      "rss_delta_bytes": 654626816,
+      "cpu_only": true,
+      "offline": true
+    },
+    "deberta_v3_small": {
+      "model": "cross-encoder/nli-deberta-v3-small",
+      "path": "evaluation\\phase14f2\\models\\nli-deberta-v3-small",
+      "records": 32,
+      "metrics": {
+        "labels": [
+          "entailment",
+          "contradiction",
+          "neutral"
+        ],
+        "macro_f1": 0.4761904761904761,
+        "contradiction_precision": 0.42857142857142855,
+        "contradiction_recall": 0.42857142857142855,
+        "neutral_precision": 1.0,
+        "neutral_recall": 0.2,
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            0
+          ],
+          [
+            8,
+            6,
+            0
+          ],
+          [
+            0,
+            8,
+            2
+          ]
+        ]
+      },
+      "load_seconds": 2.826966900000116,
+      "inference_seconds": 4.851665,
+      "inference_seconds_per_pair": 0.151615,
+      "rss_before_bytes": 462868480,
+      "rss_after_bytes": 1169317888,
+      "rss_delta_bytes": 706449408,
+      "cpu_only": true,
+      "offline": true
+    }
+  },
+  "warnings": [
+    "The final challenge is synthetic and intentionally small; results do not establish real-world performance.",
+    "General NLI models are not CV integrity models and their outputs remain review signals."
+  ]
+}

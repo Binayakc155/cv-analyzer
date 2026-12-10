@@ -1,0 +1,37 @@
+{
+  "schema_version": "screening_annotation_v1",
+  "purpose": "CV screening relevance, evidence, qualification and ranking evaluation",
+  "record_type": "screening_annotation",
+  "required_fields": [
+    "record_id",
+    "candidate_group_id",
+    "document_group_id",
+    "job_group_id",
+    "split",
+    "annotation_status",
+    "source_record_ref",
+    "requirements",
+    "experience_evidence",
+    "education_evidence",
+    "certification_evidence",
+    "project_evidence",
+    "relevance_grade",
+    "ranking_position",
+    "review_required"
+  ],
+  "enums": {
+    "split": ["train", "development", "test", "external", "illustrative", "unassigned"],
+    "annotation_status": ["unannotated", "single_annotator", "adjudicated", "frozen", "illustrative_only"],
+    "requirement_priority": ["mandatory", "preferred", "unknown"],
+    "evidence_status": ["supported", "not_supported", "contradictory", "ambiguous", "not_available"],
+    "relevance_grade": [0, 1, 2, 3, 4, null]
+  },
+  "rules": [
+    "candidate_group_id, document_group_id, and job_group_id are opaque non-PII grouping keys",
+    "relevance_grade is a human/adjudicated label only; null means unavailable",
+    "ranking_position is null unless a frozen job-level ranking annotation exists",
+    "evidence spans reference source offsets or reviewed excerpts; missing evidence is not negative evidence",
+    "illustrative_only records cannot be used as benchmark labels or metrics"
+  ],
+  "required_metric_views": ["macro_f1", "recall_at_k", "ndcg_at_10", "error_analysis", "missingness_and_abstention"]
+}

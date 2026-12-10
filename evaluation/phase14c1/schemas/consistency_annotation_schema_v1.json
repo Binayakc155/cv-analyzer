@@ -1,0 +1,33 @@
+{
+  "schema_version": "consistency_annotation_v1",
+  "purpose": "CV claim consistency, contradiction, chronology and insufficient-evidence review",
+  "record_type": "consistency_annotation",
+  "required_fields": [
+    "record_id",
+    "candidate_group_id",
+    "document_group_id",
+    "split",
+    "annotation_status",
+    "claim_a",
+    "claim_b",
+    "relation_label",
+    "reason_code",
+    "evidence_sufficiency",
+    "review_required"
+  ],
+  "enums": {
+    "split": ["train", "development", "test", "external", "illustrative", "unassigned"],
+    "annotation_status": ["unannotated", "single_annotator", "adjudicated", "frozen", "illustrative_only"],
+    "relation_label": ["entails", "contradicts", "consistent", "unknown", "not_comparable"],
+    "evidence_sufficiency": ["sufficient", "partial", "insufficient", "not_applicable"],
+    "reason_code": ["date_conflict", "duration_conflict", "reversed_dates", "role_conflict", "credential_conflict", "skill_scope_conflict", "technology_timeline", "duplicate_or_stuffing", "document_integrity", "no_conflict", "insufficient_evidence", "other"]
+  },
+  "rules": [
+    "claim text must be linked to reviewed evidence references or explicit insufficient evidence",
+    "unknown and insufficient_evidence are valid outcomes and must not be converted to contradiction",
+    "concurrent work, consulting, internships, career gaps, title changes, and approximate dates require benign examples",
+    "labels describe textual or structured evidence relationships, never external truth or candidate intent",
+    "illustrative_only records cannot be used as benchmark labels or metrics"
+  ],
+  "required_metric_views": ["contradiction_precision", "contradiction_recall", "false_positive_rate", "abstention_coverage", "category_breakdown", "ambiguous_and_missing_evidence"]
+}

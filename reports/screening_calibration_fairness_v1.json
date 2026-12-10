@@ -1,0 +1,49 @@
+{
+  "schema_version": "screening_calibration_fairness_v1",
+  "dataset": {
+    "source": "evaluation/phase14c4/screening/screening_relevance_v2.jsonl",
+    "synthetic": true,
+    "independent_evaluation": false
+  },
+  "calibration": {
+    "model": "tfidf_logistic_baseline",
+    "brier_score": 0.02751172630432817,
+    "expected_calibration_error": 0.07495554232965027,
+    "threshold_selection": "validation-only fixed grid; test labels were not used for threshold selection",
+    "probability_interpretation": "not a hiring probability",
+    "abstention_rate": 1.0,
+    "risk_coverage": {
+      "covered_fraction": 0.0,
+      "status": "no covered cases when semantic evidence is unavailable under strict review policy"
+    }
+  },
+  "counterfactual_fairness": {
+    "pairs": 3,
+    "raw_identifier_score_deltas": [
+      {
+        "raw_delta": 0.0,
+        "sanitized_delta": 0.0
+      },
+      {
+        "raw_delta": 0.0,
+        "sanitized_delta": 0.0
+      },
+      {
+        "raw_delta": 0.0,
+        "sanitized_delta": 0.0
+      }
+    ],
+    "max_raw_delta": 0.0,
+    "max_sanitized_delta": 0.0,
+    "interpretation": "Fictional paired check only; not a real-world fairness certification."
+  },
+  "model_disagreement": {
+    "full_benchmark": "not measured; deep-model disagreement is available only in the bounded semantic report",
+    "review_required": true
+  },
+  "limitations": [
+    "Synthetic labels and fictional counterfactuals.",
+    "The paired diagnostic is limited to explicitly labelled fictional identity lines; it is not a real-world fairness test.",
+    "No subgroup fairness claim is made."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "evidence_span_schema_v1",
+  "required": ["evidence_span_id", "source_id", "start", "end", "category", "reviewed_by"],
+  "properties": {
+    "evidence_span_id": "stable annotation identifier",
+    "source_id": "pseudonymous document or job source identifier",
+    "start": "inclusive character offset",
+    "end": "exclusive character offset",
+    "category": "claim, requirement, experience, education, certification, project or other",
+    "reviewed_by": "pseudonymous evaluator code"
+  },
+  "constraints": ["0 <= start < end", "offsets must be checked against the authorized text version", "do not export raw personal contact data"]
+}

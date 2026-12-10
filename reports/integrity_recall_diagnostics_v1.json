@@ -1,0 +1,292 @@
+{
+  "schema_version": "integrity_recall_diagnostics_v1",
+  "dataset": "evaluation\\phase14c4\\integrity\\cv_integrity_development_v2.jsonl",
+  "records_analyzed": 1480,
+  "contradiction_records": 654,
+  "contradiction_detected": 53,
+  "contradiction_recall": 0.08103975535168195,
+  "prior_reported_contradiction_recall": 0.07766990291262135,
+  "baseline_engine": "AdvancedCVIntegrityEngineV2 with lexical semantic layer; anomaly model disabled for diagnosis",
+  "failure_stage_counts": {
+    "temporal_or_knowledge_reasoning_gap": 121,
+    "other": 189,
+    "claim_pair_retrieval_failure": 291
+  },
+  "category_failure_counts": {
+    "certification_inconsistency": {
+      "claim_pair_retrieval_failure": 97
+    },
+    "conflicting_experience_claims": {
+      "other": 92
+    },
+    "education_inconsistency": {
+      "claim_pair_retrieval_failure": 97
+    },
+    "employment_duration_contradiction": {
+      "temporal_or_knowledge_reasoning_gap": 34
+    },
+    "project_timeline_contradiction": {
+      "claim_pair_retrieval_failure": 97
+    },
+    "reversed_dates": {
+      "temporal_or_knowledge_reasoning_gap": 87
+    },
+    "skill_possession_contradiction": {
+      "other": 97
+    }
+  },
+  "predicted_status_counts": {
+    "evidence_supported_contradiction": 53,
+    "no_contradiction_detected": 792,
+    "potential_inconsistency": 369,
+    "insufficient_evidence": 266
+  },
+  "sample_failures": [
+    {
+      "record_id": "integrity:00001",
+      "category": "reversed_dates",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "temporal_or_knowledge_reasoning_gap"
+    },
+    {
+      "record_id": "integrity:00003",
+      "category": "conflicting_experience_claims",
+      "predicted_status": "potential_inconsistency",
+      "failure_stage": "other"
+    },
+    {
+      "record_id": "integrity:00004",
+      "category": "skill_possession_contradiction",
+      "predicted_status": "potential_inconsistency",
+      "failure_stage": "other"
+    },
+    {
+      "record_id": "integrity:00005",
+      "category": "education_inconsistency",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "claim_pair_retrieval_failure"
+    },
+    {
+      "record_id": "integrity:00006",
+      "category": "certification_inconsistency",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "claim_pair_retrieval_failure"
+    },
+    {
+      "record_id": "integrity:00007",
+      "category": "project_timeline_contradiction",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "claim_pair_retrieval_failure"
+    },
+    {
+      "record_id": "integrity:00032",
+      "category": "employment_duration_contradiction",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "temporal_or_knowledge_reasoning_gap"
+    },
+    {
+      "record_id": "integrity:00033",
+      "category": "reversed_dates",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "temporal_or_knowledge_reasoning_gap"
+    },
+    {
+      "record_id": "integrity:00035",
+      "category": "conflicting_experience_claims",
+      "predicted_status": "potential_inconsistency",
+      "failure_stage": "other"
+    },
+    {
+      "record_id": "integrity:00036",
+      "category": "skill_possession_contradiction",
+      "predicted_status": "potential_inconsistency",
+      "failure_stage": "other"
+    },
+    {
+      "record_id": "integrity:00037",
+      "category": "education_inconsistency",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "claim_pair_retrieval_failure"
+    },
+    {
+      "record_id": "integrity:00038",
+      "category": "certification_inconsistency",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "claim_pair_retrieval_failure"
+    },
+    {
+      "record_id": "integrity:00039",
+      "category": "project_timeline_contradiction",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "claim_pair_retrieval_failure"
+    },
+    {
+      "record_id": "integrity:00070",
+      "category": "certification_inconsistency",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "claim_pair_retrieval_failure"
+    },
+    {
+      "record_id": "integrity:00071",
+      "category": "project_timeline_contradiction",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "claim_pair_retrieval_failure"
+    },
+    {
+      "record_id": "integrity:00080",
+      "category": "employment_duration_contradiction",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "temporal_or_knowledge_reasoning_gap"
+    },
+    {
+      "record_id": "integrity:00081",
+      "category": "reversed_dates",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "temporal_or_knowledge_reasoning_gap"
+    },
+    {
+      "record_id": "integrity:00083",
+      "category": "conflicting_experience_claims",
+      "predicted_status": "potential_inconsistency",
+      "failure_stage": "other"
+    },
+    {
+      "record_id": "integrity:00084",
+      "category": "skill_possession_contradiction",
+      "predicted_status": "potential_inconsistency",
+      "failure_stage": "other"
+    },
+    {
+      "record_id": "integrity:00085",
+      "category": "education_inconsistency",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "claim_pair_retrieval_failure"
+    },
+    {
+      "record_id": "integrity:00086",
+      "category": "certification_inconsistency",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "claim_pair_retrieval_failure"
+    },
+    {
+      "record_id": "integrity:00087",
+      "category": "project_timeline_contradiction",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "claim_pair_retrieval_failure"
+    },
+    {
+      "record_id": "integrity:00100",
+      "category": "skill_possession_contradiction",
+      "predicted_status": "potential_inconsistency",
+      "failure_stage": "other"
+    },
+    {
+      "record_id": "integrity:00101",
+      "category": "education_inconsistency",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "claim_pair_retrieval_failure"
+    },
+    {
+      "record_id": "integrity:00102",
+      "category": "certification_inconsistency",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "claim_pair_retrieval_failure"
+    },
+    {
+      "record_id": "integrity:00103",
+      "category": "project_timeline_contradiction",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "claim_pair_retrieval_failure"
+    },
+    {
+      "record_id": "integrity:00131",
+      "category": "conflicting_experience_claims",
+      "predicted_status": "potential_inconsistency",
+      "failure_stage": "other"
+    },
+    {
+      "record_id": "integrity:00132",
+      "category": "skill_possession_contradiction",
+      "predicted_status": "potential_inconsistency",
+      "failure_stage": "other"
+    },
+    {
+      "record_id": "integrity:00133",
+      "category": "education_inconsistency",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "claim_pair_retrieval_failure"
+    },
+    {
+      "record_id": "integrity:00134",
+      "category": "certification_inconsistency",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "claim_pair_retrieval_failure"
+    },
+    {
+      "record_id": "integrity:00135",
+      "category": "project_timeline_contradiction",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "claim_pair_retrieval_failure"
+    },
+    {
+      "record_id": "integrity:00161",
+      "category": "reversed_dates",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "temporal_or_knowledge_reasoning_gap"
+    },
+    {
+      "record_id": "integrity:00163",
+      "category": "conflicting_experience_claims",
+      "predicted_status": "potential_inconsistency",
+      "failure_stage": "other"
+    },
+    {
+      "record_id": "integrity:00164",
+      "category": "skill_possession_contradiction",
+      "predicted_status": "potential_inconsistency",
+      "failure_stage": "other"
+    },
+    {
+      "record_id": "integrity:00165",
+      "category": "education_inconsistency",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "claim_pair_retrieval_failure"
+    },
+    {
+      "record_id": "integrity:00166",
+      "category": "certification_inconsistency",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "claim_pair_retrieval_failure"
+    },
+    {
+      "record_id": "integrity:00167",
+      "category": "project_timeline_contradiction",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "claim_pair_retrieval_failure"
+    },
+    {
+      "record_id": "integrity:00176",
+      "category": "employment_duration_contradiction",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "temporal_or_knowledge_reasoning_gap"
+    },
+    {
+      "record_id": "integrity:00177",
+      "category": "reversed_dates",
+      "predicted_status": "no_contradiction_detected",
+      "failure_stage": "temporal_or_knowledge_reasoning_gap"
+    },
+    {
+      "record_id": "integrity:00179",
+      "category": "conflicting_experience_claims",
+      "predicted_status": "potential_inconsistency",
+      "failure_stage": "other"
+    }
+  ],
+  "elapsed_seconds": 0.985606,
+  "interpretation": [
+    "This diagnosis is on synthetic records and cannot establish real-world error rates.",
+    "The existing engine reports review observations; it does not issue fraud or genuine decisions.",
+    "The low recall is consistent with conservative aggregation and a lexical semantic layer that does not reason over numeric, temporal or cross-section claims reliably."
+  ]
+}

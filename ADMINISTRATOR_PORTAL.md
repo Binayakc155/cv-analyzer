@@ -21,4 +21,4 @@ Model monitoring reports availability and recorded offline smoke-test metadata o
 
 ## Verification
 
-Actual fictional PostgreSQL/API workflow and full regression results are recorded in `reports/administrator_portal_verification_v1.json`. Browser automation is not claimed because Playwright is not installed. Production deployment still requires HTTPS, reverse-proxy controls, rate limiting, audit retention/access policy, monitoring infrastructure, and stronger operational controls.
+Actual fictional PostgreSQL/API workflow and full regression results are recorded in `reports/administrator_portal_verification_v1.json`. Phase 13I-F adds grouped navigation, breadcrumbs, contextual actions, persistent account/audit labels, and responsive operational/model evidence without exposing private content. The targeted Playwright check passed with Chromium 140.0.7339.186; evidence is in `reports/administrator_portal_redesign_v2.json` and `samples/screenshots/phase13i_f/manifest.json`. Production deployment still requires HTTPS, reverse-proxy controls, rate limiting, audit retention/access policy, monitoring infrastructure, and stronger operational controls.

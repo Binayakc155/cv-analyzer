@@ -46,6 +46,9 @@ const ALLOWED: Array<{ method: string; pattern: RegExp }> = [
   { method: "GET", pattern: new RegExp(`^\\/api\\/v1\\/resumes\\/${UUID}\\/anomalies(?:\\?.*)?$`) },
   { method: "POST", pattern: new RegExp(`^\\/api\\/v1\\/resumes\\/${UUID}\\/anomalies\\/analyze$`) },
   { method: "GET", pattern: /^\/api\/v1\/skill-gaps(?:\?.*)?$/ },
+  { method: "POST", pattern: /^\/api\/v1\/experimental\/core-ai\/screening\/preview$/ },
+  { method: "POST", pattern: /^\/api\/v1\/experimental\/core-ai\/integrity\/preview$/ },
+  { method: "POST", pattern: new RegExp("^\\/api\\/v1\\/experimental\\/core-ai\\/ranking\\/" + UUID + "$") },
   { method: "POST", pattern: /^\/api\/v1\/skill-gaps\/analyze$/ },
   { method: "GET", pattern: new RegExp(`^\\/api\\/v1\\/skill-gaps\\/${UUID}$`) },
   { method: "PATCH", pattern: new RegExp(`^\\/api\\/v1\\/skill-gaps\\/${UUID}\\/confirmations$`) },
@@ -65,6 +68,38 @@ function backendPath(path: string[], search: string) {
 
 function allowed(method: string, path: string) {
   return ALLOWED.some((item) => item.method === method && item.pattern.test(path));
+}
+
+const PROVENANCE_KEYS = /^(model_provenance|artifact_provenance|model_versions|provenance)$/i;
+const SENSITIVE_METADATA_KEYS = /(path|directory|checkpoint|artifact|pipeline|config|encoder|calibrator|retrieval|token|secret|storage|uri|root|file)/i;
+const SAFE_METADATA_KEYS = /^(device|runtime|status|architecture|model|model_version|version|weights|skill|semantic|original|contextual|qualified|prototype_only|review_required|timing|inference_seconds|extraction_seconds|total_seconds|rss_before_mb|rss_after_mb|rss_delta_mb|catalog_version|engine)$/i;
+
+function looksLikePrivatePath(value: string) {
+  return /(^|[\\/])models([\\/])|^[A-Za-z]:[\\/]|\.((py)|(joblib)|(pt)|(bin)|(json)|(safetensors))$/i.test(value);
+}
+
+function sanitizeProvenance(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(sanitizeProvenance).filter((item) => item !== undefined);
+  if (value && typeof value === "object") {
+    const output: Record<string, unknown> = {};
+    for (const [key, item] of Object.entries(value)) {
+      if (SENSITIVE_METADATA_KEYS.test(key) || !SAFE_METADATA_KEYS.test(key)) continue;
+      if (typeof item === "string" && looksLikePrivatePath(item)) continue;
+      const sanitized = sanitizeProvenance(item);
+      if (sanitized !== undefined) output[key] = sanitized;
+    }
+    return output;
+  }
+  if (typeof value === "string" && looksLikePrivatePath(value)) return undefined;
+  return value;
+}
+
+function sanitizeBackendJson(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(sanitizeBackendJson);
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, PROVENANCE_KEYS.test(key) ? sanitizeProvenance(item) : sanitizeBackendJson(item)]));
+  }
+  return value;
 }
 
 async function handler(request: NextRequest, context: { params: Promise<{ path: string[] }> }) {
@@ -95,9 +130,18 @@ async function handler(request: NextRequest, context: { params: Promise<{ path: 
     }
   }
 
-  const responseBody = response.status === 204 ? null : await response.arrayBuffer();
-  const output = new NextResponse(responseBody, { status: response.status });
   const responseType = response.headers.get("content-type");
+  const responseBody = response.status === 204 ? null : await response.arrayBuffer();
+  let outputBody: BodyInit | null = responseBody;
+  if (responseBody && responseType?.toLowerCase().includes("application/json")) {
+    try {
+      const parsed = JSON.parse(new TextDecoder().decode(responseBody));
+      outputBody = JSON.stringify(sanitizeBackendJson(parsed));
+    } catch {
+      outputBody = responseBody;
+    }
+  }
+  const output = new NextResponse(outputBody, { status: response.status });
   if (responseType) output.headers.set("content-type", responseType);
   const disposition = response.headers.get("content-disposition");
   if (disposition) output.headers.set("content-disposition", disposition);

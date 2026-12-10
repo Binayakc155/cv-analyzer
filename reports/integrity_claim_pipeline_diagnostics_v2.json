@@ -1,0 +1,18 @@
+{
+  "schema_version": "integrity_claim_pipeline_diagnostics_v2",
+  "dataset": "evaluation\\phase14f1\\data\\datasets\\cv_claim_pair_nli_v1.jsonl",
+  "records": 5760,
+  "gold_claims_from_synthetic_source": 9360,
+  "extracted_claims": 18360,
+  "claim_text_match_recall": 0.9743589743589743,
+  "offset_accuracy": 1.0,
+  "records_with_gold_pairs": 3600,
+  "records_with_retrieved_pairs": 1660,
+  "relevant_pair_retrieval_recall": 0.46111111111111114,
+  "synthetic_only": true,
+  "evaluation_eligible": false,
+  "interpretation": [
+    "Source claims are synthetic reference fields, not human annotations.",
+    "Claim-pair metrics do not equal complete-resume integrity performance."
+  ]
+}

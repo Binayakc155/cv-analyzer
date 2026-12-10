@@ -24,4 +24,4 @@ Ranking and match values are experimental research outputs, not hiring probabili
 
 ## Verification
 
-The fictional PostgreSQL workflow is recorded in `reports/employer_portal_verification_v1.json`. Playwright/browser automation was not installed, so verification is HTTP/API and production-build based rather than a browser screenshot claim. Phase 13G analytics and professional report refinement is recorded in `ADVANCED_DASHBOARD_ANALYTICS.md`, `PROFESSIONAL_REPORT_GUIDE.md`, and the Phase 13G verification reports.
+The fictional PostgreSQL workflow is recorded in `reports/employer_portal_verification_v1.json`. Phase 13I-F adds grouped navigation, breadcrumbs, contextual actions, responsive/theme evidence, and persistent labels without changing the contracts. The targeted Playwright check passed with Chromium 140.0.7339.186; evidence is in `reports/employer_portal_redesign_v2.json` and `samples/screenshots/phase13i_f/manifest.json`. Phase 13G analytics and professional report refinement is recorded in `ADVANCED_DASHBOARD_ANALYTICS.md`, `PROFESSIONAL_REPORT_GUIDE.md`, and the Phase 13G verification reports.

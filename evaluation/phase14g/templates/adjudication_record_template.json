@@ -1,0 +1,12 @@
+{
+  "schema_version": "adjudication_record_template_v1",
+  "record_id": "pseudonymous_record_id",
+  "track": "screening|ranking|integrity",
+  "independent_annotation_ids": [],
+  "disagreement_fields": [],
+  "adjudicator_id": "pseudonymous_code_only",
+  "adjudicated_values": {},
+  "unresolved_fields": [],
+  "reasoning_summary": "Neutral evidence-based explanation; no fraud or hiring conclusion.",
+  "frozen_after_adjudication": false
+}

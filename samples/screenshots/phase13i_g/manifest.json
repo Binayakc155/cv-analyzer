@@ -1,0 +1,35 @@
+{
+  "phase": "13I-G",
+  "purpose": "Representative motion and reduced-motion states captured from the isolated Playwright run using fictional data.",
+  "browser": "Chromium 140.0.7339.186",
+  "playwright": "1.55.1",
+  "frontend_url": "http://127.0.0.1:13000",
+  "backend_url": "http://127.0.0.1:18000",
+  "database": "cv_analyzer_test",
+  "files": [
+    {
+      "file": "landing-motion-light.png",
+      "bytes": 497692,
+      "sha256": "2b7dc7c5ae0fb16af13cd629de6264624e2364e9f85402c9378770205436d368",
+      "state": "public landing page, light theme"
+    },
+    {
+      "file": "landing-motion-reduced.png",
+      "bytes": 475573,
+      "sha256": "8040b1ef794740782056a199b9f1bf69f36f3e8d0060c801921c03f5901a2b20",
+      "state": "public landing page, prefers-reduced-motion"
+    },
+    {
+      "file": "candidate-upload-motion-light.png",
+      "bytes": 169534,
+      "sha256": "f7790f77ace6f3dd68640fe7bfdfdf2d5c25a4715dc6ffe020db4ed74201acaa",
+      "state": "candidate resume upload surface, light theme"
+    },
+    {
+      "file": "candidate-upload-motion-reduced.png",
+      "bytes": 53956,
+      "sha256": "eff65a26b4a28c044e52e1da7b5a1315af84d5751e3e68b174e302ce9d6940d7",
+      "state": "candidate resume upload surface, prefers-reduced-motion"
+    }
+  ]
+}

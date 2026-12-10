@@ -1,0 +1,295 @@
+{
+  "schema_version": "screening_semantic_comparison_v2",
+  "scope": "bounded_local_representative_sample",
+  "sample": {
+    "validation_records": 61,
+    "test_records": 63,
+    "validation_job_groups": 8,
+    "test_job_groups": 8,
+    "source_synthetic": true,
+    "full_benchmark": false
+  },
+  "environment": {
+    "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+    "cpu_count": 22,
+    "ram_available_before_bytes": 2894295040,
+    "gpu_verified": false
+  },
+  "models": {
+    "tfidf_cosine": {
+      "status": "passed",
+      "metrics": {
+        "macro_f1": 0.43480861244019137,
+        "precision": 0.5087719298245614,
+        "recall": 0.9354838709677419,
+        "ndcg_at_5": 0.5250062738075526,
+        "ndcg_at_10": 0.7279737816800121,
+        "recall_at_5": 0.6041666666666666,
+        "threshold_from_validation": 0.1,
+        "groups": 8
+      },
+      "feature_count": 507
+    },
+    "frozen_sbert": {
+      "path": "models/matching_sbert_v1/frozen_encoder",
+      "artifact_bytes": 91588738,
+      "status": "passed",
+      "device": "cpu",
+      "local_files_only": true,
+      "load_seconds": 6.1378,
+      "inference_seconds": 4.0261,
+      "peak_rss_bytes": 653426688,
+      "rss_delta_bytes": 444674048,
+      "cache_path": "evaluation/phase14d2/cache/matching_sbert_v1_4dea48fd51419412.npz",
+      "cache_hit": false,
+      "metrics": {
+        "macro_f1": 0.4568965517241379,
+        "precision": 0.4444444444444444,
+        "recall": 0.3870967741935484,
+        "ndcg_at_5": 0.4430809954274079,
+        "ndcg_at_10": 0.7278661821864902,
+        "recall_at_5": 0.44791666666666663,
+        "threshold_from_validation": 0.6,
+        "groups": 8
+      },
+      "embedding_dimension": 384,
+      "warnings": [
+        "Representative grouped sample only; not a full-benchmark result."
+      ],
+      "faiss_retrieval": {
+        "groups": 8,
+        "recall_at_5": 0.6145833333333333,
+        "index": "IndexFlatIP",
+        "all_candidates_preserved": true
+      }
+    },
+    "finetuned_sbert": {
+      "path": "models/matching_sbert_v1/finetuned_encoder",
+      "artifact_bytes": 91588725,
+      "status": "passed",
+      "device": "cpu",
+      "local_files_only": true,
+      "load_seconds": 0.3742,
+      "inference_seconds": 3.9626,
+      "peak_rss_bytes": 757956608,
+      "rss_delta_bytes": 104394752,
+      "cache_path": "evaluation/phase14d2/cache/matching_sbert_v1_71814aef6a4fe58c.npz",
+      "cache_hit": false,
+      "metrics": {
+        "macro_f1": 0.38726790450928383,
+        "precision": 0.48214285714285715,
+        "recall": 0.8709677419354839,
+        "ndcg_at_5": 0.5714638065180246,
+        "ndcg_at_10": 0.7753032505105262,
+        "recall_at_5": 0.6041666666666666,
+        "threshold_from_validation": 0.35,
+        "groups": 8
+      },
+      "embedding_dimension": 384,
+      "warnings": [
+        "Representative grouped sample only; not a full-benchmark result."
+      ],
+      "faiss_retrieval": {
+        "groups": 8,
+        "recall_at_5": 0.5833333333333333,
+        "index": "IndexFlatIP",
+        "all_candidates_preserved": true
+      }
+    },
+    "original_bert_cross_encoder": {
+      "path": "models/matching_bert_v1/best_model",
+      "artifact_bytes": 438674681,
+      "status": "passed",
+      "device": "cpu",
+      "local_files_only": true,
+      "load_seconds": 1.2118,
+      "inference_seconds": 20.1295,
+      "peak_rss_bytes": 1232764928,
+      "rss_delta_bytes": 474808320,
+      "label_schema": {
+        "0": "No Fit",
+        "1": "Potential Fit",
+        "2": "Good Fit"
+      },
+      "output_schema": "three-class BERT mapped to positive=Potential Fit or Good Fit for synthetic binary evaluation",
+      "metrics": {
+        "macro_f1": 0.671604938271605,
+        "precision": 0.62,
+        "recall": 1.0,
+        "ndcg_at_5": 0.7607823777530536,
+        "ndcg_at_10": 0.8810602706188484,
+        "recall_at_5": 0.7604166666666666,
+        "threshold_from_validation": 0.7999999999999999,
+        "groups": 8
+      },
+      "warnings": [
+        "Representative grouped sample only; binary mapping is an evaluation adapter, not a production decision rule."
+      ]
+    },
+    "contextual_bert_cross_encoder": {
+      "path": "models/matching_context_v1/best_model",
+      "artifact_bytes": 438674871,
+      "status": "passed",
+      "device": "cpu",
+      "local_files_only": true,
+      "load_seconds": 0.6934,
+      "inference_seconds": 19.5441,
+      "peak_rss_bytes": 1236140032,
+      "rss_delta_bytes": 445448192,
+      "label_schema": {
+        "0": "No Fit",
+        "1": "Potential Fit",
+        "2": "Good Fit"
+      },
+      "output_schema": "three-class BERT mapped to positive=Potential Fit or Good Fit for synthetic binary evaluation",
+      "metrics": {
+        "macro_f1": 0.711553999461352,
+        "precision": 0.6458333333333334,
+        "recall": 1.0,
+        "ndcg_at_5": 0.7864810799895994,
+        "ndcg_at_10": 0.8577172157039141,
+        "recall_at_5": 0.8541666666666666,
+        "threshold_from_validation": 0.05,
+        "groups": 8
+      },
+      "warnings": [
+        "Representative grouped sample only; binary mapping is an evaluation adapter, not a production decision rule."
+      ]
+    }
+  },
+  "blocked_or_failed": [],
+  "limitations": [
+    "Metrics are sample-based and synthetic, not full-benchmark or real-world accuracy.",
+    "Scores remain experimental and require human review.",
+    "No model artifact was modified or registered."
+  ],
+  "full_benchmark_baseline_references": {
+    "tfidf_logistic": {
+      "training_seconds": 0.1156,
+      "feature_count": 1451,
+      "metrics": {
+        "macro_f1": 0.9755781570573385,
+        "precision": 0.9894973743435859,
+        "recall": 0.9613702623906706,
+        "ndcg_at_10": 0.9880339752187096,
+        "recall_at_5": 0.9761295822676898,
+        "threshold_from_validation": 0.49999999999999994
+      },
+      "checkpoint": "evaluation/phase14d/checkpoints/tfidf_logistic_v2.joblib"
+    },
+    "structured_random_forest": {
+      "training_seconds": 0.2325,
+      "metrics": {
+        "macro_f1": 0.9580166387473855,
+        "precision": 0.9226630800268998,
+        "recall": 1.0,
+        "ndcg_at_10": 0.9801619196689696,
+        "recall_at_5": 0.9806052855924979,
+        "threshold_from_validation": 0.3
+      },
+      "feature_names": [
+        "lexical",
+        "semantic",
+        "mandatory",
+        "preferred",
+        "experience",
+        "education",
+        "certification",
+        "project",
+        "occupation",
+        "evidence",
+        "ambiguity"
+      ]
+    },
+    "weighted_fusion": {
+      "training_seconds": 0.0,
+      "metrics": {
+        "macro_f1": 0.9208707971822878,
+        "precision": 0.8681528662420382,
+        "recall": 0.9934402332361516,
+        "ndcg_at_10": 0.9705917044654813,
+        "recall_at_5": 0.9648337595907929,
+        "threshold_from_validation": 0.3
+      },
+      "feature_version": "screening_features_v2",
+      "missingness": "available-weight renormalization; semantic component null"
+    },
+    "hybrid_models": {
+      "logistic_hybrid": {
+        "training_seconds": 0.0217,
+        "metrics": {
+          "macro_f1": 0.9492137042681201,
+          "precision": 0.9080079417604235,
+          "recall": 1.0,
+          "ndcg_at_10": 0.9751786133628597,
+          "recall_at_5": 0.972080136402387,
+          "threshold_from_validation": 0.44999999999999996,
+          "groups": 391
+        },
+        "feature_names": [
+          "lexical_similarity",
+          "semantic_similarity",
+          "mandatory_skill_coverage",
+          "preferred_skill_coverage",
+          "experience_relevance",
+          "education_relevance",
+          "certification_relevance",
+          "project_relevance",
+          "occupational_relevance",
+          "evidence_quality",
+          "ambiguity_indicator"
+        ]
+      },
+      "random_forest_hybrid": {
+        "training_seconds": 0.211,
+        "metrics": {
+          "macro_f1": 0.9580166387473855,
+          "precision": 0.9226630800268998,
+          "recall": 1.0,
+          "ndcg_at_10": 0.984169504224043,
+          "recall_at_5": 0.9838022165387895,
+          "threshold_from_validation": 0.25,
+          "groups": 391
+        }
+      },
+      "hist_gradient_boosting_hybrid": {
+        "training_seconds": 2.6142,
+        "metrics": {
+          "macro_f1": 0.9580166387473855,
+          "precision": 0.9226630800268998,
+          "recall": 1.0,
+          "ndcg_at_10": 0.9855127344239759,
+          "recall_at_5": 0.9833759590792839,
+          "threshold_from_validation": 0.05,
+          "groups": 391
+        }
+      },
+      "weighted_fusion_baseline": {
+        "training_seconds": 0.0,
+        "metrics": {
+          "macro_f1": 0.921257688073081,
+          "precision": 0.8696485623003195,
+          "recall": 0.9919825072886297,
+          "ndcg_at_10": 0.9705045654896106,
+          "recall_at_5": 0.9627024722932652,
+          "threshold_from_validation": 0.3,
+          "groups": 391
+        },
+        "weights": {
+          "lexical_similarity": 0.2,
+          "semantic_similarity": 0.25,
+          "mandatory_skill_coverage": 0.2,
+          "preferred_skill_coverage": 0.08,
+          "experience_relevance": 0.1,
+          "education_relevance": 0.05,
+          "certification_relevance": 0.04,
+          "project_relevance": 0.04,
+          "occupational_relevance": 0.02,
+          "evidence_quality": 0.02
+        },
+        "semantic_component": "null"
+      }
+    }
+  },
+  "neural_ranking_probe_reference": "reports/screening_neural_ranking_probe_v1.json"
+}

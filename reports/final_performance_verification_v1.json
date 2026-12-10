@@ -1,0 +1,18 @@
+{
+  "schema_version": "final_performance_verification_v1",
+  "phase": "14I",
+  "generated_at": "2026-12-10",
+  "environment":{"os":"Windows","python":"3.13.2","device":"CPU","measurement_source":"existing local benchmark and runtime verification reports"},
+  "measurements":[
+    {"component":"resume_parsing_and_ner","cold_seconds":11.2672,"warm_seconds":null,"cache_hit_seconds":null,"rss_delta_mb":341.3,"status":"passed","note":"single offline runtime verification case"},
+    {"component":"skill_extraction","cold_seconds":1.0654,"warm_seconds":null,"cache_hit_seconds":null,"rss_delta_mb":41.51,"status":"passed","note":"offline model runtime verification; skill-gap benchmark is reported separately"},
+    {"component":"hybrid_matching","cold_seconds":5.8367,"warm_seconds":0.3843,"cache_hit_seconds":0.3843,"rss_delta_mb":1402.33,"status":"passed"},
+    {"component":"candidate_ranking","cold_seconds":5.6194,"warm_seconds":0.236,"cache_hit_seconds":0.236,"rss_delta_mb":957.75,"status":"passed"},
+    {"component":"job_recommendation","cold_seconds":0.7878,"warm_seconds":0.0643,"cache_hit_seconds":0.0643,"rss_delta_mb":105.14,"status":"passed"},
+    {"component":"skill_gap_analysis","cold_seconds":3.7682,"warm_seconds":0.0006,"cache_hit_seconds":0.0006,"rss_delta_mb":860.47,"status":"passed"},
+    {"component":"experimental_screening","cold_seconds":15.621527,"warm_seconds":null,"cache_hit_seconds":null,"rss_delta_mb":497.9,"status":"passed","note":"Phase 14H-1 isolated local verification"},
+    {"component":"experimental_integrity","cold_seconds":2.869972,"warm_seconds":null,"cache_hit_seconds":null,"rss_delta_mb":449.47,"status":"passed","note":"Phase 14H-1 isolated local verification"}
+  ],
+  "runtime_controls":{"lazy_loading":true,"bounded_cache":true,"bounded_concurrency":true,"offline_flags":true,"cpu_only":true},
+  "limitations":["Single local Windows process and fictional short inputs.","Measurements are not production capacity guarantees.","Heavy inference requires worker/task-queue deployment for production.","Experimental ranking latency was not separately isolated from the Phase 14H verification run."]
+}

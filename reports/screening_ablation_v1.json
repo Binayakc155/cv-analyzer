@@ -1,0 +1,69 @@
+{
+  "schema_version": "screening_ablation_v1",
+  "dataset": "synthetic_public_phase14c4",
+  "threshold_policy": "hybrid validation threshold held fixed",
+  "models": {
+    "full": {
+      "removed_features": [],
+      "macro_f1_at_fixed_validation_threshold": 0.921257688073081,
+      "ranking": {
+        "ndcg_at_10": 0.9705045654896106,
+        "recall_at_5": 0.9627024722932652,
+        "groups": 391
+      }
+    },
+    "without_lexical": {
+      "removed_features": [
+        "lexical_similarity"
+      ],
+      "macro_f1_at_fixed_validation_threshold": 0.7190016987204548,
+      "ranking": {
+        "ndcg_at_10": 0.9716148641439669,
+        "recall_at_5": 0.9639812446717818,
+        "groups": 391
+      }
+    },
+    "without_mandatory": {
+      "removed_features": [
+        "mandatory_skill_coverage"
+      ],
+      "macro_f1_at_fixed_validation_threshold": 0.6694717429409273,
+      "ranking": {
+        "ndcg_at_10": 0.9367613977166994,
+        "recall_at_5": 0.8947144075021313,
+        "groups": 391
+      }
+    },
+    "without_experience": {
+      "removed_features": [
+        "experience_relevance"
+      ],
+      "macro_f1_at_fixed_validation_threshold": 0.9378802914544652,
+      "ranking": {
+        "ndcg_at_10": 0.9684600895701552,
+        "recall_at_5": 0.9633418584825235,
+        "groups": 391
+      }
+    },
+    "without_structured": {
+      "removed_features": [
+        "ambiguity_indicator",
+        "certification_relevance",
+        "education_relevance",
+        "evidence_quality",
+        "experience_relevance",
+        "mandatory_skill_coverage",
+        "occupational_relevance",
+        "preferred_skill_coverage",
+        "project_relevance"
+      ],
+      "macro_f1_at_fixed_validation_threshold": 0.4419960731259717,
+      "ranking": {
+        "ndcg_at_10": 0.9580384170134665,
+        "recall_at_5": 0.9367007672634271,
+        "groups": 391
+      }
+    }
+  },
+  "independent_evaluation": false
+}

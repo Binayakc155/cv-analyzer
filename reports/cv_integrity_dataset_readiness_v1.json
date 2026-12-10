@@ -1,0 +1,20 @@
+{
+  "schema_version": "cv_integrity_dataset_readiness_v1",
+  "phase": "14C-3",
+  "status": "development_pilot_ready_independent_data_blocked",
+  "dataset_path": "evaluation/phase14c3/integrity/cv_integrity_pilot_v1.jsonl",
+  "records": 16,
+  "relation_counts": {"contradicts": 5, "consistent": 3, "unknown": 8},
+  "categories": 16,
+  "human_label_records": 0,
+  "evaluation_eligible_records": 0,
+  "all_records_review_required": true,
+  "sha256": "53f6baa1b8d448c9c2f02de644fa02d9a2ccb69b1a4f5ecb3ab57d4ecac049d2",
+  "validation": {"status": "passed", "exact_offsets_checked": true, "errors": []},
+  "limitations": [
+    "Synthetic development data is not human ground truth.",
+    "No independent licensed CV integrity corpus was acquired.",
+    "Anomaly and contradiction signals require human review and do not prove fraud."
+  ],
+  "next_gate": "Acquire and independently annotate a licensed anonymized corpus before model evaluation."
+}

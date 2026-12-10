@@ -1,0 +1,991 @@
+{
+  "schema_version": "phase14f2_baseline_components_v1",
+  "training_data": {
+    "base_train": 1920,
+    "augmented_train": 320,
+    "base_validation": 1920,
+    "augmented_validation": 128,
+    "final_challenge": 32,
+    "test_split_used_for_selection": false
+  },
+  "models": {
+    "tfidf_logistic_regression": {
+      "training_seconds": 0.097613,
+      "validation": {
+        "labels": [
+          "entailment",
+          "contradiction",
+          "neutral"
+        ],
+        "macro_f1": 1.0,
+        "contradiction_precision": 1.0,
+        "contradiction_recall": 1.0,
+        "neutral_precision": 1.0,
+        "neutral_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            512,
+            0,
+            0
+          ],
+          [
+            0,
+            896,
+            0
+          ],
+          [
+            0,
+            0,
+            640
+          ]
+        ]
+      },
+      "final_challenge": {
+        "labels": [
+          "entailment",
+          "contradiction",
+          "neutral"
+        ],
+        "macro_f1": 1.0,
+        "contradiction_precision": 1.0,
+        "contradiction_recall": 1.0,
+        "neutral_precision": 1.0,
+        "neutral_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            14,
+            0
+          ],
+          [
+            0,
+            0,
+            10
+          ]
+        ]
+      },
+      "final_challenge_predictions": [
+        {
+          "claim_pair_id": "challenge:reversed_dates:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:reversed_dates:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:duration_contradiction:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:duration_contradiction:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:conflicting_experience:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:conflicting_experience:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:overlap_consistent:0028",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:overlap_consistent:0029",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:freelance_consistent:0028",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:freelance_consistent:0029",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:unusual_consistent:0028",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:unusual_consistent:0029",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:skill_contradiction:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:skill_contradiction:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:skill_aspiration:0028",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:skill_aspiration:0029",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:education_conflict:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:education_conflict:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:education_consistent:0028",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:education_consistent:0029",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:certification_conflict:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:certification_conflict:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:project_conflict:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:project_conflict:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:technology_timeline_unknown:0028",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:technology_timeline_unknown:0029",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:numerical_conflict:0028",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:numerical_conflict:0029",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:ambiguous_claim:0028",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:ambiguous_claim:0029",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:insufficient_evidence:0028",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:insufficient_evidence:0029",
+          "expected": "neutral",
+          "predicted": "neutral"
+        }
+      ]
+    },
+    "tfidf_linear_svm": {
+      "training_seconds": 0.175887,
+      "validation": {
+        "labels": [
+          "entailment",
+          "contradiction",
+          "neutral"
+        ],
+        "macro_f1": 1.0,
+        "contradiction_precision": 1.0,
+        "contradiction_recall": 1.0,
+        "neutral_precision": 1.0,
+        "neutral_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            512,
+            0,
+            0
+          ],
+          [
+            0,
+            896,
+            0
+          ],
+          [
+            0,
+            0,
+            640
+          ]
+        ]
+      },
+      "final_challenge": {
+        "labels": [
+          "entailment",
+          "contradiction",
+          "neutral"
+        ],
+        "macro_f1": 1.0,
+        "contradiction_precision": 1.0,
+        "contradiction_recall": 1.0,
+        "neutral_precision": 1.0,
+        "neutral_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            14,
+            0
+          ],
+          [
+            0,
+            0,
+            10
+          ]
+        ]
+      },
+      "final_challenge_predictions": [
+        {
+          "claim_pair_id": "challenge:reversed_dates:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:reversed_dates:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:duration_contradiction:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:duration_contradiction:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:conflicting_experience:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:conflicting_experience:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:overlap_consistent:0028",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:overlap_consistent:0029",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:freelance_consistent:0028",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:freelance_consistent:0029",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:unusual_consistent:0028",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:unusual_consistent:0029",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:skill_contradiction:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:skill_contradiction:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:skill_aspiration:0028",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:skill_aspiration:0029",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:education_conflict:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:education_conflict:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:education_consistent:0028",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:education_consistent:0029",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:certification_conflict:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:certification_conflict:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:project_conflict:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:project_conflict:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:technology_timeline_unknown:0028",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:technology_timeline_unknown:0029",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:numerical_conflict:0028",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:numerical_conflict:0029",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:ambiguous_claim:0028",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:ambiguous_claim:0029",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:insufficient_evidence:0028",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:insufficient_evidence:0029",
+          "expected": "neutral",
+          "predicted": "neutral"
+        }
+      ]
+    },
+    "structured_random_forest": {
+      "training_seconds": 0.628568,
+      "validation": {
+        "labels": [
+          "entailment",
+          "contradiction",
+          "neutral"
+        ],
+        "macro_f1": 0.9348317102973303,
+        "contradiction_precision": 0.8818897637795275,
+        "contradiction_recall": 1.0,
+        "neutral_precision": 1.0,
+        "neutral_recall": 1.0,
+        "false_positive_rate": 0.10416666666666667,
+        "confusion_matrix": [
+          [
+            392,
+            120,
+            0
+          ],
+          [
+            0,
+            896,
+            0
+          ],
+          [
+            0,
+            0,
+            640
+          ]
+        ]
+      },
+      "final_challenge": {
+        "labels": [
+          "entailment",
+          "contradiction",
+          "neutral"
+        ],
+        "macro_f1": 1.0,
+        "contradiction_precision": 1.0,
+        "contradiction_recall": 1.0,
+        "neutral_precision": 1.0,
+        "neutral_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            14,
+            0
+          ],
+          [
+            0,
+            0,
+            10
+          ]
+        ]
+      },
+      "final_challenge_predictions": [
+        {
+          "claim_pair_id": "challenge:reversed_dates:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:reversed_dates:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:duration_contradiction:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:duration_contradiction:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:conflicting_experience:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:conflicting_experience:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:overlap_consistent:0028",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:overlap_consistent:0029",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:freelance_consistent:0028",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:freelance_consistent:0029",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:unusual_consistent:0028",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:unusual_consistent:0029",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:skill_contradiction:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:skill_contradiction:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:skill_aspiration:0028",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:skill_aspiration:0029",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:education_conflict:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:education_conflict:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:education_consistent:0028",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:education_consistent:0029",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:certification_conflict:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:certification_conflict:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:project_conflict:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:project_conflict:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:technology_timeline_unknown:0028",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:technology_timeline_unknown:0029",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:numerical_conflict:0028",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:numerical_conflict:0029",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:ambiguous_claim:0028",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:ambiguous_claim:0029",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:insufficient_evidence:0028",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:insufficient_evidence:0029",
+          "expected": "neutral",
+          "predicted": "neutral"
+        }
+      ]
+    },
+    "structured_histogram_gradient_boosting": {
+      "training_seconds": 5.370144,
+      "validation": {
+        "labels": [
+          "entailment",
+          "contradiction",
+          "neutral"
+        ],
+        "macro_f1": 0.9348317102973303,
+        "contradiction_precision": 0.8818897637795275,
+        "contradiction_recall": 1.0,
+        "neutral_precision": 1.0,
+        "neutral_recall": 1.0,
+        "false_positive_rate": 0.10416666666666667,
+        "confusion_matrix": [
+          [
+            392,
+            120,
+            0
+          ],
+          [
+            0,
+            896,
+            0
+          ],
+          [
+            0,
+            0,
+            640
+          ]
+        ]
+      },
+      "final_challenge": {
+        "labels": [
+          "entailment",
+          "contradiction",
+          "neutral"
+        ],
+        "macro_f1": 1.0,
+        "contradiction_precision": 1.0,
+        "contradiction_recall": 1.0,
+        "neutral_precision": 1.0,
+        "neutral_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            14,
+            0
+          ],
+          [
+            0,
+            0,
+            10
+          ]
+        ]
+      },
+      "final_challenge_predictions": [
+        {
+          "claim_pair_id": "challenge:reversed_dates:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:reversed_dates:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:duration_contradiction:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:duration_contradiction:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:conflicting_experience:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:conflicting_experience:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:overlap_consistent:0028",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:overlap_consistent:0029",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:freelance_consistent:0028",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:freelance_consistent:0029",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:unusual_consistent:0028",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:unusual_consistent:0029",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:skill_contradiction:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:skill_contradiction:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:skill_aspiration:0028",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:skill_aspiration:0029",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:education_conflict:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:education_conflict:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:education_consistent:0028",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:education_consistent:0029",
+          "expected": "entailment",
+          "predicted": "entailment"
+        },
+        {
+          "claim_pair_id": "challenge:certification_conflict:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:certification_conflict:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:project_conflict:0028",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:project_conflict:0029",
+          "expected": "contradiction",
+          "predicted": "contradiction"
+        },
+        {
+          "claim_pair_id": "challenge:technology_timeline_unknown:0028",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:technology_timeline_unknown:0029",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:numerical_conflict:0028",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:numerical_conflict:0029",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:ambiguous_claim:0028",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:ambiguous_claim:0029",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:insufficient_evidence:0028",
+          "expected": "neutral",
+          "predicted": "neutral"
+        },
+        {
+          "claim_pair_id": "challenge:insufficient_evidence:0029",
+          "expected": "neutral",
+          "predicted": "neutral"
+        }
+      ]
+    },
+    "frozen_sbert_embedding_logistic": {
+      "training_seconds": 37.577489,
+      "validation": {
+        "labels": [
+          "entailment",
+          "contradiction",
+          "neutral"
+        ],
+        "macro_f1": 0.8642416362238494,
+        "contradiction_precision": 0.7874531835205992,
+        "contradiction_recall": 0.9386160714285714,
+        "neutral_precision": 0.905982905982906,
+        "neutral_recall": 0.828125,
+        "false_positive_rate": 0.1970486111111111,
+        "confusion_matrix": [
+          [
+            395,
+            117,
+            0
+          ],
+          [
+            0,
+            841,
+            55
+          ],
+          [
+            0,
+            110,
+            530
+          ]
+        ]
+      },
+      "final_challenge": {
+        "labels": [
+          "entailment",
+          "contradiction",
+          "neutral"
+        ],
+        "macro_f1": 1.0,
+        "contradiction_precision": 1.0,
+        "contradiction_recall": 1.0,
+        "neutral_precision": 1.0,
+        "neutral_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            14,
+            0
+          ],
+          [
+            0,
+            0,
+            10
+          ]
+        ]
+      },
+      "embedding_model": "models\\matching_sbert_v1\\frozen_encoder",
+      "embedding_dimension": 384
+    }
+  },
+  "synthetic_only": true,
+  "evaluation_eligible": false,
+  "resource_observation": {
+    "rss_before_bytes": 195424256,
+    "rss_after_bytes": 664346624,
+    "rss_delta_bytes": 468922368,
+    "cpu_only": true
+  },
+  "warnings": [
+    "All labels are synthetic development labels.",
+    "The final challenge is untouched by training and threshold selection.",
+    "Scores are not fraud probabilities or hiring decisions."
+  ]
+}

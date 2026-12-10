@@ -1,0 +1,366 @@
+{
+  "schema_version": "screening_hybrid_optimization_v4",
+  "dataset": {
+    "records": 4615,
+    "clean_source": "phase14d2_clean_candidate_split",
+    "synthetic_only": true,
+    "evaluation_eligible": false
+  },
+  "models": {
+    "pointwise_logistic": {
+      "training_seconds": 0.1185,
+      "classification": {
+        "validation": {
+          "macro_f1": 0.9634430043203722,
+          "precision": 0.9447513812154696,
+          "recall": 0.9884393063583815,
+          "false_positive_rate": 0.06369426751592357,
+          "positive_rate": 0.5484848484848485,
+          "threshold": 0.476250670574986
+        },
+        "test": {
+          "macro_f1": 0.9611240684327911,
+          "precision": 0.934640522875817,
+          "recall": 0.9965156794425087,
+          "false_positive_rate": 0.07766990291262135,
+          "positive_rate": 0.5619834710743802,
+          "threshold": 0.476250670574986
+        }
+      },
+      "ranking": {
+        "validation": {
+          "ndcg_at_5": 0.91538657399023,
+          "ndcg_at_10": 0.91538657399023,
+          "recall_at_5": 0.9248366013071896,
+          "recall_at_10": 0.9248366013071896,
+          "mrr": 0.9128540305010893,
+          "groups": 306
+        },
+        "test": {
+          "ndcg_at_5": 0.8381278236993445,
+          "ndcg_at_10": 0.8381278236993445,
+          "recall_at_5": 0.8398950131233596,
+          "recall_at_10": 0.8398950131233596,
+          "mrr": 0.8385826771653543,
+          "groups": 381
+        }
+      },
+      "threshold_from_validation": 0.476250670574986,
+      "feature_names": [
+        "lexical_similarity",
+        "frozen_sbert_similarity",
+        "finetuned_sbert_similarity",
+        "mandatory_skill_coverage",
+        "preferred_skill_coverage",
+        "experience_relevance",
+        "education_relevance",
+        "certification_relevance",
+        "project_relevance",
+        "role_title_relevance",
+        "missing_mandatory_rate",
+        "negation_indicator",
+        "aspiration_indicator",
+        "familiarity_indicator",
+        "keyword_stuffing_indicator",
+        "evidence_length_signal",
+        "missing_evidence_rate"
+      ]
+    },
+    "random_forest": {
+      "training_seconds": 0.771,
+      "classification": {
+        "validation": {
+          "macro_f1": 0.9766732129191675,
+          "precision": 0.9644194756554307,
+          "recall": 0.9922928709055877,
+          "false_positive_rate": 0.040339702760084924,
+          "positive_rate": 0.5393939393939394,
+          "threshold": 0.5
+        },
+        "test": {
+          "macro_f1": 0.9676860352634671,
+          "precision": 0.9529411764705882,
+          "recall": 0.9878048780487805,
+          "false_positive_rate": 0.05436893203883495,
+          "positive_rate": 0.5463728191000918,
+          "threshold": 0.5
+        }
+      },
+      "ranking": {
+        "validation": {
+          "ndcg_at_5": 0.9221620271120624,
+          "ndcg_at_10": 0.9221620271120624,
+          "recall_at_5": 0.9248366013071896,
+          "recall_at_10": 0.9248366013071896,
+          "mrr": 0.9215686274509803,
+          "groups": 306
+        },
+        "test": {
+          "ndcg_at_5": 0.839473599943035,
+          "ndcg_at_10": 0.839473599943035,
+          "recall_at_5": 0.8398950131233596,
+          "recall_at_10": 0.8398950131233596,
+          "mrr": 0.8398950131233596,
+          "groups": 381
+        }
+      },
+      "threshold_from_validation": 0.5,
+      "feature_names": [
+        "lexical_similarity",
+        "frozen_sbert_similarity",
+        "finetuned_sbert_similarity",
+        "mandatory_skill_coverage",
+        "preferred_skill_coverage",
+        "experience_relevance",
+        "education_relevance",
+        "certification_relevance",
+        "project_relevance",
+        "role_title_relevance",
+        "missing_mandatory_rate",
+        "negation_indicator",
+        "aspiration_indicator",
+        "familiarity_indicator",
+        "keyword_stuffing_indicator",
+        "evidence_length_signal",
+        "missing_evidence_rate"
+      ]
+    },
+    "histogram_gradient_boosting": {
+      "training_seconds": 4.6029,
+      "classification": {
+        "validation": {
+          "macro_f1": 0.9787122716228129,
+          "precision": 0.969811320754717,
+          "recall": 0.9903660886319846,
+          "false_positive_rate": 0.03397027600849257,
+          "positive_rate": 0.5353535353535354,
+          "threshold": 0.20000019735743452
+        },
+        "test": {
+          "macro_f1": 0.9750787608796808,
+          "precision": 0.9612141652613828,
+          "recall": 0.9930313588850174,
+          "false_positive_rate": 0.04466019417475728,
+          "positive_rate": 0.5445362718089991,
+          "threshold": 0.20000019735743452
+        }
+      },
+      "ranking": {
+        "validation": {
+          "ndcg_at_5": 0.9216373263875407,
+          "ndcg_at_10": 0.9216373263875407,
+          "recall_at_5": 0.9248366013071896,
+          "recall_at_10": 0.9248366013071896,
+          "mrr": 0.9215686274509803,
+          "groups": 306
+        },
+        "test": {
+          "ndcg_at_5": 0.838668944834419,
+          "ndcg_at_10": 0.838668944834419,
+          "recall_at_5": 0.8398950131233596,
+          "recall_at_10": 0.8398950131233596,
+          "mrr": 0.8385826771653543,
+          "groups": 381
+        }
+      },
+      "threshold_from_validation": 0.20000019735743452,
+      "feature_names": [
+        "lexical_similarity",
+        "frozen_sbert_similarity",
+        "finetuned_sbert_similarity",
+        "mandatory_skill_coverage",
+        "preferred_skill_coverage",
+        "experience_relevance",
+        "education_relevance",
+        "certification_relevance",
+        "project_relevance",
+        "role_title_relevance",
+        "missing_mandatory_rate",
+        "negation_indicator",
+        "aspiration_indicator",
+        "familiarity_indicator",
+        "keyword_stuffing_indicator",
+        "evidence_length_signal",
+        "missing_evidence_rate"
+      ]
+    },
+    "mlp_fusion": {
+      "training_seconds": 0.2139,
+      "classification": {
+        "validation": {
+          "macro_f1": 0.9521726840549916,
+          "precision": 0.9244604316546763,
+          "recall": 0.9903660886319846,
+          "false_positive_rate": 0.08917197452229299,
+          "positive_rate": 0.5616161616161616,
+          "threshold": 0.4986031726002693
+        },
+        "test": {
+          "macro_f1": 0.9509007526050239,
+          "precision": 0.9222042139384117,
+          "recall": 0.9912891986062717,
+          "false_positive_rate": 0.09320388349514563,
+          "positive_rate": 0.566574839302112,
+          "threshold": 0.4986031726002693
+        }
+      },
+      "ranking": {
+        "validation": {
+          "ndcg_at_5": 0.9093668119098037,
+          "ndcg_at_10": 0.9093668119098037,
+          "recall_at_5": 0.9248366013071896,
+          "recall_at_10": 0.9248366013071896,
+          "mrr": 0.9060457516339869,
+          "groups": 306
+        },
+        "test": {
+          "ndcg_at_5": 0.8273583927691144,
+          "ndcg_at_10": 0.8273583927691144,
+          "recall_at_5": 0.8398950131233596,
+          "recall_at_10": 0.8398950131233596,
+          "mrr": 0.8241469816272966,
+          "groups": 381
+        }
+      },
+      "threshold_from_validation": 0.4986031726002693,
+      "feature_names": [
+        "lexical_similarity",
+        "frozen_sbert_similarity",
+        "finetuned_sbert_similarity",
+        "mandatory_skill_coverage",
+        "preferred_skill_coverage",
+        "experience_relevance",
+        "education_relevance",
+        "certification_relevance",
+        "project_relevance",
+        "role_title_relevance",
+        "missing_mandatory_rate",
+        "negation_indicator",
+        "aspiration_indicator",
+        "familiarity_indicator",
+        "keyword_stuffing_indicator",
+        "evidence_length_signal",
+        "missing_evidence_rate"
+      ]
+    },
+    "fixed_weighted_score": {
+      "training_seconds": 0.0,
+      "classification": {
+        "validation": {
+          "macro_f1": 0.9461215637992769,
+          "precision": 0.9236363636363636,
+          "recall": 0.9788053949903661,
+          "false_positive_rate": 0.08917197452229299,
+          "positive_rate": 0.5555555555555556,
+          "threshold": 0.3839135402813554
+        },
+        "test": {
+          "macro_f1": 0.9228777889363198,
+          "precision": 0.8878357030015798,
+          "recall": 0.9790940766550522,
+          "false_positive_rate": 0.1378640776699029,
+          "positive_rate": 0.581267217630854,
+          "threshold": 0.3839135402813554
+        }
+      },
+      "ranking": {
+        "validation": {
+          "ndcg_at_5": 0.9069956481757171,
+          "ndcg_at_10": 0.9069956481757171,
+          "recall_at_5": 0.9248366013071896,
+          "recall_at_10": 0.9248366013071896,
+          "mrr": 0.9011437908496732,
+          "groups": 306
+        },
+        "test": {
+          "ndcg_at_5": 0.8216923873969322,
+          "ndcg_at_10": 0.8224961055976593,
+          "recall_at_5": 0.8383639545056867,
+          "recall_at_10": 0.8398950131233596,
+          "mrr": 0.8184601924759405,
+          "groups": 381
+        }
+      },
+      "threshold_from_validation": 0.3839135402813554,
+      "weights": "research_phase14f3_fixed_weights"
+    },
+    "ranknet": {
+      "training_seconds": 0.1578,
+      "preference_pairs": 2554,
+      "ranking": {
+        "validation": {
+          "ndcg_at_5": 0.9105325779555854,
+          "ndcg_at_10": 0.9105325779555854,
+          "recall_at_5": 0.9248366013071896,
+          "recall_at_10": 0.9248366013071896,
+          "mrr": 0.9074074074074073,
+          "groups": 306
+        },
+        "test": {
+          "ndcg_at_5": 0.8251977889058846,
+          "ndcg_at_10": 0.8256365302575019,
+          "recall_at_5": 0.8390201224846893,
+          "recall_at_10": 0.8398950131233596,
+          "mrr": 0.8206474190726158,
+          "groups": 381
+        }
+      },
+      "feature_names": [
+        "lexical_similarity",
+        "frozen_sbert_similarity",
+        "finetuned_sbert_similarity",
+        "mandatory_skill_coverage",
+        "preferred_skill_coverage",
+        "experience_relevance",
+        "education_relevance",
+        "certification_relevance",
+        "project_relevance",
+        "role_title_relevance",
+        "missing_mandatory_rate",
+        "negation_indicator",
+        "aspiration_indicator",
+        "familiarity_indicator",
+        "keyword_stuffing_indicator",
+        "evidence_length_signal",
+        "missing_evidence_rate"
+      ],
+      "checkpoint": "evaluation/phase14f3/checkpoints/ranknet_v1.pt"
+    }
+  },
+  "feature_names": [
+    "lexical_similarity",
+    "frozen_sbert_similarity",
+    "finetuned_sbert_similarity",
+    "mandatory_skill_coverage",
+    "preferred_skill_coverage",
+    "experience_relevance",
+    "education_relevance",
+    "certification_relevance",
+    "project_relevance",
+    "role_title_relevance",
+    "missing_mandatory_rate",
+    "negation_indicator",
+    "aspiration_indicator",
+    "familiarity_indicator",
+    "keyword_stuffing_indicator",
+    "evidence_length_signal",
+    "missing_evidence_rate"
+  ],
+  "feature_contract": {
+    "target_derived_features": [],
+    "cross_encoder_features": "not included in full feature matrix; evaluated separately on bounded sample",
+    "missing_evidence": "explicit missing_evidence_rate plus null-to-zero matrix encoding",
+    "identity_features": "not used"
+  },
+  "resource_observation": {
+    "rss_before_bytes": 191811584,
+    "rss_after_bytes": 446877696,
+    "rss_delta_bytes": 255066112,
+    "cpu_only": true
+  },
+  "warnings": [
+    "All labels are synthetic public/reference labels.",
+    "Results are not hiring probabilities and do not support automatic rejection.",
+    "The clean dataset remains evaluation-ineligible due provenance and template limitations."
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "source_approval_matrix_v1",
+  "review_date": "2026-12-10",
+  "sources": [
+    {
+      "source_id": "onet_31_reference",
+      "provider": "U.S. Department of Labor / O*NET",
+      "url": "https://www.onetcenter.org/database.html",
+      "license": "CC BY 4.0 for O*NET 31.0 database content, subject to stated exceptions",
+      "status": "acquired_reference_only",
+      "evaluation_eligible": false,
+      "privacy_risk": "low for the occupation table; no candidate labels",
+      "decision": "eligible only for occupational normalization"
+    },
+    {
+      "source_id": "esco_reference",
+      "provider": "European Commission ESCO",
+      "url": "https://esco.ec.europa.eu/en/use-esco/download",
+      "license": "Official reuse terms require recording version, attribution and any package-specific conditions",
+      "status": "requires_explicit_project_approval",
+      "evaluation_eligible": false,
+      "privacy_risk": "low as an occupational taxonomy",
+      "decision": "reference normalization only after package and terms are pinned"
+    },
+    {
+      "source_id": "djinni_recruitment_dataset",
+      "provider": "Djinni / Lang-UK distribution",
+      "url": "https://aclanthology.org/2024.unlp-1.2/",
+      "license": "Paper and distribution describe open/anonymized data; exact current artifact terms and provider conditions require project verification",
+      "status": "requires_explicit_project_and_privacy_approval",
+      "evaluation_eligible": false,
+      "privacy_risk": "professional-profile text remains sensitive even when anonymized",
+      "decision": "do not acquire until terms, consent basis, PII review, retention and split plan are approved"
+    },
+    {
+      "source_id": "lang_uk_candidate_profiles_english",
+      "provider": "Hugging Face lang-uk mirror",
+      "url": "https://huggingface.co/datasets/lang-uk/recruitment-dataset-candidate-profiles-english",
+      "license": "Dataset page currently displays MIT; upstream/provider and derivative-use conditions still require project record",
+      "status": "requires_explicit_project_and_privacy_approval",
+      "evaluation_eligible": false,
+      "privacy_risk": "CV/professional profile content and possible residual identifiers",
+      "decision": "no download in Phase 14G"
+    },
+    {
+      "source_id": "project_owned_human_benchmark",
+      "provider": "Project owner and approved evaluators",
+      "url": null,
+      "license": "To be documented per consent/provenance record",
+      "status": "not_available",
+      "evaluation_eligible": false,
+      "privacy_risk": "requires consent, anonymization and access control",
+      "decision": "highest-priority next source; annotation gate is not yet satisfied"
+    }
+  ],
+  "acquisition_performed": false,
+  "reason": "No resume-like source had complete project approval, privacy review, retention terms and independent label provenance at the Phase 14G gate."
+}

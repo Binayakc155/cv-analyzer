@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "phase": "14C-2B",
+  "reviewed_at": "2026-12-09",
+  "scope": "Preparation-only readiness assessment for new CV screening development datasets",
+  "implementation_fields_inspected": [
+    "app/services/matching_service.py",
+    "app/services/ranking_service.py",
+    "app/services/scoring_service.py",
+    "models/skill_engine_v1/skill_engine.py",
+    "models/skill_possession_v1/possession.py",
+    "models/jd_requirements_v1/requirements.py",
+    "models/ranking_engine_v1/ranking_engine.py",
+    "models/matching_score_v1/scoring.py"
+  ],
+  "dataset_tracks": [
+    "resume_jd_relevance",
+    "contextual_skill_possession",
+    "mandatory_preferred_requirements",
+    "relevant_experience",
+    "education_matching",
+    "certification_matching",
+    "project_relevance",
+    "hard_negative_examples",
+    "candidate_ranking"
+  ],
+  "approved_public_datasets": [],
+  "pilot_report": "evaluation/phase14c2/reports/pilot_preparation_v1.json",
+  "acquisition_report": "reports/screening_data_acquisition_v1.json",
+  "approved_reference_acquisition": {
+    "source_id": "onet_31_0_occupation_data",
+    "source_rows": 1016,
+    "prepared_rows": 20,
+    "raw_bytes": 268030,
+    "evaluation_eligible_records": 0,
+    "human_labels": 0,
+    "status": "reference_only"
+  },
+  "pilot": {
+    "records": 21,
+    "tracks": {"relevance": 6, "skill_possession": 6, "requirements": 5, "ranking": 4},
+    "hard_negative_records": 4,
+    "human_labels": 0,
+    "evaluation_eligible_records": 0,
+    "synthetic_development_only": true,
+    "exact_duplicates": 0,
+    "near_duplicate_pairs": 0,
+    "group_split_conflicts": 0
+  },
+  "validation": {
+    "preparation_script": "evaluation/phase14c2/scripts/prepare_screening_dataset.py",
+    "script_result": "passed",
+    "focused_tests": "3 passed",
+    "schema_json_validation": "passed"
+  },
+  "colab_execution_plan": "ADVANCED_SCREENING_DATASET_PLAN_V1.md",
+  "readiness": {
+    "fictional_development_pilot_ready": true,
+    "public_source_acquisition_ready": true,
+    "human_annotation_ready": false,
+    "independent_evaluation_ready": false,
+    "model_comparison_ready": false,
+    "training_ready": false,
+    "status": "limited_occupational_reference_acquired_resume_sources_and_human_evaluation_blocked"
+  },
+  "restrictions_observed": [
+    "no_training",
+    "no_model_comparison",
+    "no_unapproved_download",
+    "no_private_data_collection",
+    "no_model_artifact_change",
+    "no_backend_or_frontend_change",
+    "no_automatic_candidate_rejection"
+  ]
+}

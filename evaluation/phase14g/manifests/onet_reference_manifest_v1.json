@@ -1,0 +1,13 @@
+{
+  "schema_version": "independent_source_manifest_v1",
+  "source_id": "onet_31_reference",
+  "path_recorded_only": "C:\\Users\\chitr\\cv-analyzer-ai\\evaluation\\phase14c2\\acquired\\raw\\onet_occupation_data_31_0.csv",
+  "size_bytes": 268030,
+  "sha256": "a09eae1d6609686e44e05b7290993a1c8b523d8ca224bc0eedc194c855c3ee02",
+  "copied": false,
+  "downloaded": false,
+  "license": null,
+  "consent_or_lawful_basis": null,
+  "privacy_review": null,
+  "approval_status": "pending_manual_approval"
+}

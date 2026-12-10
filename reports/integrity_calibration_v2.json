@@ -1,0 +1,77 @@
+{
+  "schema_version": "integrity_calibration_v2",
+  "dataset": "evaluation\\phase14f1\\data\\datasets\\cv_claim_pair_nli_v1.jsonl",
+  "augmented_dataset": "evaluation\\phase14f2\\data\\datasets\\cv_claim_pair_nli_v2_augmented.jsonl",
+  "records": 2048,
+  "model": "evaluation\\phase14f2\\checkpoints\\minilm_cv_nli\\best",
+  "validation_only": true,
+  "synthetic_only": true,
+  "evaluation_eligible": false,
+  "metrics": {
+    "brier_score": 7.757446776250546e-06,
+    "expected_calibration_error": 0.00099048066128659,
+    "reliability_bins": [
+      {
+        "lower": 0.0,
+        "upper": 0.1,
+        "count": 1152,
+        "mean_score": 0.000445602688336698,
+        "observed_rate": 0.0
+      },
+      {
+        "lower": 0.9,
+        "upper": 1.0,
+        "count": 896,
+        "mean_score": 0.9983089619449207,
+        "observed_rate": 1.0
+      }
+    ],
+    "operating_points": [
+      {
+        "contradiction_score_threshold": 0.4,
+        "contradiction_precision": 1.0,
+        "contradiction_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "coverage": 1.0,
+        "abstention_rate": 0.0
+      },
+      {
+        "contradiction_score_threshold": 0.5,
+        "contradiction_precision": 1.0,
+        "contradiction_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "coverage": 1.0,
+        "abstention_rate": 0.0
+      },
+      {
+        "contradiction_score_threshold": 0.6,
+        "contradiction_precision": 1.0,
+        "contradiction_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "coverage": 1.0,
+        "abstention_rate": 0.0
+      },
+      {
+        "contradiction_score_threshold": 0.7,
+        "contradiction_precision": 1.0,
+        "contradiction_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "coverage": 1.0,
+        "abstention_rate": 0.0
+      },
+      {
+        "contradiction_score_threshold": 0.8,
+        "contradiction_precision": 1.0,
+        "contradiction_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "coverage": 1.0,
+        "abstention_rate": 0.0
+      }
+    ],
+    "score_interpretation": "NLI class score only; not a fraud probability."
+  },
+  "warnings": [
+    "Calibration is measured on synthetic validation labels only.",
+    "NLI class scores do not represent fraud likelihood or hiring probability."
+  ]
+}

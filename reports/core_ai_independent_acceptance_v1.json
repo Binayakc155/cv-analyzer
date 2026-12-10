@@ -1,0 +1,19 @@
+{
+  "schema_version": "core_ai_independent_acceptance_v1",
+  "status": "blocked_at_human_annotation_gate",
+  "screening": {
+    "classification": "research_prototype",
+    "recommendation": "requires further development and independent evaluation",
+    "metrics": null
+  },
+  "integrity": {
+    "classification": "research_prototype",
+    "recommendation": "requires further development; retrieval generalization must be resolved",
+    "metrics": null
+  },
+  "production_qualified": false,
+  "application_integration": false,
+  "automatic_rejection": false,
+  "fraud_verdict": null,
+  "next_gate": "approved consented anonymized records, two independent evaluators, adjudicated frozen benchmark"
+}

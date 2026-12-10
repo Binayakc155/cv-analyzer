@@ -1,0 +1,299 @@
+{
+  "schema_version": "core_ai_development_experiments_v1",
+  "seed": 1404,
+  "environment": {
+    "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+    "cpu_count": 22,
+    "total_ram_bytes": 16505966592,
+    "available_ram_before_bytes": 1615486976,
+    "gpu_verified": false
+  },
+  "source_acquisition": {
+    "candidate_matching_synthetic": {
+      "acquired": true,
+      "license": "MIT",
+      "manifest": "evaluation/phase14c4/acquired/candidate_matching/candidate_matching_reference_manifest_v1.json"
+    },
+    "snli": {
+      "acquired": false,
+      "status": "official endpoint timed out before bytes were received"
+    },
+    "multi_nli": {
+      "acquired": false,
+      "status": "reviewed but not downloaded; license/domain composition requires separate approval"
+    },
+    "contradoc": {
+      "acquired": false,
+      "status": "reviewed but not downloaded; non-CV document domains and separate license/provenance handling"
+    }
+  },
+  "screening": {
+    "dataset": "evaluation/phase14c4/screening/screening_relevance_v2.jsonl",
+    "records": 10118,
+    "splits": {
+      "train": 5000,
+      "validation": 2374,
+      "test": 2744
+    },
+    "models": {
+      "tfidf_logistic_regression": {
+        "training_seconds": 0.8460719000004246,
+        "metrics": {
+          "macro_f1": 0.9755781570573385,
+          "precision": 0.9894973743435859,
+          "recall": 0.9613702623906706,
+          "confusion_matrix": [
+            [
+              1358,
+              14
+            ],
+            [
+              53,
+              1319
+            ]
+          ],
+          "groups": 391,
+          "ndcg_at_10": 0.9880339752187096,
+          "recall_at_5": 0.9761295822676895
+        },
+        "feature_count": 1451
+      },
+      "structured_random_forest": {
+        "training_seconds": 0.2076762000006056,
+        "metrics": {
+          "macro_f1": 0.9580166387473855,
+          "precision": 0.9226630800268998,
+          "recall": 1.0,
+          "confusion_matrix": [
+            [
+              1257,
+              115
+            ],
+            [
+              0,
+              1372
+            ]
+          ],
+          "groups": 391,
+          "ndcg_at_10": 0.9779738430067858,
+          "recall_at_5": 0.9716538789428816
+        },
+        "threshold_selected_on": "validation"
+      },
+      "tfidf_cosine": {
+        "training_seconds": 0.9451598000005106,
+        "metrics": {
+          "macro_f1": 0.9118610011212898,
+          "precision": 0.8684039087947882,
+          "recall": 0.9715743440233237,
+          "confusion_matrix": [
+            [
+              1170,
+              202
+            ],
+            [
+              39,
+              1333
+            ]
+          ],
+          "groups": 391,
+          "ndcg_at_10": 0.9582393133459417,
+          "recall_at_5": 0.9367007672634271
+        },
+        "threshold_selected_on": "validation"
+      }
+    },
+    "memory_before_bytes": 218169344,
+    "memory_after_bytes": 367472640,
+    "peak_memory_observation_bytes": 367472640
+  },
+  "integrity": {
+    "dataset": "evaluation/phase14c4/integrity/cv_integrity_development_v2.jsonl",
+    "records": 5000,
+    "splits": {
+      "train": 3520,
+      "validation": 790,
+      "test": 690
+    },
+    "models": {
+      "tfidf_logistic_regression": {
+        "training_seconds": 0.11562690000027942,
+        "macro_f1": 1.0,
+        "contradiction_precision": 1.0,
+        "contradiction_recall": 1.0,
+        "confusion_matrix": [
+          [
+            309,
+            0,
+            0
+          ],
+          [
+            0,
+            123,
+            0
+          ],
+          [
+            0,
+            0,
+            258
+          ]
+        ],
+        "labels": [
+          "contradicts",
+          "consistent",
+          "unknown"
+        ],
+        "category_metrics": {
+          "ambiguous_claim": {
+            "records": 39,
+            "predicted_contradiction": 0
+          },
+          "certification_inconsistency": {
+            "records": 48,
+            "predicted_contradiction": 48
+          },
+          "conflicting_experience_claims": {
+            "records": 45,
+            "predicted_contradiction": 45
+          },
+          "consistent_claims": {
+            "records": 39,
+            "predicted_contradiction": 0
+          },
+          "cross_section_contradiction": {
+            "records": 46,
+            "predicted_contradiction": 0
+          },
+          "duplicate_content_signal": {
+            "records": 44,
+            "predicted_contradiction": 0
+          },
+          "education_inconsistency": {
+            "records": 46,
+            "predicted_contradiction": 46
+          },
+          "employment_duration_contradiction": {
+            "records": 38,
+            "predicted_contradiction": 38
+          },
+          "insufficient_evidence": {
+            "records": 39,
+            "predicted_contradiction": 0
+          },
+          "misleading_keyword_overlap": {
+            "records": 44,
+            "predicted_contradiction": 0
+          },
+          "overlapping_employment_consistent": {
+            "records": 45,
+            "predicted_contradiction": 0
+          },
+          "project_timeline_contradiction": {
+            "records": 48,
+            "predicted_contradiction": 48
+          },
+          "reversed_dates": {
+            "records": 38,
+            "predicted_contradiction": 38
+          },
+          "skill_possession_contradiction": {
+            "records": 46,
+            "predicted_contradiction": 46
+          },
+          "technology_timeline_contradiction": {
+            "records": 46,
+            "predicted_contradiction": 0
+          },
+          "unusual_career_history_consistent": {
+            "records": 39,
+            "predicted_contradiction": 0
+          }
+        }
+      },
+      "structured_random_forest": {
+        "training_seconds": 0.1714955999996164,
+        "macro_f1": 1.0,
+        "contradiction_precision": 1.0,
+        "contradiction_recall": 1.0,
+        "confusion_matrix": [
+          [
+            309,
+            0,
+            0
+          ],
+          [
+            0,
+            123,
+            0
+          ],
+          [
+            0,
+            0,
+            258
+          ]
+        ],
+        "labels": [
+          "contradicts",
+          "consistent",
+          "unknown"
+        ]
+      },
+      "deterministic_rules": {
+        "macro_f1": 0.7742006996750349,
+        "contradiction_precision": 1.0,
+        "contradiction_recall": 0.5307443365695793,
+        "false_positive_rate": 0.0,
+        "abstention_coverage": 0.3739130434782609,
+        "confusion_matrix": [
+          [
+            164,
+            145,
+            0
+          ],
+          [
+            0,
+            123,
+            0
+          ],
+          [
+            0,
+            0,
+            258
+          ]
+        ],
+        "labels": [
+          "contradicts",
+          "consistent",
+          "unknown"
+        ]
+      }
+    },
+    "memory_before_bytes": 182951936,
+    "memory_after_bytes": 190017536
+  },
+  "synthetic_only": true,
+  "independent_evaluation": false,
+  "application_integration": false,
+  "failed_or_blocked_experiments": [
+    {
+      "name": "xgboost_baseline",
+      "status": "blocked",
+      "reason": "xgboost is not installed; no dependency installation was approved"
+    },
+    {
+      "name": "lightgbm_baseline",
+      "status": "blocked",
+      "reason": "lightgbm is not installed; no dependency installation was approved"
+    },
+    {
+      "name": "existing_bert_sbert_new_benchmark",
+      "status": "not_run",
+      "reason": "bounded CPU run, low available RAM and unresolved historical training overlap"
+    }
+  ],
+  "warnings": [
+    "Metrics are synthetic development measurements, not real-world accuracy.",
+    "Existing BERT/SBERT artifacts were not loaded in this bounded run; no checkpoint was modified.",
+    "No new model was integrated into the application."
+  ]
+}

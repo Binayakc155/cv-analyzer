@@ -1,0 +1,40 @@
+{
+  "phase": "13I-E",
+  "status": "completed_with_documented_limits",
+  "captured_at": "2026-12-09",
+  "objective": "Premium candidate portal refinement without backend contract or protected-surface changes",
+  "skills_used": ["design-taste-frontend", "impeccable", "emil-design-eng"],
+  "optional_hooks_or_external_engines_used": false,
+  "new_dependencies": false,
+  "components_created": ["frontend/src/components/candidate/candidate-page-intro.tsx"],
+  "components_modified": ["frontend/src/components/candidate/candidate-portal.tsx", "frontend/src/components/layout/app-shell.tsx", "frontend/tests/phase13i_e_candidate.spec.ts"],
+  "candidate_surfaces": ["dashboard", "resume management", "extraction", "skills", "jobs", "matching", "recommendations", "applications", "inconsistency review", "skill gaps", "learning roadmap", "reports"],
+  "design_changes": ["logical candidate navigation groups", "breadcrumbs and contextual next actions", "factual overview hierarchy", "accessible upload status and labels", "structured extraction disclosure", "single primary evidence surface per workflow", "responsive table overflow handling", "clear review/prototype/stale/unavailable language"],
+  "scope_controls": {
+    "backend_api_changed": false,
+    "database_schema_changed": false,
+    "authentication_changed": false,
+    "authorization_changed": false,
+    "model_artifacts_changed": false,
+    "ai_algorithms_changed": false,
+    "employer_portal_changed": false,
+    "administrator_portal_changed": false,
+    "landing_page_changed": false,
+    "dependencies_changed": false,
+    "development_database_reset": false,
+    "real_personal_data_used": false,
+    "fabricated_ai_outputs_added": false,
+    "hiring_probability_claim_added": false
+  },
+  "integrity_controls": {
+    "null_values_preserved": true,
+    "review_required_states_preserved": true,
+    "stale_states_preserved": true,
+    "skill_gap_qualified_false_preserved": true,
+    "candidate_reported_roadmap_progress_preserved": true,
+    "explicit_resume_sharing_preserved": true,
+    "unsafe_html_rendering_added": false,
+    "browser_tokens_exposed": false
+  },
+  "limitations": ["No complete WCAG conformance claim", "No cross-browser or real-device verification", "No production-readiness claim", "Historical before screenshots were unavailable for dashboard, skills, recommendations, and skill gaps"]
+}

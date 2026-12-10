@@ -1,0 +1,19 @@
+{
+  "source": "evaluation\\phase14c4\\integrity\\cv_integrity_development_v2.jsonl",
+  "source_sha256": "3ad8faa79dc58e175d434ae481e7026d7ee9d60afc14584e3af61d8f423de3c4",
+  "source_records": 5000,
+  "clean_records": 0,
+  "quarantined_records": 5000,
+  "quarantine_reason_counts": {
+    "template_family_cross_split": 5000
+  },
+  "exact_duplicate_groups": 0,
+  "cross_document_groups": 0,
+  "cross_template_families": 16,
+  "clean_path": "evaluation\\phase14e\\data\\clean\\cv_integrity_clean_research_v1.jsonl",
+  "quarantine_path": "evaluation\\phase14e\\data\\clean\\cv_integrity_quarantine_v1.jsonl",
+  "clean_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "quarantine_sha256": "2c26e498ea376b5f518ec2f0a88aa27ff1696932fe016718dacaeb89f3e2cb86",
+  "evaluation_eligible": false,
+  "label_provenance": "synthetic_development_only"
+}

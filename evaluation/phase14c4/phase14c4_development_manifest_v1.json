@@ -1,0 +1,88 @@
+{
+  "schema_version": "phase14c4_development_manifest_v1",
+  "seed": 1404,
+  "screening": {
+    "files": {
+      "screening_relevance": [
+        "evaluation\\phase14c4\\screening\\screening_relevance_v2.jsonl",
+        10118,
+        "625fa3fca6fbfca0407a99a3b56fe6192deba1b7f728bbaa66956a2d56371caf"
+      ],
+      "screening_hard_negatives": [
+        "evaluation\\phase14c4\\screening\\screening_hard_negatives_v2.jsonl",
+        2000,
+        "a81116bb8a6aed572ec120febc6fdb2d2aef781f01ae913b763d6033cd40053e"
+      ],
+      "contextual_skill": [
+        "evaluation\\phase14c4\\screening\\contextual_skill_v2.jsonl",
+        2000,
+        "5a9a979b1f5f4c6529b91de7bce6f79846f77559c0d23d59aa9ed1c4180cec5d"
+      ],
+      "experience_reasoning": [
+        "evaluation\\phase14c4\\screening\\experience_reasoning_v2.jsonl",
+        2000,
+        "f5af0f65034213b4fbfed44ccca665ed9c891fbd5fc38f28ae1b4d08331dfe76"
+      ],
+      "qualification_reasoning": [
+        "evaluation\\phase14c4\\screening\\qualification_reasoning_v2.jsonl",
+        2000,
+        "60b52674e6d5fc075da9cbd43e575a66b9198849573f76e136a49c2cc513320f"
+      ],
+      "project_relevance": [
+        "evaluation\\phase14c4\\screening\\project_relevance_v2.jsonl",
+        2000,
+        "d04ec4ed7f4bf9bfafb2b57b4b7c539712a282cf3c90f616a9c3b434bb3d21d9"
+      ],
+      "candidate_ranking_groups": [
+        "evaluation\\phase14c4\\screening\\candidate_ranking_groups_v2.jsonl",
+        100,
+        "37e21e16196417193f002a8f151b71b02bd28b36a7e5c4f18160a70a3ec78710"
+      ]
+    },
+    "split_counts": {
+      "train": 5000,
+      "validation": 2374,
+      "test": 2744
+    },
+    "label_counts": {
+      "1": 5059,
+      "0": 5059
+    },
+    "ranking_groups": 100
+  },
+  "integrity": {
+    "path": "evaluation\\phase14c4\\integrity\\cv_integrity_development_v2.jsonl",
+    "records": 5000,
+    "sha256": "3ad8faa79dc58e175d434ae481e7026d7ee9d60afc14584e3af61d8f423de3c4",
+    "split_counts": {
+      "validation": 790,
+      "train": 3520,
+      "test": 690
+    },
+    "relation_counts": {
+      "contradicts": 2191,
+      "consistent": 937,
+      "unknown": 1872
+    },
+    "category_counts": {
+      "employment_duration_contradiction": 313,
+      "reversed_dates": 313,
+      "overlapping_employment_consistent": 313,
+      "conflicting_experience_claims": 313,
+      "skill_possession_contradiction": 313,
+      "education_inconsistency": 313,
+      "certification_inconsistency": 313,
+      "project_timeline_contradiction": 313,
+      "technology_timeline_contradiction": 312,
+      "cross_section_contradiction": 312,
+      "duplicate_content_signal": 312,
+      "misleading_keyword_overlap": 312,
+      "ambiguous_claim": 312,
+      "insufficient_evidence": 312,
+      "unusual_career_history_consistent": 312,
+      "consistent_claims": 312
+    }
+  },
+  "all_synthetic": true,
+  "independent_evaluation_ready": false
+}

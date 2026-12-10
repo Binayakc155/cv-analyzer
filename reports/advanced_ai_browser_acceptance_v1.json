@@ -1,0 +1,23 @@
+{
+  "schema_version": "advanced_ai_browser_acceptance_v1",
+  "phase": "14H-2",
+  "status": "passed_with_limitations",
+  "environment": {
+    "frontend": "Next.js local server on 127.0.0.1:13000",
+    "backend": "FastAPI local server on 127.0.0.1:18000",
+    "database": "cv_analyzer_test",
+    "browser": "Chromium via Playwright",
+    "data": "fictional resume and fictional accounts"
+  },
+  "tests": [
+    { "name": "candidate preview opt-in, screening and integrity evidence", "result": "passed", "screenshots": ["candidate-screening-desktop.png", "candidate-screening-mobile.png", "candidate-integrity-desktop.png"] },
+    { "name": "employer ranking and authorized integrity preview", "result": "passed", "screenshots": ["employer-ranking-desktop.png", "employer-ranking-mobile.png", "employer-integrity-desktop.png"] },
+    { "name": "unauthenticated BFF experimental POST rejection", "result": "passed", "expected_status": 401 }
+  ],
+  "totals": { "collected": 3, "passed": 3, "failed": 0, "skipped": 0 },
+  "normal_regression_suite": { "command": "npm.cmd run test:e2e", "collected": 17, "passed": 14, "failed": 0, "skipped": 3, "skip_reason": "Phase 14H-2 is opt-in and was run separately with PHASE14H2_EXPERIMENTAL=1" },
+  "frontend_checks": { "typecheck": "passed", "lint": "passed", "production_build": "passed" },
+  "safety_assertions": { "automatic_rejection": false, "fraud_verdict": null, "production_qualified": false, "independent_evaluation_completed": false, "tokens_in_browser_storage": false, "real_personal_data": false },
+  "responsive_evidence": { "desktop": "passed", "mobile": "passed", "light_theme": "captured in this phase", "dark_theme_and_reduced_motion": "covered by prior local acceptance harness; not re-counted as new 14H-2 tests" },
+  "limitations": ["No cross-browser or real-device verification.", "No load or penetration test.", "No independent real-world model quality claim.", "No production-readiness claim."]
+}

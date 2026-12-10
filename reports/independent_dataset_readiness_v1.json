@@ -1,0 +1,38 @@
+{
+  "schema_version": "independent_dataset_readiness_v1",
+  "status": "blocked",
+  "evaluation_eligible_records": 0,
+  "human_labelled_records": 0,
+  "targets": {
+    "consented_anonymized_cvs": 20,
+    "job_descriptions": 10,
+    "relevance_pairs": 100,
+    "skill_annotations": 100,
+    "integrity_cases": 50,
+    "ranking_groups": 10,
+    "independent_evaluators": 2
+  },
+  "shortfall": {
+    "consented_anonymized_cvs": 20,
+    "job_descriptions": 10,
+    "relevance_pairs": 100,
+    "skill_annotations": 100,
+    "integrity_cases": 50,
+    "ranking_groups": 10,
+    "independent_evaluators": 2
+  },
+  "sources_investigated": [
+    "O*NET 31.0",
+    "ESCO",
+    "Djinni Recruitment Dataset",
+    "Lang-UK candidate profiles",
+    "project-owned consented benchmark"
+  ],
+  "acquisition_performed": false,
+  "blockers": [
+    "No source has complete project approval, consent/privacy record and independent human labels.",
+    "No frozen independent test set exists.",
+    "Historical local data is synthetic or provenance-incomplete."
+  ],
+  "synthetic_records_excluded": true
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": "screening_preparation_report_v1",
+  "phase": "14C-2A",
+  "prepared_at": "2026-12-09",
+  "source_type": "fictional_development_only",
+  "records": {
+    "total": 21,
+    "relevance": 6,
+    "skill_possession": 6,
+    "requirements": 5,
+    "ranking": 4,
+    "hard_negative": 4,
+    "human_label": 0,
+    "evaluation_eligible": 0
+  },
+  "quality_checks": {
+    "schema_validation": "passed",
+    "evidence_offset_validation": "passed",
+    "exact_duplicate_groups": 0,
+    "near_duplicate_pairs_at_jaccard_0_85": 0,
+    "group_split_conflicts": 0,
+    "synthetic_label_guard": "passed",
+    "class_distribution": {
+      "label_status:synthetic_development": 21,
+      "track:ranking": 4,
+      "track:relevance": 6,
+      "track:requirements": 5,
+      "track:skill_possession": 6
+    }
+  },
+  "pilot_files": [
+    "evaluation/phase14c2/pilot/resume_jd_relevance_pilot_v1.jsonl",
+    "evaluation/phase14c2/pilot/skill_possession_pilot_v1.jsonl",
+    "evaluation/phase14c2/pilot/requirements_pilot_v1.jsonl",
+    "evaluation/phase14c2/pilot/ranking_pilot_v1.jsonl"
+  ],
+  "approved_public_datasets": [],
+  "public_candidate_status": "metadata candidates remain unapproved and were not downloaded",
+  "model_training_performed": false,
+  "model_comparison_performed": false,
+  "readiness": {
+    "pilot_ready_for_schema_and_preparation_testing": true,
+    "human_annotation_ready": false,
+    "independent_evaluation_ready": false,
+    "model_comparison_ready": false,
+    "training_ready": false,
+    "overall_status": "fictional_pilot_validated_provenance_and_human_labels_missing"
+  },
+  "remaining_blockers": [
+    "historical provenance remains partially unresolved",
+    "no approved public dataset or license record is available for acquisition",
+    "no independent human-labelled screening benchmark exists",
+    "no frozen test split or adjudication record exists",
+    "no real data was downloaded or collected"
+  ]
+}

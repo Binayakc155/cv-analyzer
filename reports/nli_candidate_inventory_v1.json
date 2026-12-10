@@ -1,0 +1,40 @@
+{
+  "schema_version": "nli_candidate_inventory_v1",
+  "candidates": [
+    {
+      "repository": "cross-encoder/nli-MiniLM2-L6-H768",
+      "status": "available",
+      "revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+      "license": "apache-2.0",
+      "pipeline_tag": "zero-shot-classification",
+      "library": "sentence-transformers",
+      "safetensors": true,
+      "file_count": 24,
+      "source_url": "https://huggingface.co/cross-encoder/nli-MiniLM2-L6-H768"
+    },
+    {
+      "repository": "cross-encoder/nli-deberta-v3-small",
+      "status": "available",
+      "revision": "fa2804872c3b4bd748f38c0185cc85775361e735",
+      "license": "apache-2.0",
+      "pipeline_tag": "zero-shot-classification",
+      "library": "sentence-transformers",
+      "safetensors": true,
+      "file_count": 20,
+      "source_url": "https://huggingface.co/cross-encoder/nli-deberta-v3-small"
+    },
+    {
+      "repository": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+      "status": "available",
+      "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+      "license": "mit",
+      "pipeline_tag": "zero-shot-classification",
+      "library": "transformers",
+      "safetensors": true,
+      "file_count": 10,
+      "source_url": "https://huggingface.co/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
+    }
+  ],
+  "selection": "cross-encoder/nli-MiniLM2-L6-H768",
+  "selection_reason": "Smallest first CPU candidate with explicit three-label NLI output and Apache-2.0 model card metadata."
+}

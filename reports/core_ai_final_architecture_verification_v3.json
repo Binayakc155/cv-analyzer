@@ -1,0 +1,118 @@
+{
+  "schema_version": "core_ai_final_architecture_verification_v3",
+  "architecture": {
+    "screening": [
+      "resume_and_job_text",
+      "structured_features",
+      "TF-IDF primary retrieval",
+      "SBERT/FAISS semantic fallback",
+      "HGB fusion",
+      "Random Forest research ranking",
+      "explainability",
+      "uncertainty_and_human_review"
+    ],
+    "integrity": [
+      "resume",
+      "structured_claim_extraction",
+      "hybrid_claim_pair_retrieval",
+      "fine_tuned_MiniLM_NLI",
+      "temporal_and_structured_reasoning",
+      "evidence_validation",
+      "neutral_human_review"
+    ],
+    "separation": "screening relevance and integrity observations remain separate outputs"
+  },
+  "checks": {
+    "integrity_retrieval_validation_target_reached": true,
+    "integrity_final_engine_offline": true,
+    "integrity_offsets_valid": true,
+    "integrity_review_required": true,
+    "integrity_fraud_verdicts_absent": true,
+    "screening_feature_contract_inference_only": true,
+    "screening_e2e_review_preserved": true,
+    "screening_no_automatic_rejection": true,
+    "screening_research_selection_only": true,
+    "manifest_production_qualified_false": true,
+    "application_integration": false,
+    "model_registry_modified": false
+  },
+  "scope_guards": {
+    "application_integration_absent": true,
+    "model_registry_unchanged": true
+  },
+  "all_required_research_checks_passed": true,
+  "selected_research": {
+    "screening": {
+      "retrieval": {
+        "model": "tfidf_cosine",
+        "role": "primary lexical retrieval; SBERT/FAISS retained as semantic fallback",
+        "validation": {
+          "ndcg_at_5": 0.8992787109871623,
+          "ndcg_at_10": 0.8997331429463479,
+          "recall_at_5": 0.9240196078431373,
+          "recall_at_10": 0.9248366013071896,
+          "mrr": 0.8902505446623095,
+          "groups": 306
+        },
+        "research_selected": true,
+        "production_qualified": false
+      },
+      "fusion": {
+        "model": "histogram_gradient_boosting",
+        "checkpoint": "evaluation/phase14f3/checkpoints/histogram_gradient_boosting_v1.joblib",
+        "validation": {
+          "macro_f1": 0.9787122716228129,
+          "precision": 0.969811320754717,
+          "recall": 0.9903660886319846,
+          "false_positive_rate": 0.03397027600849257,
+          "positive_rate": 0.5353535353535354,
+          "threshold": 0.20000019735743452
+        },
+        "research_selected": true,
+        "production_qualified": false
+      },
+      "ranking": {
+        "model": "random_forest",
+        "checkpoint": "evaluation/phase14f3/checkpoints/random_forest_v1.joblib",
+        "validation": {
+          "ndcg_at_5": 0.9221620271120624,
+          "ndcg_at_10": 0.9221620271120624,
+          "recall_at_5": 0.9248366013071896,
+          "recall_at_10": 0.9248366013071896,
+          "mrr": 0.9215686274509803,
+          "groups": 306
+        },
+        "research_selected": true,
+        "production_qualified": false
+      }
+    },
+    "integrity_retrieval": {
+      "method": "hybrid",
+      "selection_split": "validation",
+      "selection_metric": "recall_at_5 then precision_at_5 then fewer candidates",
+      "target_recall_at_5": 0.85,
+      "target_reached": true
+    },
+    "integrity_model": "phase14f2_minilm_finetuned"
+  },
+  "ranking_coverage": {
+    "fictional_e2e_cases": 10,
+    "ranked_research_order_count": 10,
+    "evidence_review_count": 10,
+    "automatic_rejection_count": 0,
+    "outside_top_k_policy": "candidates outside Top-K remain visible and are not rejected"
+  },
+  "evidence": [
+    "reports/integrity_claim_retrieval_optimization_v3.json",
+    "reports/integrity_final_research_evaluation_v3.json",
+    "reports/screening_final_model_selection_v4.json",
+    "reports/screening_final_ranking_evaluation_v3.json",
+    "reports/core_ai_research_model_manifest_v1.json"
+  ],
+  "limitations": [
+    "Synthetic data only; no real-world or human-labelled evaluation.",
+    "Research-selected is not production-qualified.",
+    "Application integration and MODEL_REGISTRY promotion are intentionally false.",
+    "Fairness, licensing and calibration gates require independent evidence."
+  ]
+}

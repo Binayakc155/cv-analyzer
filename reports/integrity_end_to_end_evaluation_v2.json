@@ -1,0 +1,180 @@
+{
+  "schema_version": "integrity_end_to_end_evaluation_v2",
+  "cases": 10,
+  "results": [
+    {
+      "case_id": "consistent_overlap",
+      "expected_category": "entailment",
+      "assessment_status": "no_contradiction_detected",
+      "claims": 2,
+      "claim_pairs": 1,
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "structured_findings": 0,
+      "nli_pairs": 1,
+      "abstention_reasons": [
+        "Text-only research inference cannot verify external facts or intent.",
+        "Ambiguous, missing or scope-limited claims require human review."
+      ]
+    },
+    {
+      "case_id": "reversed_dates",
+      "expected_category": "contradiction",
+      "assessment_status": "evidence_supported_contradiction",
+      "claims": 1,
+      "claim_pairs": 0,
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "structured_findings": 1,
+      "nli_pairs": 0,
+      "abstention_reasons": [
+        "Text-only research inference cannot verify external facts or intent.",
+        "Ambiguous, missing or scope-limited claims require human review."
+      ]
+    },
+    {
+      "case_id": "duration",
+      "expected_category": "contradiction",
+      "assessment_status": "evidence_supported_contradiction",
+      "claims": 2,
+      "claim_pairs": 1,
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "structured_findings": 1,
+      "nli_pairs": 1,
+      "abstention_reasons": [
+        "Text-only research inference cannot verify external facts or intent.",
+        "Ambiguous, missing or scope-limited claims require human review."
+      ]
+    },
+    {
+      "case_id": "skill_scope",
+      "expected_category": "contradiction",
+      "assessment_status": "potential_inconsistency",
+      "claims": 2,
+      "claim_pairs": 1,
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "structured_findings": 0,
+      "nli_pairs": 1,
+      "abstention_reasons": [
+        "Text-only research inference cannot verify external facts or intent.",
+        "Ambiguous, missing or scope-limited claims require human review."
+      ]
+    },
+    {
+      "case_id": "education",
+      "expected_category": "contradiction",
+      "assessment_status": "potential_inconsistency",
+      "claims": 2,
+      "claim_pairs": 1,
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "structured_findings": 0,
+      "nli_pairs": 1,
+      "abstention_reasons": [
+        "Text-only research inference cannot verify external facts or intent.",
+        "Ambiguous, missing or scope-limited claims require human review."
+      ]
+    },
+    {
+      "case_id": "project",
+      "expected_category": "contradiction",
+      "assessment_status": "evidence_supported_contradiction",
+      "claims": 2,
+      "claim_pairs": 0,
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "structured_findings": 1,
+      "nli_pairs": 0,
+      "abstention_reasons": [
+        "Text-only research inference cannot verify external facts or intent.",
+        "Ambiguous, missing or scope-limited claims require human review."
+      ]
+    },
+    {
+      "case_id": "technology_unknown",
+      "expected_category": "unknown",
+      "assessment_status": "potential_inconsistency",
+      "claims": 2,
+      "claim_pairs": 1,
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "structured_findings": 0,
+      "nli_pairs": 1,
+      "abstention_reasons": [
+        "Text-only research inference cannot verify external facts or intent.",
+        "Ambiguous, missing or scope-limited claims require human review."
+      ]
+    },
+    {
+      "case_id": "numeric_scope",
+      "expected_category": "unknown",
+      "assessment_status": "potential_inconsistency",
+      "claims": 2,
+      "claim_pairs": 1,
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "structured_findings": 1,
+      "nli_pairs": 1,
+      "abstention_reasons": [
+        "Text-only research inference cannot verify external facts or intent.",
+        "Ambiguous, missing or scope-limited claims require human review."
+      ]
+    },
+    {
+      "case_id": "ambiguous",
+      "expected_category": "unknown",
+      "assessment_status": "potential_inconsistency",
+      "claims": 2,
+      "claim_pairs": 1,
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "structured_findings": 0,
+      "nli_pairs": 1,
+      "abstention_reasons": [
+        "Text-only research inference cannot verify external facts or intent.",
+        "Ambiguous, missing or scope-limited claims require human review."
+      ]
+    },
+    {
+      "case_id": "missing",
+      "expected_category": "unknown",
+      "assessment_status": "insufficient_evidence",
+      "claims": 1,
+      "claim_pairs": 0,
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "structured_findings": 1,
+      "nli_pairs": 0,
+      "abstention_reasons": [
+        "Text-only research inference cannot verify external facts or intent.",
+        "Ambiguous, missing or scope-limited claims require human review."
+      ]
+    }
+  ],
+  "functional_checks": {
+    "all_offsets_valid": true,
+    "all_review_required": true,
+    "all_fraud_verdicts_null": true,
+    "all_have_claims": true
+  },
+  "elapsed_seconds": 1.301061,
+  "synthetic_only": true,
+  "evaluation_eligible": false,
+  "limitations": [
+    "Document-level labels are fictional research cases and do not establish predictive performance.",
+    "Unknown and ambiguous cases intentionally remain review/abstention states.",
+    "The engine is not connected to application APIs."
+  ]
+}

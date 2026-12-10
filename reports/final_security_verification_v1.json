@@ -1,0 +1,26 @@
+{
+  "schema_version": "final_security_verification_v1",
+  "phase": "14I",
+  "generated_at": "2026-12-10",
+  "status": "local_controls_verified_with_production_limits",
+  "checks":[
+    {"control":"authentication and session cookies","status":"verified","evidence":"backend tests and Playwright role workflows","notes":"HttpOnly cookies; bearer tokens are not exposed to browser code"},
+    {"control":"role-based authorization","status":"verified","evidence":"candidate/employer/administrator integration and browser tests"},
+    {"control":"candidate ownership","status":"verified","evidence":"resume/application authorization tests"},
+    {"control":"application-scoped employer resume sharing","status":"verified","evidence":"active submitted application workflow"},
+    {"control":"withdrawal access revocation","status":"verified","evidence":"Phase 12G integration tests and browser workflow"},
+    {"control":"disabled account handling","status":"verified","evidence":"authentication/admin tests"},
+    {"control":"report authorization","status":"verified","evidence":"report integration and role portal tests"},
+    {"control":"CSRF protection","status":"verified","evidence":"frontend/backend mutation tests"},
+    {"control":"strict same-origin BFF allowlist","status":"verified","evidence":"allowlist inspection and unauthenticated experimental POST returned 401"},
+    {"control":"resume file validation and private storage","status":"verified","evidence":"Phase 12E tests","notes":"antivirus and stronger parser isolation remain deployment requirements"},
+    {"control":"secret exposure prevention","status":"passed","evidence":"final high-confidence secret-pattern scan"},
+    {"control":"CSV formula neutralization","status":"verified","evidence":"report generation implementation/tests"},
+    {"control":"sanitized administrator model metadata","status":"verified","evidence":"administrator portal and model monitoring tests"},
+    {"control":"automatic rejection prevention","status":"verified","evidence":"experimental and ranking reports"},
+    {"control":"fraud verdict prevention","status":"verified","evidence":"integrity reports preserve null verdicts"}
+  ],
+  "not_claimed":["penetration testing","production security certification","real-device security","load testing","deployment hardening"],
+  "credentials_logged":false,
+  "private_resume_data_in_artifacts":false
+}

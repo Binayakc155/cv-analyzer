@@ -18,4 +18,15 @@ The candidate portal is implemented under `frontend/src/app/candidate/` and uses
 
 ## Verification
 
-The Phase 13H Playwright run used fictional data in `cv_analyzer_test` and passed 6/6 tests. Evidence is in `reports/browser_testing_verification_v1.json` and `samples/screenshots/phase13h/manifest.json`. OCR, antivirus scanning, production parser isolation, cross-browser testing, and production readiness remain outside the local prototype claim.
+The Phase 13H Playwright run used fictional data in `cv_analyzer_test` and passed 6/6 tests. Phase 13I-E reran the full browser regression plus the candidate refinement test: 8 passed, 0 failed, 0 skipped. Evidence is in `reports/candidate_portal_ui_verification_v2.json` and `samples/screenshots/phase13i_e/manifest.json`. OCR, antivirus scanning, production parser isolation, cross-browser testing, screen-reader testing, and production readiness remain outside the local prototype claim.
+
+## Phase 13I-E refinement
+
+- Candidate navigation is grouped into Overview, Resume intelligence, Job discovery, Applications, Career development, and Reports & account while preserving every existing route.
+- Candidate page headers now provide breadcrumbs, contextual next actions, and persistent evidence-led review language.
+- Resume upload has an accessible file label, drag state, live status, privacy guidance, safe small-file sizing, and responsive table handling.
+- Extraction presents human-readable structured fields first and keeps the escaped technical payload behind disclosure. Entity offsets, evidence, provenance, warnings, and review flags remain intact.
+- Skills, matching, recommendations, inconsistency review, skill gaps, roadmaps, and reports use one primary evidence surface each, reducing repeated cards without removing traceability.
+- Backend contracts, scoring/recommendation formulas, model artifacts, authorization, database schema, employer/admin portals, and the landing page were not changed.
+
+Detailed design decisions are in `CANDIDATE_PORTAL_REDESIGN_V2.md`; machine-readable evidence is in `reports/candidate_portal_redesign_v2.json` and `reports/candidate_portal_ui_verification_v2.json`.

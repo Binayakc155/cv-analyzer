@@ -1,0 +1,395 @@
+{
+  "schema_version": "integrity_final_research_evaluation_v3",
+  "challenge": {
+    "path": "evaluation/phase14f4/data/frozen_integrity_challenge_v1.jsonl",
+    "records": 16,
+    "sha256": "dba9a67e2723bb7755e98dba38dff891234e0e2e8a1c80ccfeb77a5244660947",
+    "frozen_before_evaluation": true,
+    "synthetic_only": true,
+    "evaluation_eligible": false
+  },
+  "pipeline": [
+    "resume",
+    "structured_claim_extraction",
+    "claim_normalization",
+    "hybrid_claim_pair_retrieval",
+    "fine_tuned_minilm_nli",
+    "temporal_and_structured_reasoning",
+    "evidence_validation",
+    "human_review"
+  ],
+  "claim_extraction": {
+    "offset_accuracy": 1.0,
+    "claim_precision": null,
+    "claim_recall": null,
+    "reason": "Frozen complete-CV challenge has no independent human claim annotation; precision/recall are not fabricated."
+  },
+  "document_level": {
+    "strict_evidence_supported_contradiction_precision": 1.0,
+    "strict_evidence_supported_contradiction_recall": 0.3333333333333333,
+    "strict_false_positive_rate": 0.0,
+    "review_signal_precision": 0.25,
+    "review_signal_recall": 1.0,
+    "all_review_required": true
+  },
+  "runtime": {
+    "total_inference_seconds": 32.5578,
+    "mean_document_seconds": 2.0349,
+    "peak_observed_rss_bytes": 583983104,
+    "rss_delta_bytes": 430350336,
+    "device": "cpu",
+    "local_files_only": true
+  },
+  "records": [
+    {
+      "record_id": "frozen14f4:01",
+      "category": "reversed_dates_paraphrase",
+      "expected_relation": "contradicts",
+      "predicted_status": "potential_inconsistency",
+      "strict_contradiction": false,
+      "review_signal": true,
+      "claim_count": 5,
+      "claim_pair_count": 4,
+      "retrieval": {
+        "method": "hybrid_structured_lexical_sbert_union",
+        "candidate_pairs": 4,
+        "cross_section_pairs": 4,
+        "reasons": [
+          "structured_lexical_sbert_union"
+        ]
+      },
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "inference_seconds": 15.513196
+    },
+    {
+      "record_id": "frozen14f4:02",
+      "category": "duration_mismatch",
+      "expected_relation": "contradicts",
+      "predicted_status": "evidence_supported_contradiction",
+      "strict_contradiction": true,
+      "review_signal": true,
+      "claim_count": 4,
+      "claim_pair_count": 4,
+      "retrieval": {
+        "method": "hybrid_structured_lexical_sbert_union",
+        "candidate_pairs": 4,
+        "cross_section_pairs": 2,
+        "reasons": [
+          "structured_lexical_sbert_union"
+        ]
+      },
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "inference_seconds": 0.449496
+    },
+    {
+      "record_id": "frozen14f4:03",
+      "category": "legitimate_overlap",
+      "expected_relation": "consistent",
+      "predicted_status": "potential_inconsistency",
+      "strict_contradiction": false,
+      "review_signal": true,
+      "claim_count": 5,
+      "claim_pair_count": 7,
+      "retrieval": {
+        "method": "hybrid_structured_lexical_sbert_union",
+        "candidate_pairs": 7,
+        "cross_section_pairs": 4,
+        "reasons": [
+          "structured_lexical_sbert_union"
+        ]
+      },
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "inference_seconds": 0.527141
+    },
+    {
+      "record_id": "frozen14f4:04",
+      "category": "career_change",
+      "expected_relation": "consistent",
+      "predicted_status": "potential_inconsistency",
+      "strict_contradiction": false,
+      "review_signal": true,
+      "claim_count": 2,
+      "claim_pair_count": 1,
+      "retrieval": {
+        "method": "hybrid_structured_lexical_sbert_union",
+        "candidate_pairs": 1,
+        "cross_section_pairs": 0,
+        "reasons": [
+          "structured_lexical_sbert_union"
+        ]
+      },
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "inference_seconds": 0.915684
+    },
+    {
+      "record_id": "frozen14f4:05",
+      "category": "missing_information",
+      "expected_relation": "unknown",
+      "predicted_status": "no_contradiction_detected",
+      "strict_contradiction": false,
+      "review_signal": false,
+      "claim_count": 1,
+      "claim_pair_count": 0,
+      "retrieval": {
+        "method": "hybrid_structured_lexical_sbert_union",
+        "candidate_pairs": 0,
+        "cross_section_pairs": 0,
+        "reasons": []
+      },
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "inference_seconds": 0.278754
+    },
+    {
+      "record_id": "frozen14f4:06",
+      "category": "different_subjects",
+      "expected_relation": "consistent",
+      "predicted_status": "potential_inconsistency",
+      "strict_contradiction": false,
+      "review_signal": true,
+      "claim_count": 7,
+      "claim_pair_count": 12,
+      "retrieval": {
+        "method": "hybrid_structured_lexical_sbert_union",
+        "candidate_pairs": 12,
+        "cross_section_pairs": 6,
+        "reasons": [
+          "structured_lexical_sbert_union"
+        ]
+      },
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "inference_seconds": 0.238748
+    },
+    {
+      "record_id": "frozen14f4:07",
+      "category": "different_time_scopes",
+      "expected_relation": "consistent",
+      "predicted_status": "potential_inconsistency",
+      "strict_contradiction": false,
+      "review_signal": true,
+      "claim_count": 4,
+      "claim_pair_count": 4,
+      "retrieval": {
+        "method": "hybrid_structured_lexical_sbert_union",
+        "candidate_pairs": 4,
+        "cross_section_pairs": 3,
+        "reasons": [
+          "structured_lexical_sbert_union"
+        ]
+      },
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "inference_seconds": 0.22813
+    },
+    {
+      "record_id": "frozen14f4:08",
+      "category": "ambiguous_qualification",
+      "expected_relation": "unknown",
+      "predicted_status": "no_contradiction_detected",
+      "strict_contradiction": false,
+      "review_signal": false,
+      "claim_count": 1,
+      "claim_pair_count": 0,
+      "retrieval": {
+        "method": "hybrid_structured_lexical_sbert_union",
+        "candidate_pairs": 0,
+        "cross_section_pairs": 0,
+        "reasons": []
+      },
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "inference_seconds": 0.357817
+    },
+    {
+      "record_id": "frozen14f4:09",
+      "category": "numeric_contradiction",
+      "expected_relation": "contradicts",
+      "predicted_status": "potential_inconsistency",
+      "strict_contradiction": false,
+      "review_signal": true,
+      "claim_count": 1,
+      "claim_pair_count": 0,
+      "retrieval": {
+        "method": "hybrid_structured_lexical_sbert_union",
+        "candidate_pairs": 0,
+        "cross_section_pairs": 0,
+        "reasons": []
+      },
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "inference_seconds": 0.233517
+    },
+    {
+      "record_id": "frozen14f4:10",
+      "category": "cross_section_scope",
+      "expected_relation": "unknown",
+      "predicted_status": "potential_inconsistency",
+      "strict_contradiction": false,
+      "review_signal": true,
+      "claim_count": 4,
+      "claim_pair_count": 6,
+      "retrieval": {
+        "method": "hybrid_structured_lexical_sbert_union",
+        "candidate_pairs": 6,
+        "cross_section_pairs": 5,
+        "reasons": [
+          "structured_lexical_sbert_union"
+        ]
+      },
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "inference_seconds": 0.268187
+    },
+    {
+      "record_id": "frozen14f4:11",
+      "category": "unusual_consistent_career",
+      "expected_relation": "consistent",
+      "predicted_status": "potential_inconsistency",
+      "strict_contradiction": false,
+      "review_signal": true,
+      "claim_count": 3,
+      "claim_pair_count": 3,
+      "retrieval": {
+        "method": "hybrid_structured_lexical_sbert_union",
+        "candidate_pairs": 3,
+        "cross_section_pairs": 0,
+        "reasons": [
+          "structured_lexical_sbert_union"
+        ]
+      },
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "inference_seconds": 0.2422
+    },
+    {
+      "record_id": "frozen14f4:12",
+      "category": "negation",
+      "expected_relation": "unknown",
+      "predicted_status": "potential_inconsistency",
+      "strict_contradiction": false,
+      "review_signal": true,
+      "claim_count": 4,
+      "claim_pair_count": 6,
+      "retrieval": {
+        "method": "hybrid_structured_lexical_sbert_union",
+        "candidate_pairs": 6,
+        "cross_section_pairs": 5,
+        "reasons": [
+          "structured_lexical_sbert_union"
+        ]
+      },
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "inference_seconds": 0.500595
+    },
+    {
+      "record_id": "frozen14f4:13",
+      "category": "aspiration",
+      "expected_relation": "unknown",
+      "predicted_status": "potential_inconsistency",
+      "strict_contradiction": false,
+      "review_signal": true,
+      "claim_count": 2,
+      "claim_pair_count": 1,
+      "retrieval": {
+        "method": "hybrid_structured_lexical_sbert_union",
+        "candidate_pairs": 1,
+        "cross_section_pairs": 1,
+        "reasons": [
+          "structured_lexical_sbert_union"
+        ]
+      },
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "inference_seconds": 0.366537
+    },
+    {
+      "record_id": "frozen14f4:14",
+      "category": "technology_timeline",
+      "expected_relation": "unknown",
+      "predicted_status": "no_contradiction_detected",
+      "strict_contradiction": false,
+      "review_signal": false,
+      "claim_count": 4,
+      "claim_pair_count": 2,
+      "retrieval": {
+        "method": "hybrid_structured_lexical_sbert_union",
+        "candidate_pairs": 2,
+        "cross_section_pairs": 1,
+        "reasons": [
+          "structured_lexical_sbert_union"
+        ]
+      },
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "inference_seconds": 0.418491
+    },
+    {
+      "record_id": "frozen14f4:15",
+      "category": "credential_evidence",
+      "expected_relation": "unknown",
+      "predicted_status": "insufficient_evidence",
+      "strict_contradiction": false,
+      "review_signal": false,
+      "claim_count": 1,
+      "claim_pair_count": 0,
+      "retrieval": {
+        "method": "hybrid_structured_lexical_sbert_union",
+        "candidate_pairs": 0,
+        "cross_section_pairs": 0,
+        "reasons": []
+      },
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "inference_seconds": 0.656889
+    },
+    {
+      "record_id": "frozen14f4:16",
+      "category": "same_skill_scope",
+      "expected_relation": "consistent",
+      "predicted_status": "potential_inconsistency",
+      "strict_contradiction": false,
+      "review_signal": true,
+      "claim_count": 4,
+      "claim_pair_count": 3,
+      "retrieval": {
+        "method": "hybrid_structured_lexical_sbert_union",
+        "candidate_pairs": 3,
+        "cross_section_pairs": 2,
+        "reasons": [
+          "structured_lexical_sbert_union"
+        ]
+      },
+      "offsets_valid": true,
+      "review_required": true,
+      "fraud_verdict": null,
+      "inference_seconds": 0.859321
+    }
+  ],
+  "limitations": [
+    "The challenge labels are synthetic development references, not human ground truth.",
+    "Strict contradiction means evidence-supported rule output; NLI and review signals remain potential observations.",
+    "This run does not establish real-world integrity or fraud detection accuracy.",
+    "No fraud verdict is emitted and no automatic rejection is performed."
+  ]
+}

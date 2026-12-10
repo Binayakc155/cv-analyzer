@@ -1,0 +1,254 @@
+{
+  "schema_version": "integrity_semantic_integration_v1",
+  "dataset": "evaluation\\phase14f1\\data\\datasets\\cv_integrity_reconstructed_v3.jsonl",
+  "train_records": 1920,
+  "validation_records": 1920,
+  "test_records": 1920,
+  "synthetic_only": true,
+  "evaluation_eligible": false,
+  "baseline_results": {
+    "tfidf_logistic_regression": {
+      "macro_f1": 0.48888888888888893,
+      "contradiction_precision": 0.5454545454545454,
+      "contradiction_recall": 0.8571428571428571,
+      "confusion_matrix": [
+        [
+          720,
+          0,
+          120
+        ],
+        [
+          480,
+          0,
+          0
+        ],
+        [
+          120,
+          0,
+          480
+        ]
+      ],
+      "labels": [
+        "contradicts",
+        "consistent",
+        "unknown"
+      ],
+      "training_seconds": 0.135307,
+      "features": 1250
+    },
+    "structured_random_forest": {
+      "macro_f1": 0.41269841269841273,
+      "contradiction_precision": 0.5,
+      "contradiction_recall": 1.0,
+      "confusion_matrix": [
+        [
+          840,
+          0,
+          0
+        ],
+        [
+          480,
+          0,
+          0
+        ],
+        [
+          360,
+          0,
+          240
+        ]
+      ],
+      "labels": [
+        "contradicts",
+        "consistent",
+        "unknown"
+      ],
+      "training_seconds": 0.597177
+    }
+  },
+  "warnings": [
+    "These baselines are re-fit only on the reconstructed synthetic development benchmark.",
+    "No result is evidence of real-world validity or human-labelled performance.",
+    "The semantic adapter is research-only and has not been connected to backend APIs.",
+    "The cases are fictional smoke tests, not an evaluation set or human ground truth."
+  ],
+  "pretrained_nli_integration": {
+    "status": "verified",
+    "cases": [
+      {
+        "case_id": "synthetic_conflicting_experience",
+        "assessment_status": "potential_inconsistency",
+        "nli_pairs": [
+          {
+            "pair_id": "pair:0000",
+            "left_claim_id": "claim:0000",
+            "right_claim_id": "claim:0001",
+            "label": "contradiction",
+            "scores": {
+              "contradiction": 0.9986047148704529,
+              "entailment": 0.0002933327341452241,
+              "neutral": 0.0011019353987649083
+            },
+            "model": "cross-encoder/nli-MiniLM2-L6-H768",
+            "verified_pretrained": true,
+            "inference_seconds_per_pair": 0.0699043000004167
+          }
+        ],
+        "nli_findings": [
+          {
+            "outcome": "potential_inconsistency",
+            "category": "semantic_claim_conflict",
+            "explanation": "The local pretrained NLI model identified a possible contradiction between two resume claims; contextual and human review are required.",
+            "method": "pretrained_nli",
+            "rule_version": "nli-MiniLM2-L6-H768",
+            "uncertainty": "high",
+            "claim_ids": [
+              "claim:0000",
+              "claim:0001"
+            ],
+            "evidence": [
+              {
+                "claim_id": "claim:0000",
+                "text": "The experience section says Alex worked at Maple Analytics from 2020 to 2022.",
+                "start": 0,
+                "end": 77
+              },
+              {
+                "claim_id": "claim:0001",
+                "text": "The summary says Alex never worked there.",
+                "start": 78,
+                "end": 119
+              }
+            ],
+            "alternatives": [
+              "NLI can confuse scope, dates, negation or unrelated claims; this is not proof of fraud."
+            ],
+            "abstention_reason": null,
+            "weak_signal": true
+          }
+        ],
+        "review_required": true,
+        "fraud_verdict": null,
+        "model_provenance": {
+          "engine": "advanced_cv_integrity_engine_v2_semantic_research",
+          "semantic_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "pretrained_nli_verified": true,
+          "existing_anomaly_model_reused": false,
+          "device": "cpu",
+          "knowledge_reference_version": "cv_integrity_knowledge_v1",
+          "nli_local_only": true,
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d"
+        }
+      },
+      {
+        "case_id": "synthetic_consistent_claims",
+        "assessment_status": "no_contradiction_detected",
+        "nli_pairs": [
+          {
+            "pair_id": "pair:0000",
+            "left_claim_id": "claim:0000",
+            "right_claim_id": "claim:0001",
+            "label": "neutral",
+            "scores": {
+              "contradiction": 0.0036940451245754957,
+              "entailment": 0.0016611769096925855,
+              "neutral": 0.9946447610855103
+            },
+            "model": "cross-encoder/nli-MiniLM2-L6-H768",
+            "verified_pretrained": true,
+            "inference_seconds_per_pair": 0.047672200000306475
+          }
+        ],
+        "nli_findings": [],
+        "review_required": true,
+        "fraud_verdict": null,
+        "model_provenance": {
+          "engine": "advanced_cv_integrity_engine_v2_semantic_research",
+          "semantic_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "pretrained_nli_verified": true,
+          "existing_anomaly_model_reused": false,
+          "device": "cpu",
+          "knowledge_reference_version": "cv_integrity_knowledge_v1",
+          "nli_local_only": true,
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d"
+        }
+      },
+      {
+        "case_id": "synthetic_aspirational_claim",
+        "assessment_status": "potential_inconsistency",
+        "nli_pairs": [
+          {
+            "pair_id": "pair:0000",
+            "left_claim_id": "claim:0000",
+            "right_claim_id": "claim:0001",
+            "label": "contradiction",
+            "scores": {
+              "contradiction": 0.9612403512001038,
+              "entailment": 0.00460804533213377,
+              "neutral": 0.034151576459407806
+            },
+            "model": "cross-encoder/nli-MiniLM2-L6-H768",
+            "verified_pretrained": true,
+            "inference_seconds_per_pair": 0.044969200000196
+          }
+        ],
+        "nli_findings": [
+          {
+            "outcome": "potential_inconsistency",
+            "category": "semantic_claim_conflict",
+            "explanation": "The local pretrained NLI model identified a possible contradiction between two resume claims; contextual and human review are required.",
+            "method": "pretrained_nli",
+            "rule_version": "nli-MiniLM2-L6-H768",
+            "uncertainty": "high",
+            "claim_ids": [
+              "claim:0000",
+              "claim:0001"
+            ],
+            "evidence": [
+              {
+                "claim_id": "claim:0000",
+                "text": "Alex is interested in learning Kubernetes.",
+                "start": 0,
+                "end": 42
+              },
+              {
+                "claim_id": "claim:0001",
+                "text": "No production Kubernetes work is described.",
+                "start": 43,
+                "end": 86
+              }
+            ],
+            "alternatives": [
+              "NLI can confuse scope, dates, negation or unrelated claims; this is not proof of fraud."
+            ],
+            "abstention_reason": null,
+            "weak_signal": true
+          }
+        ],
+        "review_required": true,
+        "fraud_verdict": null,
+        "model_provenance": {
+          "engine": "advanced_cv_integrity_engine_v2_semantic_research",
+          "semantic_model": "cross-encoder/nli-MiniLM2-L6-H768",
+          "pretrained_nli_verified": true,
+          "existing_anomaly_model_reused": false,
+          "device": "cpu",
+          "knowledge_reference_version": "cv_integrity_knowledge_v1",
+          "nli_local_only": true,
+          "nli_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d"
+        }
+      }
+    ],
+    "case_count": 3,
+    "elapsed_seconds": 15.742338,
+    "rss_before_bytes": 23867392,
+    "rss_after_bytes": 731910144,
+    "rss_delta_bytes": 708042752,
+    "offline": true,
+    "cpu_only": true
+  },
+  "safety_invariants": {
+    "fraud_verdict_always_null": true,
+    "review_required_always_true": true,
+    "application_integration": false
+  }
+}

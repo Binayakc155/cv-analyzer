@@ -1,0 +1,108 @@
+{
+  "schema_version": "screening_end_to_end_evaluation_v2",
+  "scope": "fictional_local_end_to_end_screening_cases",
+  "cases": [
+    {
+      "case_id": "high_fit",
+      "research_order_position": 1,
+      "experimental_score": 0.0034784485003334087,
+      "status": "evidence_review",
+      "review_required": true,
+      "reference_label_for_validation_only": 1,
+      "candidate_rejection": false
+    },
+    {
+      "case_id": "transferable",
+      "research_order_position": 2,
+      "experimental_score": 0.0034784485003334087,
+      "status": "evidence_review",
+      "review_required": true,
+      "reference_label_for_validation_only": 1,
+      "candidate_rejection": false
+    },
+    {
+      "case_id": "partial_fit",
+      "research_order_position": 3,
+      "experimental_score": 0.0034719058738747564,
+      "status": "evidence_review",
+      "review_required": true,
+      "reference_label_for_validation_only": 1,
+      "candidate_rejection": false
+    },
+    {
+      "case_id": "missing",
+      "research_order_position": 4,
+      "experimental_score": 0.000981178355563649,
+      "status": "evidence_review",
+      "review_required": true,
+      "reference_label_for_validation_only": 0,
+      "candidate_rejection": false
+    },
+    {
+      "case_id": "project",
+      "research_order_position": 5,
+      "experimental_score": 0.0001592881201210734,
+      "status": "evidence_review",
+      "review_required": true,
+      "reference_label_for_validation_only": 1,
+      "candidate_rejection": false
+    },
+    {
+      "case_id": "ambiguous",
+      "research_order_position": 6,
+      "experimental_score": 0.00011903423269845375,
+      "status": "evidence_review",
+      "review_required": true,
+      "reference_label_for_validation_only": 0,
+      "candidate_rejection": false
+    },
+    {
+      "case_id": "aspirational",
+      "research_order_position": 7,
+      "experimental_score": 0.00010277043404082294,
+      "status": "evidence_review",
+      "review_required": true,
+      "reference_label_for_validation_only": 0,
+      "candidate_rejection": false
+    },
+    {
+      "case_id": "irrelevant",
+      "research_order_position": 8,
+      "experimental_score": 8.749131989642602e-05,
+      "status": "evidence_review",
+      "review_required": true,
+      "reference_label_for_validation_only": 0,
+      "candidate_rejection": false
+    },
+    {
+      "case_id": "stuffed",
+      "research_order_position": 9,
+      "experimental_score": 8.749131989642602e-05,
+      "status": "evidence_review",
+      "review_required": true,
+      "reference_label_for_validation_only": 0,
+      "candidate_rejection": false
+    },
+    {
+      "case_id": "negated",
+      "research_order_position": 10,
+      "experimental_score": 8.581594679897652e-05,
+      "status": "evidence_review",
+      "review_required": true,
+      "reference_label_for_validation_only": 0,
+      "candidate_rejection": false
+    }
+  ],
+  "runtime": {
+    "model_scoring_seconds": 0.517932,
+    "device": "cpu",
+    "checkpoint": "evaluation/phase14f3/checkpoints/histogram_gradient_boosting_v1.joblib"
+  },
+  "synthetic_only": true,
+  "evaluation_eligible": false,
+  "limitations": [
+    "The order is a research diagnostic over fictional cases, not a hiring decision or probability.",
+    "All cases remain evidence_review and no automatic rejection is performed.",
+    "Reference labels are synthetic functional fixtures, not human ground truth."
+  ]
+}

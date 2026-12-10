@@ -1,0 +1,37 @@
+{
+  "schema_version": "phase14e_integrity_manifest_v1",
+  "source_datasets": [
+    {
+      "path": "evaluation/phase14c4/integrity/cv_integrity_development_v2.jsonl",
+      "records": 5000,
+      "sha256": "3ad8faa79dc58e175d434ae481e7026d7ee9d60afc14584e3af61d8f423de3c4",
+      "label_provenance": "synthetic_development_only",
+      "evaluation_eligible": false
+    }
+  ],
+  "phase14e_datasets": [
+    {
+      "path": "evaluation/phase14e/data/challenge/cv_integrity_challenge_v1.jsonl",
+      "records": 12,
+      "sha256": "e0f944144ad03ed9f4d208a3c3ddd6bdf923a15abaa17d2bad9f13311fcbbc5d",
+      "label_provenance": "synthetic_adversarial_development_only",
+      "evaluation_eligible": false
+    },
+    {
+      "path": "evaluation/phase14e/data/clean/cv_integrity_clean_research_v1.jsonl",
+      "records": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "empty_after_strict_template_leakage_quarantine",
+      "evaluation_eligible": false
+    },
+    {
+      "path": "evaluation/phase14e/data/clean/cv_integrity_quarantine_v1.jsonl",
+      "records": 5000,
+      "sha256": "2c26e498ea376b5f518ec2f0a88aa27ff1696932fe016718dacaeb89f3e2cb86",
+      "status": "diagnostic_quarantine",
+      "evaluation_eligible": false
+    }
+  ],
+  "human_labels": false,
+  "independent_evaluation_ready": false
+}

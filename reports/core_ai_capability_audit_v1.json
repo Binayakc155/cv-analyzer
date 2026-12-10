@@ -1,0 +1,217 @@
+{
+  "schema_version": "1.0",
+  "phase": "14A",
+  "verified_at": "2026-12-09",
+  "audit_scope": "Read-only source, artifact-configuration, registry, and historical verification-report audit of CV screening, ranking, inconsistency, and fake-CV detection capabilities.",
+  "development_freeze": {
+    "non_core_features_frozen": true,
+    "training_performed": false,
+    "dependencies_changed": false,
+    "model_artifacts_modified": false,
+    "backend_or_frontend_changed": false,
+    "next_phase_started": false
+  },
+  "evidence_sources": [
+    "AGENTS.md",
+    "PROJECT_CONTEXT.md",
+    "PROJECT_STATUS.md",
+    "MODEL_REGISTRY.json",
+    "models/ner_pipeline_v1/pipeline.py",
+    "models/skill_engine_v1/skill_engine.py",
+    "models/skill_context_v1/context_extractor.py",
+    "models/skill_possession_v1/possession.py",
+    "models/jd_requirements_v1/requirements.py",
+    "models/matching_score_v1/scoring.py",
+    "models/ranking_engine_v1/ranking_engine.py",
+    "models/anomaly_final_v1/inference.py",
+    "models/skill_gap_v2/skill_gap.py",
+    "models/skill_gap_hybrid_v3/skill_gap.py",
+    "app/services/resume_extraction_service.py",
+    "app/services/skill_service.py",
+    "app/services/matching_service.py",
+    "app/services/scoring_service.py",
+    "app/services/ranking_service.py",
+    "app/services/anomaly_service.py",
+    "app/services/employment_record_service.py",
+    "app/services/recommendation_service.py",
+    "reports/model_runtime_verification_v1.json",
+    "reports/model_compatibility_verification_v1.json",
+    "reports/skill_matching_verification_v1.json",
+    "reports/scoring_ranking_verification_v1.json",
+    "reports/anomaly_detection_verification_v1.json",
+    "reports/skill_gap_roadmap_verification_v1.json",
+    "reports/backend_performance_v1.json",
+    "tests/test_skill_matching_integration.py",
+    "tests/test_phase12g_integration.py",
+    "tests/test_anomaly_unit.py",
+    "tests/test_phase12h_integration.py"
+  ],
+  "screening_capabilities": [
+    {
+      "capability": "resume_parsing_and_entity_extraction",
+      "status": "implemented_prototype",
+      "evidence": "PyPDF/python-docx parsing, constrained BERT BIO decoding, overlapping windows, offsets, and regex contact extraction",
+      "limitations": ["OCR deferred", "employment and education relationships are not inferred", "real-resume quality is unverified"]
+    },
+    {
+      "capability": "skill_normalization_and_possession",
+      "status": "implemented_prototype",
+      "evidence": "Local taxonomy/alias normalization, contextual extraction, optional NER, possession labels, evidence offsets",
+      "limitations": ["unknown/ambiguous mentions require review", "claims are not verified competencies", "scope logic is pattern-based"]
+    },
+    {
+      "capability": "jd_requirement_classification",
+      "status": "partially_implemented",
+      "evidence": "Clause rule classifier and local contextual BERT requirement model",
+      "limitations": ["long-range scope and coordination remain brittle", "disagreement becomes review", "no licensed representative evaluation found"]
+    },
+    {
+      "capability": "resume_job_matching",
+      "status": "implemented_prototype",
+      "evidence": "Original/contextual BERT classifiers plus frozen SBERT semantic similarity and skill evidence",
+      "limitations": ["softmax outputs are not calibrated probabilities", "prototype-only and human review required", "semantic bias/privacy risk remains"]
+    },
+    {
+      "capability": "weighted_match_scoring",
+      "status": "implemented_prototype",
+      "evidence": "Configured weighted feature fusion, null-aware features, available-weight renormalization",
+      "limitations": ["experience, education, and certification features are unavailable in the inspected scorer", "score is not a hiring probability"]
+    },
+    {
+      "capability": "candidate_retrieval_and_ranking",
+      "status": "implemented_prototype",
+      "evidence": "Fine-tuned SBERT, FAISS IndexFlatIP, neural pointwise ranker, synthetic calibrator, evidence-review abstention",
+      "limitations": ["pointwise objective is limited for ordering", "representative ranking evaluation is not available", "synthetic calibration is not a hiring probability"]
+    },
+    {
+      "capability": "experience_education_certification_project_relevance",
+      "status": "partially_implemented",
+      "evidence": "NER labels and conservative employment-record preparation exist",
+      "limitations": ["no robust relation graph", "no role/seniority/recency relevance model", "no qualification equivalence or credential verification", "project relevance is not a first-class ranking feature"]
+    },
+    {
+      "capability": "screening_explainability",
+      "status": "partially_implemented",
+      "evidence": "Evidence spans, matched/unconfirmed IDs, feature breakdowns, provenance, disagreement, review flags",
+      "limitations": ["evidence presentation is not a causal explanation", "SHAP/LIME claims are unsupported", "missing evidence is not proof of absence"]
+    },
+    {
+      "capability": "fairness_and_calibration",
+      "status": "unverified",
+      "evidence": "No subgroup/calibration study was found in the inspected local evidence",
+      "limitations": ["no representative benchmark", "raw text and embeddings may contain proxy bias", "no validated probability interpretation"]
+    }
+  ],
+  "fake_cv_capabilities": [
+    {
+      "capability": "chronology_rules",
+      "status": "implemented_prototype",
+      "evidence": "Reversed dates, negative claims, duration mismatch, invalid/missing evidence states",
+      "limitations": ["depends on correct entity/date linking", "approximate and concurrent histories may be legitimate"]
+    },
+    {
+      "capability": "experimental_chronology_autoencoder",
+      "status": "implemented_experimental",
+      "evidence": "Five-feature local autoencoder with scaler and saved reconstruction threshold",
+      "limitations": ["training population and threshold provenance are not documented locally", "not calibrated as fraud probability", "cross-version sklearn warning exists"]
+    },
+    {
+      "capability": "employment_relationship_reconstruction",
+      "status": "partial_conservative",
+      "evidence": "Nearby-date and ordered company/designation preparation with evidence quality labels",
+      "limitations": ["relationships are ambiguous/model-assisted and require human verification"]
+    },
+    {
+      "capability": "semantic_contradiction_and_cross_section_consistency",
+      "status": "unimplemented",
+      "evidence": "No claim-pair NLI or cross-section relation graph found in inspected source",
+      "limitations": ["summary, experience, project, education, certification, and skill contradictions are not systematically compared"]
+    },
+    {
+      "capability": "technology_timeline_validation",
+      "status": "unimplemented",
+      "evidence": "No technology release/availability knowledge base or temporal validator found",
+      "limitations": ["timeline plausibility is not assessed"]
+    },
+    {
+      "capability": "duplicate_keyword_and_document_integrity_detection",
+      "status": "unimplemented",
+      "evidence": "No duplicate-content, keyword-stuffing, metadata/forensic, or image-integrity detector found",
+      "limitations": ["format validation is not document authenticity verification"]
+    },
+    {
+      "capability": "fraud_classification_or_external_verification",
+      "status": "intentionally_unimplemented",
+      "evidence": "Existing API and documentation state that observations require review and are not proof of fraud",
+      "limitations": ["no external verification workflow; no automatic rejection"]
+    }
+  ],
+  "dataset_license_findings": {
+    "local_training_manifests_found": false,
+    "local_annotation_guidelines_found": false,
+    "complete_dataset_license_records_found": false,
+    "consent_and_demographic_composition_verified": false,
+    "finding": "The local workspace does not provide enough provenance evidence to identify or validate the original training datasets. This is unknown, not evidence that the datasets lack licenses.",
+    "required_before_training": ["dataset cards", "license/consent records", "source hashes", "person/document/source-disjoint split manifests", "leakage review"]
+  },
+  "evaluation_findings": {
+    "offline_runtime_cases": {
+      "passed": 13,
+      "total": 13,
+      "scope": "historical local CPU/offline smoke verification with fictional short resume/JD examples",
+      "interpretation": "integration evidence only; not accuracy, fairness, calibration, or hiring validation"
+    },
+    "historical_integration_evidence": [
+      {"report": "reports/skill_matching_verification_v1.json", "tests_passed": 18, "tests_failed": 0, "scope": "skill/matching integration"},
+      {"report": "reports/scoring_ranking_verification_v1.json", "tests_passed": 19, "tests_failed": 0, "scope": "scoring/ranking integration"},
+      {"report": "reports/anomaly_detection_verification_v1.json", "tests_passed": 23, "tests_failed": 0, "scope": "chronology anomaly integration"},
+      {"report": "reports/skill_gap_roadmap_verification_v1.json", "tests_passed": 29, "tests_failed": 0, "scope": "skill-gap/roadmap integration"}
+    ],
+    "explicit_synthetic_quality_evidence": {
+      "source": "reports/skill_gap_roadmap_verification_v1.json",
+      "extraction_precision": 1.0,
+      "extraction_recall": 0.9625,
+      "requirement_priority_accuracy": 0.760417,
+      "result_accuracy": 0.785417,
+      "macro_f1": 0.799404,
+      "joint_decision_accuracy": 0.7375,
+      "quality_gates": "failed_as_reported",
+      "scope_warning": "These figures must not be generalized to screening or fake-CV detection performance."
+    },
+    "missing_evidence": ["representative licensed benchmark", "locked leakage-safe test set", "calibration curves", "subgroup/fairness analysis", "human-review agreement", "real-world external verification study"]
+  },
+  "prioritized_opportunities": [
+    {"priority": "P0", "area": "data governance and provenance", "reason": "No later model claim is credible without dataset identity, license, consent, and leakage-safe splits"},
+    {"priority": "P0", "area": "claim-level benchmark and annotation schema", "reason": "Provides a measurable target for extraction, relation, relevance, contradiction, and abstention"},
+    {"priority": "P1", "area": "structured evidence/experience graph", "reason": "Addresses current relationship and qualification limitations and supports both tracks"},
+    {"priority": "P1", "area": "NLI with unknown/abstain", "reason": "Improves semantic scope and contradiction review without forcing binary conclusions"},
+    {"priority": "P1", "area": "pairwise/listwise ranking experiments", "reason": "Better aligns training objective with candidate ordering than current pointwise ranker"},
+    {"priority": "P2", "area": "fairness/calibration/robustness", "reason": "Needed before any stronger decision-support interpretation"},
+    {"priority": "P2", "area": "duplicate, stuffing, timeline, and document signals", "reason": "Expands fake-CV review coverage while preserving separate reason codes"}
+  ],
+  "roadmap_gates": [
+    "Do not train until provenance, licensing, split, and leakage controls are documented.",
+    "Do not promote a model without locked evaluation, uncertainty/abstention analysis, and human-review procedures.",
+    "Do not convert anomaly or ranking outputs into fraud labels, hiring probabilities, or automatic rejection.",
+    "Keep original artifacts immutable and integration outputs backward-compatible with review/privacy controls."
+  ],
+  "restrictions_observed": [
+    "No model training",
+    "No dependency installation",
+    "No artifact modifications",
+    "No backend or frontend changes",
+    "No private-data collection",
+    "No automatic candidate rejection",
+    "No fraud claims",
+    "No next phase started"
+  ],
+  "limitations": [
+    "Audit evidence is local and documentation/source dependent.",
+    "Original research notebooks, training datasets, labels, and licensing records were not present in the local workspace.",
+    "Historical runtime and integration reports are not independent model evaluations.",
+    "No current tests were rerun as part of this audit; the report cites historical evidence only.",
+    "Production readiness, cross-browser behavior, load capacity, security penetration, and real-world hiring validity remain unverified."
+  ],
+  "status": "audit_completed_planning_only",
+  "next_phase_not_started": true
+}

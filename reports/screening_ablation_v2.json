@@ -1,0 +1,216 @@
+{
+  "schema_version": "screening_ablation_v2",
+  "scope": "clean_synthetic_grouped_test",
+  "feature_matrix": "evaluation/phase14f3/cache/screening_feature_matrix_v1.npz",
+  "models": {
+    "lexical_only": {
+      "feature_names": [
+        "lexical_similarity"
+      ],
+      "feature_count": 1,
+      "training_seconds": 1.6579,
+      "validation_records": 990,
+      "test_records": 1089,
+      "classification": {
+        "macro_f1": 0.9164877300613496,
+        "precision": 0.8865814696485623,
+        "recall": 0.9668989547038328,
+        "false_positive_rate": 0.1378640776699029,
+        "positive_rate": 0.5748393021120294,
+        "threshold": 0.3259049400407522
+      },
+      "ranking": {
+        "ndcg_at_5": 0.8289529742500333,
+        "ndcg_at_10": 0.8297566924507603,
+        "recall_at_5": 0.8383639545056867,
+        "recall_at_10": 0.8398950131233596,
+        "mrr": 0.8293963254593176,
+        "groups": 381
+      },
+      "target_derived_features": []
+    },
+    "semantic_only": {
+      "feature_names": [
+        "frozen_sbert_similarity",
+        "finetuned_sbert_similarity"
+      ],
+      "feature_count": 2,
+      "training_seconds": 0.8455,
+      "validation_records": 990,
+      "test_records": 1089,
+      "classification": {
+        "macro_f1": 0.6942886765546745,
+        "precision": 0.6845238095238095,
+        "recall": 0.8013937282229965,
+        "false_positive_rate": 0.4116504854368932,
+        "positive_rate": 0.6170798898071626,
+        "threshold": 0.402635710423092
+      },
+      "ranking": {
+        "ndcg_at_5": 0.7841031335484601,
+        "ndcg_at_10": 0.7848330872466793,
+        "recall_at_5": 0.8385826771653543,
+        "recall_at_10": 0.8398950131233596,
+        "mrr": 0.7769028871391076,
+        "groups": 381
+      },
+      "target_derived_features": []
+    },
+    "structured_only": {
+      "feature_names": [
+        "mandatory_skill_coverage",
+        "preferred_skill_coverage",
+        "experience_relevance",
+        "education_relevance",
+        "certification_relevance",
+        "project_relevance",
+        "role_title_relevance",
+        "missing_mandatory_rate",
+        "negation_indicator",
+        "aspiration_indicator",
+        "familiarity_indicator",
+        "keyword_stuffing_indicator",
+        "evidence_length_signal",
+        "missing_evidence_rate"
+      ],
+      "feature_count": 14,
+      "training_seconds": 0.9243,
+      "validation_records": 990,
+      "test_records": 1089,
+      "classification": {
+        "macro_f1": 0.9676191608932234,
+        "precision": 0.9425287356321839,
+        "recall": 1.0,
+        "false_positive_rate": 0.06796116504854369,
+        "positive_rate": 0.559228650137741,
+        "threshold": 0.025155638203023384
+      },
+      "ranking": {
+        "ndcg_at_5": 0.8264663016929812,
+        "ndcg_at_10": 0.8269050430445986,
+        "recall_at_5": 0.8390201224846893,
+        "recall_at_10": 0.8398950131233596,
+        "mrr": 0.8232720909886263,
+        "groups": 381
+      },
+      "target_derived_features": []
+    },
+    "lexical_semantic": {
+      "feature_names": [
+        "lexical_similarity",
+        "frozen_sbert_similarity",
+        "finetuned_sbert_similarity"
+      ],
+      "feature_count": 3,
+      "training_seconds": 0.8872,
+      "validation_records": 990,
+      "test_records": 1089,
+      "classification": {
+        "macro_f1": 0.9324841586571739,
+        "precision": 0.9126853377265239,
+        "recall": 0.9651567944250871,
+        "false_positive_rate": 0.1029126213592233,
+        "positive_rate": 0.5573921028466483,
+        "threshold": 0.3750291658689771
+      },
+      "ranking": {
+        "ndcg_at_5": 0.8353200358578178,
+        "ndcg_at_10": 0.8353200358578178,
+        "recall_at_5": 0.8398950131233596,
+        "recall_at_10": 0.8398950131233596,
+        "mrr": 0.8333333333333334,
+        "groups": 381
+      },
+      "target_derived_features": []
+    },
+    "full_hybrid": {
+      "feature_names": [
+        "lexical_similarity",
+        "frozen_sbert_similarity",
+        "finetuned_sbert_similarity",
+        "mandatory_skill_coverage",
+        "preferred_skill_coverage",
+        "experience_relevance",
+        "education_relevance",
+        "certification_relevance",
+        "project_relevance",
+        "role_title_relevance",
+        "missing_mandatory_rate",
+        "negation_indicator",
+        "aspiration_indicator",
+        "familiarity_indicator",
+        "keyword_stuffing_indicator",
+        "evidence_length_signal",
+        "missing_evidence_rate"
+      ],
+      "feature_count": 17,
+      "training_seconds": 1.0301,
+      "validation_records": 990,
+      "test_records": 1089,
+      "classification": {
+        "macro_f1": 0.9685781498228034,
+        "precision": 0.9485049833887044,
+        "recall": 0.9947735191637631,
+        "false_positive_rate": 0.06019417475728155,
+        "positive_rate": 0.5528007346189164,
+        "threshold": 0.10013500923111311
+      },
+      "ranking": {
+        "ndcg_at_5": 0.8396843065331974,
+        "ndcg_at_10": 0.8396843065331974,
+        "recall_at_5": 0.8398950131233596,
+        "recall_at_10": 0.8398950131233596,
+        "mrr": 0.8398950131233596,
+        "groups": 381
+      },
+      "target_derived_features": []
+    },
+    "full_without_missing_evidence": {
+      "feature_names": [
+        "lexical_similarity",
+        "frozen_sbert_similarity",
+        "finetuned_sbert_similarity",
+        "mandatory_skill_coverage",
+        "preferred_skill_coverage",
+        "experience_relevance",
+        "education_relevance",
+        "certification_relevance",
+        "project_relevance",
+        "role_title_relevance",
+        "missing_mandatory_rate",
+        "negation_indicator",
+        "aspiration_indicator",
+        "familiarity_indicator",
+        "keyword_stuffing_indicator",
+        "evidence_length_signal"
+      ],
+      "feature_count": 16,
+      "training_seconds": 0.8821,
+      "validation_records": 990,
+      "test_records": 1089,
+      "classification": {
+        "macro_f1": 0.9685781498228034,
+        "precision": 0.9485049833887044,
+        "recall": 0.9947735191637631,
+        "false_positive_rate": 0.06019417475728155,
+        "positive_rate": 0.5528007346189164,
+        "threshold": 0.10013500923111311
+      },
+      "ranking": {
+        "ndcg_at_5": 0.8396843065331974,
+        "ndcg_at_10": 0.8396843065331974,
+        "recall_at_5": 0.8398950131233596,
+        "recall_at_10": 0.8398950131233596,
+        "mrr": 0.8398950131233596,
+        "groups": 381
+      },
+      "target_derived_features": []
+    }
+  },
+  "synthetic_only": true,
+  "evaluation_eligible": false,
+  "limitations": [
+    "Ablation values are synthetic development diagnostics; they do not establish generalization.",
+    "Feature availability and missing evidence are measured, not imputed as positive evidence."
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "phase": "13I-B",
+  "purpose": "Representative UI/UX audit evidence using fictional Phase 13H data",
+  "captured_at": "2026-12-09",
+  "browser": {
+    "engine": "Chromium",
+    "version": "140.0.7339.186",
+    "playwright": "1.55.1"
+  },
+  "source_run": {
+    "suite": "frontend/tests/phase13h.spec.ts",
+    "result": "6 passed, 0 failed, 0 skipped",
+    "fixture_namespace": "phase13h-*",
+    "database": "cv_analyzer_test",
+    "application_database_modified": false
+  },
+  "screenshots": [
+    {
+      "file": "landing-desktop.png",
+      "route": "/",
+      "surface": "public landing page",
+      "viewport": "1440x900",
+      "theme": "light",
+      "data": "public/static content",
+      "bytes": 272019,
+      "sha256": "38F6084A8897B89E5AAE98CA6C8B431501D2D02DB82E9D9BCEC84F513088C7F1"
+    },
+    {
+      "file": "landing-mobile-dark.png",
+      "route": "/",
+      "surface": "public landing page",
+      "viewport": "390x844",
+      "theme": "dark",
+      "data": "public/static content",
+      "bytes": 266341,
+      "sha256": "3A8E978E63ED4DE78ECE7F117DB3A015ED119BD0C1A79D94813DCE7C5E8C307F"
+    },
+    {
+      "file": "candidate-resumes-mobile.png",
+      "route": "/candidate/resumes",
+      "surface": "candidate resume upload and owned files",
+      "viewport": "390x844",
+      "theme": "light",
+      "data": "fictional phase13h candidate fixture",
+      "bytes": 38322,
+      "sha256": "1A5997DC7432A5B459E08C841F541F8CE1D77EC0E2AA3F334DEECDBB82BAD742"
+    },
+    {
+      "file": "candidate-extraction.png",
+      "route": "/candidate/resumes",
+      "surface": "candidate extraction evidence",
+      "viewport": "390x844",
+      "theme": "light",
+      "data": "fictional phase13h resume and persisted extraction",
+      "bytes": 229913,
+      "sha256": "B3F8780A35F5BB8F5D25D499D830A46DBB60D2BFF8ABDD9C1B9F62ABD4C16CE2"
+    },
+    {
+      "file": "candidate-matching.png",
+      "route": "/candidate/matching",
+      "surface": "candidate resume-job matching",
+      "viewport": "390x844",
+      "theme": "light",
+      "data": "fictional phase13h matching result",
+      "bytes": 111702,
+      "sha256": "E0D83A42DD582503253E8D774FE190A1F09F65E898A331AF4CB6C1FA80EFAAFB"
+    },
+    {
+      "file": "candidate-roadmap.png",
+      "route": "/candidate/roadmap",
+      "surface": "candidate learning roadmap",
+      "viewport": "390x844",
+      "theme": "light",
+      "data": "fictional phase13h candidate roadmap state",
+      "bytes": 50662,
+      "sha256": "D0BA7F1B29D23C1376D960ED48AB4977DF7C1979F79EB0E3F9DCF2756E49D5D3"
+    },
+    {
+      "file": "candidate-reports.png",
+      "route": "/candidate/reports",
+      "surface": "candidate report manager",
+      "viewport": "390x844",
+      "theme": "light",
+      "data": "fictional phase13h candidate report",
+      "bytes": 78495,
+      "sha256": "25C91B2341013A42C1BB5BAD8981461D1EE3ADBBB191AF2159BBBC76C364D51E"
+    },
+    {
+      "file": "employer-jobs.png",
+      "route": "/employer/jobs",
+      "surface": "employer job management",
+      "viewport": "1280x900",
+      "theme": "light",
+      "data": "fictional phase13h employer job fixture",
+      "bytes": 57280,
+      "sha256": "2EB97F20316594A7A182149821796E5368009D4C313C5698D65A1F5CE1B840FD"
+    },
+    {
+      "file": "employer-ranking.png",
+      "route": "/employer/ranking",
+      "surface": "employer candidate ranking",
+      "viewport": "1280x900",
+      "theme": "light",
+      "data": "fictional phase13h ranking and evidence-review state",
+      "bytes": 86853,
+      "sha256": "4A2B5D1EC508A9099EFD4B478099C6515A5DB2E7304D11D110DD6C8A6E1AEDF5"
+    },
+    {
+      "file": "administrator-models.png",
+      "route": "/admin/models",
+      "surface": "administrator model monitoring",
+      "viewport": "1280x900",
+      "theme": "light",
+      "data": "sanitized model registry metadata",
+      "bytes": 197583,
+      "sha256": "1F5951A76CD2E3EA3285D38D8FD8336B3F0F4EAFE07F82798AD706EFF7780505"
+    }
+  ]
+}

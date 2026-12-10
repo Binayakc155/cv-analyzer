@@ -1,0 +1,42 @@
+{
+  "phase": "13I-C",
+  "status": "remediations_implemented_with_verification_limits",
+  "wcag_scope": "WCAG 2.2 AA-oriented local review; not a conformance claim",
+  "findings": [
+    {"id":"A","name":"Ranking position zero","status":"resolved_locally","verification":"No exact 0 ranking cell in browser workflow"},
+    {"id":"B","name":"Filesystem path exposure","status":"resolved_locally","verification":"BFF extraction response contains no models/ path; safe provenance screenshot"},
+    {"id":"C","name":"Persistent form labels","status":"resolved_locally","verification":"Employer labels are visible and associated; Playwright assertions passed"},
+    {"id":"D","name":"Focus management","status":"implemented","verification":"Mobile navigation Escape and focus return passed; dialog code inspected"},
+    {"id":"E","name":"Raw JSON recommendations","status":"resolved_locally","verification":"Structured recommendation evidence rendered in workflow"},
+    {"id":"F","name":"Destructive action accessible names","status":"resolved_locally","verification":"Named candidate and employer delete actions passed browser assertions"}
+  ],
+  "checks": {
+    "visible_focus_ring": true,
+    "persistent_labels": true,
+    "aria_named_icon_actions": true,
+    "dialog_semantics": true,
+    "mobile_navigation_state": true,
+    "reduced_motion_css": true,
+    "responsive_overflow_widths": [360,390,768,1024,1440],
+    "light_dark_review": true,
+    "automated_axe": false,
+    "screen_reader": false,
+    "cross_browser": false,
+    "real_device": false
+  },
+  "test_results": {
+    "playwright": "6 passed, 0 failed, 0 skipped",
+    "backend": "40 passed, 0 failed, 0 skipped",
+    "typecheck": "passed",
+    "eslint": "passed",
+    "build": "passed",
+    "secret_scan": "passed",
+    "git_diff_check": "passed"
+  },
+  "limitations": [
+    "No complete WCAG compliance claim is made.",
+    "No automated contrast analyzer or axe/Lighthouse dependency was installed.",
+    "The shared dialog lacks a dedicated live browser test even though focus behavior is implemented and code-reviewed.",
+    "Dynamic Codex skill catalog discovery remains pending a new session/reload."
+  ]
+}

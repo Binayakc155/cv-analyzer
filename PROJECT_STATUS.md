@@ -1,5 +1,33 @@
 # Project Status
 
+## Phase 14C-3 — Autonomous dataset acquisition and bounded AI research preparation
+
+Status: bounded preparation completed; independent evaluation and training remain blocked.
+
+- Acquired the official O*NET 31.0 reference bundle: 8 CSV files, 36,081,902 raw bytes, with source URLs and SHA-256 hashes in `evaluation/phase14c3/acquired/onet_reference/manifests/onet_reference_bundle_v1.json`.
+- Prepared 1,016 deterministic occupation-centered reference records (98,432,928 bytes); this is occupational context, not applicant labels or an evaluation set.
+- Generated and validated 16 fictional CV integrity cases spanning contradiction, consistency, ambiguity and insufficient-evidence categories. All are synthetic, review-required and evaluation-ineligible.
+- Prepared resumable acquisition and validation scripts. The official SNLI endpoint timed out before bytes were received; no SNLI data was acquired and no labels were fabricated.
+- Hardware observation: 22 logical CPUs, 16,505,966,592 total RAM bytes, 2,054,209,536 available RAM bytes at inspection, 563,980,644,352 free disk bytes; GPU was not verified.
+- No training, model comparison, artifact modification, backend/frontend/database change or application integration was performed.
+- Historical Google Drive provenance remains unresolved. A licensed, anonymized, independently human-labelled and frozen evaluation corpus is still required before credible model evaluation.
+
+Deliverables: `CV_INTEGRITY_DATASET_V1.md`, `OCCUPATIONAL_KNOWLEDGE_PREPARATION_V1.md`, `CV_CONTRADICTION_TAXONOMY_V1.md`, `CORE_AI_DATASET_INVENTORY_V2.md`, the Phase 14C-3 reports, scripts and focused tests.
+
+## Phase 14C-4 — Dataset expansion and initial local AI training
+
+Status: bounded synthetic development experiments completed; no application integration and no real-world evaluation claim.
+
+- Acquired and hashed a bounded public synthetic matching reference: 10,000 resumes, 2,500 jobs and 2,500 mapping records, 607,629 bytes total, MIT license recorded.
+- Prepared 10,118 screening pairs, 2,000 hard negatives, 2,000 contextual-skill records, 2,000 experience records, 2,000 qualification records, 2,000 project records and 100 ranking groups.
+- Prepared 5,000 fictional integrity cases across 16 categories with contradiction, consistent and insufficient-evidence outcomes.
+- Validation passed: zero candidate/job/document-group leakage, zero exact duplicate screening pairs, zero exact duplicate integrity records; 847 screening near-duplicate buckets remain for review.
+- CPU experiments passed with isolated checkpoints: TF-IDF/logistic, structured random forest, TF-IDF cosine and deterministic integrity rules. Metrics are synthetic-only; integrity ML perfect scores indicate overt synthetic cues and are not credible model quality evidence.
+- Existing BERT/SBERT/FAISS/neural ranking and autoencoder artifacts were not modified or promoted. XGBoost and LightGBM were unavailable and were not installed.
+- Hardware observed: Python 3.13.2, 22 logical CPUs, 16,505,996,592 total RAM bytes, approximately 1.36 GiB available before training, no verified GPU.
+
+Evidence: `reports/phase14c4_dataset_validation_v1.json`, `reports/core_ai_development_experiments_v1.json`, `CORE_AI_INITIAL_EXPERIMENTS_V1.md`.
+
 ## Phase 12A — Model artifact audit and project setup
 
 Status: baseline implemented; artifact verification pending access to the original Google Drive project.
@@ -310,3 +338,362 @@ Status: completed locally with documented production limitations. Phase 13I/14 h
 - Existing scikit-learn 1.6.1-to-1.8.0 serialization warnings remain. Cross-browser, real-device, load, penetration, antivirus/parser isolation, and production deployment checks remain pending. Production readiness is not claimed.
 
 Evidence: `reports/frontend_final_verification_v1.json`, `reports/browser_testing_verification_v1.json`, `reports/core_feature_acceptance_matrix_v1.json`, `reports/frontend_performance_verification_v1.json`, and `samples/screenshots/phase13h/manifest.json`.
+
+## Phase 13I-A — Codex design skills integration
+
+Status: completed locally with no-hook project-scoped installation. Phase 14 has not started.
+
+- Reviewed the official Taste Skill, Impeccable, Emil Kowalski skills, and Microsoft Playwright repositories, including README files, licenses, installation scripts, package metadata, launcher behavior, hook configuration, and dependency/runtime requirements.
+- Installed seven selected skill payloads under `.codex/skills/`: `design-taste-frontend`, `impeccable`, `emil-design-eng`, `animate`, `review-animations`, `improve-animations`, and `animation-performance`. The source commits and sizes are recorded in `reports/design_skills_integration_v1.json`.
+- No automatic hook, telemetry, external AI provider, engine download, global package change, frontend redesign, backend change, authentication change, database change, or model artifact change was performed. Impeccable's upstream `.codex/hooks.json` was intentionally excluded and requires explicit approval before use.
+- Node 22.14.0 and npm 10.9.2 remain installed. Existing `@playwright/test` 1.55.1, Chromium harness, ports, configuration, and isolated test database were preserved without upgrade.
+- Project skill frontmatter and paths were verified. A new Codex session/reload is required for the session skill catalog to refresh; this session cannot dynamically confirm catalog discovery. Detailed invocation and security guidance is in `DESIGN_SKILLS_GUIDE.md`.
+
+## Phase 13I-B — Comprehensive UI/UX audit
+
+Status: audit completed with documented follow-up blockers. No redesign or application refactor was performed. Phase 13I-C and Phase 14 have not started.
+
+- Verified all seven project-scoped design skill payloads and applied their inspected guidance manually. Dynamic catalog discovery still requires a new Codex session/reload; optional hooks, launchers, telemetry, engine downloads, and extra dependencies were not enabled.
+- Audited the actual public, candidate, employer, administrator, AI visualization, responsive, theme, motion, state, and accessibility surfaces through source inspection and the unchanged Phase 13H browser harness.
+- Rebuilt the ignored frontend production bundle required by the harness, then passed all 6 Playwright tests with Chromium 140.0.7339.186, Playwright 1.55.1, isolated `cv_analyzer_test` fixtures, and ports 13000/18000. Ten fictional-data screenshots were copied to `samples/screenshots/phase13i_b/` with a checksum manifest.
+- Identified high-priority issues: invented-looking position `0` for evidence-review ranking rows, candidate-facing model path disclosure, missing employer form labels, incomplete dialog/mobile-menu focus management, raw recommendation JSON, and unlabeled icon-only destructive actions.
+- Identified medium/low follow-up issues covering extraction evidence alignment, score scale/precision clarity, tooltip IDs, progressive disclosure, roadmap empty-state navigation, model-monitoring grouping, reduced motion, typography, navigation density, and sub-kilobyte file display.
+- No frontend source, backend API, authentication, database, model artifact, dependency, or Playwright configuration was changed. The browser harness regenerated tracked Phase 13H screenshot outputs; new copies are preserved in the Phase 13I-B evidence folder. The restricted `.git` directory prevented automatic restoration of those binary test-output files.
+- Deliverables: `UI_UX_DESIGN_AUDIT_V2.md`, `DESIGN_REFINEMENT_PLAN.md`, `reports/design_audit_v2.json`, and `samples/screenshots/phase13i_b/manifest.json`.
+
+## Phase 13I-C — Professional design system and priority UI/UX remediation
+
+Status: completed locally with documented accessibility limits. Phase 13I-D and Phase 14 have not started.
+
+- Implemented the evidence-led V2 design system: semantic light/dark surface and status tokens, chart colors, focus treatment, explicit short transitions, reduced-motion handling, visible labels, and reusable component refinements.
+- Resolved the six Phase 13I-B priority findings: ranking position zero, candidate-facing filesystem paths, missing persistent labels, mobile/dialog focus handling, raw recommendation JSON, and unnamed destructive controls.
+- Added a narrow frontend BFF response sanitizer for model provenance metadata. Backend response schemas and contracts remain unchanged; safe runtime metadata is retained and filesystem/configuration paths are withheld.
+- Added structured recommendation evidence, safe entity evidence presentation, null-aware ranking states, and human-review language without changing AI scores, algorithms, model artifacts, authorization, or database schema.
+- Final verification: frontend typecheck, ESLint, production build with 36 routes, and Playwright 6 passed/0 failed/0 skipped. Backend regression against isolated `cv_analyzer_test`: 40 passed/0 failed/0 skipped with 6 existing scikit-learn serialization warnings. Compilation, pip check, JSON validation, tracked-secret scan, and `git diff --check` passed.
+- Captured ten fictional-data screenshots and SHA-256 manifest entries under `samples/screenshots/phase13i_c/`. Existing ports, isolated test fixtures, and application database were preserved.
+- Accessibility limits remain documented: no axe/Lighthouse, screen-reader, Firefox/WebKit, real-device, zoom/high-contrast, or dedicated live dialog workflow run. The work is not a WCAG conformance or production-readiness claim.
+- The restricted `.git` directory previously prevented automatic restoration of regenerated Phase 13H binary screenshots; Phase 13I-C evidence is isolated in its own directory and no destructive Git operation was used.
+
+Evidence: `DESIGN_SYSTEM_V2.md`, `ACCESSIBILITY_REMEDIATION_REPORT.md`, `reports/design_system_verification_v2.json`, `reports/accessibility_remediation_v1.json`, and `samples/screenshots/phase13i_c/manifest.json`.
+
+## Phase 13I-D — Premium landing page redesign
+
+Status: completed locally with documented browser and accessibility limits. Phase 13I-E and Phase 14 have not started.
+
+- Replaced the compact public landing page with an evidence-led premium SaaS narrative while preserving the V2 navy/slate and blue-action system.
+- Added accessible responsive navigation, a product-specific fictional evidence workspace preview, all ten core capabilities, a five-step workflow, candidate and employer journeys, responsible-AI principles, FAQ, final registration CTAs, and footer navigation.
+- Preserved truthful product language: no fabricated metrics, testimonials, logos, customer counts, hiring probabilities, fraud claims, or real resume data. The preview is visibly labelled fictional demonstration data.
+- Added mobile navigation focus containment, Escape handling, focus return, theme support, responsive overflow checks, reduced-motion verification, explicit transitions, and no scroll-reveal effects.
+- Final frontend verification: typecheck, ESLint, and production build passed with 36 routes. Full browser run passed 7/7 tests: six Phase 13H workflows plus the Phase 13I-D landing workflow. Final Chromium performance API observation: FCP 156 ms, DOMContentLoaded 37 ms, load 192 ms, and 17,322 transferred bytes.
+- Existing backend/API workflows remained unchanged and were exercised through the isolated `cv_analyzer_test` browser harness. No backend, database, authentication, authorization, model, dependency, or protected portal source was changed.
+- Captured before/after desktop and mobile landing evidence in `samples/screenshots/phase13i_d/`, with SHA-256 manifest entries and supplemental portal regression screenshots.
+- Remaining limits: no axe/Lighthouse, screen-reader, Firefox/WebKit, real-device, zoom/high-contrast, load, or production deployment verification. Local Chromium timings are not field performance guarantees.
+
+Evidence: `LANDING_PAGE_REDESIGN_V2.md`, `reports/landing_page_redesign_v2.json`, and `samples/screenshots/phase13i_d/manifest.json`.
+
+## Phase 13I-E — Premium candidate portal refinement
+
+Status: completed locally with documented browser and accessibility limits. Phase 13I-F and Phase 14 have not started.
+
+- Refined the candidate-only experience with grouped navigation, current-route context, breadcrumbs, contextual next actions, clearer page hierarchy, and preserved mobile navigation focus/Escape behavior.
+- Reworked candidate resume management with accessible upload labeling, drag-state feedback, live status messaging, privacy guidance, responsive tables, and accurate small-file sizing.
+- Replaced the default extraction JSON wall with readable structured fields and progressive technical disclosure while preserving entity offsets, evidence, provenance, warnings, and human-review language.
+- Consolidated candidate skill, matching, recommendation, inconsistency, skill-gap, roadmap, and report surfaces so each workflow has one primary evidence presentation. Null values, stale states, `qualified: false`, prototype-only limitations, and candidate-reported progress remain visible.
+- No backend APIs, database schemas, authentication, authorization, model artifacts, scoring/recommendation algorithms, dependencies, employer/admin portals, or landing-page content were changed.
+- Full browser verification passed 8/8 tests using Chromium 140.0.7339.186, Playwright 1.55.1, ports 13000/18000, and isolated fictional `cv_analyzer_test` fixtures. Coverage includes all six Phase 13H workflows, Phase 13I-D landing regression, and the new candidate responsive/theme/evidence test.
+- Frontend typecheck, ESLint, production build (36 routes), backend pytest (40 passed, 0 failed, 0 skipped), compilation, pip check, JSON validation (39 files), screenshot SHA-256 generation, and git diff checks passed. Six existing scikit-learn serialization warnings remain.
+- Historical before evidence was available only for extraction, matching, reports, resume management, and roadmap; the screenshot manifest records after-only evidence for dashboard, skills, recommendations, and skill gaps. No historical screenshot was fabricated.
+
+Evidence: `CANDIDATE_PORTAL_REDESIGN_V2.md`, `reports/candidate_portal_redesign_v2.json`, `reports/candidate_portal_ui_verification_v2.json`, and `samples/screenshots/phase13i_e/manifest.json`.
+
+## Phase 13I-F - Professional employer and administrator portal refinement
+
+Status: completed locally with documented browser and accessibility limits. Phase 13I-G and Phase 14 have not started.
+
+- Refined employer and administrator navigation into role-specific grouped sections: employer overview/recruitment/insights/account and administrator overview/operations/reports/account.
+- Added reusable protected-portal context treatment with breadcrumbs, contextual next actions, and visible scope guardrails. Employer copy emphasizes persisted recruitment signals and authorized candidate evidence; administrator copy emphasizes operational readiness without private candidate content.
+- Improved employer job/application entry points and administrator user/audit filters with persistent accessible labels and descriptive account-action names. Existing job lifecycle, ranking-state semantics, report controls, administrator safeguards, and privacy boundaries remain unchanged.
+- No backend API, authentication, BFF allowlist, database schema, scoring/ranking algorithm, model artifact, dependency, or candidate-portal behavior was changed.
+- Targeted browser verification passed 2/2 tests with Chromium 140.0.7339.186, Playwright 1.55.1, isolated `cv_analyzer_test`, and ports 13000/18000. Coverage includes employer mobile navigation/focus return, ranking interpretation, dark desktop job management, administrator labeled filters, model-monitoring limitations, private-content boundary, and responsive overflow.
+- Frontend typecheck and ESLint passed; the rebuilt production bundle passed with 36 routes. Screenshot evidence and SHA-256 checksums are in `samples/screenshots/phase13i_f/manifest.json`.
+- Final verification: the complete browser regression passed 10/10, backend pytest passed 40/40 with 6 existing scikit-learn serialization warnings, compilation passed, virtual-environment `pip check` passed, phase JSON validation passed, secret-pattern scan was clean, and `git diff --check` passed. No axe/Lighthouse, screen-reader, Firefox/WebKit, real-device, zoom/high-contrast, complete WCAG, or production-readiness claim is made.
+
+Evidence: `EMPLOYER_PORTAL_REDESIGN_V2.md`, `ADMINISTRATOR_PORTAL_REDESIGN_V2.md`, `reports/employer_portal_redesign_v2.json`, `reports/administrator_portal_redesign_v2.json`, and `samples/screenshots/phase13i_f/manifest.json`.
+
+## Phase 13I-G - Animation and micro-interaction refinement
+
+Status: completed locally with documented accessibility and browser-coverage limits. Phase 13I-H and Phase 14 have not started.
+
+- Added shared motion tokens and reduced-motion rules for buttons, mobile navigation, dialogs, tabs, toasts, registration role cards, resume upload feedback, progress bars, score gauges, and Recharts analytics.
+- Kept motion fast, transform/opacity-focused, hover-gated, and non-blocking. No artificial processing delay, fake progress, animation dependency, backend change, database change, model change, or scoring change was introduced.
+- Added `MOTION_DESIGN_GUIDE.md`, `reports/motion_design_verification_v1.json`, `frontend/tests/phase13i_g_motion.spec.ts`, and four fictional screenshots with SHA-256 manifest entries under `samples/screenshots/phase13i_g/`.
+- Final frontend verification passed typecheck, ESLint, the 36-route production build, and 12/12 Playwright tests on ports 13000/18000 with isolated `cv_analyzer_test` fixtures. The new browser checks covered public controls, reduced motion, upload feedback, mobile drawer transitions, focus return, and reduced-motion drawer behavior.
+- Backend pytest was not rerun because no backend files changed; the prior isolated baseline remains 40 passed, 0 failed, 0 skipped. Existing scikit-learn warnings, npm audit findings, and formal cross-browser/accessibility limits remain documented.
+
+Evidence: `MOTION_DESIGN_GUIDE.md`, `reports/motion_design_verification_v1.json`, and `samples/screenshots/phase13i_g/manifest.json`.
+
+## Phase 13I-H - Final UI/UX and functional acceptance
+
+Status: accepted locally with documented accessibility, browser, security, performance, and production limitations. Phase 13I is complete; Phase 14 has not started.
+
+- Reviewed the existing Phase 13I design-system, portal, motion, accessibility, and acceptance evidence before testing. No unnecessary redesign or new feature was introduced.
+- Added the final acceptance evidence test `frontend/tests/phase13i_h_acceptance.spec.ts`. It renders public authentication, candidate, employer, administrator, AI visualization, dashboard, report, light/dark, responsive, and mobile-navigation states without adding a public test route.
+- Final isolated Chromium verification passed 14/14 tests, including the 12 existing Playwright tests and 2 final acceptance tests. Required responsive widths 360, 390, 768, 1024, and 1440 were checked for overflow; labelled controls, focus return, role boundaries, privacy copy, reduced motion, and AI limitation language passed.
+- Backend regression passed 40/40 against `cv_analyzer_test`; `/health` and `/health/database` returned `ok`. Compilation, pip check, production build with 36 routes, JSON validation, secret scan, git diff check, and 29 screenshot checksum validations passed.
+- Added `FINAL_UI_UX_ACCEPTANCE_REPORT.md`, `UI_UX_COMPLETION_REPORT.md`, `reports/ui_ux_final_verification_v1.json`, `reports/core_feature_acceptance_matrix_v2.json`, and `samples/screenshots/phase13i_h/manifest.json`.
+- Existing six scikit-learn serialization warnings and three npm audit findings remain. Formal axe/Lighthouse, screen-reader, Firefox/WebKit, real-device, zoom/high-contrast, load, penetration, OCR, antivirus/parser-isolation, and production deployment verification remain pending. The shared Dialog is code-reviewed but has no live production route in which to run a browser focus workflow.
+
+Evidence: `FINAL_UI_UX_ACCEPTANCE_REPORT.md`, `UI_UX_COMPLETION_REPORT.md`, `reports/ui_ux_final_verification_v1.json`, `reports/core_feature_acceptance_matrix_v2.json`, and `samples/screenshots/phase13i_h/manifest.json`.
+
+## Phase 14A - Deep technical audit of CV screening and fake-CV detection
+
+Status: audit and planning completed. Development of non-core features remains frozen; no next phase has started.
+
+- Inspected the actual resume extraction, taxonomy/context skill engine, possession rules, JD requirement classifier, BERT/SBERT matching, weighted scorer, FAISS retrieval, neural pointwise ranker, employment-record preparation, recommendation implementation, skill-gap implementation, and chronology anomaly detector.
+- Confirmed the existing screening stack is an integrated research prototype with useful evidence offsets, provenance, model disagreement, null-aware scoring, ranking abstention states, and human-review controls. Experience, education, certification, and project handling remain partial; robust qualification relations, experience relevance, fairness, and calibration are not established.
+- Confirmed the existing fake-CV capability is a conservative chronology inconsistency detector plus an experimental autoencoder. Semantic contradiction, cross-section claim graphs, technology timeline validation, duplicate/keyword-stuffing analysis, document forensics, and external claim verification are not implemented in the inspected local source.
+- Reviewed historical evidence: 13/13 offline CPU runtime cases, feature-specific integration reports, fictional isolated database workflows, and the recorded synthetic skill-gap quality figures whose quality gates failed. These are integration/synthetic evidence, not real-world accuracy or hiring validation.
+- Could not verify original training datasets, annotation guidelines, licensing/consent records, leakage-safe split manifests, or exact training reference outputs from the local workspace. These remain explicit blockers before new model training.
+- Created `ADVANCED_CV_SCREENING_AUDIT.md`, `ADVANCED_FAKE_CV_DETECTION_AUDIT.md`, `CORE_AI_RESEARCH_ROADMAP_V2.md`, and `reports/core_ai_capability_audit_v1.json`.
+- No model, model artifact, dependency, backend, frontend, API, database schema, or runtime configuration was changed. `MODEL_REGISTRY.json` remains unchanged.
+
+## Phase 14B - Advanced AI research, literature review, and dataset discovery
+
+Status: completed as audit and planning only. No training, dataset download, dependency installation, artifact change, backend/frontend change, or Phase 14C work was started.
+
+- Recovered and inventoried the locally available evidence: model registry, transferred model/configuration tree, runtime/compatibility reports, feature verification reports, and the Phase 12A2 audit notebook.
+- Confirmed the mounted Google Drive source remains inaccessible from this process with Windows `Access is denied`; the original training notebooks, dataset manifests, annotation guidelines, licensing/consent records, leakage-safe split manifests, exact training lockfile, and autoencoder provenance remain unverified.
+- Reviewed current research and official dataset/model documentation for resume-job retrieval/ranking, NLI and contradiction detection, fairness, occupational taxonomies, and resume-authorship robustness. Sources and peer-reviewed/preprint status are recorded in the literature documents and JSON report.
+- Proposed a frozen-baseline, structured-evidence, claim-graph, NLI, LambdaMART, calibration, abstention, and fairness evaluation roadmap. Public datasets are candidates only; no dataset was downloaded or approved for training.
+- Created `RESEARCH_EVIDENCE_RECOVERY.md`, `ADVANCED_CV_SCREENING_LITERATURE_REVIEW.md`, `ADVANCED_FAKE_CV_DETECTION_LITERATURE_REVIEW.md`, `DATASET_DISCOVERY_V2.md`, `MODEL_COMPARISON_V2.md`, `CORE_AI_ARCHITECTURE_V2.md`, `CORE_AI_EXPERIMENT_PLAN_V2.md`, and four Phase 14B JSON reports.
+- Preserved all safety boundaries: anomaly outputs remain review observations, ranking/matching remains experimental, no hiring probabilities or fraud labels are claimed, and no automatic rejection is introduced.
+
+Evidence: `RESEARCH_EVIDENCE_RECOVERY.md`, `reports/research_evidence_inventory_v1.json`, `reports/core_ai_literature_review_v1.json`, `reports/dataset_candidates_v2.json`, `reports/model_candidates_v2.json`, and `reports/core_ai_capability_audit_v1.json`.
+
+## Phase 14C-1 - Research evidence recovery and benchmark foundation
+
+Status: foundation implemented and validated; benchmark readiness remains blocked by provenance and Drive access. No training or next phase was started.
+
+- Read-only diagnostics confirmed Google Drive File Stream is running and `G:` is registered, but both `G:\` and `G:\My Drive\CV_Analyzer` return `Access is denied` to the current process. No permissions, ownership, credentials, or files were changed.
+- Confirmed the local evidence available for recovery: transferred model artifacts, registry, runtime/dependency reports, feature reports, source implementations, and the Phase 12A2 audit notebook. Original training notebooks, dataset manifests, annotation/licensing records, split manifests, exact training lockfile, and autoencoder provenance remain unverified.
+- Created the isolated `evaluation/phase14c1/` workspace with screening and consistency schemas, data dictionary, split/provenance manifest, fictional illustrative templates, dependency-free validator, and focused tests. The templates explicitly contain zero human gold labels.
+- Defined screening metrics including macro F1, Recall@K, NDCG@10, MRR, pairwise accuracy, calibration/abstention and evidence error analysis. Defined consistency metrics including contradiction precision/recall, false-positive rate, abstention coverage, category breakdown, and missing/ambiguous evidence reporting.
+- Validation passed: benchmark validator valid; 2 focused tests passed. No dataset was downloaded, no private data was collected, and no model, dependency, backend, frontend, database, or API was changed.
+
+Evidence: `RESEARCH_RECOVERY_STATUS_V2.md`, `CORE_BENCHMARK_DESIGN_V1.md`, `SCREENING_ANNOTATION_GUIDE_V1.md`, `CV_CONSISTENCY_ANNOTATION_GUIDE_V1.md`, `DATA_PROVENANCE_REGISTER_V1.md`, `evaluation/phase14c1/`, and `reports/core_benchmark_readiness_v1.json`.
+
+## Phase 14C-1B - Local laptop research evidence recovery
+
+Status: local evidence recovery completed; provenance and independent benchmark gates remain blocked. No Phase 14C-2 work was started.
+
+- Performed targeted read-only searches in the project, Downloads and Documents locations. Desktop was not present; D: and E: were not available as filesystem drives in the session; Google Drive remained blocked with `Access is denied`.
+- Recovered 26 relevant notebooks/documents from `C:\Users\chitr\Downloads` into `evaluation/recovered_research/`, totaling 691,313 bytes. No raw datasets, checkpoints, ZIP archives, private resumes or unrelated sample data were copied.
+- Verified every recovered file with matching source/destination SHA-256 checksums. Duplicate top-level evidence files were identified and not copied twice.
+- Recovered evidence covers dataset/readiness audits, NER, skill extraction/taxonomy, resume-JD matching, candidate ranking/calibration, chronology anomaly detection, artifact auditing, and the Phase 01-11G progress/architecture document.
+- Confirmed `model_export_plan_v1.json` contains 69 proposed files totaling 2,808,649,967 bytes, with `approved=false` and `runtime_verified=false`; it remains an export proposal, not provenance or runtime approval.
+- Notebook review confirms synthetic/controlled evaluation and explicit license/privacy gates. Referenced raw datasets, complete licenses/consent, executed outputs, split manifests, and human gold labels were not recovered.
+
+Evidence: `LOCAL_RESEARCH_RECOVERY_REPORT.md`, `reports/local_research_inventory_v1.json`, `evaluation/recovered_research/`, and `DATA_PROVENANCE_REGISTER_V1.md`.
+
+## Phase 14C-2A - Advanced CV screening dataset development
+
+Status: fictional development pilot and preparation tooling completed. Public-source acquisition, human annotation, model comparison and training remain blocked; Phase 14C-2B was not started.
+
+- Inspected the actual matching, skill, requirement, scoring and ranking implementations and aligned the dataset schema with their fields: canonical skill IDs, possession status, evidence spans, requirement category, mandatory/preferred coverage, null experience/education/certification values, model-review states, candidate groups and job groups.
+- Created separate pilot tracks for resume-JD relevance, contextual skill possession, requirement priority, and candidate ranking. The schema and plan also define relevant experience, education, certification, project evidence and hard-negative records.
+- Added a fictional 21-record development pilot covering negation, aspiration, familiarity, transferable skills, overlapping experience, missing qualifications, ambiguous cloud claims and misleading keyword overlap.
+- Added preparation tooling for schema validation, Unicode normalization/fingerprints, exact and near-duplicate detection, candidate/job grouping, split leakage checks, class distribution reporting, synthetic/human label tracking and hard-negative provenance.
+- Validation passed: preparation script valid; 3 focused tests passed; 21 records; 0 human labels; 0 evaluation-eligible records; 0 exact duplicates; 0 near-duplicate pairs; 0 group-split conflicts; 4 synthetic hard negatives.
+- No public dataset was downloaded or approved. No model, dependency, backend, frontend, database or API was changed.
+
+Evidence: `ADVANCED_SCREENING_DATASET_PLAN_V1.md`, `SCREENING_HARD_NEGATIVE_STRATEGY.md`, `SCREENING_DATASET_SCHEMA_V2.md`, `evaluation/phase14c2/`, and `reports/screening_dataset_readiness_v1.json`.
+
+## Phase 14C-2B - Screening dataset acquisition and preparation
+
+Status: limited public reference acquisition completed; resume/JD acquisition, human annotation, independent evaluation and training remain blocked.
+
+- Reviewed official source metadata and dataset cards for O*NET, ESCO, Djinni, resume/JD matching candidates and synthetic matching data. Approval decisions are recorded in `SCREENING_DATA_SOURCE_APPROVAL.md`.
+- Acquired the official O*NET 31.0 `occupation_data.csv` table: 1,016 rows, 268,030 bytes, SHA-256 `a09eae1d6609686e44e05b7290993a1c8b523d8ca224bc0eedc194c855c3ee02`.
+- Prepared a deterministic 20-row occupational reference sample with zero human labels and zero evaluation-eligible records. It is suitable only for occupational title/skill normalization and is kept outside independent evaluation.
+- Added source-specific acquisition and validation scripts, a provenance manifest, source approval matrix, acquisition report and readiness report. Validation and focused tests were executed; no model training or model/API/backend/frontend/database change occurred.
+- ESCO remains gated by interactive filtered-package approval; Djinni remains gated by project/provider/privacy approval; resume/JD cards remain unverified or non-human-labeled. Historical Google Drive provenance remains unresolved.
+
+Evidence: `SCREENING_DATA_SOURCE_APPROVAL.md`, `SCREENING_DATA_ACQUISITION_REPORT.md`, `reports/screening_data_acquisition_v1.json`, `evaluation/phase14c2/acquired/`, `evaluation/phase14c2/scripts/`, and `DATA_PROVENANCE_REGISTER_V1.md`.
+
+## Phase 14D - Advanced CV screening engine V2
+
+Status: isolated research engine and synthetic benchmark experiments completed; independent evaluation and application integration remain blocked. Phase 14E was not started.
+
+- Implemented the research-only `AdvancedScreeningEngineV2` under `evaluation/phase14d/` with typed resume/job contracts, structured feature extraction, local TF-IDF retrieval, optional local-only SBERT adapter, null-aware weighted fusion, grouped ranking, validation-only calibration, and evidence/provenance explanations.
+- Preserved unavailable values as null, available-weight renormalization, review-required status, automatic-rejection=false, and separation from integrity/anomaly signals. No FastAPI route, frontend, database, production score, or original artifact was changed.
+- Prepared and hashed the Phase 14C-4 screening benchmark: 10,118 synthetic records, balanced labels, train/validation/test counts of 5,000/2,374/2,744, zero candidate/job split leakage and zero exact pair duplicates. Historical Phase 14C-4 reported 847 near-duplicate prefix buckets; the Phase 14D recomputation found 1,254 under a different normalization heuristic. Both remain diagnostic shortcut signals, not semantic duplicate proof.
+- Actual synthetic held-out comparisons: TF-IDF/logistic macro-F1 0.9756, NDCG@10 0.9880, Recall@5 0.9761; structured random forest macro-F1 0.9580, NDCG@10 0.9802, Recall@5 0.9806; null-aware weighted fusion macro-F1 0.9213, NDCG@10 0.9705, Recall@5 0.9648. These are not hiring accuracy or real-world evidence.
+- Hard-negative stress evaluation produced 14.8% false-positive rate at the synthetic validation threshold; all 2,000 derived rows lack hard-negative construction-reason metadata. This is a quality blocker, not a claim about candidate skill.
+- End-to-end local research workflow passed retrieval (10), feature/fusion ranking (10), review-state preservation and explanation/provenance checks. Existing SBERT comparison, cross-encoder reranking and LambdaMART were not run/blocked under resource, dependency and independent-data gates.
+
+Evidence: `ADVANCED_SCREENING_ENGINE_V2.md`, `SCREENING_ARCHITECTURE_V2.md`, `SCREENING_PIPELINE_CONTRACTS_V2.md`, `SCREENING_MODEL_SELECTION_V2.md`, `evaluation/phase14d/`, and the Phase 14D reports.
+
+## Phase 14D-2 - Advanced screening architecture completion and semantic comparison
+
+Status: bounded semantic and hybrid experiments completed; independent evaluation, production selection and Phase 14E remain blocked.
+
+- Repaired the research dataset without modifying the original Phase 14C-4/14D files. The original hard-negative generator supports recovery of 2,000 source IDs, construction method, generic `same_group_hard_negative` reason and synthetic label status; unsupported fine-grained metadata remains null.
+- Recomputed template-prefix diagnostics and quarantined 5,503 records from 606 cross-split prefix buckets. Created a clean 4,615-record candidate-split research copy. Prefix buckets are shortcut diagnostics, not semantic duplicate proof.
+- Executed frozen SBERT, fine-tuned SBERT, original BERT cross-encoder and contextual BERT cross-encoder locally and offline on 61 validation/63 test pairs across 8 job groups. All loaded and inferred successfully on CPU. FAISS `IndexFlatIP` retrieval ran for both SBERT variants with all candidates retained outside Top-K.
+- Actual bounded sample results: frozen SBERT macro-F1 0.4569, fine-tuned SBERT 0.3873, original BERT 0.6716, contextual BERT 0.7116. These are sample-based synthetic measurements, not full-benchmark accuracy or hiring evidence.
+- Existing neural ranking loaded and ran on one 8-candidate group; all outputs remained `evidence_review` and no rank positions were assigned. This confirms abstention behavior under unresolved requirements.
+- Added structured research adapters for explicit employment intervals, education, certification, project null semantics and O*NET related-occupation context. Existing NER, contextual skill possession and requirement-rule interfaces passed a fictional component probe with validated offsets.
+- Added logistic, random forest and histogram gradient-boosted hybrid experiments. On the synthetic full benchmark, histogram gradient boosting reached macro-F1 0.9580, NDCG@10 0.9855 and Recall@5 0.9834; fixed weighted fusion reached macro-F1 0.9213, NDCG@10 0.9705 and Recall@5 0.9627. No model was selected or integrated.
+- Calibration and counterfactual checks completed as synthetic diagnostics only. Strict review policy abstained on all full-benchmark cases while semantic evidence was unavailable; no fairness certification is claimed.
+
+Evidence: `ADVANCED_SCREENING_COMPLETION_V2.md`, `SEMANTIC_MODEL_COMPARISON_V2.md`, `SCREENING_HARD_NEGATIVE_REMEDIATION_V1.md`, `evaluation/phase14d2/`, and the Phase 14D-2 reports.
+
+## Phase 14E - Advanced CV integrity and fake CV detection engine V2
+
+Status: research-only integrity engine implemented and verified on fictional challenge data; human-labelled independent evaluation, pretrained NLI comparison and application integration remain blocked. Phase 14F-1 was not started.
+
+- Audited the existing implementation: the application-facing capability remains conservative chronology rules plus an experimental autoencoder. No existing BERT/SBERT matching checkpoint was misrepresented as an NLI model, and no original artifact or `MODEL_REGISTRY.json` entry was changed.
+- Created isolated `evaluation/phase14e/` contracts and modules for claim extraction with offsets, normalized claims, filtered claim pairs, temporal reasoning, cross-section evidence rules, knowledge release references, weak document signals, unchanged autoencoder reuse, hybrid aggregation and abstention.
+- Prepared the 12-case fictional challenge covering reversed dates, legitimate overlap, skill scope conflict, ambiguity, technology timing, qualification conflict, missing evidence, unusual history, duplicate wording, aspiration, career gaps and numerical claims. All records are synthetic, evaluation-ineligible and human-review-only.
+- The existing 5,000-record integrity corpus has zero exact duplicates and zero document-group split leakage, but all 16 template families cross splits; a strict leakage-remediated clean copy therefore contains 0 records and 5,000 records were quarantined for template-family leakage. This is a benchmark blocker, not a model result.
+- Actual end-to-end verification passed 12/12 inference cases with valid offsets, review-required outputs, no fraud verdicts and the unchanged autoencoder adapter executed. Challenge accuracy was 41.7% with synthetic labels; this is not real-world integrity accuracy.
+- The unchanged constrained NER pipeline/model also passed a one-document fictional offline probe with local-only loading and offset validation; its output remains extraction evidence and was not treated as a relationship or fraud decision.
+- Actual synthetic held-out experiments reproduced macro-F1 1.0000 for TF-IDF logistic, structured random forest and histogram gradient boosting, confirming the existing template/lexical shortcut concern. The unified engine measured macro-F1 0.2474, contradiction precision 1.0000, contradiction recall 0.0777 and false-positive rate 0.0000 on the synthetic test split.
+- Pretrained NLI is blocked because no local NLI checkpoint or acquired SNLI/MultiNLI transfer sample is available. No download, training on private data, application integration, API change, database change, frontend change, or model registry change occurred.
+
+Evidence: `ADVANCED_CV_INTEGRITY_ENGINE_V2.md`, `CV_INTEGRITY_ARCHITECTURE_V2.md`, `CV_CLAIM_REASONING_CONTRACTS_V2.md`, `CV_INTEGRITY_MODEL_SELECTION_V2.md`, `evaluation/phase14e/`, and the Phase 14E reports.
+
+## Phase 14F-1 - Integrity dataset reconstruction and pretrained NLI acquisition
+
+Status: isolated research workspace completed and verified; independent human-labelled evaluation, CV-specific NLI validity and application integration remain blocked. No backend, frontend, database, API, existing model artifact or `MODEL_REGISTRY.json` change was made.
+
+- Reconstructed a non-empty leakage-safe synthetic integrity benchmark with 5,760 records, 16 categories, 48 template families, 1,920 records per split, zero template-family cross-split leakage, zero exact duplicates and validated source offsets. The original Phase 14C-4 corpus remains unchanged and its provenance limitations remain.
+- Created the dedicated `cv_claim_pair_nli_v1` view with synthetic-only `entailment`, `contradiction` and `neutral` labels. It is not human ground truth and is not evaluation-eligible.
+- Acquired the pinned `cross-encoder/nli-MiniLM2-L6-H768` checkpoint into the isolated Phase 14F-1 workspace. Local verification passed for safetensors, tokenizer, config label mapping, CPU loading and offline inference; no automatic Hub downloads are used by the adapter.
+- Actual held-out synthetic NLI inference: macro-F1 0.4627, contradiction precision 0.3343, contradiction recall 0.2869, neutral precision 0.1977, neutral recall 0.2000; 1,920 test pairs, 76.117 seconds inference, approximately 678 MB RSS increase. These values are development diagnostics only.
+- Refit local TF-IDF/logistic and structured random-forest baselines on the reconstructed benchmark. Their synthetic held-out contradiction recall was 0.8571 and 1.0000 respectively, with shortcut risk explicitly retained; no model was selected.
+- Diagnosed the previous lexical engine on 1,480 original validation/test records: contradiction recall 0.0810 versus the prior 0.0777 report; the observed misses were dominated by claim-pair retrieval, temporal/knowledge reasoning and weak-signal aggregation gaps.
+- Added a research-only NLI semantic engine extension and verified three fictional offline cases. All retained `review_required=true` and `fraud_verdict=null`; it is not connected to application APIs.
+
+Evidence: `CV_INTEGRITY_DATASET_V3.md`, `NLI_MODEL_ACQUISITION_V1.md`, `CV_INTEGRITY_RECALL_DIAGNOSTICS_V1.md`, `evaluation/phase14f1/`, `reports/integrity_dataset_reconstruction_v3.json`, `reports/nli_model_acquisition_v1.json`, `reports/nli_semantic_evaluation_v1.json`, `reports/integrity_recall_diagnostics_v1.json`, and `reports/integrity_semantic_integration_v1.json`.
+
+## Phase 14F-2 - Advanced CV integrity model training and hybrid optimization
+
+Status: isolated research training and hybrid verification completed; independent human-labelled evaluation, production qualification and application integration remain blocked. Phase 14F-3 was not started.
+
+- Verified the corrected Phase 14F-2 development data: 5,760 base records, 448 augmented records and a new 32-record final challenge. Validation passed with zero exact duplicate groups, zero cross-split family leakage and zero challenge/development ID overlap. The base test split was preserved. All data remains synthetic and evaluation-ineligible.
+- Executed CPU-only MiniLM fine-tuning for one epoch using 2,240 training and 2,048 validation records. The run took 504.815 seconds and measured a 750,981,120-byte RSS increase. The separate checkpoint is under `evaluation/phase14f2/checkpoints/minilm_cv_nli/best`; the original Phase 14F-1 checkpoint and `MODEL_REGISTRY.json` were not changed.
+- Actual synthetic validation and final-challenge fine-tuned MiniLM macro-F1 were both 1.0000, with contradiction and neutral precision/recall all 1.0000. These perfect values are retained as a synthetic-shortcut warning, not as a real-world or production result.
+- Executed traditional baselines, offline pretrained MiniLM evaluation, bounded DeBERTa-v3-small comparison, calibration, hybrid rules/NLI evaluation, robustness, anomaly ablation and ten fictional end-to-end cases. Claim text matching recall was 0.9744, offset accuracy 1.0000 and relevant pair retrieval recall 0.4611 in the diagnostic. The final end-to-end suite preserved valid offsets, review-required states and null fraud verdicts for every case.
+- Deterministic rules alone achieved contradiction precision 1.0000 and recall 0.2857 on the synthetic challenge; fine-tuned NLI and hierarchical rules plus NLI each achieved 1.0000 on that same challenge. Calibration measured Brier score 0.00000776 and ECE 0.000990 on synthetic validation only. No score is a fraud probability or hiring probability.
+- Created isolated training/evaluation scripts, two unexecuted Colab templates, four research documents, standalone ablation evidence and six focused tests. No backend, frontend, API, database, dependency, original model artifact or application registry change was made.
+
+Evidence: `ADVANCED_NLI_TRAINING_V1.md`, `CV_INTEGRITY_HYBRID_OPTIMIZATION_V3.md`, `CV_INTEGRITY_ERROR_ANALYSIS_V2.md`, `CV_INTEGRITY_MODEL_SELECTION_V3.md`, `evaluation/phase14f2/`, `reports/nli_finetuning_experiments_v1.json`, `reports/nli_advanced_model_comparison_v1.json`, `reports/integrity_hybrid_optimization_v3.json`, `reports/integrity_calibration_v2.json`, `reports/integrity_robustness_v3.json`, `reports/integrity_ablation_v2.json`, and `reports/integrity_end_to_end_evaluation_v2.json`.
+
+## Phase 14F-3 - Advanced CV screening training and ranking optimization
+
+Status: isolated screening research experiments completed; no model promotion,
+application integration or independent-evaluation qualification. Phase 14F-4
+was not started.
+
+- Verified the 4,615-record clean development copy (2,536/990/1,089 train,
+  validation and test), with zero candidate/job group cross-split leakage and
+  zero exact duplicates. The source remains one synthetic `public_matching_v1`
+  template family and `evaluation_eligible=false`.
+- Added 640 train-only hard-negative augmentations and a 56-record final
+  challenge across four different synthetic template families. The challenge
+  is intentionally untouched by training, but its labels remain synthetic and
+  are not human ground truth.
+- Executed full-clean TF-IDF/SBERT evaluation, bounded offline original and
+  contextual BERT cross-encoder probes, FAISS-backed retrieval comparisons,
+  six hybrid/ranking experiments, calibration, hard-negative diagnostics,
+  feature ablations, identity-redaction diagnostics and ten fictional
+  end-to-end cases. The strongest synthetic hybrid classification diagnostic
+  was histogram gradient boosting (macro-F1 0.9751); no model was selected.
+- Challenge failures were retained: several models over-scored negated,
+  aspirational, irrelevant, missing-mandatory and misleading-title cases.
+  All end-to-end outputs remain `evidence_review` and
+  `candidate_rejection=false`.
+- Added isolated scripts, three unexecuted Colab templates, four research
+  documents and focused validation tests. XGBoost/LightGBM and BM25 remain
+  uninstalled/blocked. No backend, frontend, database, dependency, model
+  artifact or `MODEL_REGISTRY.json` change was made.
+
+Evidence: `ADVANCED_SCREENING_OPTIMIZATION_V3.md`,
+`SCREENING_SEMANTIC_TRAINING_V3.md`, `ADVANCED_LEARNING_TO_RANK_V2.md`,
+`SCREENING_MODEL_SELECTION_V3.md`, `evaluation/phase14f3/`, and the Phase 14F-3
+reports.
+
+## Phase 14F-4 - Final core AI optimization, model selection and architecture verification
+
+Status: isolated research optimization and architecture verification completed; no model is production-qualified, no application integration was performed, and Phase 14G was not started.
+
+- Compared existing, structured, lexical, local SBERT and hybrid claim-pair retrieval. Hybrid was selected on a bounded synthetic validation subset: Recall@5 `0.8571`, Precision@5 `0.5714`, mean candidates `3.5714`. The separate synthetic test subset reached only Recall@5 `0.1000`; this is a retained generalization blocker, not a production result.
+- Executed the final integrity engine on 16 frozen fictional complete-CV records. Strict evidence-supported contradiction precision was `1.0000`, recall `0.3333`, and false-positive rate `0.0000`; broader review-signal precision was `0.2500`, recall `1.0000`. All outputs required review and all `fraud_verdict` values were null.
+- Selected validation-only screening research components from cached Phase 14F-3 evidence: TF-IDF primary retrieval with SBERT/FAISS fallback, Histogram Gradient Boosting fusion and Random Forest ranking. The selected ranker processed 1,089 synthetic rows in `0.054069` seconds; all ten fictional end-to-end ranking cases remained evidence-review states and automatic rejection count was zero.
+- Verified inference-time feature contracts, local-only CPU loading, checkpoint hashes, immutable original artifacts, no `MODEL_REGISTRY.json` modification, no automatic rejection and no fraud verdicts. Added the independent evaluation handoff templates and final architecture/limitation documents.
+- All evidence remains synthetic and evaluation-ineligible. Independent human-labelled evaluation, consent/license approval, real-world calibration, fairness analysis and later application integration remain blocked or pending.
+
+Evidence: `FINAL_CORE_AI_ARCHITECTURE_V3.md`, `FINAL_SCREENING_MODEL_SELECTION_V4.md`, `FINAL_INTEGRITY_MODEL_SELECTION_V4.md`, `CORE_AI_RESEARCH_LIMITATIONS_V1.md`, `INDEPENDENT_EVALUATION_HANDOFF_V1.md`, `evaluation/phase14f4/`, and the seven Phase 14F-4 reports.
+
+## Phase 14G - Independent evaluation and core AI validation
+
+Status: preparation tooling completed; independent human evaluation is blocked at the eligibility gate. No independent metrics are claimed, no model was tuned on an evaluation set, and Phase 14H was not started.
+
+- Inspected the Phase 14F-4 selected checkpoints, contracts, synthetic reports, handoff templates and source-approval records. The selected models remain immutable research prototypes and `MODEL_REGISTRY.json` remains unchanged.
+- Created an independent frozen model manifest with five checkpoint/reference entries, local SHA-256 values, software versions, feature contract, validation thresholds, retrieval settings, calibration limitations and promotion guards. No checkpoint was modified.
+- Investigated legitimate public-source candidates. O*NET remains an unlabeled occupational reference only; ESCO is a reference candidate requiring a pinned package/attribution record; Djinni/Lang-UK profile data requires explicit project, privacy, consent/terms and retention approval. No resume-like source was downloaded.
+- Created `evaluation/phase14g/` with screening, ranking, integrity and evidence-span schemas; consent/anonymization/provenance templates; a local-only annotation workbench with hidden model predictions, save/resume and JSON/CSV export; agreement calculation; benchmark leakage/offset validation; adjudication preparation; and independent evaluation gate scripts.
+- Actual benchmark readiness is zero eligible records, zero human labels, zero completed annotations, zero evaluators and zero frozen ranking groups. Required independent reports are explicitly `blocked` or `pending` and all unavailable metrics are `null`.
+- Focused Phase 14G preparation tests passed `6/6`; the full repository suite passed `40` tests; compilation and `pip check` passed. Empty benchmark validation correctly blocked with exit code 2; no fabricated labels or metrics were produced.
+
+Evidence: `INDEPENDENT_EVALUATION_PROTOCOL_V1.md`, `HUMAN_ANNOTATION_GUIDE_V2.md`, `INDEPENDENT_BENCHMARK_STATUS_V1.md`, `CORE_AI_INDEPENDENT_EVALUATION_V1.md`, `evaluation/phase14g/`, `reports/independent_dataset_readiness_v1.json`, `reports/human_annotation_progress_v1.json`, `reports/inter_annotator_agreement_v1.json`, `reports/screening_independent_evaluation_v1.json`, `reports/integrity_independent_evaluation_v1.json`, and `reports/core_ai_independent_acceptance_v1.json`.
+
+## Phase 14H-1 - Controlled experimental core AI integration
+
+Status: controlled experimental core-AI backend integration completed and verified locally; production qualification, independent evaluation and Phase 14H-2 frontend integration remain blocked or intentionally deferred.
+
+- Added an isolated read-only experimental manifest registry, checkpoint SHA-256 verification, CPU-only lazy loading, bounded caching, concurrency limits, offline Hugging Face enforcement and explicit `production_qualified=false` / `independent_evaluation_completed=false` gates. The production `MODEL_REGISTRY.json` remains unchanged.
+- Added additive opt-in endpoints for candidate-owned screening previews, authorized integrity previews and employer-owned active-application ranking previews. The default flags are disabled and existing APIs, database schemas, scoring/ranking persistence and authorization boundaries remain unchanged.
+- Integrated the selected TF-IDF primary retrieval, local SBERT features, HGB fusion and RF ranking contract with null-aware explanations. Integrated the Phase 14F4 hybrid retrieval/fine-tuned MiniLM NLI integrity engine while preserving deterministic separation, evidence spans, abstention and `fraud_verdict=null`.
+- Actual fictional local-only verification passed: existing baseline and experimental processes both completed; experimental screening, FAISS ranking and integrity loaded/inferred, review was required, no automatic rejection occurred and no fraud verdict was produced. Experimental screening measured approximately 15.62 seconds and a 497.90 MB RSS delta; integrity measured approximately 2.87 seconds and a 449.47 MB RSS delta in the verification process.
+- Focused infrastructure tests passed 10/10. Model-loading warnings were observed, including local model progress, an existing Windows joblib core-count warning and the existing scikit-learn serialization warning. These remain documented; no accuracy, fairness, calibration or production-readiness claim is made.
+
+Evidence: `EXPERIMENTAL_CORE_AI_INTEGRATION_V1.md`, `EXPERIMENTAL_MODEL_CONFIGURATION_V1.md`, `app/ml/experimental_registry.py`, `app/services/experimental_core_ai_service.py`, `app/api/routes/experimental_core_ai.py`, and the three `reports/experimental_*_v1.json` reports.
+
+## Phase 14H-2 - Advanced AI frontend and dashboard integration
+
+Status: additive experimental frontend integration and local browser acceptance completed; independent evaluation, production qualification and Phase 14I remain pending.
+
+- Added typed same-origin BFF clients and reusable experimental result panels for candidate screening, candidate integrity, employer ranking, authorized employer integrity review and sanitized administrator model transparency.
+- Preserved explicit opt-in behavior, server-authoritative feature flags, null/unavailable values, review-required states, no automatic rejection, `fraud_verdict=null`, `production_qualified=false` and `independent_evaluation_completed=false`.
+- Added exact BFF allowlist entries for the three experimental POST paths. Existing authentication, CSRF, ownership, active-application sharing and withdrawal boundaries were preserved.
+- Actual focused Playwright verification passed 3/3 tests against `cv_analyzer_test` with fictional accounts and ports 13000/18000. Candidate and employer desktop/mobile screenshots were captured under `samples/screenshots/phase14h2/`.
+- No model artifact, model registry, backend schema, database migration or scoring algorithm was modified. No production-readiness or real-world accuracy claim is made.
+
+Evidence: `ADVANCED_AI_FRONTEND_INTEGRATION_V1.md`, `EXPERIMENTAL_DASHBOARD_VERIFICATION_V1.md`, `reports/experimental_frontend_verification_v1.json`, `reports/advanced_ai_browser_acceptance_v1.json`, and `samples/screenshots/phase14h2/manifest.json`.
+
+## Phase 14I - Final project acceptance and academic demonstration
+
+Status: local academic prototype technically complete for supported workflows; independent evaluation and production qualification remain pending.
+
+- Accepted the original ten features plus personalized learning roadmaps and the three Phase 14H experimental previews using existing implementation evidence, offline runtime reports and fictional browser workflows.
+- Created the final feature acceptance matrix, AI inventory, technical documentation, architecture diagrams, academic demonstration guide, limitations/future-work guide and final security/performance/browser reports.
+- Final verification evidence records 44 backend tests passed, 14 normal browser tests passed with 3 explicit experimental skips, 3 experimental browser tests passed, frontend typecheck/lint/build passed, compilation and `pip check` passed, JSON/secret/diff checks passed, and 71/71 model artifacts preserved from the verified transfer report.
+- No model artifact, checkpoint, `MODEL_REGISTRY.json`, backend API contract, database schema or migration was modified for final acceptance.
+- The integrity retrieval generalization failure remains explicit: synthetic frozen-challenge strict contradiction recall was 0.3333. This is not a real-world performance estimate.
+- Final database verification reported Alembic revision `20261208_09 (head)` and 21 application tables in current SQLAlchemy metadata; no destructive migration was performed.
+
+Evidence: `FINAL_PROJECT_ACCEPTANCE_REPORT.md`, `FINAL_TECHNICAL_DOCUMENTATION.md`, `FINAL_AI_MODEL_INVENTORY.md`, `FINAL_SYSTEM_ARCHITECTURE.md`, `ACADEMIC_DEMONSTRATION_GUIDE.md`, `PROJECT_LIMITATIONS_AND_FUTURE_WORK.md`, and the `reports/final_*_v1.json` files.
+
+## Phase 15A - Premium Linear-inspired landing page redesign
+
+Status: public landing page redesign implemented and locally browser-verified; protected application surfaces and production qualification remain unchanged.
+
+- Rebuilt `/` as a dark-first, product-led experience with a fictional screening workspace hero, evidence-driven screening and integrity showcases, provisional ranking, career intelligence, local AI architecture, candidate/employer journeys, responsible-AI guidance, FAQ and registration CTA sections.
+- Preserved authentication routes, theme switching, skip navigation, mobile menu focus handling, review-required language, unavailable values, no-fraud-verdict wording and no-automatic-rejection safeguards.
+- Added responsive verification at 1440, 1280, 768, 390 and 360 pixels. The Phase 15A browser test passed 1/1; the complete frontend suite passed 15/18 with 3 explicit Phase 14H-2 feature-gated skips and zero failures.
+- TypeScript, ESLint and the Next.js production build passed. No backend, database, model artifact, model registry, API contract or dependency changes were made for this phase.
+- Captured local before/after screenshots and Chromium reference captures under `samples/screenshots/phase15a/`. The reference captures are design evidence only; no Linear branding, content or assets were reused.
+
+Evidence: `LANDING_PAGE_V3_DESIGN_SPEC.md`, `LANDING_PAGE_V3_ACCEPTANCE_REPORT.md`, `reports/landing_page_v3_verification.json`, `frontend/tests/phase15a_landing.spec.ts`, and `samples/screenshots/phase15a/`.

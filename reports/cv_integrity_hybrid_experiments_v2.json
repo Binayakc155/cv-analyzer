@@ -1,0 +1,128 @@
+{
+  "schema_version": "cv_integrity_hybrid_experiments_v2",
+  "scope": "research-only integrity assessment",
+  "synthetic_only": true,
+  "independent_evaluation": false,
+  "components": [
+    "deterministic temporal rules",
+    "structured claim extraction",
+    "lexical semantic review adapter",
+    "knowledge release-date reference",
+    "document duplicate/keyword signals",
+    "existing anomaly_final_v1 autoencoder"
+  ],
+  "comparisons": {
+    "rule_only_or_unified_engine": {
+      "macro_f1": 0.24744012304987914,
+      "contradiction_precision": 1.0,
+      "contradiction_recall": 0.07766990291262135,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": [
+        [
+          24,
+          194,
+          91
+        ],
+        [
+          0,
+          39,
+          84
+        ],
+        [
+          0,
+          136,
+          122
+        ]
+      ],
+      "labels": [
+        "contradicts",
+        "consistent",
+        "unknown"
+      ],
+      "training_seconds": 0.0,
+      "inference_seconds": 6.388761,
+      "pretrained_nli": false,
+      "existing_autoencoder_used": true
+    },
+    "structured_plus_lexical": {
+      "macro_f1": 1.0,
+      "contradiction_precision": 1.0,
+      "contradiction_recall": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": [
+        [
+          309,
+          0,
+          0
+        ],
+        [
+          0,
+          123,
+          0
+        ],
+        [
+          0,
+          0,
+          258
+        ]
+      ],
+      "labels": [
+        "contradicts",
+        "consistent",
+        "unknown"
+      ],
+      "training_seconds": 0.636937
+    },
+    "tfidf_ml_baseline": {
+      "macro_f1": 1.0,
+      "contradiction_precision": 1.0,
+      "contradiction_recall": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion_matrix": [
+        [
+          309,
+          0,
+          0
+        ],
+        [
+          0,
+          123,
+          0
+        ],
+        [
+          0,
+          0,
+          258
+        ]
+      ],
+      "labels": [
+        "contradicts",
+        "consistent",
+        "unknown"
+      ],
+      "features": 702,
+      "training_seconds": 0.10077
+    },
+    "full_hybrid_challenge": {
+      "records": 12,
+      "accuracy": 0.4166666666666667,
+      "actual_counts": {
+        "contradicts": 3,
+        "consistent": 3,
+        "unknown": 6
+      },
+      "predicted_counts": {
+        "contradicts": 1,
+        "unknown": 7,
+        "consistent": 4
+      }
+    }
+  },
+  "selection_decision": "Retain the unified engine as a review-oriented research pipeline because it preserves evidence and abstention; do not promote any score as a fraud probability or production decision.",
+  "limitations": [
+    "Synthetic template and lexical shortcuts remain.",
+    "No human-labelled CV integrity evaluation set.",
+    "No pretrained NLI checkpoint was available locally.",
+    "Anomaly model is an experimental supporting signal only."
+  ]
+}

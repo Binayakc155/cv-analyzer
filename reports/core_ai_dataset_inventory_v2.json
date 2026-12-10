@@ -1,0 +1,49 @@
+{
+  "schema_version": "core_ai_dataset_inventory_v2",
+  "phase": "14C-3",
+  "status": "bounded_preparation_complete_training_blocked",
+  "sources": {
+    "onet_reference_bundle": {
+      "source": "O*NET 31.0",
+      "raw_files": 8,
+      "raw_bytes": 36081902,
+      "prepared_records": 1016,
+      "prepared_bytes": 98432928,
+      "human_labels": false,
+      "evaluation_eligible": false,
+      "manifest": "evaluation/phase14c3/acquired/onet_reference/manifests/onet_reference_bundle_v1.json"
+    },
+    "cv_integrity_pilot": {
+      "records": 16,
+      "human_labels": false,
+      "evaluation_eligible": false,
+      "manifest": "evaluation/phase14c3/integrity/cv_integrity_pilot_v1.manifest.json"
+    },
+    "screening_fictional_pilot": {
+      "records": 21,
+      "human_labels": false,
+      "evaluation_eligible": false,
+      "source": "evaluation/phase14c2"
+    },
+    "snli_transfer_sample": {
+      "records": 0,
+      "acquired": false,
+      "blocker": "official endpoint timed out before bytes were received"
+    }
+  },
+  "historical_provenance": "unresolved",
+  "training_executed": false,
+  "independent_evaluation_ready": false,
+  "hardware_observation": {
+    "logical_cpus": 22,
+    "total_ram_bytes": 16505966592,
+    "available_ram_bytes": 2054209536,
+    "free_disk_bytes": 563980644352,
+    "gpu_verified": false
+  },
+  "limitations": [
+    "O*NET is occupational reference data, not applicant labels.",
+    "Synthetic pilots cannot support real-world quality claims.",
+    "Historical Google Drive research evidence remains partially inaccessible."
+  ]
+}

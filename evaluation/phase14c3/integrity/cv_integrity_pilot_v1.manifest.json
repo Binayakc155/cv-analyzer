@@ -1,0 +1,35 @@
+{
+  "schema_version": "cv_integrity_manifest_v1",
+  "dataset_id": "phase14c3_fictional_integrity_pilot",
+  "created_at": "2026-12-09",
+  "path": "evaluation/phase14c3/integrity/cv_integrity_pilot_v1.jsonl",
+  "records": 16,
+  "source_type": "fictional",
+  "label_status": "synthetic_development",
+  "human_labels": 0,
+  "evaluation_eligible": 0,
+  "sha256": "53f6baa1b8d448c9c2f02de644fa02d9a2ccb69b1a4f5ecb3ab57d4ecac049d2",
+  "categories": [
+    "ambiguous_claim",
+    "certification_inconsistency",
+    "conflicting_experience_claims",
+    "consistent_claims",
+    "cross_section_contradiction",
+    "duplicate_content_signal",
+    "education_inconsistency",
+    "employment_duration_contradiction",
+    "insufficient_evidence",
+    "misleading_keyword_overlap",
+    "overlapping_employment_consistent",
+    "project_timeline_contradiction",
+    "reversed_dates",
+    "skill_possession_contradiction",
+    "technology_timeline_contradiction",
+    "unusual_career_history_consistent"
+  ],
+  "limitations": [
+    "synthetic examples are not human ground truth",
+    "technology timeline cases require external verification",
+    "anomalies are review observations and not proof of fraud"
+  ]
+}

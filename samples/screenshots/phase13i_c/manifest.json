@@ -1,0 +1,39 @@
+{
+  "phase": "13I-C",
+  "purpose": "Before/after-style evidence for the professional design system and priority UI remediation",
+  "captured_at": "2026-12-09",
+  "browser": {
+    "engine": "Chromium",
+    "version": "140.0.7339.186",
+    "playwright": "1.55.1"
+  },
+  "source_run": {
+    "suite": "frontend/tests/phase13h.spec.ts",
+    "result": "6 passed, 0 failed, 0 skipped",
+    "fixture_namespace": "phase13h-*",
+    "database": "cv_analyzer_test",
+    "frontend_port": 13000,
+    "backend_port": 18000,
+    "application_database_modified": false
+  },
+  "changes_visible_in_evidence": [
+    "Safe model provenance text replaces filesystem paths.",
+    "Entity evidence cards identify inline resume text and retain offsets.",
+    "Employer job fields have persistent labels while retaining placeholders.",
+    "Ranking evidence-review rows display Not ranked instead of position zero.",
+    "Candidate file sizes remain meaningful below one kilobyte.",
+    "Protected navigation and review-first states retain the existing role boundaries."
+  ],
+  "screenshots": [
+    {"file":"landing-desktop.png","route":"/","surface":"public landing page","viewport":"1440x900","theme":"light","data":"public/static content","bytes":270843,"sha256":"03EAB0C583A92D24A13FB5628C0071438E4F2E9DB916FF13C51E1779168EABB7"},
+    {"file":"landing-mobile-dark.png","route":"/","surface":"public landing page","viewport":"390x844","theme":"dark","data":"public/static content","bytes":264362,"sha256":"E38703EE0271C9254003AB09A8B8AE99C03C961B967448610D39DF99B9F7519F"},
+    {"file":"candidate-resumes-mobile.png","route":"/candidate/resumes","surface":"candidate resume upload and owned files","viewport":"390x844","theme":"light","data":"fictional phase13h candidate fixture","bytes":37643,"sha256":"47CB9288563F233493BAC5C3D9B62501BDBB82D5B9AEFAA6871FB40263F5C335"},
+    {"file":"candidate-extraction.png","route":"/candidate/resumes","surface":"candidate extraction evidence","viewport":"390x844","theme":"light","data":"fictional phase13h resume and persisted extraction","bytes":222698,"sha256":"8B7908910BA37BB3E1D411D4CEF85EEF1BBFD77C7DAE3E79A307D90F3B5F6A73"},
+    {"file":"candidate-matching.png","route":"/candidate/matching","surface":"candidate resume-job matching","viewport":"390x844","theme":"light","data":"fictional phase13h matching result","bytes":116404,"sha256":"56F2A8739B046E4074DC74CF83DF35ABD3F23D2CD4C981EDB811CA0FCEA78DC7"},
+    {"file":"candidate-roadmap.png","route":"/candidate/roadmap","surface":"candidate learning roadmap","viewport":"390x844","theme":"light","data":"fictional phase13h candidate roadmap state","bytes":74657,"sha256":"6BF0D25FC3A7C0280A69478199AD3BDF167FFB6D831541702689C7C49C71D682"},
+    {"file":"candidate-reports.png","route":"/candidate/reports","surface":"candidate report manager","viewport":"390x844","theme":"light","data":"fictional phase13h candidate report","bytes":77620,"sha256":"8C0271D9D99569B1D8EB5BDAEF69FBD402BC7CDE7ECE5B83EAE64A18DFC831A5"},
+    {"file":"employer-jobs.png","route":"/employer/jobs","surface":"employer job management","viewport":"1280x900","theme":"light","data":"fictional phase13h employer job fixture","bytes":52448,"sha256":"CBE5EE4C1CEFC9CC50AAF7051F5F581331D053A906FC6A747E98931966EAB412"},
+    {"file":"employer-ranking.png","route":"/employer/ranking","surface":"employer candidate ranking","viewport":"1280x900","theme":"light","data":"fictional phase13h ranking and evidence-review state","bytes":88589,"sha256":"7231F5BCA389D07CECB06CBA8CC1D9C00F7D02FBF259F1BCDA8B9D4D48B1D938"},
+    {"file":"administrator-models.png","route":"/admin/models","surface":"administrator model monitoring","viewport":"1280x900","theme":"light","data":"sanitized model registry metadata","bytes":192922,"sha256":"7FD0CC6D0F74DBBD84F9E57DA4506E2861EFF458526718E9AC46A397EA473CA0"}
+  ]
+}

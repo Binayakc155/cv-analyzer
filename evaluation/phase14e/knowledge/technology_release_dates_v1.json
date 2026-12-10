@@ -1,0 +1,10 @@
+{
+  "schema_version": "cv_integrity_knowledge_v1",
+  "source_policy": "authoritative-source review required before adding entries",
+  "technology_release_dates": {
+    "python 3.11": {"release_year": 2022, "source_url": "https://www.python.org/downloads/release/python-3110/", "retrieved": "2026-12-10", "scope": "public stable release year only"},
+    "python 3.10": {"release_year": 2021, "source_url": "https://www.python.org/downloads/release/python-3100/", "retrieved": "2026-12-10", "scope": "public stable release year only"},
+    "react 18": {"release_year": 2022, "source_url": "https://react.dev/blog/2022/03/29/react-v18", "retrieved": "2026-12-10", "scope": "public stable release year only"}
+  },
+  "limitations": ["Preview, beta, internal and backported availability are not represented.", "A date mismatch is a review signal and not evidence of fraud."]
+}

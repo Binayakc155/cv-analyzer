@@ -1,0 +1,30 @@
+{
+  "schema_version": "screening_acquisition_manifest_v1",
+  "source_id": "onet_31_0_occupation_data",
+  "source_url": "https://www.onetcenter.org/dl_files/database/db_31_0_csv/occupation_data.csv",
+  "source_page": "https://www.onetcenter.org/database.html",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "release": "O*NET 31.0",
+  "acquired_at": "2026-12-09",
+  "raw_path": "evaluation/phase14c2/acquired/raw/onet_occupation_data_31_0.csv",
+  "raw_bytes": 268030,
+  "raw_sha256": "a09eae1d6609686e44e05b7290993a1c8b523d8ca224bc0eedc194c855c3ee02",
+  "source_expected_bytes_observed": 268030,
+  "source_contains_candidate_pii": false,
+  "records_in_source": 1016,
+  "records_prepared": 20,
+  "prepared_path": "evaluation/phase14c2/acquired/prepared/onet_occupation_sample_v1.jsonl",
+  "prepared_sha256": "993ac5a9eae1180d27623346391d3ebcc346cd3c2c617cb08a553028bd1fe4ca",
+  "evaluation_eligible": false,
+  "label_status": "unlabeled_reference",
+  "uses": [
+    "occupational skill and title normalization",
+    "reference only"
+  ],
+  "not_suitable_for": [
+    "resume-JD ground truth",
+    "candidate ranking labels",
+    "human evaluation"
+  ]
+}

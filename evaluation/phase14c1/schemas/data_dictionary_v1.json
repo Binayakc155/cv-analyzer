@@ -1,0 +1,31 @@
+{
+  "schema_version": "data_dictionary_v1",
+  "identifier_policy": "Opaque stable IDs only; no names, emails, phone numbers, addresses, raw credentials, or database IDs",
+  "shared_fields": {
+    "record_id": "Unique annotation record ID within the benchmark revision",
+    "candidate_group_id": "Grouping key used to keep a candidate and near-duplicate documents in one split",
+    "document_group_id": "Grouping key for the same source document and derived renderings",
+    "job_group_id": "Grouping key for the same job/requisition and near-duplicate postings",
+    "split": "train, development, test, external, illustrative, or unassigned",
+    "annotation_status": "Annotation lifecycle state; illustrative records are never gold",
+    "source_record_ref": "Non-sensitive provenance reference in the approved register",
+    "review_required": "Boolean workflow flag; not a prediction probability"
+  },
+  "screening_fields": {
+    "requirements": "Mandatory/preferred/unknown requirements with evidence status and span references",
+    "experience_evidence": "Role, duration, recency, relevance and evidence state; no inferred competence without evidence",
+    "education_evidence": "Claimed qualification and evidence state; no prestige or equivalence assumption",
+    "certification_evidence": "Claimed credential, issuer text and evidence state; no external verification implied",
+    "project_evidence": "Project evidence linked to skills/requirements where supported",
+    "relevance_grade": "Human/adjudicated ordinal relevance label 0-4 or null",
+    "ranking_position": "Human/adjudicated job-level position or null"
+  },
+  "consistency_fields": {
+    "claim_a": "Claim reference, section, offsets/excerpt, subject, predicate and normalized value",
+    "claim_b": "Second claim reference with the same evidence requirements",
+    "relation_label": "Entails, contradicts, consistent, unknown, or not comparable",
+    "reason_code": "Specific review reason, never a fraud category",
+    "evidence_sufficiency": "Sufficient, partial, insufficient, or not applicable"
+  },
+  "prohibited_values": ["password", "access_token", "refresh_token", "raw_email", "raw_phone", "full_address", "fraud_probability", "hiring_probability"]
+}

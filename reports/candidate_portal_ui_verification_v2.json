@@ -1,0 +1,41 @@
+{
+  "phase": "13I-E",
+  "verified_at": "2026-12-09",
+  "fixture_scope": "fictional Phase 13H accounts and records in isolated cv_analyzer_test",
+  "browser": {
+    "suite": "frontend/tests/phase13h.spec.ts, frontend/tests/phase13i_d_landing.spec.ts, frontend/tests/phase13i_e_candidate.spec.ts",
+    "result": {"passed": 8, "failed": 0, "skipped": 0},
+    "browser": "Chromium 140.0.7339.186",
+    "playwright": "1.55.1",
+    "frontend_port": 13000,
+    "backend_port": 18000,
+    "responsive_widths": [360, 390, 768, 1024, 1440],
+    "themes": ["light", "dark"],
+    "checks": ["candidate route headings", "logical grouped navigation", "mobile navigation visibility", "Escape focus return", "horizontal overflow", "accessible control labels", "reduced-motion transition policy", "fictional candidate dashboard/resume/skills/matching/recommendation/gap/roadmap evidence"]
+  },
+  "surface_checks": {
+    "dashboard": "passed",
+    "resume_management": "passed",
+    "resume_extraction": "passed through existing offline workflow and structured UI",
+    "skill_intelligence": "passed through existing persisted evidence workflow",
+    "matching": "passed through existing offline workflow and score breakdown",
+    "recommendations": "passed through existing offline workflow and structured evidence",
+    "skill_gaps": "passed with prototype_only and qualified_false messaging",
+    "learning_roadmap": "passed with candidate_reported progress messaging",
+    "reports": "passed through existing authorized report workflow",
+    "authorization": "passed by the established candidate/employer/administrator browser suite"
+  },
+  "project_verification": {
+    "frontend_typecheck": "passed",
+    "frontend_eslint": "passed",
+    "frontend_production_build": "passed; 36 routes generated",
+    "backend_pytest": "40 passed, 0 failed, 0 skipped",
+    "compileall": "passed",
+    "pip_check": "passed",
+    "json_validation": "passed; 39 report/manifest JSON files",
+    "warnings": ["Six existing scikit-learn InconsistentVersionWarning warnings: serialized with 1.6.1, runtime 1.8.0"]
+  },
+  "screenshot_manifest": "samples/screenshots/phase13i_e/manifest.json",
+  "screenshot_integrity": "SHA-256 entries generated from the captured files",
+  "browser_limitations": ["Chromium-only", "No axe/Lighthouse", "No screen-reader or assistive technology run", "No Firefox/WebKit", "No real-device, zoom, high-contrast, load, penetration, or production verification"]
+}

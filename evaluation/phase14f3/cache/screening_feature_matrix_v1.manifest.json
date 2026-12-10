@@ -1,0 +1,52 @@
+{
+  "schema_version": "screening_phase14f3_feature_matrix_v1",
+  "output": "evaluation/phase14f3/cache/screening_feature_matrix_v1.npz",
+  "records": 4693,
+  "feature_names": [
+    "lexical_similarity",
+    "frozen_sbert_similarity",
+    "finetuned_sbert_similarity",
+    "mandatory_skill_coverage",
+    "preferred_skill_coverage",
+    "experience_relevance",
+    "education_relevance",
+    "certification_relevance",
+    "project_relevance",
+    "role_title_relevance",
+    "missing_mandatory_rate",
+    "negation_indicator",
+    "aspiration_indicator",
+    "familiarity_indicator",
+    "keyword_stuffing_indicator",
+    "evidence_length_signal",
+    "missing_evidence_rate"
+  ],
+  "sections": {
+    "clean": 4615,
+    "challenge": 56,
+    "fairness": 12,
+    "e2e": 10
+  },
+  "available_feature_rates": {
+    "lexical_similarity": 1.0,
+    "frozen_sbert_similarity": 1.0,
+    "finetuned_sbert_similarity": 1.0,
+    "mandatory_skill_coverage": 0.9833795013850416,
+    "preferred_skill_coverage": 0.9833795013850416,
+    "experience_relevance": 0.9833795013850416,
+    "education_relevance": 0.9833795013850416,
+    "certification_relevance": 0.0,
+    "project_relevance": 0.0,
+    "role_title_relevance": 0.9833795013850416,
+    "missing_mandatory_rate": 0.9833795013850416,
+    "negation_indicator": 1.0,
+    "aspiration_indicator": 1.0,
+    "familiarity_indicator": 1.0,
+    "keyword_stuffing_indicator": 1.0,
+    "evidence_length_signal": 1.0,
+    "missing_evidence_rate": 1.0
+  },
+  "target_derived_features": [],
+  "synthetic_only": true,
+  "evaluation_eligible": false
+}

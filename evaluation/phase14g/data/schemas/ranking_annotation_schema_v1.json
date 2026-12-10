@@ -1,0 +1,17 @@
+{
+  "schema_version": "ranking_annotation_schema_v1",
+  "record_type": "human_ranking_annotation",
+  "required": ["ranking_group_id", "candidate_group_id", "job_group_id", "evaluator_id", "relevance_grade", "uncertain", "label_source"],
+  "properties": {
+    "ranking_group_id": "pseudonymous job-group evaluation unit",
+    "candidate_group_id": "pseudonymous candidate/document group",
+    "job_group_id": "pseudonymous job group",
+    "evaluator_id": "pseudonymous evaluator code",
+    "relevance_grade": "ordinal 0..3: not relevant to highly relevant",
+    "uncertain": "boolean",
+    "tie_group": "optional integer for tied candidates",
+    "reason_evidence_span_ids": "array of evidence span identifiers",
+    "label_source": ["human_independent", "human_adjudicated"]
+  },
+  "prohibited": ["hiring_probability", "automatic_rejection", "invented_rank_for_insufficient_evidence"]
+}

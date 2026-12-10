@@ -1,0 +1,36 @@
+{
+  "schema_version": "candidate_matching_reference_manifest_v1",
+  "dataset": "BrainResearchGroup/candidate-matching-synthetic",
+  "dataset_page": "https://huggingface.co/datasets/BrainResearchGroup/candidate-matching-synthetic",
+  "license": "MIT",
+  "acquired_at": "2026-12-09",
+  "source_type": "synthetic_public",
+  "contains_candidate_pii": false,
+  "human_labels": false,
+  "evaluation_eligible": false,
+  "intended_use": "bounded synthetic screening development reference only",
+  "tables": [
+    {
+      "table_id": "resumes",
+      "filename": "resumes_resumes-00000-of-00001.parquet",
+      "source_url": "https://huggingface.co/datasets/BrainResearchGroup/candidate-matching-synthetic/resolve/main/data/resumes-00000-of-00001.parquet?download=true",
+      "bytes": 277342,
+      "sha256": "4a25add9c3a620c4c396e867063e390fc8084f9b53ed8135def049303a29d7a4"
+    },
+    {
+      "table_id": "jobs",
+      "filename": "jobs_train-00000-of-00001.parquet",
+      "source_url": "https://huggingface.co/datasets/BrainResearchGroup/candidate-matching-synthetic/resolve/main/jobs/train-00000-of-00001.parquet?download=true",
+      "bytes": 56026,
+      "sha256": "c13d7c7e0ab510e81117974027de1364f973a27b3cacc8fabfbd8851c352c871"
+    },
+    {
+      "table_id": "matches",
+      "filename": "matches_train-00000-of-00001.parquet",
+      "source_url": "https://huggingface.co/datasets/BrainResearchGroup/candidate-matching-synthetic/resolve/main/matches/train-00000-of-00001.parquet?download=true",
+      "bytes": 274261,
+      "sha256": "dab24e40948b2da348c6df7072b5b5fe3bb6ef8cab335f88eef5d5667ee79a92"
+    }
+  ],
+  "total_bytes": 607629
+}

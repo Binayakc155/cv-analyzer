@@ -1,0 +1,20 @@
+{
+  "phase": "15A",
+  "generated_at": "2026-12-10",
+  "data": "fictional_or_external_reference_only",
+  "files": [
+    {"path":"samples/screenshots/phase15a/after/landing-v3-1280.png","bytes":622968,"sha256":"0da7000d53a22b3b7a1de0b4359ae43d7d170e953afc507cbb055612c40586d2"},
+    {"path":"samples/screenshots/phase15a/after/landing-v3-desktop-dark.png","bytes":649374,"sha256":"0cb793576fcb44a1d4351f0d35ca4aee1fc6b59ccfdcbf4834ec10d25fcb63e5"},
+    {"path":"samples/screenshots/phase15a/after/landing-v3-desktop-light.png","bytes":616349,"sha256":"dee6221c4cb136fdcdeaa69e65b71f2ea15f19387b0040a216b4553f8b718b41"},
+    {"path":"samples/screenshots/phase15a/after/landing-v3-integrity.png","bytes":69471,"sha256":"9a221876dba56723ef4ccbb86a04ca8cb04fd1b63d549ae0f5f3d13c68592b2f"},
+    {"path":"samples/screenshots/phase15a/after/landing-v3-mobile-360.png","bytes":477010,"sha256":"c0f3025cdb264c45407f9d11b4dd5bbdb8c37c3fa18ece7101c9a0518e05b2bf"},
+    {"path":"samples/screenshots/phase15a/after/landing-v3-mobile-390.png","bytes":476085,"sha256":"167dcbe9218ff7e1a1c8592ce22ec930be8484c1b020207c2b47f1f7037853cb"},
+    {"path":"samples/screenshots/phase15a/after/landing-v3-ranking.png","bytes":44982,"sha256":"d6b241bd9c33cdf6d70cbc4e21e0f725e4ee247649760c774225893c472bef64"},
+    {"path":"samples/screenshots/phase15a/after/landing-v3-screening.png","bytes":61306,"sha256":"4621d26cefbdca826e84fa85ea65d23fb24abbe11462ed4d9c01d2017a9d4d3a"},
+    {"path":"samples/screenshots/phase15a/after/landing-v3-tablet.png","bytes":471883,"sha256":"4c282abce01e39f74a98958af18d18709e4f8f722f3d6fc1edceada48cb0a8f1"},
+    {"path":"samples/screenshots/phase15a/before/landing-desktop-dark.png","bytes":488438,"sha256":"c92118a7a61c4ecb282c80b04760a74becf924897ac917f7357763c37450c90c"},
+    {"path":"samples/screenshots/phase15a/before/landing-mobile-light.png","bytes":453875,"sha256":"30ac9b2bbae233c6e11ac05d4317f3d2ca0a211e37b8f88aa8a9d64869b68a71"},
+    {"path":"samples/screenshots/phase15a/reference-linear-desktop.png","bytes":976733,"sha256":"16d336b8fc2ad55cd8aa74b76d25d282d9b5836c58fdd504335ff373a7e456b2","classification":"external_reference"},
+    {"path":"samples/screenshots/phase15a/reference-linear-mobile.png","bytes":461376,"sha256":"54d4c208c8949cb9843c9ba042a04b5619d99aa32f7c79944aca99ad692422c5","classification":"external_reference"}
+  ]
+}
