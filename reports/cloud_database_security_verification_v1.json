@@ -1,0 +1,53 @@
+{
+  "phase": "16A-3",
+  "status": "passed",
+  "cloud_mutations_performed": true,
+  "credentials_recorded": false,
+  "cloud_connection_attempted": true,
+  "target": {
+    "project_ref": "webmgxidfqqiviconzhg",
+    "host": "aws-1-ap-northeast-1.pooler.supabase.com",
+    "port": 5432,
+    "database": "postgres",
+    "tls": "verify-full",
+    "runtime_role": "cv_analyzer_app"
+  },
+  "local_verification": {
+    "pytest": "passed",
+    "compileall": "passed",
+    "git_diff_check": "passed",
+    "health": "HTTP 200",
+    "database_health": "HTTP 200 ready"
+  },
+  "cloud_controls_verified": {
+    "administrator_authentication": true,
+    "certificate_validation": true,
+    "runtime_role_login": true,
+    "runtime_superuser": false,
+    "runtime_bypass_rls": false,
+    "runtime_create_role": false,
+    "runtime_create_database": false,
+    "runtime_schema_create": false,
+    "application_table_and_column_equivalence": true,
+    "foreign_keys": 35,
+    "indexes": 81,
+    "rls_enabled_tables": 22,
+    "rls_policy_count": 22,
+    "unauthorized_data_api_grants": 0,
+    "alembic_revision": "20261208_09",
+    "rollback_only_crud": true,
+    "persistent_smoke_records": false,
+    "fastapi_cloud_startup": true
+  },
+  "credential_handling": {
+    "administrator_uri_removed_after_provisioning": true,
+    "administrator_password_persisted": false,
+    "runtime_password_location": ".env.cloud.runtime",
+    "runtime_file_ignored": true
+  },
+  "limitations": [
+    "Local integration evidence is not production-readiness, load, penetration or backup-restore evidence.",
+    "The known clean-database Alembic duplicate-column history issue remains unresolved and no cloud migration was run.",
+    "No existing accounts, personal data, resume binaries or model artifacts were migrated."
+  ]
+}

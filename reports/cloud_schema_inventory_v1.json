@@ -1,0 +1,3113 @@
+{
+  "phase": "16A-1",
+  "source": "verified local PostgreSQL database",
+  "database_name": "cv_analyzer",
+  "database_user": "cv_analyzer_app",
+  "server_version": "19.0",
+  "server_version_num": "190000",
+  "database_size_bytes": 15243807,
+  "alembic_revision": "20261208_09",
+  "metadata_revision_under_preparation": "20261208_09",
+  "application_table_count": 21,
+  "application_tables": [
+    {
+      "name": "users",
+      "row_count": 759,
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(320)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "password_hash",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "role",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "users_pkey",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_users_email",
+          "unique": true,
+          "column_names": [
+            "email"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_users_role",
+          "unique": false,
+          "column_names": [
+            "role"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_users_status",
+          "unique": false,
+          "column_names": [
+            "status"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ],
+      "check_constraints": []
+    },
+    {
+      "name": "candidate_profiles",
+      "row_count": 377,
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "display_name",
+          "type": "VARCHAR(200)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "location",
+          "type": "VARCHAR(200)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "review_status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "candidate_profiles_pkey",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "candidate_profiles_user_id_fkey",
+          "constrained_columns": [
+            "user_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "users",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "user_id"
+          ],
+          "name": "candidate_profiles_user_id_key",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "candidate_profiles_user_id_key",
+          "unique": true,
+          "column_names": [
+            "user_id"
+          ],
+          "duplicates_constraint": "candidate_profiles_user_id_key",
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ],
+      "check_constraints": []
+    },
+    {
+      "name": "employer_profiles",
+      "row_count": 279,
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "organization_name",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "employer_profiles_pkey",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "employer_profiles_user_id_fkey",
+          "constrained_columns": [
+            "user_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "users",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "user_id"
+          ],
+          "name": "employer_profiles_user_id_key",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "employer_profiles_user_id_key",
+          "unique": true,
+          "column_names": [
+            "user_id"
+          ],
+          "duplicates_constraint": "employer_profiles_user_id_key",
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ],
+      "check_constraints": []
+    },
+    {
+      "name": "audit_logs",
+      "row_count": 128,
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "actor_user_id",
+          "type": "UUID",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "action",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "resource_type",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "resource_id",
+          "type": "UUID",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "details",
+          "type": "JSONB",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "audit_logs_pkey",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "audit_logs_actor_user_id_fkey",
+          "constrained_columns": [
+            "actor_user_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "users",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "SET NULL"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_audit_logs_action",
+          "unique": false,
+          "column_names": [
+            "action"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_audit_logs_actor_user_id",
+          "unique": false,
+          "column_names": [
+            "actor_user_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_audit_logs_resource",
+          "unique": false,
+          "column_names": [
+            "resource_type",
+            "resource_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ],
+      "check_constraints": []
+    },
+    {
+      "name": "reports",
+      "row_count": 262,
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "owner_user_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "report_type",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "storage_uri",
+          "type": "VARCHAR(1024)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "report_data",
+          "type": "JSONB",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "report_format",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "default": "'json'::character varying"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "'completed'::character varying"
+        },
+        {
+          "name": "source_ids",
+          "type": "JSON",
+          "nullable": false,
+          "default": "'{}'::json"
+        },
+        {
+          "name": "authorization_scope",
+          "type": "JSON",
+          "nullable": false,
+          "default": "'{}'::json"
+        },
+        {
+          "name": "source_versions",
+          "type": "JSON",
+          "nullable": false,
+          "default": "'{}'::json"
+        },
+        {
+          "name": "content_sha256",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "file_size_bytes",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "content_type",
+          "type": "VARCHAR(127)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "stale",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "stale_reason",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "reports_pkey",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "reports_owner_user_id_fkey",
+          "constrained_columns": [
+            "owner_user_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "users",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_reports_owner_user_id",
+          "unique": false,
+          "column_names": [
+            "owner_user_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_reports_stale",
+          "unique": false,
+          "column_names": [
+            "stale"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_reports_status",
+          "unique": false,
+          "column_names": [
+            "status"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ],
+      "check_constraints": []
+    },
+    {
+      "name": "resumes",
+      "row_count": 172,
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "candidate_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "storage_uri",
+          "type": "VARCHAR(1024)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "original_filename",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "content_sha256",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "mime_type",
+          "type": "VARCHAR(127)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "extraction_status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "file_size_bytes",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": "0"
+        },
+        {
+          "name": "human_review_status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": "'pending'::character varying"
+        },
+        {
+          "name": "processing_error",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "content_version",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": "1"
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "resumes_pkey",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "resumes_candidate_id_fkey",
+          "constrained_columns": [
+            "candidate_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "candidate_profiles",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_resumes_candidate_id",
+          "unique": false,
+          "column_names": [
+            "candidate_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_resumes_content_sha256",
+          "unique": false,
+          "column_names": [
+            "content_sha256"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_resumes_extraction_status",
+          "unique": false,
+          "column_names": [
+            "extraction_status"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ],
+      "check_constraints": []
+    },
+    {
+      "name": "jobs",
+      "row_count": 136,
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "employer_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "extraction_data",
+          "type": "JSONB",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "location",
+          "type": "VARCHAR(200)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "employment_type",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "content_version",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": "1"
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "jobs_pkey",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "jobs_employer_id_fkey",
+          "constrained_columns": [
+            "employer_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "employer_profiles",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_jobs_employer_id",
+          "unique": false,
+          "column_names": [
+            "employer_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_jobs_status",
+          "unique": false,
+          "column_names": [
+            "status"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ],
+      "check_constraints": []
+    },
+    {
+      "name": "resume_skills",
+      "row_count": 37,
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "resume_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "skill_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "evidence",
+          "type": "JSONB",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "resume_skills_pkey",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "resume_skills_resume_id_fkey",
+          "constrained_columns": [
+            "resume_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "resumes",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        },
+        {
+          "name": "resume_skills_skill_id_fkey",
+          "constrained_columns": [
+            "skill_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "skills",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "RESTRICT"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "resume_id",
+            "skill_id"
+          ],
+          "name": "uq_resume_skill",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_resume_skills_resume_id",
+          "unique": false,
+          "column_names": [
+            "resume_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_resume_skills_skill_id",
+          "unique": false,
+          "column_names": [
+            "skill_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_resume_skill",
+          "unique": true,
+          "column_names": [
+            "resume_id",
+            "skill_id"
+          ],
+          "duplicates_constraint": "uq_resume_skill",
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ],
+      "check_constraints": []
+    },
+    {
+      "name": "skills",
+      "row_count": 276,
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "canonical_name",
+          "type": "VARCHAR(200)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "skill_key",
+          "type": "VARCHAR(200)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "taxonomy_version",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "metadata_json",
+          "type": "JSONB",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "skills_pkey",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_skills_canonical_name",
+          "unique": true,
+          "column_names": [
+            "canonical_name"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_skills_skill_key",
+          "unique": true,
+          "column_names": [
+            "skill_key"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ],
+      "check_constraints": []
+    },
+    {
+      "name": "job_skills",
+      "row_count": 1,
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "job_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "skill_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "requirement_type",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "verification_status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "job_skills_pkey",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "job_skills_job_id_fkey",
+          "constrained_columns": [
+            "job_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "jobs",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        },
+        {
+          "name": "job_skills_skill_id_fkey",
+          "constrained_columns": [
+            "skill_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "skills",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "RESTRICT"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "job_id",
+            "skill_id"
+          ],
+          "name": "uq_job_skill",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_job_skills_job_id",
+          "unique": false,
+          "column_names": [
+            "job_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_job_skills_skill_id",
+          "unique": false,
+          "column_names": [
+            "skill_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_job_skill",
+          "unique": true,
+          "column_names": [
+            "job_id",
+            "skill_id"
+          ],
+          "duplicates_constraint": "uq_job_skill",
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ],
+      "check_constraints": []
+    },
+    {
+      "name": "applications",
+      "row_count": 62,
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "candidate_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "job_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "human_review_status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "resume_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "shared_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "withdrawn_at",
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "applications_pkey",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "applications_candidate_id_fkey",
+          "constrained_columns": [
+            "candidate_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "candidate_profiles",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        },
+        {
+          "name": "applications_job_id_fkey",
+          "constrained_columns": [
+            "job_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "jobs",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        },
+        {
+          "name": "fk_applications_resume_id",
+          "constrained_columns": [
+            "resume_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "resumes",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "RESTRICT"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "candidate_id",
+            "job_id"
+          ],
+          "name": "uq_application_candidate_job",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_applications_candidate_id",
+          "unique": false,
+          "column_names": [
+            "candidate_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_applications_job_id",
+          "unique": false,
+          "column_names": [
+            "job_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_applications_resume_id",
+          "unique": false,
+          "column_names": [
+            "resume_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_applications_status",
+          "unique": false,
+          "column_names": [
+            "status"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_application_candidate_job",
+          "unique": true,
+          "column_names": [
+            "candidate_id",
+            "job_id"
+          ],
+          "duplicates_constraint": "uq_application_candidate_job",
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ],
+      "check_constraints": []
+    },
+    {
+      "name": "ranking_runs",
+      "row_count": 62,
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "job_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "model_version",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "artifact_provenance",
+          "type": "JSONB",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "top_k",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": "50"
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "ranking_runs_pkey",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "ranking_runs_job_id_fkey",
+          "constrained_columns": [
+            "job_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "jobs",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_ranking_runs_job_id",
+          "unique": false,
+          "column_names": [
+            "job_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ],
+      "check_constraints": []
+    },
+    {
+      "name": "skill_gap_results",
+      "row_count": 77,
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "candidate_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "job_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "model_version",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "output",
+          "type": "JSONB",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "verification_status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "resume_id",
+          "type": "UUID",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "resume_version",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "job_version",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "stale",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "stale_reason",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "skill_gap_results_pkey",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "fk_skill_gap_results_resume_id",
+          "constrained_columns": [
+            "resume_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "resumes",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        },
+        {
+          "name": "skill_gap_results_candidate_id_fkey",
+          "constrained_columns": [
+            "candidate_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "candidate_profiles",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        },
+        {
+          "name": "skill_gap_results_job_id_fkey",
+          "constrained_columns": [
+            "job_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "jobs",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_skill_gap_results_candidate_id",
+          "unique": false,
+          "column_names": [
+            "candidate_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_skill_gap_results_job_id",
+          "unique": false,
+          "column_names": [
+            "job_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_skill_gap_results_resume_id",
+          "unique": false,
+          "column_names": [
+            "resume_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_skill_gap_results_stale",
+          "unique": false,
+          "column_names": [
+            "stale"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ],
+      "check_constraints": []
+    },
+    {
+      "name": "match_results",
+      "row_count": 65,
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "application_id",
+          "type": "UUID",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "model_version",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "artifact_provenance",
+          "type": "JSONB",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "score",
+          "type": "DOUBLE PRECISION",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "output",
+          "type": "JSONB",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "human_review_status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "resume_id",
+          "type": "UUID",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "job_id",
+          "type": "UUID",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "resume_version",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "job_version",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "match_results_pkey",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "fk_match_results_job_id",
+          "constrained_columns": [
+            "job_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "jobs",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        },
+        {
+          "name": "fk_match_results_resume_id",
+          "constrained_columns": [
+            "resume_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "resumes",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        },
+        {
+          "name": "match_results_application_id_fkey",
+          "constrained_columns": [
+            "application_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "applications",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_match_results_application_id",
+          "unique": false,
+          "column_names": [
+            "application_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_match_results_job_id",
+          "unique": false,
+          "column_names": [
+            "job_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_match_results_resume_id",
+          "unique": false,
+          "column_names": [
+            "resume_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ],
+      "check_constraints": []
+    },
+    {
+      "name": "anomaly_results",
+      "row_count": 78,
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "resume_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "model_version",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "flags",
+          "type": "JSONB",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "review_status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "application_id",
+          "type": "UUID",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "extraction_version",
+          "type": "VARCHAR(128)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "resume_version",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "reference_date",
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "stale",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "stale_reason",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "anomaly_results_pkey",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "anomaly_results_resume_id_fkey",
+          "constrained_columns": [
+            "resume_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "resumes",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        },
+        {
+          "name": "fk_anomaly_results_application_id",
+          "constrained_columns": [
+            "application_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "applications",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "SET NULL"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_anomaly_results_application_id",
+          "unique": false,
+          "column_names": [
+            "application_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_anomaly_results_resume_id",
+          "unique": false,
+          "column_names": [
+            "resume_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_anomaly_results_stale",
+          "unique": false,
+          "column_names": [
+            "stale"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ],
+      "check_constraints": []
+    },
+    {
+      "name": "ranking_results",
+      "row_count": 62,
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "ranking_run_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "candidate_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "rank",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "score",
+          "type": "DOUBLE PRECISION",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "output",
+          "type": "JSONB",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "application_id",
+          "type": "UUID",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "retrieval_rank",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "ranking_results_pkey",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "fk_ranking_results_application_id",
+          "constrained_columns": [
+            "application_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "applications",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "SET NULL"
+          },
+          "comment": null
+        },
+        {
+          "name": "ranking_results_candidate_id_fkey",
+          "constrained_columns": [
+            "candidate_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "candidate_profiles",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        },
+        {
+          "name": "ranking_results_ranking_run_id_fkey",
+          "constrained_columns": [
+            "ranking_run_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "ranking_runs",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_ranking_results_application_id",
+          "unique": false,
+          "column_names": [
+            "application_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_ranking_results_candidate_id",
+          "unique": false,
+          "column_names": [
+            "candidate_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_ranking_results_ranking_run_id",
+          "unique": false,
+          "column_names": [
+            "ranking_run_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_ranking_results_run_rank",
+          "unique": false,
+          "column_names": [
+            "ranking_run_id",
+            "rank"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ],
+      "check_constraints": []
+    },
+    {
+      "name": "job_recommendations",
+      "row_count": 159,
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "candidate_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "job_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "model_version",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "output",
+          "type": "JSONB",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "review_status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "resume_id",
+          "type": "UUID",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "run_id",
+          "type": "UUID",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "rank",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "resume_version",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "job_version",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "catalog_version",
+          "type": "VARCHAR(128)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "stale",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "stale_reason",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "job_recommendations_pkey",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "fk_job_recommendations_resume_id",
+          "constrained_columns": [
+            "resume_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "resumes",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        },
+        {
+          "name": "job_recommendations_candidate_id_fkey",
+          "constrained_columns": [
+            "candidate_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "candidate_profiles",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        },
+        {
+          "name": "job_recommendations_job_id_fkey",
+          "constrained_columns": [
+            "job_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "jobs",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_job_recommendations_candidate_id",
+          "unique": false,
+          "column_names": [
+            "candidate_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_job_recommendations_job_id",
+          "unique": false,
+          "column_names": [
+            "job_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_job_recommendations_resume_id",
+          "unique": false,
+          "column_names": [
+            "resume_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_job_recommendations_run_id",
+          "unique": false,
+          "column_names": [
+            "run_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_job_recommendations_stale",
+          "unique": false,
+          "column_names": [
+            "stale"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ],
+      "check_constraints": []
+    },
+    {
+      "name": "refresh_sessions",
+      "row_count": 899,
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "token_hash",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "expires_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "revoked_at",
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "replaced_by_id",
+          "type": "UUID",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "user_agent",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "ip_address",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "refresh_sessions_pkey",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "refresh_sessions_replaced_by_id_fkey",
+          "constrained_columns": [
+            "replaced_by_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "refresh_sessions",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "SET NULL"
+          },
+          "comment": null
+        },
+        {
+          "name": "refresh_sessions_user_id_fkey",
+          "constrained_columns": [
+            "user_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "users",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "token_hash"
+          ],
+          "name": "refresh_sessions_token_hash_key",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_refresh_sessions_expires_at",
+          "unique": false,
+          "column_names": [
+            "expires_at"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_refresh_sessions_token_hash",
+          "unique": true,
+          "column_names": [
+            "token_hash"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_refresh_sessions_user_id",
+          "unique": false,
+          "column_names": [
+            "user_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "refresh_sessions_token_hash_key",
+          "unique": true,
+          "column_names": [
+            "token_hash"
+          ],
+          "duplicates_constraint": "refresh_sessions_token_hash_key",
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ],
+      "check_constraints": []
+    },
+    {
+      "name": "resume_extractions",
+      "row_count": 172,
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "resume_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "parser_version",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "extracted_data",
+          "type": "JSONB",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "review_required",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "extracted_text",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "model_provenance",
+          "type": "JSONB",
+          "nullable": false,
+          "default": "'{}'::jsonb"
+        },
+        {
+          "name": "processing_seconds",
+          "type": "DOUBLE PRECISION",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "resume_extractions_pkey",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "resume_extractions_resume_id_fkey",
+          "constrained_columns": [
+            "resume_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "resumes",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "resume_id"
+          ],
+          "name": "resume_extractions_resume_id_key",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "resume_extractions_resume_id_key",
+          "unique": true,
+          "column_names": [
+            "resume_id"
+          ],
+          "duplicates_constraint": "resume_extractions_resume_id_key",
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ],
+      "check_constraints": []
+    },
+    {
+      "name": "skill_gap_confirmations",
+      "row_count": 78,
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "skill_gap_result_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "skill_key",
+          "type": "VARCHAR(200)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "canonical_name",
+          "type": "VARCHAR(200)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "decision",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "note",
+          "type": "VARCHAR(500)",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "skill_gap_confirmations_pkey",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "skill_gap_confirmations_skill_gap_result_id_fkey",
+          "constrained_columns": [
+            "skill_gap_result_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "skill_gap_results",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "skill_gap_result_id",
+            "skill_key"
+          ],
+          "name": "uq_skill_gap_confirmation_skill",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_skill_gap_confirmations_result_id",
+          "unique": false,
+          "column_names": [
+            "skill_gap_result_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_skill_gap_confirmation_skill",
+          "unique": true,
+          "column_names": [
+            "skill_gap_result_id",
+            "skill_key"
+          ],
+          "duplicates_constraint": "uq_skill_gap_confirmation_skill",
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ],
+      "check_constraints": []
+    },
+    {
+      "name": "learning_roadmaps",
+      "row_count": 80,
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "candidate_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "skill_gap_result_id",
+          "type": "UUID",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "knowledge_graph_version",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "output",
+          "type": "JSONB",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "review_status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "job_id",
+          "type": "UUID",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "resume_version",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "job_version",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "stale",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "stale_reason",
+          "type": "VARCHAR(255)",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "learning_roadmaps_pkey",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "fk_learning_roadmaps_job_id",
+          "constrained_columns": [
+            "job_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "jobs",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        },
+        {
+          "name": "learning_roadmaps_candidate_id_fkey",
+          "constrained_columns": [
+            "candidate_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "candidate_profiles",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          },
+          "comment": null
+        },
+        {
+          "name": "learning_roadmaps_skill_gap_result_id_fkey",
+          "constrained_columns": [
+            "skill_gap_result_id"
+          ],
+          "referred_schema": "public",
+          "referred_table": "skill_gap_results",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "SET NULL"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [],
+      "indexes": [
+        {
+          "name": "ix_learning_roadmaps_candidate_id",
+          "unique": false,
+          "column_names": [
+            "candidate_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_learning_roadmaps_job_id",
+          "unique": false,
+          "column_names": [
+            "job_id"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_learning_roadmaps_stale",
+          "unique": false,
+          "column_names": [
+            "stale"
+          ],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ],
+      "check_constraints": []
+    }
+  ],
+  "schemas": [
+    "public"
+  ],
+  "extensions": [
+    {
+      "name": "plpgsql",
+      "version": "1.0"
+    }
+  ],
+  "enum_types": [],
+  "rls": [
+    {
+      "table": "alembic_version",
+      "enabled": false,
+      "forced": false
+    },
+    {
+      "table": "anomaly_results",
+      "enabled": false,
+      "forced": false
+    },
+    {
+      "table": "applications",
+      "enabled": false,
+      "forced": false
+    },
+    {
+      "table": "audit_logs",
+      "enabled": false,
+      "forced": false
+    },
+    {
+      "table": "candidate_profiles",
+      "enabled": false,
+      "forced": false
+    },
+    {
+      "table": "employer_profiles",
+      "enabled": false,
+      "forced": false
+    },
+    {
+      "table": "job_recommendations",
+      "enabled": false,
+      "forced": false
+    },
+    {
+      "table": "job_skills",
+      "enabled": false,
+      "forced": false
+    },
+    {
+      "table": "jobs",
+      "enabled": false,
+      "forced": false
+    },
+    {
+      "table": "learning_roadmaps",
+      "enabled": false,
+      "forced": false
+    },
+    {
+      "table": "match_results",
+      "enabled": false,
+      "forced": false
+    },
+    {
+      "table": "ranking_results",
+      "enabled": false,
+      "forced": false
+    },
+    {
+      "table": "ranking_runs",
+      "enabled": false,
+      "forced": false
+    },
+    {
+      "table": "refresh_sessions",
+      "enabled": false,
+      "forced": false
+    },
+    {
+      "table": "reports",
+      "enabled": false,
+      "forced": false
+    },
+    {
+      "table": "resume_extractions",
+      "enabled": false,
+      "forced": false
+    },
+    {
+      "table": "resume_skills",
+      "enabled": false,
+      "forced": false
+    },
+    {
+      "table": "resumes",
+      "enabled": false,
+      "forced": false
+    },
+    {
+      "table": "skill_gap_confirmations",
+      "enabled": false,
+      "forced": false
+    },
+    {
+      "table": "skill_gap_results",
+      "enabled": false,
+      "forced": false
+    },
+    {
+      "table": "skills",
+      "enabled": false,
+      "forced": false
+    },
+    {
+      "table": "users",
+      "enabled": false,
+      "forced": false
+    }
+  ],
+  "policies": [],
+  "metadata_comparison": {
+    "metadata_table_count": 21,
+    "missing_tables": [],
+    "extra_tables": [],
+    "column_differences": {}
+  },
+  "contains_application_rows": true,
+  "password_hash_values_exported": false,
+  "resume_content_exported": false
+}

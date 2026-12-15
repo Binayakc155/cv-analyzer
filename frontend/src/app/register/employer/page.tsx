@@ -1,3 +1,10 @@
 import { RegistrationForm } from "@/components/auth/auth-form";
-export default function EmployerRegisterPage() { return <main className="grid min-h-screen place-items-center bg-[radial-gradient(circle_at_top_left,hsl(var(--primary)/0.12),transparent_45%)] px-4 py-12"><RegistrationForm role="employer" /></main>; }
+import { AuthShell } from "@/components/auth/auth-shell";
 
+export default function EmployerRegisterPage() {
+  return (
+    <AuthShell eyebrow="CV Analyzer / Employer" introTitle="Review context, not just keywords." introCopy="Create a workspace for jobs and explicitly authorized candidate review, with people responsible for the final call." panelLabel="Employer workspace" panelMeta="02 / 02">
+      <RegistrationForm role="employer" />
+    </AuthShell>
+  );
+}

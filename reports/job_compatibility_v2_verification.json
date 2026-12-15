@@ -1,0 +1,10 @@
+{
+  "phase": "17A.3",
+  "status": "implemented_with_browser_evidence_pending",
+  "scoring_weights_verified": {"mandatory": 35, "preferred": 15, "context": 20, "semantic": 10, "experience": 10, "education": 5, "certification": 5},
+  "compatibility_source": "existing matching and scoring APIs",
+  "skill_gap_qualified": false,
+  "application_submission": "existing authorized API reused",
+  "browser_evidence": "pending",
+  "cloud_mutations": false
+}

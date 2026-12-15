@@ -1,0 +1,42 @@
+{
+  "phase": "17B.1",
+  "status": "implemented_with_browser_evidence_pending",
+  "local_only": true,
+  "cloud_mutations": false,
+  "schema_migration": false,
+  "models_changed": false,
+  "implemented": {
+    "organization_terminology": true,
+    "recruitment_navigation": true,
+    "dashboard_statistics_from_existing_api": true,
+    "active_vacancies": true,
+    "recent_applications": true,
+    "screening_overview": true,
+    "integrity_overview": true,
+    "quick_actions": true,
+    "explicit_unavailable_states": true
+  },
+  "verification": {
+    "python_compileall": "passed",
+    "frontend_typecheck": "passed",
+    "frontend_eslint": "passed",
+    "frontend_production_build": "passed",
+    "backend_tests": {
+      "command": "pytest -q tests/test_phase12g_integration.py tests/test_phase12l_integration.py tests/test_phase13g_integration.py",
+      "result": "3 passed",
+      "warnings": "scikit-learn persisted artifacts reported version-compatibility warnings"
+    },
+    "browser": {
+      "result": "not_run",
+      "screenshots": false,
+      "reason": "No isolated fictional organization Playwright run completed in this execution; no browser acceptance is claimed."
+    }
+  },
+  "security": {
+    "organization_ownership": "existing employer-scoped APIs preserved",
+    "candidate_resume_sharing": "existing active-sharing boundary preserved",
+    "candidate_private_data": "not added to dashboard aggregation",
+    "automatic_rejection": false
+  },
+  "deferred": ["17B.2", "17B.3", "17B.4", "17B.5", "17B.6", "17B.7", "17B.8"]
+}

@@ -1,0 +1,46 @@
+{
+  "phase": "16E.2",
+  "status": "powershell_preflight_passed_runtime_activation_blocked",
+  "read_only": true,
+  "project_ref": "webmgxidfqqiviconzhg",
+  "project_url": "https://webmgxidfqqiviconzhg.supabase.co",
+  "connectivity": {
+    "dns_resolution": "passed",
+    "tcp_443_sandbox": "failed",
+    "https_project_root": "not_used_root_404_is_http_response",
+    "jwks_https_sandbox": "failed_runtime_socket_permission",
+    "jwks_powershell_user_run": "passed_http_200_es256",
+    "host_context_probe": "not_permitted_by_execution_policy",
+    "tls_validation_bypassed": false,
+    "root_cause_determined": "runtime_specific_socket_permission_or_execution_environment",
+    "python_runtime": "WinError 10013",
+    "node_runtime": "request_failed_before_http_response",
+    "jwks_structure_validation": "implemented_in_preflight",
+    "expected_signing_algorithm": "ES256"
+  },
+  "configuration": {
+    "supabase_implementation_present": true,
+    "default_auth_provider": "local",
+    "supabase_activation_performed": false,
+    "google_oauth_enabled": false,
+    "secret_values_printed": false,
+    "runtime_env_read": false,
+    "runtime_env_permission_issue": true
+  },
+  "identity_mapping": {
+    "migration": "20261211_10",
+    "local_migration_file_present": true,
+    "cloud_state_reverified": false,
+    "email_only_linking": false
+  },
+  "tests": {
+    "focused_local_authentication": "10 passed",
+    "live_supabase_auth": "not_run_runtime_connectivity_blocked"
+  },
+  "remaining_blockers": [
+    "Python and Node HTTPS/JWKS connectivity unavailable in the permitted execution environment",
+    "Cloud identity-mapping baseline not reverified in this run",
+    "Live Supabase Auth fixtures and lifecycle tests not run"
+  ],
+  "next_action": "Run setup_supabase_auth_restoration.ps1 from a normal Windows PowerShell host with outbound HTTPS access"
+}

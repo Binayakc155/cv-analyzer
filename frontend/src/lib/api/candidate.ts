@@ -26,6 +26,7 @@ export const getExtraction = (id: string) => apiRequest<Extraction>(`/api/v1/res
 export const extractSkills = (id: string) => apiRequest<{ resource_id: string; status: string; result: Record<string, any> }>(`/api/v1/resumes/${id}/skills/extract`, { method: "POST" });
 export const getResumeSkills = (id: string) => apiRequest<Array<{ skill_id: string; status: string; evidence: Record<string, any> }>>(`/api/v1/resumes/${id}/skills`);
 export const listJobs = (offset = 0, limit = 20, signal?: AbortSignal) => apiRequest<Job[]>(`/api/v1/jobs${qs(offset, limit)}`, { signal });
+export const getJobSkills = (id: string) => apiRequest<Array<{ skill_id: string; requirement_type: string; verification_status: string }>>(`/api/v1/jobs/${id}/skills`);
 export const listMatches = (offset = 0, limit = 20) => apiRequest<Match[]>(`/api/v1/matching${qs(offset, limit)}`);
 export const analyzeMatch = (resume_id: string, job_id: string, mode = "fast") => apiRequest<Match>("/api/v1/matching/analyze", { method: "POST", body: JSON.stringify({ resume_id, job_id, mode }), headers: { "Content-Type": "application/json" } });
 export const scoreMatch = (id: string) => apiRequest<{ match_id: string; score: number | null; output: Record<string, any>; human_review_status: string }>(`/api/v1/matching/${id}/score`, { method: "POST" });

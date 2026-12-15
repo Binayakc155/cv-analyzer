@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { authCookies, backendRequest, bearer, jsonBody, safeDetail } from "@/lib/server/backend";
 import { clearSessionCookies, setSessionCookies } from "@/lib/server/cookies";
 import { csrfValid } from "@/lib/server/csrf";
+import { isSupabaseAuthMode, supabaseRefreshSession } from "@/lib/server/supabase-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -108,7 +109,7 @@ async function handler(request: NextRequest, context: { params: Promise<{ path: 
   if (!allowed(request.method, target)) return NextResponse.json({ detail: "This API route is not available through the frontend." }, { status: 404 });
 
   const { access, refresh, csrf } = await authCookies();
-  if (!access) return NextResponse.json({ detail: "Authentication required" }, { status: 401 });
+  if (!access && !(request.method === "GET" && refresh)) return NextResponse.json({ detail: "Authentication required" }, { status: 401 });
   if (request.method !== "GET" && !csrfValid(request, csrf)) return NextResponse.json({ detail: "CSRF validation failed." }, { status: 403 });
 
   const headers: Record<string, string> = { Accept: request.headers.get("accept") || "application/json", ...bearer(access) };
@@ -118,13 +119,19 @@ async function handler(request: NextRequest, context: { params: Promise<{ path: 
   let response = await backendRequest(target, { method: request.method, headers, body });
   let rotated: { access_token?: string; refresh_token?: string } | null = null;
   if (response.status === 401 && refresh && request.method === "GET") {
-    const refreshResponse = await backendRequest("/api/v1/auth/refresh", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: refresh }) });
-    const refreshBody = await jsonBody(refreshResponse) as { access_token?: string; refresh_token?: string } | null;
-    if (refreshResponse.ok && refreshBody?.access_token && refreshBody.refresh_token) {
+    try {
+      const refreshBody = isSupabaseAuthMode()
+        ? await supabaseRefreshSession(refresh)
+        : await (async () => {
+          const refreshResponse = await backendRequest("/api/v1/auth/refresh", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: refresh }) });
+          const body = await jsonBody(refreshResponse) as { access_token?: string; refresh_token?: string } | null;
+          if (!refreshResponse.ok || !body?.access_token || !body.refresh_token) throw new Error("refresh_failed");
+          return body;
+        })();
       rotated = refreshBody;
       response = await backendRequest(target, { method: request.method, headers: { ...headers, ...bearer(refreshBody.access_token) }, body });
-    } else {
-      const expired = NextResponse.json({ detail: safeDetail(refreshBody, "Session expired") }, { status: 401 });
+    } catch {
+      const expired = NextResponse.json({ detail: "Session expired" }, { status: 401 });
       clearSessionCookies(expired, request.nextUrl.protocol === "https:");
       return expired;
     }

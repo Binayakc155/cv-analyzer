@@ -1,0 +1,49 @@
+{
+  "phase": "16E.3C",
+  "status": "accepted_for_local_integration",
+  "database_target": "local",
+  "cloud_database_writes": false,
+  "admin_credential": "validated_without_display",
+  "runtime_crud": {
+    "current_user": "cv_analyzer_app",
+    "session_user": "cv_analyzer_app",
+    "identity_mapping_privileges": {"select": true, "insert": true, "update": true, "delete": true},
+    "rls_enabled": true,
+    "select": true,
+    "update": true,
+    "unique_constraint_enforced": true,
+    "delete": true,
+    "foreign_key_enforced": true,
+    "rollback_clean": true
+  },
+  "bff_server_key": {"configured": true, "source": "publishable", "browser_exposure": false},
+  "tests": {
+    "fictional_fixtures": "created_and_removed",
+    "candidate_login_jwt_mapping": "passed",
+    "employer_login_jwt_mapping": "passed",
+    "disabled_identity_rejection": "passed",
+    "refresh_rotation": "passed",
+    "logout": "passed",
+    "bff_and_csrf": {
+      "candidate_login": "verified",
+      "refresh_rotation": "verified",
+      "candidate_protected_route": "verified",
+      "candidate_admin_denied": "verified",
+      "logout": "verified",
+      "disabled_rejected": "verified",
+      "unmapped_rejected": "verified",
+      "administrator_route": "verified",
+      "administrator_logout": "verified"
+    }
+  },
+  "cleanup": {
+    "application_fixtures_removed": true,
+    "auth_fixtures_removed": true,
+    "temporary_sessions_revoked": true,
+    "admin_file_removed": true,
+    "complete": true
+  },
+  "regression_tests": "13 passed",
+  "preflight": {"jwks": "http_200_es256", "mapping_table": "present", "alembic_head": "20261211_11"},
+  "email_verification_and_password_recovery": "deferred"
+}

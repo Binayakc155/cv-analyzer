@@ -1,0 +1,35 @@
+{
+  "phase": "16E.3",
+  "status": "active_live_account_acceptance_pending",
+  "project_ref": "webmgxidfqqiviconzhg",
+  "provider": "supabase",
+  "google_oauth": "disabled",
+  "local_auth_fallback": "disabled_in_launcher_process",
+  "database_target": "existing_local_postgresql",
+  "cloud_database_migration_performed": false,
+  "launcher": "start_supabase_auth.ps1",
+  "preflight": {
+    "powershell_jwks": "user_verified_http_200_es256",
+    "issuer_validation": "implemented",
+    "audience": "authenticated",
+    "tls_verification_bypassed": false,
+    "configuration_values_exposed": false
+  },
+  "tests": {
+    "focused_local_authentication": "10 passed",
+    "backend_health": "http_200_port_8002",
+    "frontend_login_route": "http_200_port_13002",
+    "csrf_endpoint": "http_200",
+    "invalid_login_probe": "http_401_no_local_fallback_observed",
+    "live_supabase_login": "not_run",
+    "live_registration": "not_run",
+    "live_identity_mapping": "not_run",
+    "live_role_authorization": "not_run",
+    "live_refresh_logout": "not_run"
+  },
+  "remaining_blockers": [
+    "Dedicated launcher must be executed from the normal Windows host",
+    "Isolated fictional Supabase Auth fixtures and explicit identity mappings are required for live acceptance",
+    "Email confirmation remains subject to the configured Supabase email service and rate limits"
+  ]
+}

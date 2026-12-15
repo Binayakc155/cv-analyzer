@@ -1,0 +1,21 @@
+{
+  "phase": "16-local-restoration",
+  "status": "local_mode_restored_pending_live_startup",
+  "cloud_mutations_performed": false,
+  "cloud_authentication_active": false,
+  "local_launcher": "start_local_demo.ps1",
+  "local_frontend_url": "http://127.0.0.1:13001",
+  "private_credentials_file": ".env.demo.local",
+  "checks": {
+    "python_compileall": "passed",
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "frontend_production_build": "passed",
+    "focused_auth_regression": "passed: 9 tests",
+    "local_database_connectivity": "passed: SELECT 1",
+    "local_launcher_live_startup": "blocked_by_execution-environment child-process cleanup; Next.js reported Ready before cleanup",
+    "eleven_feature_live_acceptance": "pending"
+  },
+  "preserved": ["local PostgreSQL", "trained models", "datasets", "evaluation artifacts", "cloud implementation files"],
+  "limitations": ["Git branch creation was blocked by repository lock permissions", "Windows ACL repair for .env.cloud.runtime was blocked by execution permissions", "The managed runner cleaned up spawned demo processes before the final HTTP probe", "No cloud authentication credentials were read or requested"]
+}

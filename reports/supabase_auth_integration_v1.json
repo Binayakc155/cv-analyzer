@@ -1,0 +1,55 @@
+{
+  "phase": "16B",
+  "status": "implemented_not_accepted",
+  "cutover_performed": false,
+  "default_auth_provider_mode": "local",
+  "existing_local_auth": {
+    "password_hashing": "Argon2id via pwdlib",
+    "access_tokens": "short-lived application JWT with issuer/audience/type validation",
+    "refresh_sessions": "rotating hashed refresh tokens",
+    "frontend_storage": "same-origin BFF with HttpOnly cookies and CSRF protection",
+    "preserved": true
+  },
+  "supabase_backend_adapter": {
+    "implemented": true,
+    "verification": ["JWKS asymmetric signatures", "issuer", "audience", "expiry", "authenticated role", "anonymous rejection"],
+    "legacy_hs256": "Auth-server verification requires an explicitly configured publishable key; shared secret is not accepted",
+    "identity_mapping": "explicit supabase_identity_links mapping by provider subject and existing application UUID",
+    "application_role_source": "database users.role only",
+    "silent_fallback": false
+  },
+  "database": {
+    "migration": "20261211_10",
+    "migration_reversible": true,
+    "isolated_local_migration_tested": true,
+    "cloud_migration_applied": true,
+    "cloud_migration_id": "20261211094208",
+    "existing_users_changed": false,
+    "unauthorized_grants_added": false
+  },
+  "frontend_bff": {
+    "provider_aware": true,
+    "supabase_login_refresh_logout_routes": true,
+    "httponly_cookies_preserved": true,
+    "csrf_preserved": true,
+    "silent_fallback": false,
+    "live_verified": false
+  },
+  "verification": {
+    "focused_tests_passed": 9,
+    "full_backend_regression": "67 passed, 0 failed",
+    "pre_existing_warnings": 6,
+    "migration_downgrade_upgrade_passed": true,
+    "live_supabase_auth_test_accounts": false,
+    "live_sign_in_refresh_logout_verified": false,
+    "cloud_auth_acceptance": false
+  },
+  "limitations": [
+    "Existing Argon2id hashes were not assumed import-compatible with Supabase Auth.",
+    "No real accounts, passwords, resume files or Auth users were migrated.",
+    "The frontend BFF provider-aware path is implemented locally but has not been live-verified against Supabase Auth.",
+    "Email delivery, password reset, MFA and Google/GitHub OAuth were not configured.",
+    "The new mapping migration is applied and verified, but live Auth lifecycle and authorization tests remain blocked without an official Auth Admin fixture path."
+  ],
+  "next_gate": "Provide an official server-side Supabase Auth Admin fixture path, then verify the client/BFF session lifecycle and cleanup before cutover."
+}

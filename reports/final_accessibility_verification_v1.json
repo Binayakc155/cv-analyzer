@@ -1,0 +1,17 @@
+{
+  "phase": "15F",
+  "status": "local_checks_passed_with_declared_limits",
+  "route_count_checked": 32,
+  "control_label_checks": "passed",
+  "heading_presence_checks": "passed",
+  "mobile_navigation_focus_restore": "passed",
+  "theme_control_accessibility": "passed",
+  "reduced_motion": "passed_by_existing_browser_coverage_and_css_review",
+  "formal_wcag_conformance": null,
+  "axe_or_lighthouse": "not_run",
+  "screen_reader": "not_run",
+  "firefox": "not_run_browser_unavailable",
+  "webkit": "not_run_browser_unavailable",
+  "real_device": "not_run",
+  "fictional_data_only": true
+}

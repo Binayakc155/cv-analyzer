@@ -1,0 +1,87 @@
+{
+  "phase": "15E",
+  "status": "complete_for_local_administrator_ui_scope",
+  "scope": "Administrator presentation layer only",
+  "routes": [
+    "/admin",
+    "/admin/users",
+    "/admin/health",
+    "/admin/models",
+    "/admin/audit",
+    "/admin/reports",
+    "/admin/settings"
+  ],
+  "implementation": {
+    "shell": "frontend/src/components/layout/app-shell.tsx",
+    "portal": "frontend/src/components/administrator/administrator-portal.tsx",
+    "styles": "frontend/src/app/globals.css",
+    "context": "frontend/src/components/portal/portal-context.tsx",
+    "settings": "frontend/src/components/auth/account-settings.tsx",
+    "test": "frontend/tests/phase15e_admin.spec.ts",
+    "new_dependencies": false,
+    "backend_changed": false,
+    "database_changed": false,
+    "model_artifacts_changed": false,
+    "api_contract_changed": false
+  },
+  "verification": {
+    "focused_playwright": {
+      "collected": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "browser": "Chromium",
+      "backend_port": 18000,
+      "frontend_port": 13000,
+      "database": "cv_analyzer_test"
+    },
+    "full_playwright": {
+      "collected": 25,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 3,
+      "skipped_reason": "Existing Phase 14H-2 experimental feature-gated tests"
+    },
+    "typecheck": "passed",
+    "eslint": "passed_zero_warnings",
+    "production_build": {
+      "status": "passed",
+      "route_count": 36
+    },
+    "backend_pytest": {
+      "passed": 44,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 6,
+      "warning_summary": "Existing scikit-learn serialization version warnings"
+    },
+    "compileall": "passed",
+    "pip_check": "passed_no_broken_requirements",
+    "git_diff_check": "passed",
+    "screenshot_manifest": {
+      "path": "samples/screenshots/phase15e/manifest.json",
+      "before_count": 7,
+      "after_count": 10,
+      "total_count": 17,
+      "hash_algorithm": "SHA-256"
+    }
+  },
+  "functional_boundaries": {
+    "administrator_login": "passed",
+    "candidate_to_admin_access_denied": "passed",
+    "supported_admin_routes_rendered": true,
+    "account_status_safeguards_backend_tested": true,
+    "sanitized_model_metadata": true,
+    "private_candidate_content_exposed": false,
+    "automatic_rejection_added": false,
+    "fraud_verdict_added": false,
+    "hiring_probability_claim_added": false
+  },
+  "limitations": [
+    "Browser evidence is local Chromium integration evidence, not cross-browser, real-device, load, penetration or production verification.",
+    "Three existing Phase 14H-2 experimental browser tests remain intentionally skipped when their feature flag is disabled.",
+    "Existing scikit-learn serialization warnings remain documented.",
+    "The historical baseline did not contain an administrator settings screenshot.",
+    "Independent AI evaluation and production qualification remain pending."
+  ]
+}

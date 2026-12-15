@@ -117,6 +117,18 @@ def _payload(session: Session, user: User, request) -> tuple[dict, dict, dict, d
             "human_review_required": True,
             "experimental": True,
         }, source, {"job_version": job.content_version, "model_version": latest.model_version if latest else None}, scope
+    if typ == "resume_inconsistency" and user.role == "employer":
+        if not request.analysis_id:
+            raise HTTPException(422, "analysis_id is required")
+        row = session.get(AnomalyResult, request.analysis_id)
+        if not row or not row.application_id:
+            raise HTTPException(404, "Authorized integrity analysis not found")
+        application = session.scalar(select(Application).join(Job, Job.id == Application.job_id).where(Application.id == row.application_id, Application.status == "submitted", Job.employer_id == user.employer_profile.id if user.employer_profile else None))
+        if not application:
+            raise HTTPException(404, "Authorized integrity analysis not found")
+        source.update({"analysis_id": str(row.id), "application_id": str(application.id), "resume_id": str(row.resume_id), "job_id": str(application.job_id)})
+        scope["application_ids"] = [str(application.id)]
+        return {"analysis_id": str(row.id), "flags": row.flags, "review_status": row.review_status, "interpretation": "Flags require human verification and are not proof of fraud."}, source, {"resume_version": row.resume_version, "model_version": row.model_version}, scope
     if user.role != "candidate":
         raise HTTPException(403, "This report is candidate-private")
     if typ in {"resume_analysis", "extracted_skills", "job_recommendation"}:

@@ -1,0 +1,17 @@
+{
+  "phase": "17A",
+  "scope": "candidate_portal_simplification",
+  "environment": "local_only",
+  "primary_modules": ["dashboard", "my_resume", "find_jobs", "my_applications", "my_profile"],
+  "legacy_candidate_routes_preserved": true,
+  "employer_admin_modified": false,
+  "cloud_auth_or_database_modified": false,
+  "verification": {
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "frontend_build": "not_run_in_this_turn",
+    "browser_regression": "not_run_in_this_turn",
+    "local_database_regression": "not_run_in_this_turn"
+  },
+  "acceptance": "partial_pending_runtime_evidence"
+}

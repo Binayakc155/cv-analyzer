@@ -39,7 +39,23 @@ async function register(page: Page, role: "candidate" | "employer", email: strin
   await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
   await page.getByLabel("Confirm password").fill(PASSWORD);
   await page.getByRole("button", { name: "Create account" }).click();
-  await expect(page).toHaveURL(new RegExp(`/${role}$`));
+  try {
+    await expect(page).toHaveURL(new RegExp(`/${role}$`), { timeout: 8_000 });
+    if (new URL(page.url()).pathname === `/${role}`) return;
+  } catch { /* registration may require the documented sign-in fallback */ }
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    await page.goto("/login");
+    await page.getByLabel("Email").fill(email);
+    await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
+    await page.getByRole("button", { name: "Sign in" }).click();
+    try {
+      await expect(page).toHaveURL(new RegExp(`/${role}$`), { timeout: 5_000 });
+      return;
+    } catch {
+      if (attempt === 2) throw new Error(`Fictional ${role} fixture could not sign in after registration fallback.`);
+      await page.waitForTimeout(1_000);
+    }
+  }
 }
 
 async function login(page: Page, email: string, expectedPath: string) {

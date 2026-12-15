@@ -1,0 +1,35 @@
+{
+  "phase": "17A.4",
+  "status": "implemented_with_browser_evidence_pending",
+  "local_only": true,
+  "cloud_mutations": false,
+  "backend_changes": false,
+  "features": {
+    "application_counts": true,
+    "search_and_filters": true,
+    "details": true,
+    "candidate_withdrawal": true,
+    "explicit_unavailable_states": true,
+    "fabricated_history_or_scores": false
+  },
+  "verification": {
+    "frontend_typecheck": "passed",
+    "frontend_eslint": "passed",
+    "frontend_production_build": "passed",
+    "python_compileall": "passed",
+    "backend_focused_tests": {
+      "command": "pytest -q tests/test_database_models.py tests/test_auth_integration.py tests/test_phase12g_integration.py tests/test_phase12l_integration.py",
+      "result": "4 passed",
+      "warnings": "scikit-learn persisted artifacts reported version-compatibility warnings"
+    },
+    "browser": {
+      "result": "not_run",
+      "screenshots": false,
+      "reason": "No new isolated Phase 17A.4 browser fixture run was completed; no browser result is claimed."
+    }
+  },
+  "limitations": [
+    "The current candidate API does not expose company profile names, application status history, interview details, employer feedback, or an application-associated compatibility score.",
+    "Those values remain explicitly unavailable rather than inferred or fabricated."
+  ]
+}

@@ -25,6 +25,9 @@ from app.api.routes.experimental_core_ai import router as experimental_core_ai_r
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    settings.validate_auth_configuration()
+    settings.validate_email_auth_configuration()
+    settings.validate_database_target()
     settings.validate_production()
     yield
 

@@ -1,0 +1,325 @@
+{
+  "phase": "16A-1",
+  "status": "preparation_complete_with_blockers",
+  "cloud_mutations_performed": false,
+  "supabase_target": {
+    "project_name": "cv-analyzer-ai",
+    "project_ref": "webmgxidfqqiviconzhg",
+    "region": "Tokyo, Japan",
+    "postgresql_version": "17.12",
+    "cloud_state": "provided_by_user_and_not_reverified_by_Codex"
+  },
+  "local_database": {
+    "database": "cv_analyzer",
+    "user": "cv_analyzer_app",
+    "postgresql_version": "19.0",
+    "database_size_bytes": 15243807,
+    "application_table_count": 21,
+    "alembic_revision": "20261208_09",
+    "alembic_head": "20261208_09"
+  },
+  "compatibility": {
+    "sql_features": [
+      "UUID",
+      "JSONB",
+      "timestamp with time zone",
+      "standard foreign keys/indexes/constraints"
+    ],
+    "local_extension_inventory": [
+      {
+        "name": "plpgsql",
+        "version": "1.0"
+      }
+    ],
+    "local_enum_count": 0,
+    "likely_postgresql_17_compatible": true,
+    "qualification": "static analysis only; target-side execution remains required",
+    "connection_recommendation": "direct TLS PostgreSQL for long-lived FastAPI plus application-side bounded pool; shared session pooler is the IPv4 fallback; do not use transaction pooling until Psycopg prepared statements are explicitly disabled"
+  },
+  "migration_history": {
+    "offline_generation_returncode": 0,
+    "fresh_database_duplicate_column_operations": [
+      {
+        "table": "resumes",
+        "column": "file_size_bytes"
+      },
+      {
+        "table": "resumes",
+        "column": "human_review_status"
+      },
+      {
+        "table": "resumes",
+        "column": "processing_error"
+      },
+      {
+        "table": "resume_extractions",
+        "column": "extracted_text"
+      },
+      {
+        "table": "resume_extractions",
+        "column": "model_provenance"
+      },
+      {
+        "table": "resume_extractions",
+        "column": "processing_seconds"
+      },
+      {
+        "table": "resumes",
+        "column": "content_version"
+      },
+      {
+        "table": "jobs",
+        "column": "location"
+      },
+      {
+        "table": "jobs",
+        "column": "employment_type"
+      },
+      {
+        "table": "jobs",
+        "column": "content_version"
+      },
+      {
+        "table": "match_results",
+        "column": "resume_id"
+      },
+      {
+        "table": "match_results",
+        "column": "job_id"
+      },
+      {
+        "table": "match_results",
+        "column": "resume_version"
+      },
+      {
+        "table": "match_results",
+        "column": "job_version"
+      },
+      {
+        "table": "applications",
+        "column": "resume_id"
+      },
+      {
+        "table": "applications",
+        "column": "shared_at"
+      },
+      {
+        "table": "applications",
+        "column": "withdrawn_at"
+      },
+      {
+        "table": "ranking_runs",
+        "column": "top_k"
+      },
+      {
+        "table": "ranking_results",
+        "column": "application_id"
+      },
+      {
+        "table": "ranking_results",
+        "column": "retrieval_rank"
+      },
+      {
+        "table": "anomaly_results",
+        "column": "application_id"
+      },
+      {
+        "table": "anomaly_results",
+        "column": "extraction_version"
+      },
+      {
+        "table": "anomaly_results",
+        "column": "resume_version"
+      },
+      {
+        "table": "anomaly_results",
+        "column": "reference_date"
+      },
+      {
+        "table": "anomaly_results",
+        "column": "stale"
+      },
+      {
+        "table": "anomaly_results",
+        "column": "stale_reason"
+      },
+      {
+        "table": "job_recommendations",
+        "column": "resume_id"
+      },
+      {
+        "table": "job_recommendations",
+        "column": "run_id"
+      },
+      {
+        "table": "job_recommendations",
+        "column": "rank"
+      },
+      {
+        "table": "job_recommendations",
+        "column": "resume_version"
+      },
+      {
+        "table": "job_recommendations",
+        "column": "job_version"
+      },
+      {
+        "table": "job_recommendations",
+        "column": "catalog_version"
+      },
+      {
+        "table": "job_recommendations",
+        "column": "stale"
+      },
+      {
+        "table": "job_recommendations",
+        "column": "stale_reason"
+      },
+      {
+        "table": "skill_gap_results",
+        "column": "resume_id"
+      },
+      {
+        "table": "skill_gap_results",
+        "column": "resume_version"
+      },
+      {
+        "table": "skill_gap_results",
+        "column": "job_version"
+      },
+      {
+        "table": "skill_gap_results",
+        "column": "stale"
+      },
+      {
+        "table": "skill_gap_results",
+        "column": "stale_reason"
+      },
+      {
+        "table": "learning_roadmaps",
+        "column": "job_id"
+      },
+      {
+        "table": "learning_roadmaps",
+        "column": "resume_version"
+      },
+      {
+        "table": "learning_roadmaps",
+        "column": "job_version"
+      },
+      {
+        "table": "learning_roadmaps",
+        "column": "stale"
+      },
+      {
+        "table": "learning_roadmaps",
+        "column": "stale_reason"
+      },
+      {
+        "table": "reports",
+        "column": "report_format"
+      },
+      {
+        "table": "reports",
+        "column": "status"
+      },
+      {
+        "table": "reports",
+        "column": "source_ids"
+      },
+      {
+        "table": "reports",
+        "column": "authorization_scope"
+      },
+      {
+        "table": "reports",
+        "column": "source_versions"
+      },
+      {
+        "table": "reports",
+        "column": "content_sha256"
+      },
+      {
+        "table": "reports",
+        "column": "file_size_bytes"
+      },
+      {
+        "table": "reports",
+        "column": "content_type"
+      },
+      {
+        "table": "reports",
+        "column": "stale"
+      },
+      {
+        "table": "reports",
+        "column": "stale_reason"
+      }
+    ],
+    "fresh_database_upgrade_safe": false,
+    "blocker": "The initial Alembic revision creates current ORM metadata, then later revisions add columns that are already present on a clean database."
+  },
+  "backup": {
+    "phase": "16A-1",
+    "database": "cv_analyzer",
+    "backup_directory": ".tmp\\phase16a1-backup",
+    "files": [
+      {
+        "path": ".tmp\\phase16a1-backup\\cv_analyzer_complete_v1.dump",
+        "size_bytes": 510531,
+        "sha256": "48403283134e4056c75874cf275b75a104fad796e0b01f0d9283721db1c45096"
+      },
+      {
+        "path": ".tmp\\phase16a1-backup\\cv_analyzer_schema_v1.sql",
+        "size_bytes": 36608,
+        "sha256": "92c852c7250f0af69b5f845c5b9ee8db1f01dae2bf7c691a49f25628e7ccf178"
+      }
+    ],
+    "pg_restore_list_verified": true,
+    "credentials_included": false,
+    "personal_records_exported_to_ignored_local_backup": true,
+    "created_at_utc": "2026-12-11T04:55:02.179114+00:00"
+  },
+  "handoff_files": {
+    "schema_sql": {
+      "path": "evaluation\\cloud_migration\\schema_v1.sql",
+      "size_bytes": 38151,
+      "sha256": "642ec7b247c92e9d562f221e5bf7187dd1ca4b5281d99a14a67678ebc16d21d4"
+    },
+    "security_sql": {
+      "path": "evaluation\\cloud_migration\\security_v1.sql",
+      "size_bytes": 2762,
+      "sha256": "d4b74c61e94aab013718d626a8f788dc1725e6b4a47359549f0a8e5dd3bd5813"
+    }
+  },
+  "security_architecture": {
+    "backend_role": "cv_analyzer_app or a separately provisioned least-privilege runtime role",
+    "migration_role": "separate controlled migration identity; no password is stored in repository",
+    "data_api": "revoke anon/authenticated/public table access; do not expose private tables through the Data API",
+    "rls": "enable on application tables; author and test identity-aware policies only after the app-to-RLS transaction context is approved",
+    "service_role": "never expose to frontend or browser"
+  },
+  "data_migration_scope": {
+    "initial_scope": "schema only plus approved fictional/reference records",
+    "excluded": [
+      "real resumes",
+      "personal information",
+      "existing user accounts",
+      "password hashes",
+      "resume binaries",
+      "model artifacts"
+    ],
+    "authentication": "deferred to Phase 16B"
+  },
+  "verification": {
+    "schema_inventory_metadata_match": true,
+    "backup_pg_restore_list": true,
+    "cloud_target_connection_tested": false
+  },
+  "blockers": [
+    "Clean-database Alembic history requires a separately approved repair or snapshot strategy before cloud migration.",
+    "Local PostgreSQL 19 is newer than the Supabase PostgreSQL 17.12 target; static compatibility is favorable, but target-side execution is not verified.",
+    "Cloud runtime role, TLS CA path, grants, and RLS identity context are not provisioned or tested in this preparation phase."
+  ],
+  "next_phase_gate": "Phase 16A-2 may begin only after review of schema_v1.sql, security_v1.sql, the migration-history blocker, cloud role strategy, and a non-production target execution plan."
+}

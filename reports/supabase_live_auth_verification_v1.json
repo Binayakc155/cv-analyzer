@@ -1,0 +1,43 @@
+{
+  "phase": "16E.3B",
+  "status": "cloud_auth_passed_local_database_scope_unverified",
+  "project_ref": "webmgxidfqqiviconzhg",
+  "frontend": "http://127.0.0.1:13002",
+  "backend": "http://127.0.0.1:8002",
+  "provider": "supabase",
+  "google_oauth": "disabled",
+  "local_fallback": "disabled_in_supabase_launcher",
+  "preflight": {
+    "jwks": "http_200_es256_user_verified",
+    "backend_health": "http_200",
+    "frontend_login": "http_200",
+    "csrf": "http_200",
+    "invalid_login": "http_401"
+  },
+  "tests": {
+    "focused_local_authentication": "10 passed",
+    "phase16b3_candidate_login": "passed_cloud_target",
+    "phase16b3_employee_login": "passed_cloud_target",
+    "phase16b3_jwt_verification": "passed_cloud_target",
+    "phase16b3_identity_mapping": "passed_cloud_target",
+    "phase16b3_role_authorization": "passed_cloud_target",
+    "phase16b3_refresh_logout": "passed_cloud_target",
+    "phase16b3_cleanup": "passed_cloud_target",
+    "current_supabase_plus_local_database": "not_verified"
+  },
+  "secrets_exposed": "admin_key_exposed_in_user_provided_example_content_rotate_required",
+  "cloud_mutations_performed": true,
+  "cleanup": {
+    "auth_fixtures_removed": true,
+    "application_fixtures_removed": true,
+    "sessions_revoked": true,
+    "admin_file_removed": true
+  },
+  "database_scope": {
+    "phase16b3_target": "cloud",
+    "phase16b3_role": "cv_analyzer_app",
+    "current_requested_target": "local_postgresql",
+    "equivalence_verified": false
+  },
+  "blocker": "Live results cover Supabase Auth plus cloud PostgreSQL, not the current local PostgreSQL target; exposed Auth Admin key must be rotated."
+}

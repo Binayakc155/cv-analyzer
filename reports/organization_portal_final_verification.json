@@ -1,0 +1,40 @@
+{
+  "phase": "17B",
+  "status": "implemented_with_acceptance_limitations",
+  "local_only": true,
+  "cloud_mutations": false,
+  "schema_migration": false,
+  "models_changed": false,
+  "navigation": {
+    "manage_jobs": true,
+    "applicants": true,
+    "ai_candidate_screening": true,
+    "resume_integrity": true,
+    "organization_profile": true,
+    "dashboard_primary_navigation": false,
+    "recruitment_reports_primary_navigation": false,
+    "employer_root_redirects_to_manage_jobs": true
+  },
+  "verification": {
+    "python_compileall": "passed",
+    "frontend_typecheck": "passed",
+    "frontend_eslint": "passed",
+    "frontend_production_build": "passed",
+    "backend_workflow_tests": "3 passed",
+    "browser": "not_run",
+    "screenshots": "not_captured"
+  },
+  "security": {
+    "employer_ownership": "preserved",
+    "authorized_resume_sharing": "preserved",
+    "candidate_portal_unchanged": true,
+    "administrator_portal_unchanged": true,
+    "automatic_rejection": false
+  },
+  "limitations": [
+    "Full end-to-end browser workflow remains unaccepted.",
+    "No new unified candidate-comparison or complete-assessment API was introduced because the current contract does not expose all requested fields.",
+    "Screenshots under reports/screenshots/organization-portal-final were not fabricated or created without a completed browser run."
+  ],
+  "deferred": ["17B.2", "17B.3", "17B.4", "17B.5", "17B.6", "17B.7", "17B.8"]
+}

@@ -1,0 +1,613 @@
+{
+  "phase": "15F",
+  "generated_at": "2026-12-11T04:33:37.887443+00:00",
+  "capture_source": "Dedicated Phase 15F Playwright route acceptance",
+  "browser_engine": "Chromium",
+  "isolated_backend_port": 18000,
+  "isolated_frontend_port": 13000,
+  "isolated_database": "cv_analyzer_test",
+  "fictional_data_only": true,
+  "screenshot_count": 40,
+  "screenshots": [
+    {
+      "path": "samples/screenshots/phase15f/landing-desktop-dark.png",
+      "filename": "landing-desktop-dark.png",
+      "route": "/",
+      "role": "public",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 645272,
+      "sha256": "a3682fb5685ecb430cf4b86611ebbfaa283fe47c9aabd963f357ef815488efcb"
+    },
+    {
+      "path": "samples/screenshots/phase15f/landing-desktop-light.png",
+      "filename": "landing-desktop-light.png",
+      "route": "/",
+      "role": "public",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 653210,
+      "sha256": "4fc122a52be5d210be236a74434aa5593dd44464c39c8270e5d36359be4949ca"
+    },
+    {
+      "path": "samples/screenshots/phase15f/login-desktop-dark.png",
+      "filename": "login-desktop-dark.png",
+      "route": "/login",
+      "role": "public",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 56723,
+      "sha256": "88fbb61d3f7720bd91955b1627ae1c3efba1e54258f592b7180282edada30731"
+    },
+    {
+      "path": "samples/screenshots/phase15f/register-desktop-light.png",
+      "filename": "register-desktop-light.png",
+      "route": "/register",
+      "role": "public",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 77361,
+      "sha256": "442cc2150082960d63653faeb1a6880279bcd3a34b8e62b241cae5736a7d4ce4"
+    },
+    {
+      "path": "samples/screenshots/phase15f/register-candidate-desktop-light.png",
+      "filename": "register-candidate-desktop-light.png",
+      "route": "/register/candidate",
+      "role": "public",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 82952,
+      "sha256": "76f8704ad14e1216a76c3fc199c4f52c398619ce1f29665e89a69caf07fc3486"
+    },
+    {
+      "path": "samples/screenshots/phase15f/register-employer-desktop-light.png",
+      "filename": "register-employer-desktop-light.png",
+      "route": "/register/employer",
+      "role": "public",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 81348,
+      "sha256": "f5c99abc10d5496d3aff7d045d6aca813a4db370af2f5373ea091047d5d07bbb"
+    },
+    {
+      "path": "samples/screenshots/phase15f/candidate-overview-light.png",
+      "filename": "candidate-overview-light.png",
+      "route": "/candidate",
+      "role": "candidate",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 158301,
+      "sha256": "f8c60766c4e42d6229aca737b96b818e3e5fc929ff39ea139da75f7ad83e2f6e"
+    },
+    {
+      "path": "samples/screenshots/phase15f/candidate-resumes-light.png",
+      "filename": "candidate-resumes-light.png",
+      "route": "/candidate/resumes",
+      "role": "candidate",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 96864,
+      "sha256": "95944f3f57d624e4d31c5290397cddadb237351643901f70ecea1b7c14ccd8d9"
+    },
+    {
+      "path": "samples/screenshots/phase15f/candidate-skills-light.png",
+      "filename": "candidate-skills-light.png",
+      "route": "/candidate/skills",
+      "role": "candidate",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 75799,
+      "sha256": "8dc15f0baff876c31b328205696a49cc8429753b0a97bec15886d0e22cd54a16"
+    },
+    {
+      "path": "samples/screenshots/phase15f/candidate-jobs-light.png",
+      "filename": "candidate-jobs-light.png",
+      "route": "/candidate/jobs",
+      "role": "candidate",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 279825,
+      "sha256": "f00d6610fe3a6aecd44f07334e1ab80710aca9ed5294add213893ba4afd11ff6"
+    },
+    {
+      "path": "samples/screenshots/phase15f/candidate-matching-light.png",
+      "filename": "candidate-matching-light.png",
+      "route": "/candidate/matching",
+      "role": "candidate",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 109596,
+      "sha256": "ac1323f25be0cb06ef83a25ae709a5d477d2517c04a6974117c59176ff82528e"
+    },
+    {
+      "path": "samples/screenshots/phase15f/candidate-recommendations-light.png",
+      "filename": "candidate-recommendations-light.png",
+      "route": "/candidate/recommendations",
+      "role": "candidate",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 94383,
+      "sha256": "8563d940e560afc7a35dcada67a4c6c6b16b53d2dcccfc392e5e1d08f7b8b2e5"
+    },
+    {
+      "path": "samples/screenshots/phase15f/candidate-applications-light.png",
+      "filename": "candidate-applications-light.png",
+      "route": "/candidate/applications",
+      "role": "candidate",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 88921,
+      "sha256": "965d1950f3fc4031fd65a9e62087308e4b997a3a151d9f196f93ba4e56a3caac"
+    },
+    {
+      "path": "samples/screenshots/phase15f/candidate-review-light.png",
+      "filename": "candidate-review-light.png",
+      "route": "/candidate/review",
+      "role": "candidate",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 103271,
+      "sha256": "53b28a7f5752720533ab400eadd6d337745e9667ea45bff9aa045b682f8f9df0"
+    },
+    {
+      "path": "samples/screenshots/phase15f/candidate-gaps-light.png",
+      "filename": "candidate-gaps-light.png",
+      "route": "/candidate/gaps",
+      "role": "candidate",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 79250,
+      "sha256": "e5267a4604d3f010e67017930c2302f5c32505b3a9b7c388eaeb7b1b15a0a887"
+    },
+    {
+      "path": "samples/screenshots/phase15f/candidate-roadmap-light.png",
+      "filename": "candidate-roadmap-light.png",
+      "route": "/candidate/roadmap",
+      "role": "candidate",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 69040,
+      "sha256": "0e90d800b5e24c6693622ec29ccb1b015d9e1b91b664ec17ae0ff53331ac9300"
+    },
+    {
+      "path": "samples/screenshots/phase15f/candidate-reports-light.png",
+      "filename": "candidate-reports-light.png",
+      "route": "/candidate/reports",
+      "role": "candidate",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 86609,
+      "sha256": "5b8edc23b22c8499a8a6b00b9bfe8a672fa53848e533f8f6aa99224109ac6285"
+    },
+    {
+      "path": "samples/screenshots/phase15f/candidate-settings-light.png",
+      "filename": "candidate-settings-light.png",
+      "route": "/candidate/settings",
+      "role": "candidate",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 92033,
+      "sha256": "c65c6433fe029d9c485f5c3443c5519199119f6d3416a7535aacc6461bdcd082"
+    },
+    {
+      "path": "samples/screenshots/phase15f/candidate-overview-mobile-dark.png",
+      "filename": "candidate-overview-mobile-dark.png",
+      "route": "/candidate",
+      "role": "candidate",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 130661,
+      "sha256": "7b558d6ba93d98fd242396573c691a256eaec083d457546000989cf9fb45b063"
+    },
+    {
+      "path": "samples/screenshots/phase15f/candidate-navigation-mobile-dark.png",
+      "filename": "candidate-navigation-mobile-dark.png",
+      "route": "/candidate",
+      "role": "candidate",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 135482,
+      "sha256": "ed4b74384bcc21882b7fea34aad2b7e9a09f002554cf4e267f83d99c7c57e644"
+    },
+    {
+      "path": "samples/screenshots/phase15f/employer-overview-light.png",
+      "filename": "employer-overview-light.png",
+      "route": "/employer",
+      "role": "employer",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 149160,
+      "sha256": "32750d896a6237b8f19c21b003a0024cc486224716407380ff10aff0aa382e6d"
+    },
+    {
+      "path": "samples/screenshots/phase15f/employer-jobs-light.png",
+      "filename": "employer-jobs-light.png",
+      "route": "/employer/jobs",
+      "role": "employer",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 79267,
+      "sha256": "e61dc4e892973a75ad11f8f01b334375d8bbb7709d8568edb6ed5eadcb4eed79"
+    },
+    {
+      "path": "samples/screenshots/phase15f/employer-applications-light.png",
+      "filename": "employer-applications-light.png",
+      "route": "/employer/applications",
+      "role": "employer",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 73363,
+      "sha256": "5c1a3cba686adac5848c084ffc0b82338d21a7e3d9aed2938b24022e900ef168"
+    },
+    {
+      "path": "samples/screenshots/phase15f/employer-ranking-light.png",
+      "filename": "employer-ranking-light.png",
+      "route": "/employer/ranking",
+      "role": "employer",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 91741,
+      "sha256": "dba6d93c151a0fa95b73533bfb17c50befa88a186a5cf7e3d8313dc043391993"
+    },
+    {
+      "path": "samples/screenshots/phase15f/employer-review-light.png",
+      "filename": "employer-review-light.png",
+      "route": "/employer/review",
+      "role": "employer",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 85785,
+      "sha256": "6b08482abe09e5c93e769f2a267ab3eb561fa574d156b67be1dd49bfd57c821c"
+    },
+    {
+      "path": "samples/screenshots/phase15f/employer-analytics-light.png",
+      "filename": "employer-analytics-light.png",
+      "route": "/employer/analytics",
+      "role": "employer",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 120483,
+      "sha256": "88501a6685319a24cba5d7af0c2e10cde588f8bb8127800331eb1bb4724a45c5"
+    },
+    {
+      "path": "samples/screenshots/phase15f/employer-reports-light.png",
+      "filename": "employer-reports-light.png",
+      "route": "/employer/reports",
+      "role": "employer",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 85520,
+      "sha256": "3bc24213715653752f0fae4d28ae0a64cfdaf2fb548462b3c32d4cc589c1ef97"
+    },
+    {
+      "path": "samples/screenshots/phase15f/employer-settings-light.png",
+      "filename": "employer-settings-light.png",
+      "route": "/employer/settings",
+      "role": "employer",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 88264,
+      "sha256": "20c67aba6f0ed2ca495a02457cb21d34d79920e728c1b84912ca38167287b680"
+    },
+    {
+      "path": "samples/screenshots/phase15f/employer-overview-mobile-dark.png",
+      "filename": "employer-overview-mobile-dark.png",
+      "route": "/employer",
+      "role": "employer",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 126726,
+      "sha256": "20c766128add31242f150a5397773c889dffbb59975711912c8e36bdb8bd1213"
+    },
+    {
+      "path": "samples/screenshots/phase15f/employer-navigation-mobile-dark.png",
+      "filename": "employer-navigation-mobile-dark.png",
+      "route": "/employer",
+      "role": "employer",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 128951,
+      "sha256": "ba509d2688d496aaa2c115adf35ab3ea1ef34cd1a62fa4ca7ac806ce9ef4200f"
+    },
+    {
+      "path": "samples/screenshots/phase15f/administrator-overview-light.png",
+      "filename": "administrator-overview-light.png",
+      "route": "/admin",
+      "role": "administrator",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 177733,
+      "sha256": "e401067ccf818b01e1aa13ebdfdfd23081fb383d9b8615ad7a5dbe787015ced1"
+    },
+    {
+      "path": "samples/screenshots/phase15f/administrator-users-light.png",
+      "filename": "administrator-users-light.png",
+      "route": "/admin/users",
+      "role": "administrator",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 813396,
+      "sha256": "1fcc188317d767feec171bc9f43a58f2bd724274e334f33ad29b8692c759056b"
+    },
+    {
+      "path": "samples/screenshots/phase15f/administrator-health-light.png",
+      "filename": "administrator-health-light.png",
+      "route": "/admin/health",
+      "role": "administrator",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 77379,
+      "sha256": "67990f1797f7d1c8abf4b117031236e80d7c9c4fd4e22b99c086356389b5a616"
+    },
+    {
+      "path": "samples/screenshots/phase15f/administrator-models-light.png",
+      "filename": "administrator-models-light.png",
+      "route": "/admin/models",
+      "role": "administrator",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 264697,
+      "sha256": "9648d2ac4f7c6740765948a128b00fb01929c2d23cc47a4220390b5e3c7fffe1"
+    },
+    {
+      "path": "samples/screenshots/phase15f/administrator-models-dark.png",
+      "filename": "administrator-models-dark.png",
+      "route": "/admin/models",
+      "role": "administrator",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 250812,
+      "sha256": "e51627cb7d463a9fb0b3b0f143fdc9f2c73e8101beb3a2026820dcea8f6b37ac"
+    },
+    {
+      "path": "samples/screenshots/phase15f/administrator-audit-light.png",
+      "filename": "administrator-audit-light.png",
+      "route": "/admin/audit",
+      "role": "administrator",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 83242,
+      "sha256": "6edfd0b17e8dfb28eb3df4e80eabd1b1c25406010dda55363f461d19b9cba5c4"
+    },
+    {
+      "path": "samples/screenshots/phase15f/administrator-reports-light.png",
+      "filename": "administrator-reports-light.png",
+      "route": "/admin/reports",
+      "role": "administrator",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 86737,
+      "sha256": "306d108164a5ec9fb10fe02b203dad6d8ee40d8eee879f7cd7f82386007bd186"
+    },
+    {
+      "path": "samples/screenshots/phase15f/administrator-settings-light.png",
+      "filename": "administrator-settings-light.png",
+      "route": "/admin/settings",
+      "role": "administrator",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 89368,
+      "sha256": "9ec68431da985f3cdcb93fe4831c9800b8bb329d91a32b8c1734115424cc8730"
+    },
+    {
+      "path": "samples/screenshots/phase15f/administrator-overview-mobile-dark.png",
+      "filename": "administrator-overview-mobile-dark.png",
+      "route": "/admin",
+      "role": "administrator",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 28607,
+      "sha256": "9d4cef7405b9271258c364e24bb5645174fa69c6cd0194429fd2c20debc5626d"
+    },
+    {
+      "path": "samples/screenshots/phase15f/administrator-navigation-mobile-dark.png",
+      "filename": "administrator-navigation-mobile-dark.png",
+      "route": "/admin",
+      "role": "administrator",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "fictional_data": true,
+      "browser": "Chromium via Playwright",
+      "bytes": 146883,
+      "sha256": "4b71bbb52a61e7cb6f5bb95f1377fff1140ee6ea62198e982d3e9e7680c4e535"
+    }
+  ]
+}

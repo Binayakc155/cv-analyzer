@@ -1,0 +1,21 @@
+{
+  "phase": "15F",
+  "status": "accepted_for_local_academic_demonstration",
+  "generated_at": "2026-12-11",
+  "route_count": 32,
+  "route_checks_passed": 32,
+  "route_checks_failed": 0,
+  "screenshot_count": 40,
+  "normal_browser_suite": {"collected": 27, "passed": 24, "failed": 0, "skipped": 3},
+  "experimental_browser_suite": {"collected": 3, "passed": 3, "failed": 0, "skipped": 0},
+  "fictional_data_only": true,
+  "browser": "Chromium",
+  "frontend_port": 13000,
+  "backend_port": 18000,
+  "database": "cv_analyzer_test",
+  "targeted_polish": ["fine_pointer_gate_for_landing_hover_transforms"],
+  "protected_surfaces_changed": false,
+  "production_ready": false,
+  "independent_ai_validation_complete": false,
+  "known_limitations": ["no_formal_axe_or_lighthouse_run", "no_firefox_or_webkit_executable", "no_real_device_or_load_test", "existing_scikit_learn_serialization_warnings"]
+}

@@ -25,6 +25,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import { LandingNav } from "@/components/landing/landing-nav";
+import { RecoveryHashRedirect } from "@/components/auth/recovery-hash-redirect";
 
 export const metadata: Metadata = {
   title: "CV Analyzer — Beyond the resume",
@@ -166,6 +167,7 @@ function Journey({ id, icon: IconComponent, title, description, steps, href, act
 export default function HomePage() {
   return (
     <div className="landing-page" data-type="software">
+      <RecoveryHashRedirect />
       <LandingNav />
       <main id="main-content">
         <section id="hero" className="landing-v3-hero" aria-labelledby="hero-heading">

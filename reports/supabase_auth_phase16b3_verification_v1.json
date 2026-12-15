@@ -1,0 +1,67 @@
+{
+  "checks": {
+    "auth_admin_credential": "validated",
+    "bff_server_key": {
+      "browser_exposure": false,
+      "configured": true,
+      "source": "server_secret_fallback"
+    },
+    "runtime_crud": {
+      "current_user": "cv_analyzer_app",
+      "delete": true,
+      "foreign_key_enforced": true,
+      "identity_mapping_privileges": {
+        "delete": true,
+        "insert": true,
+        "select": true,
+        "update": true
+      },
+      "rls_enabled": true,
+      "rollback_clean": true,
+      "select": true,
+      "session_user": "cv_analyzer_app",
+      "unique_constraint_enforced": true,
+      "update": true
+    }
+  },
+  "cleanup": {
+    "admin_file_removed": true,
+    "application_fixtures_removed": true,
+    "auth_fixtures_removed": true,
+    "complete": true,
+    "sanitized_errors": [],
+    "sessions_revoked": true
+  },
+  "cloud_mutations_performed": true,
+  "credentials_recorded": false,
+  "limitations": [],
+  "live_auth": {
+    "administrator_identity_mapping": "verified",
+    "administrator_jwt": "verified",
+    "candidate_identity_mapping": "verified",
+    "candidate_jwt": "verified",
+    "cross_account_access": "verified_by_subject_mapping_isolation",
+    "disabled_account_rejected": true,
+    "disabled_jwt": "verified",
+    "employer_identity_mapping": "verified",
+    "employer_jwt": "verified",
+    "fictional_accounts_created": 5,
+    "logout_revoked_refresh": true,
+    "nextjs_bff": {
+      "administrator_logout": "verified",
+      "administrator_route": "verified",
+      "candidate_admin_denied": "verified",
+      "candidate_login": "verified",
+      "candidate_protected_route": "verified",
+      "disabled_rejected": "verified",
+      "logout": "verified",
+      "refresh_rotation": "verified",
+      "unmapped_rejected": "verified"
+    },
+    "role_authorization": "verified_via_database_roles_and_mapping",
+    "unmapped_identity_rejected": true,
+    "unmapped_jwt": "verified"
+  },
+  "phase": "16B-3",
+  "status": "accepted_for_integration"
+}

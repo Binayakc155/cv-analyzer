@@ -110,3 +110,17 @@ Phase 14C-4 acquired a small MIT-licensed public synthetic resume/job reference,
 ## Phase 14I final acceptance
 
 Phase 14I closes local technical acceptance for the academic prototype. The supported candidate, employer and administrator workflows, original AI/ML components, PostgreSQL integration, protected reporting, frontend browser evidence and opt-in Phase 14H research previews are documented in the final acceptance reports. The project remains explicitly non-production: independent human-labelled evaluation is pending, experimental models remain `production_qualified=false`, and no hiring probability, fraud verdict or automatic rejection is produced.
+
+## Phase 15F final UI/UX acceptance
+
+Phase 15F completed the final local visual acceptance pass across 32 supported public, authentication, candidate, employer and administrator routes. The dedicated Playwright route sweep uses fictional fixtures, Chromium, frontend port 13000, backend port 18000 and `cv_analyzer_test`; it records 40 hashed screenshots under `samples/screenshots/phase15f/`. The only runtime polish change is fine-pointer gating for landing hover transforms. See `FINAL_UI_UX_V3_ACCEPTANCE_REPORT.md`, `FINAL_APPLICATION_VISUAL_AUDIT.md`, `FINAL_ACCESSIBILITY_VERIFICATION.md`, `FINAL_FRONTEND_PERFORMANCE_REPORT.md`, `FINAL_ACADEMIC_DEMO_GUIDE_V2.md` and the four Phase 15F JSON reports. Formal WCAG, cross-browser/device, load, penetration, production and independent AI validation remain pending.
+
+## Phase 16A-1 cloud database migration preparation
+
+Phase 16A-1 prepares a future Supabase migration without activating cloud access. The verified local PostgreSQL 19.0 database uses the scoped `cv_analyzer_app` role, contains 21 application tables plus Alembic metadata, and is at revision `20261208_09`. The schema snapshot, compatibility analysis, security baseline, rollback plan, local backup checksums, and cloud handoff reports are under `evaluation/cloud_migration/`, the root Phase 16A-1 documents, and `reports/`. Local/test database target selection is now explicit and remote test URLs are rejected by the test guard. Cloud migrations remain approval-gated and the local `.env` remains the active runtime configuration.
+
+Static analysis found a historical Alembic clean-database issue: the initial revision creates current ORM metadata while later revisions add already-present columns. This is recorded as a blocker; no existing migration, schema, model artifact, API contract, or cloud project was changed. Supabase connection guidance follows the reviewed official direct/session/transaction pooling and TLS documentation. Authentication migration, cloud role provisioning, RLS policy activation, data migration, and cutover remain deferred.
+
+## Phase 16A-3 secure FastAPI Supabase integration
+
+The application now has explicit fail-closed local, isolated-test, and opt-in cloud database target handling, bounded SQLAlchemy pooling, password-safe engine construction, and mandatory trusted-CA `verify-full` TLS for cloud mode. Approval-gated provisioning, read-only schema verification, and rollback-only smoke-test scripts are under `scripts/`. No cloud connection or mutation was performed because the exact Supabase connection details, CA certificate, runtime password, and administrative access were not configured locally. Local PostgreSQL, API contracts, ORM models, migrations, AI artifacts and frontend behavior remain unchanged.

@@ -1,0 +1,41 @@
+{
+  "phase": "16C-3",
+  "status": "blocked_before_email_send",
+  "acceptance_scope": "restricted academic demonstration only",
+  "project_ref": "webmgxidfqqiviconzhg",
+  "approved_mailbox": "binaya32bit22@kcc.edu.np",
+  "preflight": {
+    "auth_users_matching_mailbox": 0,
+    "application_users_matching_mailbox": 0,
+    "identity_links_matching_mailbox": 0,
+    "project_status": "ACTIVE_HEALTHY",
+    "organization_plan": "free",
+    "hosted_auth_settings_verified": false,
+    "reason_hosted_auth_settings_unavailable": "Connected tools do not expose hosted Auth configuration or organization-member enumeration.",
+    "publishable_auth_endpoint_probe": "unavailable_without_a supported hosted settings response"
+  },
+  "runtime_verification": {
+    "runtime_role": "cv_analyzer_app",
+    "select_insert_update_delete": true,
+    "rls_enabled": true,
+    "unique_constraint_enforced": true,
+    "foreign_key_enforced": true,
+    "rollback_clean": true
+  },
+  "live_email_operations": {
+    "candidate_created": false,
+    "confirmation_email_requested": false,
+    "confirmation_email_count": 0,
+    "recovery_email_requested": false,
+    "recovery_email_count": 0,
+    "mailbox_interaction_required": false
+  },
+  "blocker": {
+    "category": "auth_fixture_cleanup_authority_missing",
+    "detail": "The official Auth Admin credential is not present in the ignored local file, and the connected tools do not expose Auth Admin create/delete operations. No Auth account or email was created to avoid an uncleanable fixture.",
+    "required_action": "Provide the Auth Admin key through the existing ignored local .env.cloud.auth-admin file, or perform the equivalent official Dashboard test-user cleanup path before the one-email test is authorized. Never send the key in chat."
+  },
+  "cloud_mutations_performed": false,
+  "phase16d_started": false,
+  "credentials_recorded": false
+}

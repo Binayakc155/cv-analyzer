@@ -1,0 +1,32 @@
+{
+  "phase": "16D",
+  "status": "suspended_by_user",
+  "provider": "google",
+  "project_ref": "webmgxidfqqiviconzhg",
+  "application_callback_url": "http://127.0.0.1:13002/auth/callback",
+  "supabase_provider_configuration": "user_reported_configured; not independently verified without management credentials",
+  "implementation": {
+    "pkce": true,
+    "state_cookie": "HttpOnly, SameSite=Lax, 10-minute expiry, callback-path scoped",
+    "session_cookies": "existing HttpOnly BFF cookies",
+    "csrf": "existing BFF CSRF flow preserved",
+    "new_google_accounts": "candidate-only and provider-subject mapped; existing email accounts are never auto-linked",
+    "local_demo_unchanged": true
+  },
+  "verification": {
+    "provider_live_login": "not run; requires browser Google consent and cloud-demo publishable key",
+    "backend_regression": "Python compileall passed; focused auth tests passed (9)",
+    "frontend_regression": "TypeScript typecheck passed; ESLint passed with zero warnings",
+    "secrets_exposed": false
+  },
+  "remaining_manual_steps": [
+    "Create ignored .env.cloud.oauth from the example and paste only the publishable key locally.",
+    "Add http://127.0.0.1:13002/auth/callback to Supabase Auth redirect allowlist.",
+    "Start the cloud demo with the dedicated environment and complete one browser Google consent flow.",
+    "Update the Supabase Confirmation email template to use the request-specific RedirectTo callback template in evaluation/phase16c/email_templates/confirmation.html."
+  ],
+  "limitations": [
+    "Google provider state cannot be read from the repository without a Supabase Management/Admin credential.",
+    "The existing local/offline demo remains the default and is not changed."
+  ]
+}

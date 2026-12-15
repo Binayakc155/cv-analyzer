@@ -1,0 +1,27 @@
+{
+  "phase": "16A-1",
+  "verification_status": "passed",
+  "backup_directory": ".tmp\\phase16a1-backup",
+  "files": [
+    {
+      "path": ".tmp\\phase16a1-backup\\cv_analyzer_complete_v1.dump",
+      "size_bytes": 510531,
+      "sha256": "48403283134e4056c75874cf275b75a104fad796e0b01f0d9283721db1c45096"
+    },
+    {
+      "path": ".tmp\\phase16a1-backup\\cv_analyzer_schema_v1.sql",
+      "size_bytes": 36608,
+      "sha256": "92c852c7250f0af69b5f845c5b9ee8db1f01dae2bf7c691a49f25628e7ccf178"
+    }
+  ],
+  "pg_restore_list_verified": true,
+  "restore_execution": "not performed; no existing database was reset or overwritten",
+  "restoration_instructions": [
+    "Provision an empty isolated PostgreSQL database with the scoped restore role.",
+    "Use pg_restore --clean only on that disposable database after explicit approval.",
+    "Run pg_restore --no-owner --no-privileges --dbname=<isolated-db> cv_analyzer_complete_v1.dump.",
+    "Run Alembic current and application integration checks before any cutover."
+  ],
+  "credentials_included": false,
+  "personal_data_handling": "complete dump remains under ignored .tmp and was not copied to tracked or cloud files."
+}

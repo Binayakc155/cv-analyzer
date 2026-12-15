@@ -1,0 +1,42 @@
+{
+  "phase": "16C-3",
+  "captured_at_utc": "2026-12-11T13:52:28.8627802Z",
+  "project_ref": "webmgxidfqqiviconzhg",
+  "snapshot_status": "partial_read_only_baseline",
+  "rollback_ready": false,
+  "cloud_project": {
+    "status": "ACTIVE_HEALTHY",
+    "region": "ap-northeast-1",
+    "postgresql_major": 17,
+    "organization_plan": "free"
+  },
+  "database_baseline": {
+    "public_table_count": 23,
+    "rls_enabled_public_tables": 23,
+    "matching_application_accounts_for_approved_mailbox": 0,
+    "matching_identity_links_for_approved_mailbox": 0
+  },
+  "auth_configuration": {
+    "readable_by_connected_tools": false,
+    "email_provider_enabled": null,
+    "confirm_email": null,
+    "site_url": null,
+    "redirect_allowlist": null,
+    "smtp_mode": null,
+    "templates": null,
+    "reason": "The connected Supabase tools expose project/database operations but not hosted Auth configuration or organization-member enumeration. No Auth Admin or Management API credential was available to this process."
+  },
+  "approved_target_configuration": {
+    "smtp_mode": "supabase_default",
+    "site_url": "http://127.0.0.1:13000",
+    "redirect_allowlist": [
+      "http://127.0.0.1:13000/auth/confirm",
+      "http://127.0.0.1:13000/verify-email",
+      "http://127.0.0.1:13000/reset-password"
+    ],
+    "confirm_email": true
+  },
+  "mutations_performed": false,
+  "secrets_captured": false,
+  "rollback_instruction": "Before applying settings in the Dashboard, record the current Authentication URL Configuration, Sign In/Providers email settings, and Email Templates values. Restore those exact values if the restricted test is cancelled."
+}

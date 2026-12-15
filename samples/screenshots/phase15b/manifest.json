@@ -1,0 +1,25 @@
+{
+  "phase": "15B",
+  "data": "fictional_or_empty_auth_states_only",
+  "before": [
+    "before/login-desktop-light.png",
+    "before/login-mobile-light.png",
+    "before/register-desktop-light.png",
+    "before/register-mobile-light.png",
+    "before/register-candidate-desktop-light.png",
+    "before/register-candidate-mobile-light.png",
+    "before/register-employer-desktop-light.png",
+    "before/register-employer-mobile-light.png"
+  ],
+  "after": [
+    "after/login-desktop-dark.png",
+    "after/login-mobile-light.png",
+    "after/register-desktop-dark.png",
+    "after/register-mobile-light.png",
+    "after/register-candidate-desktop-dark.png",
+    "after/register-employer-desktop-dark.png",
+    "after/validation-login.png",
+    "after/validation-register.png"
+  ],
+  "verification": "Captured by frontend/tests/phase15b_auth.spec.ts through the isolated Playwright harness."
+}

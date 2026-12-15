@@ -1,0 +1,67 @@
+{
+  "phase": "15C",
+  "status": "complete_for_local_candidate_ui_scope",
+  "verified_at": "2026-12-10",
+  "scope": {
+    "routes": [
+      "/candidate",
+      "/candidate/resumes",
+      "/candidate/skills",
+      "/candidate/jobs",
+      "/candidate/matching",
+      "/candidate/recommendations",
+      "/candidate/applications",
+      "/candidate/review",
+      "/candidate/gaps",
+      "/candidate/roadmap",
+      "/candidate/reports",
+      "/candidate/settings"
+    ],
+    "backend_changed": false,
+    "database_changed": false,
+    "models_changed": false,
+    "dependencies_changed": false,
+    "fictional_data_only": true,
+    "test_database": "cv_analyzer_test",
+    "ports": {
+      "frontend": 13000,
+      "backend": 18000
+    }
+  },
+  "design": {
+    "direction": "Independent Linear-inspired premium candidate workspace",
+    "theme_support": ["light", "dark"],
+    "navigation_groups": ["Workspace", "Opportunities", "Career growth", "Account"],
+    "responsive_viewports": [1440, 1280, 768, 390, 360],
+    "reduced_motion_verified": true,
+    "keyboard_mobile_navigation_verified": true,
+    "horizontal_overflow_verified": true
+  },
+  "tests": {
+    "focused_candidate_playwright": { "collected": 1, "passed": 1, "failed": 0, "skipped": 0 },
+    "full_frontend_playwright": { "collected": 23, "passed": 20, "failed": 0, "skipped": 3 },
+    "backend_pytest": { "passed": 44, "failed": 0, "skipped": 0, "warnings": 6 },
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "frontend_build": { "status": "passed", "generated_routes": 36 },
+    "python_compileall": "passed",
+    "pip_check": "passed",
+    "git_diff_check": "passed"
+  },
+  "warnings": [
+    "Six existing scikit-learn serialization compatibility warnings: artifacts serialized under 1.6.1 loaded under 1.8.0.",
+    "Three Phase 14H-2 browser tests remain explicitly skipped because experimental flags were disabled."
+  ],
+  "limitations": [
+    "Chromium local integration evidence is not cross-browser, real-device, load, penetration or production verification.",
+    "Phase 15C screenshot fixtures contain no persisted resume records; existing Phase 13H/14H tests cover populated fictional workflows.",
+    "No production-readiness claim is made."
+  ],
+  "screenshots": {
+    "manifest": "samples/screenshots/phase15c/manifest.json",
+    "before_directory": "samples/screenshots/phase15c/before-recreated",
+    "after_directory": "samples/screenshots/phase15c/after",
+    "sha256_verified": true,
+    "files_verified": 30
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "phase": "15D",
+  "capture_tool": "Playwright Chromium",
+  "scope": "Fictional employer workspace visual evidence",
+  "hash_algorithm": "SHA-256",
+  "notes": [
+    "After screenshots were captured by the repository global setup with the isolated cv_analyzer_test database and BFF backend URL.",
+    "Before screenshots are preserved visual baseline captures from before the employer-only styling changes; they are not functional acceptance evidence."
+  ],
+  "before": [
+    {"path":"samples/screenshots/phase15d/before-recreated/employer-analytics-desktop-light.png","size_bytes":61217,"sha256":"240cabf3725fca90a78916543c2afe9d2f6d64c6253c23adeab31873896a045f","viewport":"1440x900","theme":"light","state":"baseline"},
+    {"path":"samples/screenshots/phase15d/before-recreated/employer-applications-desktop-light.png","size_bytes":75203,"sha256":"2f2906ae7d53bc314b030429ef0b59e8be39954cf7a3f997a96ed1477e98f221","viewport":"1440x900","theme":"light","state":"baseline"},
+    {"path":"samples/screenshots/phase15d/before-recreated/employer-jobs-desktop-light.png","size_bytes":81128,"sha256":"a724bc6454095adaae8d6da6f3616d4ca409e07982ef7d5b5eecc3d257ec869a","viewport":"1440x900","theme":"light","state":"baseline"},
+    {"path":"samples/screenshots/phase15d/before-recreated/employer-navigation-mobile-dark.png","size_bytes":37663,"sha256":"49d1959e65f39f0bfc3a2571c915182776d35e56bcb53972db038bf948f31906","viewport":"390x844","theme":"dark","state":"baseline_navigation_open"},
+    {"path":"samples/screenshots/phase15d/before-recreated/employer-overview-desktop-dark.png","size_bytes":58612,"sha256":"4c99cb40e225d509a712bf89b2e77db242536afd93c26655b2a765d2bc940860","viewport":"1440x900","theme":"dark","state":"baseline"},
+    {"path":"samples/screenshots/phase15d/before-recreated/employer-overview-desktop-light.png","size_bytes":61846,"sha256":"64129fe1501dc2429441dfa2e709b9d66c0ff456227bf8c6534511d8d074677d","viewport":"1440x900","theme":"light","state":"baseline"},
+    {"path":"samples/screenshots/phase15d/before-recreated/employer-overview-mobile-dark.png","size_bytes":6458,"sha256":"1ba5f5a41487aa9bc5308e1be1ffb1cb326dd242098a130e1702916f99640841","viewport":"390x844","theme":"dark","state":"baseline"},
+    {"path":"samples/screenshots/phase15d/before-recreated/employer-ranking-desktop-light.png","size_bytes":91357,"sha256":"5c1bd80908aa9a3e002ebe69fed61ee30bcb3be240ef049be04f2070221f38f3","viewport":"1440x900","theme":"light","state":"baseline"},
+    {"path":"samples/screenshots/phase15d/before-recreated/employer-reports-desktop-light.png","size_bytes":86956,"sha256":"ead50bff332ef1c7070310de1ccd4651d16d578df2d4b6ebdfc9b1531acfbaeb","viewport":"1440x900","theme":"light","state":"baseline"},
+    {"path":"samples/screenshots/phase15d/before-recreated/employer-review-desktop-light.png","size_bytes":87089,"sha256":"809d06157b8efed18e274db29abbab98518a7a1fbc11335d321a09af39bde8d9","viewport":"1440x900","theme":"light","state":"baseline"},
+    {"path":"samples/screenshots/phase15d/before-recreated/employer-settings-desktop-light.png","size_bytes":88948,"sha256":"72eb76a91ff5a550a285fe814b39169a47bfbdb59947567b4f2cd2380f587a7f","viewport":"1440x900","theme":"light","state":"baseline"}
+  ],
+  "after": [
+    {"path":"samples/screenshots/phase15d/after/employer-analytics-desktop-light.png","size_bytes":127062,"sha256":"d63bd66d37a4c72362dda74423fc076b0457e3953562d9986d04efcef0c65f1b","viewport":"1440x900","theme":"light","state":"accepted"},
+    {"path":"samples/screenshots/phase15d/after/employer-applications-desktop-light.png","size_bytes":72999,"sha256":"ecd556fbcb6c11e231504e600c86c751084f2326eae6fffc6e5b83ac6a4dc704","viewport":"1440x900","theme":"light","state":"accepted"},
+    {"path":"samples/screenshots/phase15d/after/employer-jobs-desktop-light.png","size_bytes":81499,"sha256":"9e448fbe64638284616babe976a925a26ed2804c9a82d29415d4b731bfc625a1","viewport":"1440x900","theme":"light","state":"accepted"},
+    {"path":"samples/screenshots/phase15d/after/employer-navigation-mobile-dark.png","size_bytes":153752,"sha256":"5dc8b455ca3984d1b893ebff6dd6871511160e4ec7f1d84ce1dde1a1831b68fc","viewport":"390x844","theme":"dark","state":"accepted_navigation_open"},
+    {"path":"samples/screenshots/phase15d/after/employer-overview-desktop-dark.png","size_bytes":146083,"sha256":"86f1368e114977411bd6ae745b83cc668da7e03ee801e203a0f93498fea9ec61","viewport":"1440x900","theme":"dark","state":"accepted"},
+    {"path":"samples/screenshots/phase15d/after/employer-overview-desktop-light.png","size_bytes":156263,"sha256":"17c164a669f7161adbc31729637a1ef73020ea1c0dcde6763dc785465ea9848c","viewport":"1440x900","theme":"light","state":"accepted"},
+    {"path":"samples/screenshots/phase15d/after/employer-overview-mobile-dark.png","size_bytes":126464,"sha256":"2ff7f038f3474dfdbf3928161b855af0f1681f3f725e7f26e4120e73644fb714","viewport":"390x844","theme":"dark","state":"accepted"},
+    {"path":"samples/screenshots/phase15d/after/employer-ranking-desktop-light.png","size_bytes":91487,"sha256":"9e8a0572430e17f4ce7741cb58464f1109e3ac59155cc6020deea025d6f07697","viewport":"1440x900","theme":"light","state":"accepted"},
+    {"path":"samples/screenshots/phase15d/after/employer-reports-desktop-light.png","size_bytes":85269,"sha256":"b7be7df052561411a63bc2745320d13053c1ea35dd5ad891415c042320ae304f","viewport":"1440x900","theme":"light","state":"accepted"},
+    {"path":"samples/screenshots/phase15d/after/employer-review-desktop-light.png","size_bytes":85559,"sha256":"692e556d7c9761a8a8334a92fbe4f10f7b983b5f2929ba9186d7dbbc6b9b4409","viewport":"1440x900","theme":"light","state":"accepted"},
+    {"path":"samples/screenshots/phase15d/after/employer-settings-desktop-light.png","size_bytes":87997,"sha256":"bbcb3280c0b6ad3b4e70e690a42f734ba391d21f52484d0959de3a3f6a604191","viewport":"1440x900","theme":"light","state":"accepted"}
+  ]
+}

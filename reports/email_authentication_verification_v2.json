@@ -1,0 +1,65 @@
+{
+  "phase": "16C",
+  "status": "local_supabase_email_flow_prepared_cloud_smtp_pending_approval",
+  "new_work_only": true,
+  "cloud_mutations": {
+    "auth_settings_changed": false,
+    "smtp_configured": false,
+    "emails_sent": false,
+    "real_accounts_modified": false,
+    "production_cutover": false
+  },
+  "implementation": {
+    "supabase_provider": "server-only REST calls using the publishable key",
+    "confirmation": "TokenHash exchange at /auth/confirm with origin and path allowlist",
+    "recovery": "Supabase recovery request, recovery-session password update, cookie cleanup",
+    "resend": "Supabase signup resend with non-enumerating response",
+    "secret_storage": "ignored .env.supabase.smtp with empty fields; no credential supplied",
+    "templates": [
+      "evaluation/phase16c/email_templates/confirmation.html",
+      "evaluation/phase16c/email_templates/recovery.html"
+    ],
+    "registration_boundary": "Supabase public registration remains fail-closed pending explicit identity-link registration approval"
+  },
+  "gmail_compatibility": {
+    "provider": "Gmail SMTP",
+    "host": "smtp.gmail.com",
+    "port": 587,
+    "transport": "authenticated STARTTLS",
+    "credential": "dedicated account App Password",
+    "payment_or_domain_required_for_proposal": false,
+    "qualification": "protocol-compatible based on official Gmail and Supabase documentation; live delivery not tested"
+  },
+  "redirect_proposal": {
+    "site_url": "http://127.0.0.1:13000",
+    "allowlist": [
+      "http://127.0.0.1:13000/auth/confirm",
+      "http://127.0.0.1:13000/verify-email",
+      "http://127.0.0.1:13000/reset-password"
+    ],
+    "applied": false
+  },
+  "verification": {
+    "frontend_typecheck": "passed",
+    "frontend_eslint": "passed",
+    "frontend_build": "passed",
+    "backend_pytest": {"passed": 68, "failed": 0, "warnings": 4},
+    "browser_regression": {"passed": 24, "failed": 0, "skipped": 3, "total": 27},
+    "browser_port_conflict": "resolved by freezing a per-run port offset shared by config, setup and workers",
+    "git_diff_check": "passed"
+  },
+  "remaining_blockers": [
+    "User approval of the exact SMTP/Auth URL proposal before cloud mutation",
+    "Dedicated Gmail account, 2-Step Verification and App Password",
+    "Live mailbox delivery and Supabase Auth acceptance after approval",
+    "Explicit Supabase registration-to-application identity-link flow if public Supabase registration is required"
+  ],
+  "sources": [
+    "https://supabase.com/docs/guides/auth/auth-smtp",
+    "https://supabase.com/docs/guides/auth/auth-email-templates",
+    "https://supabase.com/docs/guides/auth/redirect-urls",
+    "https://supabase.com/docs/guides/auth/passwords",
+    "https://support.google.com/mail/answer/7104828",
+    "https://support.google.com/accounts/answer/185833"
+  ]
+}

@@ -1,5 +1,11 @@
 import { defineConfig, devices } from "@playwright/test";
 import path from "node:path";
+import { phase13hPorts } from "./tests/phase13h-ports";
+
+// Freeze the run's port offset before Playwright starts global setup or workers.
+// Worker PIDs differ, so deriving the offset independently would make baseURL drift.
+if (!process.env.PHASE13H_PORT_OFFSET) process.env.PHASE13H_PORT_OFFSET = String(process.pid % 1000);
+const ports = phase13hPorts();
 
 export default defineConfig({
   testDir: "./tests",
@@ -13,7 +19,7 @@ export default defineConfig({
   globalSetup: require.resolve("./tests/global-setup"),
   globalTeardown: require.resolve("./tests/global-teardown"),
   use: {
-    baseURL: "http://127.0.0.1:13000",
+    baseURL: `http://127.0.0.1:${ports.frontendPort}`,
     colorScheme: "light",
     trace: "retain-on-failure",
     screenshot: "only-on-failure",

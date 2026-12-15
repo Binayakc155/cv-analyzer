@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "delete": "passed",
+    "dns": {
+      "address_count": 3,
+      "host": "aws-1-ap-northeast-1.pooler.supabase.com",
+      "port": 5432,
+      "status": "passed"
+    },
+    "insert": "passed",
+    "rollback_only_crud": "passed",
+    "schema_create_denied": true,
+    "select": "passed",
+    "tls_and_runtime_login": "passed",
+    "update": "passed"
+  },
+  "cloud_mutations_performed": false,
+  "credentials_recorded": false,
+  "fictional_records_persisted": false,
+  "generated_at_utc": "2026-12-11T08:53:22.291477+00:00",
+  "operation": "rollback_only_cloud_smoke_test",
+  "phase": "16A-3",
+  "status": "passed"
+}

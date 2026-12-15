@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "database_health": {
+      "passed": true,
+      "status_code": 200
+    },
+    "health": {
+      "passed": true,
+      "status_code": 200
+    }
+  },
+  "cloud_mutations_performed": false,
+  "credentials_recorded": false,
+  "operation": "fastapi_cloud_startup",
+  "phase": "16A-3",
+  "status": "passed"
+}

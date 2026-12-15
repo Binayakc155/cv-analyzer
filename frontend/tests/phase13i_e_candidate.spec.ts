@@ -65,7 +65,7 @@ test("Phase 13I-E candidate portal responsive, theme and evidence surfaces", asy
   await page.goto("/candidate/resumes");
   await expect(page.getByRole("button", { name: "Open navigation" })).toBeVisible();
   await page.getByRole("button", { name: "Open navigation" }).click();
-  await expect(page.getByRole("navigation", { name: "Primary navigation" })).toContainText("Resume intelligence");
+  await expect(page.getByRole("navigation", { name: "Primary navigation" })).toContainText("Workspace");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("button", { name: "Open navigation" })).toBeFocused();
   await page.getByRole("button", { name: "Use dark theme" }).click();

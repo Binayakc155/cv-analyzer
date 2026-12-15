@@ -136,3 +136,19 @@ The local Phase 14H-2 run passed 3/3 tests on ports 13000/18000. Evidence is in 
 ## Phase 14I final acceptance
 
 The local academic prototype has completed final technical acceptance for supported workflows. See [FINAL_PROJECT_ACCEPTANCE_REPORT.md](FINAL_PROJECT_ACCEPTANCE_REPORT.md), [FINAL_TECHNICAL_DOCUMENTATION.md](FINAL_TECHNICAL_DOCUMENTATION.md), [FINAL_AI_MODEL_INVENTORY.md](FINAL_AI_MODEL_INVENTORY.md), [FINAL_SYSTEM_ARCHITECTURE.md](FINAL_SYSTEM_ARCHITECTURE.md), [ACADEMIC_DEMONSTRATION_GUIDE.md](ACADEMIC_DEMONSTRATION_GUIDE.md), and [PROJECT_LIMITATIONS_AND_FUTURE_WORK.md](PROJECT_LIMITATIONS_AND_FUTURE_WORK.md). The exact acceptance evidence is in `reports/final_project_acceptance_v1.json`, `reports/final_feature_acceptance_matrix_v3.json`, `reports/final_security_verification_v1.json`, `reports/final_performance_verification_v1.json`, and `reports/final_browser_acceptance_v1.json`.
+
+## Phase 15F final UI/UX acceptance
+
+The final local UI/UX pass covered 32 supported routes with fictional browser fixtures, Chromium, frontend port 13000, backend port 18000 and `cv_analyzer_test`. It produced 40 SHA-256-verified screenshots under `samples/screenshots/phase15f/`, an acceptance matrix, accessibility verification and measured local performance observations. The only application polish was fine-pointer gating for landing hover transforms. See `FINAL_UI_UX_V3_ACCEPTANCE_REPORT.md`, `FINAL_DESIGN_SYSTEM_V3.md`, `FINAL_APPLICATION_VISUAL_AUDIT.md`, `FINAL_ACCESSIBILITY_VERIFICATION.md`, `FINAL_FRONTEND_PERFORMANCE_REPORT.md` and `FINAL_ACADEMIC_DEMO_GUIDE_V2.md`. This remains local academic demonstration evidence, not production readiness or independent AI validation.
+
+## Phase 16A-1 cloud database preparation
+
+Supabase migration preparation is documented in [CLOUD_DATABASE_MIGRATION_PLAN_V1.md](CLOUD_DATABASE_MIGRATION_PLAN_V1.md), [SUPABASE_SCHEMA_COMPATIBILITY_V1.md](SUPABASE_SCHEMA_COMPATIBILITY_V1.md), [CLOUD_DATABASE_SECURITY_PLAN_V1.md](CLOUD_DATABASE_SECURITY_PLAN_V1.md), and [CLOUD_DATABASE_ROLLBACK_PLAN_V1.md](CLOUD_DATABASE_ROLLBACK_PLAN_V1.md). The local-only preparation command is:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.prepare_cloud_migration
+```
+
+It creates a schema-only cloud handoff under `evaluation/cloud_migration/`, sanitized reports under `reports/`, and an ignored local backup under `.tmp/phase16a1-backup/`. It never connects to Supabase. Keep `DATABASE_TARGET=local` until a later phase is explicitly approved. The cloud template is [`.env.cloud.example`](.env.cloud.example); it contains placeholders only. A clean-database Alembic history issue is documented and must be resolved before any cloud migration.
+
+Phase 16A-3 adds secure, opt-in FastAPI cloud database integration controls. See [CLOUD_DATABASE_CONNECTION_GUIDE_V1.md](CLOUD_DATABASE_CONNECTION_GUIDE_V1.md) for configuration and verification. Cloud mode requires an exact Supabase connection string or explicit connection fields, a trusted CA certificate, `sslmode=verify-full`, and the scoped runtime role. Keep `DATABASE_TARGET=local` for normal development. No cloud connection or mutation is performed automatically.

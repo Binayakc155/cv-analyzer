@@ -1,5 +1,151 @@
 # Changelog
 
+## Phase 17A.3 - Find Jobs and unified AI compatibility
+
+- Added a unified candidate Find Jobs experience using actual published jobs and existing local AI APIs.
+- Added filtering, recommendation refresh, compatibility breakdown, matched-skill evidence, skill-gap review, and explicit application actions.
+- Preserved review-required/prototype limitations, application authorization, local authentication, PostgreSQL and model artifacts.
+- Recorded browser-evidence limitations honestly; no cloud mutation or production claim was made.
+
+## Phase 17A.4 - Candidate application management
+
+- Added actual-data application tracking with counts, search, status filters, details and candidate-authorized withdrawal.
+- Preserved existing ownership, active-sharing revocation and local PostgreSQL behavior.
+- Added explicit unavailable states for application fields not exposed by the current backend contract; no scores, history or employer data were fabricated.
+- Recorded automated verification results and browser-evidence limitations.
+
+## Phase 17B.1 - Organization Portal and Recruitment Dashboard
+
+- Transformed employer-facing terminology and navigation into an Organization Portal and Recruitment Workspace.
+- Added an actual-data Recruitment Dashboard with vacancy, application, screening, integrity and quick-action sections.
+- Preserved internal employer authorization, existing routes/APIs, local PostgreSQL/JWT authentication and model artifacts.
+- Recorded browser acceptance as pending because no isolated fictional organization Playwright run was completed.
+
+## Phase 17B - Complete organization portal integration
+
+- Simplified primary organization navigation and redirected the organization root to Manage Jobs.
+- Integrated existing job requirement, applicant, screening, integrity and report workflows without changing database schema or model artifacts.
+- Preserved employer ownership, authorized resume sharing and human-review safeguards.
+- Recorded automated verification and the remaining browser-acceptance limitation.
+
+## Phase 18A - Employee portal AI results redesign
+
+- Reworked screening and resume-integrity surfaces around actual recruitment results instead of raw technical controls.
+- Added authorized screening and integrity report download actions.
+- Preserved local authentication, PostgreSQL ownership boundaries, models and human-review safeguards.
+- Recorded browser and screenshot acceptance as pending.
+
+## Phase 17A.2 - Resume Intelligence UI
+
+- Connected resume upload to the existing extraction and skill-extraction workflow.
+- Hardened resume deletion around application-history foreign-key protection.
+- Added Resume Intelligence implementation and verification reports.
+
+## Phase 17A.1 - Candidate dashboard simplification
+
+- Simplified the candidate dashboard around resume readiness, job discovery and application tracking.
+- Removed technical charts and research-oriented summaries from the dashboard surface without deleting underlying functionality.
+- Preserved actual API values, ownership boundaries and explicit unavailable states.
+
+## Phase 17A - Candidate portal simplification
+
+- Reduced candidate primary navigation to five modules: Dashboard, My Resume, Find Jobs, My Applications and My Profile.
+- Preserved legacy candidate analysis routes and existing local AI/API behavior for backward compatibility.
+- Added Phase 17A feature, AI mapping and verification reports.
+
+## Phase 16D - Google OAuth implementation
+
+- Added an opt-in Supabase Google OAuth PKCE flow with callback-scoped HttpOnly state/verifier cookies and the existing BFF session/CSRF boundaries.
+- Added candidate-only Google identity onboarding keyed by provider subject; existing application emails are rejected rather than auto-linked and OAuth cannot assign employer or administrator roles.
+- Added an ignored cloud-demo environment template and exact callback URL: `http://127.0.0.1:13002/auth/callback`, leaving the offline demo on port 13001.
+- Live provider consent and cloud-demo regression remain pending external browser verification; local authentication remains unchanged.
+- Google OAuth is now suspended by configuration; the cloud demo uses Supabase email/password authentication instead.
+- Added verified-email candidate onboarding, duplicate protection and a separate `start_cloud_demo.ps1` launcher on port 13002.
+
+## Phase 16C-1/16C-2 - Local email verification and password recovery
+
+- Researched current Supabase email confirmation, recovery, PKCE, redirect, template, SMTP and rate-limit behavior using official documentation; no cloud Auth setting was changed.
+- Added opt-in local email verification and password recovery with hashed single-use tokens, expiry, per-address throttling, generic recovery responses and refresh-session revocation after reset.
+- Added a server-only mock/SMTP delivery boundary; mock delivery remains the default and no provider credential or real mailbox was used.
+- Added CSRF-protected BFF routes and responsive confirmation, resend, forgot-password and reset-password pages without redesigning other application surfaces.
+- Applied local Alembic `20261211_11`; cloud migration remains deferred to the explicitly gated email-acceptance phase.
+- Verification: 68 backend tests passed, focused mocked email acceptance passed, frontend typecheck/lint/build passed, `pip check` and `git diff --check` passed. Live email delivery, provider setup and clean browser regression remain pending external approval and a clean dedicated test server.
+
+## Phase 16B-3 - Supabase authentication integration acceptance
+
+- Replaced the failing hidden-input credential flow with an ignored `.env.cloud.auth-admin` workflow supporting `sb_secret_...` and legacy `service_role` keys without printing or persisting credentials in tracked files.
+- Added the missing `cryptography` dependency required for PyJWT asymmetric JWT verification.
+- Corrected isolated BFF acceptance handling for server-only key fallback, post-login CSRF rotation, same-origin `Origin` headers, cookie replacement and already-revoked logout responses.
+- Live acceptance passed for five fictional Auth accounts: Admin credential validation, runtime CRUD/RLS/FK/unique rollback, JWT verification, identity mapping, disabled/unmapped rejection, refresh rotation, logout, role authorization, cross-account prevention and Next.js BFF checks.
+- Cleanup passed: all fictional Auth users and application fixtures removed, sessions revoked, temporary admin credential file removed, no credentials recorded.
+- Final local verification passed: backend 67 tests, focused authentication 8 tests, frontend typecheck, ESLint, `pip check`, PowerShell syntax parsing and `git diff --check`. Four pre-existing scikit-learn serialization warnings remain documented. Production Auth cutover remains deferred; local authentication remains the default.
+
+## Phase 16A-3 - Secure FastAPI Supabase integration
+
+- Added explicit local, isolated-test, and opt-in cloud database target selection.
+- Added bounded SQLAlchemy pooling, timeouts, pre-ping, recycling, password-safe URL handling, and mandatory `verify-full` cloud TLS with a trusted CA.
+- Added approval-gated runtime-role provisioning, read-only cloud schema verification, and rollback-only fictional smoke-test scripts.
+- Added an interactive secret-safe cloud setup wrapper with hidden administrator password input, ignored runtime-password storage, and exact session-pooler fallback prompting after direct IPv6 connectivity failure.
+- Added cloud connection, security, schema-equivalence, rollback, and deferred account-migration documentation.
+- Completed Supabase session-pooler integration with verified TLS, scoped runtime-role provisioning, schema equivalence, RLS/grant checks, rollback-only CRUD, and FastAPI startup verification.
+- Added URI-file setup via `setup_supabase_uri.ps1`; the ignored administrator URI is removed after provisioning and the generated runtime password remains only in ignored `.env.cloud.runtime`.
+- Corrected PostgreSQL `ALTER ROLE` password composition and Supavisor custom-role usernames (`cv_analyzer_app.<project-ref>`). No administrator password, account data, resume data or model artifact was migrated.
+- Full local backend regression passed (59 tests) with six pre-existing scikit-learn serialization-version warnings. The known clean-database Alembic duplicate-column history issue remains unresolved.
+
+## Phase 15F - Final premium UI/UX acceptance and application polish
+
+- Audited all 32 supported public, authentication, candidate, employer and administrator routes with fictional isolated fixtures.
+- Scoped landing hover transforms and arrow movement to fine pointers; no new product behavior or unsupported feature was introduced.
+- Added dedicated route acceptance and navigation timing Playwright tests, 40 hashed screenshots, a route matrix and final accessibility/performance reports.
+- Normal browser coverage after Phase 15F additions passed 24 tests with 3 explicit experimental skips and 0 failures; the separate opt-in experimental suite passed 3/3.
+- Documented actual local Chromium timings, accessibility limits, design-system foundations, final acceptance status and the academic demonstration sequence.
+- No backend, database, model artifact, model registry, API contract, authorization rule or dependency change was made. No production-readiness claim is made.
+
+## Phase 16A-1 - Supabase cloud database migration preparation
+
+- Prepared the local project for a future Supabase database migration without connecting to or mutating the cloud project.
+- Added `scripts/prepare_cloud_migration.py`, `CLOUD_DATABASE_MIGRATION_PLAN_V1.md`, `SUPABASE_SCHEMA_COMPATIBILITY_V1.md`, `CLOUD_DATABASE_SECURITY_PLAN_V1.md`, and `CLOUD_DATABASE_ROLLBACK_PLAN_V1.md`.
+- Generated `evaluation/cloud_migration/schema_v1.sql`, `evaluation/cloud_migration/security_v1.sql`, `reports/cloud_database_preparation_v1.json`, `reports/cloud_schema_inventory_v1.json`, and `reports/local_database_backup_verification_v1.json` from the live local schema.
+- Added explicit database-target guardrails, cloud TLS/migration approval settings, `.env.cloud.example`, and a pytest guard that rejects remote test databases. The local `.env` and local PostgreSQL runtime remain unchanged.
+- Verified PostgreSQL 19.0, 21 application tables, Alembic `20261208_09`, ORM/schema agreement, backup readability, and static PostgreSQL 17.12 compatibility. Documented the duplicate-column risk in the historical clean-database Alembic chain as a blocker for Phase 16A-2.
+
+## Phase 15E - Premium administrator workspace redesign
+
+- Added an administrator-only operations workspace with Workspace, Infrastructure, Governance and Account navigation groups across the seven supported administrator routes.
+- Added actual overview presentation for role counts, active/disabled accounts, platform footprint, current system readiness, bounded audit activity and privacy boundaries.
+- Added scoped administrator styling for the shell, page hierarchy, tables, forms, model transparency, mobile drawer, light/dark themes and reduced-motion behavior.
+- Added Phase 15E Playwright coverage, 17 screenshot files and SHA-256 manifest evidence under `samples/screenshots/phase15e/`.
+- Focused administrator browser verification passed 1/1; full frontend regression passed 22 with 3 explicit experimental skips and 0 failures; backend pytest passed 44 with six known scikit-learn serialization warnings.
+- Typecheck, ESLint, Next production build (36 routes), compilation, virtual-environment `pip check` and `git diff --check` passed.
+- No backend, database, model artifact, API contract, authorization rule or dependency change was made. No production-readiness claim is made.
+
+## Phase 15D - Premium employer workspace redesign
+
+- Added an employer-only premium workspace shell with grouped navigation for Overview, Recruitment, Insights & reports and Account while preserving all eight supported employer routes.
+- Added scoped employer styling for page hierarchy, active navigation, context notices, persisted metrics, tables, forms, review states, light/dark themes, mobile navigation and reduced-motion behavior.
+- Added a focused Playwright acceptance test, fictional before/after screenshot evidence and SHA-256 manifest under `samples/screenshots/phase15d/`.
+- Focused employer browser verification passed 1/1; full frontend regression passed 21 with 3 explicit experimental skips and 0 failures; backend pytest passed 44 with six known scikit-learn serialization warnings.
+- Typecheck, ESLint, Next production build (36 routes), compilation, virtual-environment `pip check` and `git diff --check` passed.
+- No backend, database, model artifact, API contract, authorization rule or dependency change was made. No production-readiness claim is made.
+
+## Phase 15C - Premium candidate workspace redesign
+
+- Added a candidate-only premium workspace shell with grouped navigation for Workspace, Opportunities, Career growth and Account while preserving all existing route contracts.
+- Refined candidate page hierarchy, active navigation, evidence/review notices, cards, forms, upload surfaces, tables, light/dark themes, responsive layout and reduced-motion behavior without changing backend or AI behavior.
+- Added Phase 15C before/after fictional screenshot evidence, SHA-256 manifest, design specification, acceptance report and JSON verification report.
+- Focused candidate browser verification passed 1/1; final full browser regression passed 20 with 3 explicit experimental skips and 0 failures; backend pytest passed 44 with six known scikit-learn serialization warnings.
+- Updated the existing candidate navigation assertion to match the intentional Phase 15C group naming; no assertion coverage was removed.
+- Hardened the fictional Playwright registration helper for the existing account-created/sign-in fallback and retry timing observed during isolated browser setup.
+- No backend, database, model artifact, API contract, `MODEL_REGISTRY.json` or dependency changes were made.
+
+## Phase 15B - Premium login and sign-up redesign
+
+- Added a premium, responsive auth shell and role selection flow for login and candidate/employer registration.
+- Added accessible labels, keyboard-visible focus states, password-manager autocomplete, client/server error presentation, light/dark theme support and reduced-motion handling.
+- Preserved BFF, CSRF, JWT/HttpOnly-cookie sessions, role redirects, registration payloads, duplicate/disabled-account behavior and administrator provisioning boundaries.
+- Added Phase 15B Playwright coverage and before/after fictional screenshot evidence. Focused verification passed 4/4; full frontend regression passed 19 with 3 explicit feature-gated skips and 0 failures.
+- No backend, database, AI model, API contract or dependency changes were made.
+
 ## Phase 15A - Premium landing page redesign
 
 - Rebuilt the public landing page as an independent, dark-first Linear-inspired product experience with a screening workspace hero and evidence-led product sections.
@@ -375,6 +521,14 @@
 - Added `FINAL_CORE_AI_ARCHITECTURE_V3.md`, `FINAL_SCREENING_MODEL_SELECTION_V4.md`, `FINAL_INTEGRITY_MODEL_SELECTION_V4.md`, `CORE_AI_RESEARCH_LIMITATIONS_V1.md`, `INDEPENDENT_EVALUATION_HANDOFF_V1.md`, handoff templates and focused Phase 14F-4 tests.
 - Preserved human review, no automatic rejection, no fraud verdicts, no hiring-probability claims, synthetic benchmark limitations and the explicit boundary that Phase 14G was not started.
 
+### Phase 16B - Secure Supabase Authentication Integration
+
+- Audited and preserved the existing local Argon2id/JWT/rotating-refresh authentication and same-origin BFF flow.
+- Added opt-in, fail-closed Supabase JWT verification using project JWKS for asymmetric signing keys and the documented Auth-server validation path for legacy HS256 projects.
+- Added explicit `supabase_identity_links` mapping by provider subject to existing application UUID, with verified-ownership, approval-reference, duplicate and role-escalation safeguards.
+- Added reversible Alembic revision `20261211_10`, focused security tests, Phase 16B architecture/migration/rollback reports and a sanitized machine-readable report.
+- No cloud Auth users, existing accounts, password hashes, frontend routes, OAuth providers, SMTP, model artifacts or production settings were changed. Live Supabase Auth acceptance remains blocked pending approved isolated test accounts and cutover approval.
+
 ### Phase 14G
 
 - Added the isolated `evaluation/phase14g/` independent-evaluation preparation workspace with frozen model manifests, provenance/consent/anonymization templates, screening/ranking/integrity schemas, leakage and offset validation, agreement calculation, adjudication preparation and evaluation-gate scripts.
@@ -382,3 +536,99 @@
 - Investigated O*NET, ESCO and Djinni/Lang-UK public-source candidates without downloading resume-like data. O*NET remains reference-only; project approval, privacy/consent, license/terms and retention evidence remain required for recruitment text.
 - Added `INDEPENDENT_EVALUATION_PROTOCOL_V1.md`, `HUMAN_ANNOTATION_GUIDE_V2.md`, `INDEPENDENT_BENCHMARK_STATUS_V1.md`, `CORE_AI_INDEPENDENT_EVALUATION_V1.md`, and explicit blocked/pending reports with null independent metrics.
 - Verified 6 focused Phase 14G tests, the full 40-test repository suite, compilation, pip check, manifest/checkpoint presence and protected-scope preservation. No model, API, database, frontend, `MODEL_REGISTRY.json` or original checkpoint was changed.
+### Phase 16A-3 continuation — Supabase session-pooler automation
+
+- Defaulted the secret-safe cloud setup wrapper to the supplied IPv4 shared session pooler and project-scoped administrator username; removed unnecessary host/user prompts from the normal path.
+- Added fail-closed Supabase CA validation and rejected incomplete certificate downloads. No certificate was accepted from the unauthenticated URL that returned the official Supabase 404 page.
+- Expanded cloud verification to include schema table/column equivalence, foreign-key/index/RLS/grant checks, least-privilege runtime flags, rollback-only CRUD and FastAPI startup checks.
+- Cloud provisioning and runtime verification remain pending until the complete Dashboard CA certificate is available locally and the administrator enters the password through the hidden terminal prompt. No cloud mutation occurred in this continuation.
+- Replaced the terminal-only password path with a masked paste-capable Windows dialog plus hidden terminal fallback; preflight now occurs before password input and failure categories are reported without secrets.
+- Recorded the actual latest cloud attempt as an authentication failure after successful network preflight; raw driver details and credentials are excluded from reports.
+- Added `setup_supabase.ps1` as the supported Windows workflow; it performs preflight, uses SecureString input, and guarantees temporary-secret cleanup.
+- Fixed the PowerShell DNS preflight for strict-mode `Resolve-DnsName` CNAME/A responses; the launcher now safely validates IPv4 records before prompting for credentials.
+- Replaced the unbounded `Test-NetConnection` preflight with a bounded IPv4 TCP probe so blocked pooler connections fail clearly without hanging the setup workflow.
+- Updated the cloud setup failure message to report only the sanitized failure category instead of the previous generic cancellation text.
+
+### Phase 16B-2 — Supabase authentication cloud verification preparation
+
+- Added a server-only provider-aware Next.js BFF path for Supabase password sign-in, refresh-token rotation, current-user resolution, protected-route refresh and current-session sign-out.
+- Preserved same-origin requests, HttpOnly access/refresh cookies, CSRF checks, database-controlled roles and fail-closed identity mapping; no silent local-auth fallback was introduced.
+- Hardened local migration `20261211_10` with deny-by-default Data API grants, RLS and the restricted `cv_analyzer_app` backend policy; added an unapplied cloud migration preview and rollback SQL.
+- Read-only Supabase preflight confirmed `ACTIVE_HEALTHY`, PostgreSQL 17.12, Alembic `20261208_09`, no security advisor lints, all 22 existing tables RLS-enabled, no public Data API grants and a restricted runtime role. The reviewed identity mapping migration was subsequently applied and verified as `20261211_10`.
+- Frontend typecheck, lint and `git diff --check` passed. Auth-user creation, live sign-in/refresh/logout and production cutover remain blocked by the unavailable official Auth Admin capability; no unsafe direct SQL Auth creation or security relaxation was used.
+
+### Phase 16B-2 — approved cloud mapping migration verification
+
+- Applied the reviewed additive `20261211_10` identity-link migration to Supabase as migration `20261211094208`.
+- Verified the identity table’s PK, user FK, provider-subject/application-user uniqueness, application-user index, RLS, backend-only policy, Alembic baseline and deny-by-default public grants.
+- Re-ran focused backend authentication tests (`9 passed`), frontend typecheck and `git diff --check`.
+- Live Auth fixtures were not created: the connected tools do not expose Auth Admin create/delete operations and no server-side Auth Admin key is available in the ignored local environment. The runtime-role rollback CRUD check is pending because the connected integration cannot impersonate `cv_analyzer_app`. No credentials, test identities, personal data or security relaxations were used.
+
+### Phase 16B-3 — secure Auth acceptance runner prepared
+
+- Added `setup_supabase_auth_phase16b3.ps1` and `scripts/phase16b3_auth_acceptance.py`.
+- The workflow supports current server-side `sb_secret_...` keys and legacy `service_role` keys, validates them against the existing project, uses the existing `cv_analyzer_app` runtime connection with verify-full TLS, and never passes the Auth Admin credential to frontend processes.
+- Generated passwords, access tokens and refresh tokens remain in memory; fictional Auth users and application fixtures are revoked/deleted in cleanup logic. No direct SQL writes to `auth.users` are used.
+- Local syntax, compilation, focused authentication tests (`8 passed`) and `git diff --check` passed. The runner explicitly checks runtime unique/FK constraints, starts an isolated local backend and Next.js BFF with only the publishable key, verifies protected candidate and administrator routes plus disabled/unmapped rejection, and requires complete session/fixture cleanup before acceptance. The credential workflow is now a dedicated ignored `.env.cloud.auth-admin` file; it supports `sb_secret_...` and legacy `service_role` formats, validates without printing, and removes the file only after successful acceptance and cleanup.
+- The latest Phase 16B-3 live attempt validated the Auth Admin credential, direct runtime CRUD and five fictional Auth-user creations, then stopped at JWT verification with an older unspecific `invalid_token` diagnostic. The runner now uses the publishable key for legacy-HS verification and records only the failing operation and exception type; no token or credential value is recorded. The process-scoped credential and all fictional fixtures were cleaned up.
+- Corrected the latest file-based run's `bff_configuration` blocker: publishable/legacy anon keys remain preferred, while the validated Auth Admin key may serve only as a server-side local-BFF fallback when no client key is configured. The fallback is never exposed through `NEXT_PUBLIC_*`, browser code, screenshots or reports. Focused authentication tests, Python compilation, PowerShell parsing and `git diff --check` passed.
+
+### Phase 16C continuation — Supabase/Gmail proposal and browser harness repair
+
+- Repaired Playwright test-server port isolation by freezing a per-run offset across config, global setup and workers; full browser regression passed 24 tests with 3 existing explicit experimental skips.
+- Added server-side Supabase email confirmation/recovery scaffolding with TokenHash exchange, safe redirect validation, recovery password update and non-enumerating resend/recovery responses.
+- Added ignored `.env.supabase.smtp` preparation, a non-secret example, professional confirmation/recovery templates and the un-applied Gmail SMTP/Auth URL proposal.
+- Verified Gmail STARTTLS and App Password requirements against official Google documentation and Supabase custom SMTP/email-template/redirect documentation. No cloud settings, credentials, mailbox, real account or production cutover was changed.
+
+### Phase 16C-3 — Supabase default SMTP integration
+
+- Switched the proposed academic-demo provider from Gmail custom SMTP to Supabase's built-in default SMTP service.
+- Removed Gmail credentials, Google 2-Step Verification, App Password and domain-purchase requirements from the current acceptance procedure; retained custom SMTP configuration as an optional future path.
+- Added the exact default-SMTP settings, stable redirect allowlist, project-team recipient restriction, current documented two-emails-per-hour limit and one-mailbox acceptance procedure.
+- Recorded that hosted Auth settings and authorized recipients could not be locally verified without an authorized project key/dashboard session. No cloud mutation or email delivery attempt was made.
+
+### Phase 16C-3 — approved restricted email acceptance preflight
+
+- Recorded the approved default-SMTP target configuration and captured a non-secret rollback baseline.
+- Verified the active free-tier project and found zero matching application accounts or identity links for the approved mailbox through read-only cloud SQL.
+- Added the exact Dashboard handoff because the connected Supabase tools do not expose hosted Auth configuration, organization-member enumeration or Auth Admin account operations.
+- No Auth settings, templates, redirects, users, sessions or emails were changed; restricted acceptance remains pending authorized mailbox confirmation and actual delivery.
+
+### Phase 16C-3 — live acceptance continuation preflight
+
+- Rechecked the approved mailbox against hosted Auth and application identity data; no matching account or link exists.
+- Verified the restricted cloud runtime role with rollback-only DML, RLS, foreign-key and unique-constraint checks; all passed and rollback was clean.
+- Stopped before sending the confirmation email because official Auth Admin create/delete authority is unavailable. No test identity or email was created, and the two-email limit was preserved.
+
+### Phase 16C-3 — live recovery continuation and hydration fix
+
+- Fixed the `ThemeToggle` server/client mismatch by using deterministic initial markup and mounted `next-themes` resolution.
+- Added focused browser coverage for hydration errors on `/login`, `/forgot-password`, `/verify-email` and `/reset-password`.
+- Typecheck, ESLint, production build and focused authentication browser regression passed; the existing Supabase recovery session and email-count budget were preserved.
+
+### Phase 16C-3 - recovery-link renewal guard
+
+- Added a guarded `renew-recovery` operation that preserves the existing fictional account and mapping, checks the local one-hour default SMTP window, and sends at most one replacement recovery email when eligible.
+- No resend was attempted while the current window remained closed.
+
+### Phase 16C-3 - implicit recovery-fragment runtime fix
+
+- Rebuilt the generated Next.js cache after the missing `./5611.js` runtime error.
+- Added secure handling for Supabase implicit recovery URL fragments through the same-origin CSRF-protected BFF session exchange.
+
+### Phase 16C-3 - recovery-session diagnostics and persistent local verification servers
+
+- Classified bearer-token 403 responses as expired/invalid recovery sessions instead of generic Supabase outages.
+- Added a bounded persistent local verification-server operation for the existing mailbox recovery test.
+- Verified the local BFF returns a precise 401 session-expiry response for an invalid recovery probe; no new email was sent.
+## 2026-12-11 — Phase 16C-3 examination readiness
+
+- Stopped SMTP retries after the default email rate limit was reached.
+- Verified direct fictional-user password update through Supabase Auth Admin, new login, old-password rejection, refresh rotation, and session revocation.
+- Removed temporary Auth/application fixtures and privileged local credential.
+- Marked live email recovery acceptance pending SMTP delivery verification.
+## 2026-12-12 — Local authentication freeze
+
+- Restored local-demo startup flags for local JWT authentication and local PostgreSQL.
+- Disabled cloud/OAuth/email-auth paths in the active local launcher while preserving their implementation files.
+- Added local restoration and feature-readiness reports.

@@ -9,7 +9,7 @@ def test_orm_metadata_and_sqlite_constraint_smoke() -> None:
     engine = create_engine("sqlite+pysqlite:///:memory:")
     event.listen(engine, "connect", lambda dbapi_connection, _: dbapi_connection.execute("PRAGMA foreign_keys=ON"))
     Base.metadata.create_all(engine)
-    assert len(Base.metadata.tables) == 21
+    assert len(Base.metadata.tables) == 23
     with Session(engine) as session:
         user = User(email="candidate@example.invalid", role="candidate")
         session.add(user)

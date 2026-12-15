@@ -1,0 +1,33 @@
+{
+  "phase": "18A",
+  "status": "implemented_with_browser_evidence_pending",
+  "local_only": true,
+  "cloud_mutations": false,
+  "schema_migration": false,
+  "models_changed": false,
+  "implemented": {
+    "employee_terminology": true,
+    "screening_job_selection": true,
+    "screening_actual_results": true,
+    "screening_report_download": true,
+    "integrity_human_readable_selection": true,
+    "integrity_findings_summary": true,
+    "integrity_report_download": true,
+    "technical_clutter_reduced": true,
+    "experimental_controls_primary_path": "removed"
+  },
+  "verification": {
+    "frontend_typecheck": "passed",
+    "frontend_eslint": "passed",
+    "frontend_production_build": "passed",
+    "python_compileall": "passed",
+    "backend_tests": "3 passed",
+    "browser": "not_run",
+    "screenshots": "not_captured"
+  },
+  "limitations": [
+    "The existing employer API does not expose candidate display names or professional titles, so those values remain explicitly unavailable.",
+    "The current ranking result contract does not provide a full weighted compatibility breakdown or skill-gap result for each candidate.",
+    "No Playwright browser acceptance or screenshots are claimed in this run."
+  ]
+}

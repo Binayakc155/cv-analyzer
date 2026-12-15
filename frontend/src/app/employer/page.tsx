@@ -1,2 +1,5 @@
-import { EmployerPortal } from "@/components/employer/employer-portal";
-export default function EmployerPage() { return <EmployerPortal mode="overview" />; }
+import { redirect } from "next/navigation";
+
+export default function EmployerPage() {
+  redirect("/employer/jobs");
+}

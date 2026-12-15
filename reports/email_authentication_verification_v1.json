@@ -1,0 +1,72 @@
+{
+  "phase": "16C",
+  "status": "local_implementation_complete_with_live_email_blocker",
+  "scope": {
+    "phase16c1_research_complete": true,
+    "phase16c2_local_implementation_complete": true,
+    "phase16c3_started": false,
+    "cloud_auth_settings_changed": false,
+    "smtp_configured": false,
+    "real_email_sent": false,
+    "real_accounts_modified": false,
+    "production_cutover": false
+  },
+  "database": {
+    "local_alembic_revision": "20261211_11",
+    "new_table": "email_auth_tokens",
+    "cloud_migration_applied": false,
+    "cloud_baseline_preserved": "20261211094208"
+  },
+  "implementation": {
+    "default_email_auth_enabled": false,
+    "default_delivery": "mock",
+    "token_storage": "sha256_hash_only",
+    "token_expiry": true,
+    "single_use_confirmation_and_recovery": true,
+    "recovery_response_non_enumerating": true,
+    "recovery_revokes_refresh_sessions": true,
+    "csrf_and_origin_protected_bff": true,
+    "administrator_self_registration": false,
+    "supabase_identity_auto_linking": false
+  },
+  "research": {
+    "supabase_default_smtp": {
+      "free": true,
+      "observed_limit": "2 Auth emails/hour",
+      "recipient_restriction": "project-team-authorized addresses",
+      "sla": false,
+      "suitable_for": "exploration and bounded academic testing only"
+    },
+    "recommended_candidate": "Resend free tier after explicit sender-domain and mailbox approval",
+    "alternatives_reviewed": ["MailerSend", "Brevo", "SendGrid trial"],
+    "provider_activated": false
+  },
+  "verification": {
+    "focused_mocked_email_test": {"passed": 1, "failed": 0},
+    "backend_pytest": {"passed": 68, "failed": 0, "warnings": 4, "warning_type": "pre-existing scikit-learn serialization-version warnings"},
+    "frontend_typecheck": "passed",
+    "frontend_eslint": "passed",
+    "frontend_production_build": "passed",
+    "pip_check": "passed",
+    "git_diff_check": "passed",
+    "existing_phase15b_browser_run": {"passed": 3, "failed": 1, "failure_category": "dedicated backend port 18000 bind collision; clean browser pass not claimed"}
+  },
+  "remaining_blockers": [
+    "Explicit approval of a free provider and server-only credential storage.",
+    "Verified sender domain and approved isolated test mailbox.",
+    "Approved Site URL and exact confirmation/recovery redirect allowlist.",
+    "Live SMTP/provider delivery acceptance and mailbox inspection.",
+    "Clean rerun of the existing browser regression on an uncontended dedicated backend port."
+  ],
+  "evidence": [
+    "EMAIL_AUTHENTICATION_ARCHITECTURE_V1.md",
+    "SMTP_PROVIDER_COMPARISON_V1.md",
+    "EMAIL_VERIFICATION_IMPLEMENTATION_V1.md",
+    "PASSWORD_RECOVERY_SECURITY_V1.md",
+    "EMAIL_AUTHENTICATION_TEST_REPORT_V1.md",
+    "EMAIL_AUTHENTICATION_SETUP_GUIDE_V1.md",
+    "EMAIL_AUTHENTICATION_ROLLBACK_PLAN_V1.md",
+    "tests/test_phase16c_email_auth.py",
+    "migrations/versions/20261211_11_email_auth_tokens.py"
+  ]
+}

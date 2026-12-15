@@ -1,0 +1,19 @@
+{
+  "phase": "16B-2",
+  "status": "not_ready",
+  "production_cutover_authorized": false,
+  "backend_adapter": "implemented_and_locally_tested",
+  "frontend_bff": "implemented_and_locally_typechecked",
+  "cloud_mapping_migration": "applied_and_verified_20261211_10",
+  "live_auth_verification": "blocked_missing_official_auth_admin_capability",
+  "existing_account_migration": "not_performed",
+  "rollback": "documented_and_local_migration_reversible",
+  "required_before_acceptance": [
+    "Provide a server-side Auth Admin credential through an ignored local environment file, or enable an approved Auth Admin connector.",
+    "Run live sign-in, refresh, logout and authorization tests with fictional fixtures.",
+    "Rehearse fictional account mapping and cleanup.",
+    "Verify cloud regression and security evidence.",
+    "Confirm no test identities or records remain after the live test run."
+  ],
+  "real_accounts_or_personal_data_changed": false
+}

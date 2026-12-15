@@ -6,6 +6,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile, status
 from fastapi.responses import FileResponse
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.api.dependencies import get_current_user
@@ -136,7 +137,11 @@ def get_extraction(resume_id: UUID, user: User = Depends(get_current_user), sess
 def delete_resume(resume_id: UUID, user: User = Depends(get_current_user), session: Session = Depends(get_db)):
     resume = owner_resume(resume_id, user, session)
     storage_uri = resume.storage_uri
-    session.delete(resume)
-    session.flush()
-    session.commit()
+    try:
+        session.delete(resume)
+        session.flush()
+        session.commit()
+    except IntegrityError as exc:
+        session.rollback()
+        raise HTTPException(status_code=409, detail="This resume is linked to application history and cannot be deleted. Withdrawals preserve the record.") from exc
     delete_stored_file(storage_uri)

@@ -23,7 +23,8 @@ def test_postgresql_schema_indexes_and_constraints() -> None:
     engine = create_engine(TEST_DATABASE_URL, pool_pre_ping=True, connect_args=database_connect_args())
     inspector = inspect(engine)
     assert set(inspector.get_table_names()) >= set(Base.metadata.tables)
-    assert len(Base.metadata.tables) == 21
+    assert len(Base.metadata.tables) == 23
+    assert "supabase_identity_links" in Base.metadata.tables
     assert any(index["name"] == "ix_ranking_results_run_rank" for index in inspector.get_indexes("ranking_results"))
     assert any(index.get("unique") and index["column_names"] == ["email"] for index in inspector.get_indexes("users"))
 

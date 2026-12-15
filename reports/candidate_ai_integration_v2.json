@@ -1,0 +1,17 @@
+{
+  "phase": "17A",
+  "scope": "candidate_ai_integration",
+  "environment": "local_only",
+  "resume_intelligence": ["extraction", "skills", "evidence", "neutral_review", "reports"],
+  "job_compatibility": ["recommendations", "matching", "score_breakdown", "skill_gaps"],
+  "models_changed": false,
+  "invented_values_added": false,
+  "human_review_required": true,
+  "verification": {
+    "api_contract_review": "existing_components_and_api_clients_preserved",
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "runtime_ai_smoke": "pending_persistent_local_demo"
+  },
+  "acceptance": "partial_pending_runtime_evidence"
+}

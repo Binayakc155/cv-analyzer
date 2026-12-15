@@ -39,7 +39,7 @@ export function PortalContext({ role, mode }: { role: PortalRole; mode: string }
   const copy = contextCopy[role];
   const links = actions[role][mode] ?? [];
   return (
-    <div className="mb-6 space-y-3">
+    <div className={cn("mb-6 space-y-3", role === "employer" && "employer-v3-context", role === "administrator" && "admin-v3-context")}>
       <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
         <ol className="flex flex-wrap items-center gap-2">
           <li>{copy.label}</li>

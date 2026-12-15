@@ -30,3 +30,11 @@ The Phase 13H Playwright run used fictional data in `cv_analyzer_test` and passe
 - Backend contracts, scoring/recommendation formulas, model artifacts, authorization, database schema, employer/admin portals, and the landing page were not changed.
 
 Detailed design decisions are in `CANDIDATE_PORTAL_REDESIGN_V2.md`; machine-readable evidence is in `reports/candidate_portal_redesign_v2.json` and `reports/candidate_portal_ui_verification_v2.json`.
+
+## Phase 15C workspace refinement
+
+- Candidate navigation is now grouped as Workspace, Opportunities, Career growth and Account; existing supported routes remain unchanged.
+- The candidate shell has a compact product rail, quieter active states, thin borders, theme-aware surfaces, refined page-header hierarchy, responsive mobile drawer treatment and candidate-scoped interaction polish.
+- Settings remains the supported location for profile management; no unsupported standalone profile route was added.
+- Phase 15C evidence is recorded in `CANDIDATE_UI_V3_DESIGN_SPEC.md`, `CANDIDATE_UI_V3_ACCEPTANCE_REPORT.md`, `reports/candidate_ui_v3_verification.json` and `samples/screenshots/phase15c/manifest.json`.
+- Employer and administrator shells, FastAPI/BFF contracts, model outputs, scoring, privacy boundaries and review-required language remain outside the candidate-only presentation layer.

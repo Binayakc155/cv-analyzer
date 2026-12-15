@@ -1,0 +1,56 @@
+{
+  "phase": "16E.4",
+  "status": "partially_verified_pending_live_email_evidence",
+  "phase16e4c_fix": {
+    "root_cause": "Supabase signup returns verification_required without a session token, but the registration form navigated to bare /verify-email, which expects a token.",
+    "resolution": "Navigate to /verify-email?status=pending and render a check-email state before token parsing.",
+    "token_verification_preserved": true
+  },
+  "database_target": "local",
+  "auth_provider": "supabase",
+  "cloud_database_writes": false,
+  "hosted_auth_settings_changed": false,
+  "emails_sent": false,
+  "google_oauth_enabled": false,
+  "local_auth_fallback": "explicit_only",
+  "implementation": {
+    "registration": "supabase_signup_with_auth_confirm_redirect",
+    "confirmation": "token_hash_verify_and_explicit_identity_mapping",
+    "resend_confirmation": "supabase_resend_signup",
+    "forgot_password": "supabase_recover_with_generic_response",
+    "recovery_session": "fragment_exchange_to_httponly_session",
+    "password_reset": "provider_user_update_then_cookie_clear",
+    "local_mode_email_tokens": "hashed_expiring_single_use_with_resend_limit"
+  },
+  "tests": {
+    "command": "python -m pytest -q tests/test_phase16c_email_auth.py tests/test_auth_integration.py tests/test_phase16b_auth.py",
+    "passed": 10,
+    "failed": 0,
+    "scope": "local code-level and integration regression"
+  },
+  "frontend_checks": {
+    "typecheck": "pass",
+    "eslint": "pass",
+    "production_build": "compiled_and_static_pages_generated; command_timeout_during_final_tracing"
+  },
+  "flows": {
+    "local_confirmation": "pass",
+    "local_recovery_reset": "pass",
+    "supabase_route_wiring": "pass_code_audit",
+    "supabase_confirmation_delivery": "pending_live_mailbox_test",
+    "supabase_recovery_delivery": "pending_live_mailbox_test",
+    "expired_or_reused_supabase_links": "pending_live_provider_test"
+  },
+  "security": {
+    "csrf": "preserved",
+    "httponly_cookies": "preserved",
+    "account_enumeration_protection": "preserved",
+    "email_only_linking": "not_allowed",
+    "tokens_logged": false,
+    "credentials_logged": false
+  },
+  "remaining_blockers": [
+    "Actual Supabase confirmation and recovery email delivery require one approved mailbox test.",
+    "Hosted email configuration and recipient authorization were not changed or verified in this audit."
+  ]
+}

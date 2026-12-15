@@ -1,0 +1,34 @@
+{
+  "phase": "16B-2",
+  "status": "local_verification_passed_cloud_mapping_verified_live_auth_blocked",
+  "provider_selection": "AUTH_PROVIDER_MODE is explicit and server-side",
+  "routes": {
+    "login": "provider-aware",
+    "session_me": "provider-aware",
+    "refresh": "provider-aware with rotation",
+    "logout": "provider-aware current-session sign-out",
+    "protected_route_refresh": "provider-aware",
+    "backend_bff": "provider-aware retry"
+  },
+  "security": {
+    "access_cookie_httponly": true,
+    "refresh_cookie_httponly": true,
+    "csrf_preserved": true,
+    "same_origin": true,
+    "service_role_exposure": false,
+    "refresh_token_browser_access": false,
+    "silent_auth_fallback": false
+  },
+  "checks": {
+    "typescript": "passed",
+    "eslint": "passed",
+    "local_auth_playwright": "4 passed",
+    "git_diff_check": "passed",
+    "live_supabase_auth": "blocked_missing_official_auth_admin_capability"
+  },
+  "limitations": [
+    "Supabase registration is intentionally not enabled until explicit identity mapping is approved.",
+    "Sign out all sessions is not claimed for Supabase mode; current-session sign-out is the implemented provider operation.",
+    "Live cookie rotation and provider responses require an official Auth Admin test-fixture path; the cloud identity mapping migration itself is applied and verified."
+  ]
+}

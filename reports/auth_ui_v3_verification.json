@@ -1,0 +1,72 @@
+{
+  "phase": "15B",
+  "title": "Premium login and sign-up redesign",
+  "date": "2026-12-10",
+  "status": "completed_local_verification",
+  "scope": [
+    "/login",
+    "/register",
+    "/register/candidate",
+    "/register/employer"
+  ],
+  "preserved_contracts": {
+    "backend_auth_api": true,
+    "bff_and_csrf": true,
+    "jwt_and_httponly_sessions": true,
+    "role_redirects": true,
+    "database_schema": true,
+    "ai_models": true,
+    "dependencies": true
+  },
+  "responsive_widths": [1440, 1280, 768, 390, 360],
+  "theme_modes": ["light", "dark"],
+  "focused_playwright": {
+    "command": "npx.cmd playwright test tests/phase15b_auth.spec.ts",
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "coverage": [
+      "responsive route rendering and no horizontal overflow",
+      "light/dark theme switching",
+      "role selection and keyboard interaction",
+      "client validation and error presentation",
+      "invalid credentials",
+      "candidate, employer and administrator redirects",
+      "logout"
+    ]
+  },
+  "full_frontend_playwright": {
+    "command": "npm.cmd run test:e2e",
+    "expected": 19,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 3,
+    "skipped_reason": "Existing opt-in Phase 14H-2 experimental flows were not enabled."
+  },
+  "static_checks": {
+    "typecheck": "passed",
+    "eslint_max_warnings_zero": "passed",
+    "next_build": "passed",
+    "git_diff_check": "passed"
+  },
+  "screenshots": {
+    "before_directory": "samples/screenshots/phase15b/before",
+    "after_directory": "samples/screenshots/phase15b/after",
+    "after_files": [
+      "login-desktop-dark.png",
+      "register-desktop-dark.png",
+      "register-candidate-desktop-dark.png",
+      "register-employer-desktop-dark.png",
+      "login-mobile-light.png",
+      "register-mobile-light.png",
+      "validation-login.png",
+      "validation-register.png"
+    ]
+  },
+  "limitations": [
+    "Chromium local browser evidence only",
+    "Three existing feature-gated Phase 14H-2 tests remain skipped",
+    "No production-readiness claim",
+    "No cross-browser or real-device verification"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "phase": "17A.3",
+  "status": "implemented_with_browser_evidence_pending",
+  "local_only": true,
+  "frontend": {"typecheck": "passed", "eslint": "passed", "production_build": "passed"},
+  "backend_focused_tests": {"command": "pytest -q tests/test_resume_processing.py tests/test_database_models.py tests/test_auth_integration.py", "result": "5 passed"},
+  "browser": {"result": "not_accepted", "note": "Isolated Phase 13H setup timed out during a rerun; one earlier Chromium test passed and no Phase 17A.3 screenshot evidence is claimed."},
+  "models_unchanged": true,
+  "cloud_mutations": false
+}

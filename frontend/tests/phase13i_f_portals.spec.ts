@@ -84,7 +84,7 @@ test.describe.serial("Phase 13I-F employer and administrator refinement", () => 
 
   test("administrator operational views, labels and private-content boundary", async ({ page }) => {
     await login(page, ADMIN_EMAIL, "/admin");
-    await expect(page.getByRole("navigation", { name: "Primary navigation" })).toContainText("Operations");
+    await expect(page.getByRole("navigation", { name: "Primary navigation" })).toContainText("Infrastructure");
     await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toContainText("overview");
     await expect(page.getByText(/without private candidate content/i)).toBeVisible();
     await page.goto("/admin/users");

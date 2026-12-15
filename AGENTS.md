@@ -92,3 +92,14 @@ This repository contains the local backend and frontend prototype for the CV Ana
 - Split screening data by candidate and job groups and integrity data by document groups; retain near-duplicate findings for review rather than hiding them.
 - Save experimental checkpoints only under versioned evaluation directories. Never overwrite or register them as application production candidates without a separately approved evaluation phase.
 - Prefer bounded CPU experiments when GPU is unavailable. Record memory, duration, unavailable dependencies and failed runs honestly.
+
+## Phase 16A cloud database preparation controls
+
+- Keep `DATABASE_TARGET=local` until a later phase is explicitly approved; never activate a Supabase URL through an implicit fallback.
+- Reject remote `TEST_DATABASE_URL` values and keep automated tests on the isolated local PostgreSQL test database.
+- Cloud Alembic execution is approval-gated by `ALLOW_CLOUD_MIGRATIONS`; never run cloud migrations from an ordinary local test command.
+- Use separate migration and runtime identities, least privilege, TLS with certificate verification where supported, and no administrator credential in application runtime.
+- Do not place database URLs containing passwords, Supabase service keys, CA material, user records, password hashes, resume contents, backups, or model artifacts in tracked handoff files.
+- Treat `evaluation/cloud_migration/schema_v1.sql` as a reviewed schema snapshot only; resolve the historical clean-database Alembic duplicate-column issue before cloud initialization.
+- Keep local database backups under ignored storage, verify checksums and readability, and never restore destructively over the application or isolated test database.
+- Do not enable permissive RLS policies to make the application work. Preserve candidate ownership, employer active-application sharing, withdrawal revocation, administrator privacy, and human-review boundaries.

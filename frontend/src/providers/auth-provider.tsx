@@ -4,14 +4,14 @@ import { useQueryClient } from "@tanstack/react-query";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { authClient, AuthClientError } from "@/lib/auth/client";
-import type { AuthUser, LoginInput, RegisterInput } from "@/lib/auth/types";
+import type { AuthUser, LoginInput, RegisterInput, RegistrationResult } from "@/lib/auth/types";
 
 type AuthState = "loading" | "authenticated" | "unauthenticated";
 type AuthContextValue = {
   user: AuthUser | null;
   state: AuthState;
   login: (input: LoginInput) => Promise<AuthUser>;
-  register: (input: RegisterInput) => Promise<AuthUser>;
+  register: (input: RegisterInput) => Promise<RegistrationResult>;
   logout: (all?: boolean) => Promise<void>;
   refresh: () => Promise<AuthUser>;
   changePassword: (current: string, next: string) => Promise<void>;
@@ -41,10 +41,12 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
   }, [queryClient]);
 
   const register = useCallback(async (input: RegisterInput) => {
-    const nextUser = await authClient.register(input);
-    setUser(nextUser); setState("authenticated");
-    queryClient.clear();
-    return nextUser;
+    const result = await authClient.register(input);
+    if ("id" in result) {
+      setUser(result); setState("authenticated");
+      queryClient.clear();
+    }
+    return result;
   }, [queryClient]);
 
   const refresh = useCallback(async () => {

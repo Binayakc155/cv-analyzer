@@ -1,11 +1,9 @@
 from collections.abc import Generator
 
-import os
-
-from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from app.config import get_settings
+from app.database.connection import build_engine
 
 
 class Base(DeclarativeBase):
@@ -13,14 +11,7 @@ class Base(DeclarativeBase):
 
 
 def _build_engine():
-    url = get_settings().database_url
-    if not url:
-        return None
-    connect_args = {}
-    app_password = os.getenv("POSTGRES_APP_PASSWORD")
-    if app_password:
-        connect_args["password"] = app_password
-    return create_engine(url, pool_pre_ping=True, future=True, connect_args=connect_args)
+    return build_engine(get_settings())
 
 
 engine = _build_engine()

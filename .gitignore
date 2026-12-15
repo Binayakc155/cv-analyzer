@@ -5,6 +5,14 @@ __pycache__/
 .coverage
 htmlcov/
 .env
+.env.cloud
+.env.cloud.local
+.env.cloud.runtime
+.env.cloud.admin
+.env.cloud.auth-admin
+.env.supabase.smtp
+*.pem
+*.key
 artifact_audit.json
 artifact_audit_*.json
 models/
@@ -33,3 +41,6 @@ frontend/test-results/
 frontend/playwright-report/
 frontend/debug.log
 test-results-phase13h-*.log
+.env.demo.local
+.env.cloud.oauth
+.env.cloud.email

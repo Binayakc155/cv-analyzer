@@ -1,0 +1,51 @@
+{
+  "checks": {
+    "dns": {
+      "address_count": 3,
+      "host": "aws-1-ap-northeast-1.pooler.supabase.com",
+      "port": 5432,
+      "status": "passed"
+    }
+  },
+  "cloud_mutations_performed": false,
+  "credentials_recorded": false,
+  "expected_baseline": {
+    "alembic_revision": "20261208_09",
+    "application_tables": 21,
+    "foreign_keys": 35,
+    "indexes": 81,
+    "rls_enabled_tables": 22,
+    "total_tables": 22,
+    "unauthorized_data_api_grants": 0
+  },
+  "generated_at_utc": "2026-12-11T08:52:34.810179+00:00",
+  "identity": {
+    "database": "postgres",
+    "role": "cv_analyzer_app",
+    "server_version": "17.12"
+  },
+  "observed_schema": {
+    "alembic_revision": "20261208_09",
+    "application_tables": 21,
+    "column_differences": {},
+    "extra_tables": [],
+    "foreign_keys": 35,
+    "indexes": 81,
+    "missing_tables": [],
+    "rls_enabled_tables": 22,
+    "rls_policy_count": 22,
+    "total_tables": 22,
+    "unauthorized_data_api_grants": 0
+  },
+  "operation": "read_only_cloud_schema_verification",
+  "phase": "16A-3",
+  "runtime_role_security": {
+    "bypass_rls": false,
+    "can_login": true,
+    "create_database": false,
+    "create_role": false,
+    "schema_create_privilege": false,
+    "superuser": false
+  },
+  "status": "passed"
+}

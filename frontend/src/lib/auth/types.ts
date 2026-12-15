@@ -16,5 +16,6 @@ export type RegisterInput = {
   organization_name?: string;
 };
 
-export type LoginInput = { email: string; password: string };
+export type RegistrationResult = AuthUser | { verification_required: true; message: string };
 
+export type LoginInput = { email: string; password: string };

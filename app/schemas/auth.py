@@ -66,3 +66,30 @@ class ProfileUpdateRequest(BaseModel):
 class StatusUpdateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     status: str = Field(pattern="^(active|disabled)$")
+
+
+class RegistrationResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    verification_required: bool = True
+    message: str
+
+
+class EmailAddressRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    email: EmailStr
+
+
+class EmailTokenRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    token: str = Field(min_length=32, max_length=512)
+
+
+class PasswordResetRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    token: str = Field(min_length=32, max_length=512)
+    new_password: str
+    _password = field_validator("new_password")(validate_password)
+
+
+class EmailActionResponse(BaseModel):
+    message: str

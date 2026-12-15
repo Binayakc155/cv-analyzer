@@ -1,0 +1,67 @@
+{
+  "phase": "16C-3",
+  "status": "blocked_pending_dashboard_auth_and_mailbox_confirmation",
+  "acceptance_scope": "restricted academic demonstration only",
+  "project": {
+    "ref": "webmgxidfqqiviconzhg",
+    "status": "ACTIVE_HEALTHY",
+    "organization_plan": "free"
+  },
+  "approved_configuration": {
+    "provider": "supabase_default_smtp",
+    "custom_smtp": false,
+    "site_url": "http://127.0.0.1:13000",
+    "redirect_allowlist": [
+      "http://127.0.0.1:13000/auth/confirm",
+      "http://127.0.0.1:13000/verify-email",
+      "http://127.0.0.1:13000/reset-password"
+    ],
+    "confirm_email": true,
+    "templates": {
+      "confirmation": "evaluation/phase16c/email_templates/confirmation.html",
+      "recovery": "evaluation/phase16c/email_templates/recovery.html"
+    }
+  },
+  "read_only_preflight": {
+    "public_table_count": 23,
+    "rls_enabled_public_tables": 23,
+    "matching_application_accounts_for_test_mailbox": 0,
+    "matching_identity_links_for_test_mailbox": 0,
+    "organization_visible_to_authorized_connection": true,
+    "organization_name_matches_test_mailbox": true,
+    "organization_member_enumeration": "not_exposed_by_connected_tool",
+    "auth_users_inspected": false,
+    "hosted_auth_configuration_inspected": false
+  },
+  "cloud_mutations": {
+    "auth_settings_changed": false,
+    "templates_changed": false,
+    "redirect_allowlist_changed": false,
+    "test_accounts_created": false,
+    "emails_sent": false,
+    "sessions_revoked": false,
+    "fixtures_deleted": false
+  },
+  "local_regression_evidence": {
+    "backend_pytest_passed": 68,
+    "backend_pytest_failed": 0,
+    "backend_warnings": 4,
+    "frontend_typecheck": "passed",
+    "frontend_eslint": "passed",
+    "frontend_build": "passed",
+    "browser_passed": 24,
+    "browser_failed": 0,
+    "browser_skipped": 3,
+    "git_diff_check": "passed"
+  },
+  "blockers": [
+    "Connected Supabase tools do not expose hosted Auth configuration or Management API Auth settings.",
+    "Connected Supabase tools do not expose organization-member enumeration.",
+    "Actual confirmation and recovery delivery cannot be verified without the Dashboard settings and mailbox inspection.",
+    "No cloud Auth mutation or temporary Auth fixture was attempted while these checks were unavailable."
+  ],
+  "handoff": "SUPABASE_DEFAULT_SMTP_DASHBOARD_HANDOFF_V1.md",
+  "rollback_snapshot": "reports/phase16c3_auth_config_snapshot_v1.json",
+  "production_readiness": false,
+  "phase16d_started": false
+}

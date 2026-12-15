@@ -1,0 +1,19 @@
+{
+  "phase": "15F",
+  "status": "measured_local_observations",
+  "browser": "Chromium",
+  "viewport": {"width": 1440, "height": 900},
+  "frontend_port": 13000,
+  "backend_port": 18000,
+  "database": "cv_analyzer_test",
+  "measurements": [
+    {"surface": "landing", "route": "/", "dom_content_loaded_ms": 105, "load_event_ms": 526, "response_ms": 21, "first_contentful_paint_ms": 464, "transfer_size_bytes": 16722},
+    {"surface": "login", "route": "/login", "dom_content_loaded_ms": 123, "load_event_ms": 123, "response_ms": 15, "first_contentful_paint_ms": 204, "transfer_size_bytes": 4730},
+    {"surface": "candidate-overview", "route": "/candidate", "dom_content_loaded_ms": 241, "load_event_ms": 241, "response_ms": 46, "first_contentful_paint_ms": 268, "transfer_size_bytes": 2918},
+    {"surface": "employer-overview", "route": "/employer", "dom_content_loaded_ms": 73, "load_event_ms": 73, "response_ms": 24, "first_contentful_paint_ms": 88, "transfer_size_bytes": 2918},
+    {"surface": "administrator-overview", "route": "/admin", "dom_content_loaded_ms": 221, "load_event_ms": 221, "response_ms": 65, "first_contentful_paint_ms": 224, "transfer_size_bytes": 2901}
+  ],
+  "real_device_or_load_test": false,
+  "production_slo_claim": false,
+  "fictional_data_only": true
+}

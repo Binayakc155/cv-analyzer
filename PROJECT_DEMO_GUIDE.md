@@ -30,3 +30,5 @@ The flow creates fictional candidate/employer accounts, a fictional published jo
 ## Final academic demonstration reference
 
 Use [ACADEMIC_DEMONSTRATION_GUIDE.md](ACADEMIC_DEMONSTRATION_GUIDE.md) for prerequisites, exact startup commands, database checks, supported candidate/employer/administrator workflows, experimental preview instructions and troubleshooting. Use fictional records only. Final acceptance evidence and limitations are summarized in [FINAL_PROJECT_ACCEPTANCE_REPORT.md](FINAL_PROJECT_ACCEPTANCE_REPORT.md).
+
+For the final UI sequence, use [FINAL_ACADEMIC_DEMO_GUIDE_V2.md](FINAL_ACADEMIC_DEMO_GUIDE_V2.md) and the selected fictional screenshots under `samples/screenshots/phase15f/`. Present matching and ranking as review signals, integrity findings as neutral observations, skill gaps as prototype-only with `qualified=false`, and roadmap progress as candidate-reported rather than verified mastery.

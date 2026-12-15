@@ -1,0 +1,81 @@
+{
+  "phase": "16B-2",
+  "status": "implemented_not_accepted",
+  "project_ref": "webmgxidfqqiviconzhg",
+  "cloud_preflight": {
+    "project_status": "ACTIVE_HEALTHY",
+    "postgresql_version": "17.12",
+    "alembic_revision": "20261211_10",
+    "identity_mapping_table_present": true,
+    "existing_public_tables_rls_enabled": 22,
+    "post_migration_public_tables": 23,
+    "post_migration_public_tables_rls_enabled": 23,
+    "runtime_role": {
+      "name": "cv_analyzer_app",
+      "login": true,
+      "superuser": false,
+      "bypass_rls": false,
+      "create_role": false,
+      "create_database": false,
+      "create_schema": false
+    },
+    "public_data_api_grants": 0,
+    "security_advisor_lints": 0,
+    "performance_advisor_notes": "informational existing unindexed foreign keys and duplicate index"
+  },
+  "migration": {
+    "local_revision": "20261211_10",
+    "local_upgrade_downgrade_upgrade": true,
+    "cloud_applied": true,
+    "cloud_migration_id": "20261211094208",
+    "preview": "evaluation/cloud_migration/phase16b_identity_links_preview.sql",
+    "verified": {
+      "primary_key": true,
+      "foreign_key_to_users": true,
+      "unique_provider_subject": true,
+      "unique_application_user": true,
+      "application_user_index": true,
+      "rls_enabled": true,
+      "public_anon_authenticated_grants": 0,
+      "runtime_dml_grants": 4,
+      "security_advisor_lints": 0
+    }
+  },
+  "frontend_bff": {
+    "provider_aware": true,
+    "supabase_password_sign_in": "implemented_not_live_verified",
+    "refresh_rotation": "implemented_not_live_verified",
+    "current_session_logout": "implemented_not_live_verified",
+    "httponly_cookies": true,
+    "csrf_preserved": true,
+    "silent_fallback": false
+  },
+  "live_auth": {
+    "isolated_test_accounts_approved": true,
+    "sign_in": false,
+    "refresh": false,
+    "logout": false,
+    "role_authorization": false,
+    "cleanup": "not_applicable_no_fixtures_created",
+    "application_fixture_rows": 0,
+    "identity_link_rows": 0,
+    "status": "not_run_auth_admin_capability_unavailable"
+  },
+  "local_verification": {
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "frontend_auth_playwright": "4 passed",
+    "git_diff_check": "passed",
+    "backend_focused_tests": "9 passed, 0 failed",
+    "backend_regression": "67 passed, 0 failed",
+    "frontend_typecheck_rerun": "passed",
+    "rollback_only_runtime_crud": "blocked_runtime_role_impersonation_not_available",
+    "git_diff_check_rerun": "passed"
+  },
+  "blockers": [
+    "Live Auth Admin fixture creation requires a server-side Supabase service-role key or an equivalent officially supported Auth Admin capability; the connected toolset exposes neither and no such key is available in the ignored local environment.",
+    "Rollback-only runtime CRUD could not be executed through the actual cv_analyzer_app connection because the authorized cloud integration cannot impersonate that role; no unsafe privilege change was attempted.",
+    "Existing-account migration and production cutover remain out of scope."
+  ],
+  "secrets_or_personal_data_exposed": false
+}

@@ -1,0 +1,31 @@
+{
+  "phase": "15E",
+  "capture_tool": "Playwright Chromium",
+  "scope": "Fictional administrator workspace visual evidence",
+  "hash_algorithm": "SHA-256",
+  "notes": [
+    "After screenshots were captured by the repository global setup with the isolated cv_analyzer_test database and BFF backend URL.",
+    "Before screenshots preserve prior Phase 13I-H administrator captures. The prior evidence did not include /admin/settings, so no settings baseline is claimed."
+  ],
+  "before": [
+    {"path":"samples/screenshots/phase15e/before/administrator-audit-desktop-light.png","source_path":"samples/screenshots/phase13i_h/administrator-audit.png","size_bytes":77503,"sha256":"b3f887b0f1f61b96237a3c1051b2b521093aeb1e44fc837f9e191a66fed51293","viewport":"1440x900","theme":"light","state":"historical_baseline"},
+    {"path":"samples/screenshots/phase15e/before/administrator-health-desktop-light.png","source_path":"samples/screenshots/phase13i_h/administrator-health.png","size_bytes":71851,"sha256":"ef8ae9847ddac7d7344d25d8ab80207787d379881e6c361e1f9ce98fcd7b59cb","viewport":"1440x900","theme":"light","state":"historical_baseline"},
+    {"path":"samples/screenshots/phase15e/before/administrator-models-desktop-light.png","source_path":"samples/screenshots/phase13i_h/administrator-models.png","size_bytes":86738,"sha256":"e0c34006da6cf5eeaaf33db3619f86ff0e8621c316c8b71cad2c32faa591ac2e","viewport":"1440x900","theme":"light","state":"historical_baseline"},
+    {"path":"samples/screenshots/phase15e/before/administrator-models-mobile-dark.png","source_path":"samples/screenshots/phase13i_h/administrator-models-mobile.png","size_bytes":237399,"sha256":"78805070735d4233021a29ba7cdfdb4926a458b867ba6b8f3d702bbdb36ab51f","viewport":"390x844","theme":"light","state":"historical_baseline_mobile"},
+    {"path":"samples/screenshots/phase15e/before/administrator-overview-desktop-light.png","source_path":"samples/screenshots/phase13i_h/administrator-overview.png","size_bytes":150418,"sha256":"3e500c97d8cb1f24d31f980eacbae457ba307dc55837bb7cb564d27f1f1e01bd","viewport":"1440x900","theme":"light","state":"historical_baseline"},
+    {"path":"samples/screenshots/phase15e/before/administrator-reports-desktop-light.png","source_path":"samples/screenshots/phase13i_h/administrator-reports.png","size_bytes":83383,"sha256":"1d48a7ffc6a52d73a35386437555a4ce95aa7e378e02c0035e9323c30f9a627d","viewport":"1440x900","theme":"light","state":"historical_baseline"},
+    {"path":"samples/screenshots/phase15e/before/administrator-users-desktop-light.png","source_path":"samples/screenshots/phase13i_h/administrator-users.png","size_bytes":863096,"sha256":"184268d943407b2fdd97d3673074e028b707014648cb1d30c9d9f20fa70fa3e5","viewport":"1440x900","theme":"light","state":"historical_baseline"}
+  ],
+  "after": [
+    {"path":"samples/screenshots/phase15e/after/administrator-audit-desktop-light.png","size_bytes":83032,"sha256":"460d1b1e47771d6c026893c11d836cc6e0c55d5b74fdf89071ec7feb3a4289e5","viewport":"1440x900","theme":"light","state":"accepted"},
+    {"path":"samples/screenshots/phase15e/after/administrator-health-desktop-light.png","size_bytes":77179,"sha256":"8394f72392d190c6536a6a0e239e4904181afd806d7c9b4c60d83565d31338a0","viewport":"1440x900","theme":"light","state":"accepted"},
+    {"path":"samples/screenshots/phase15e/after/administrator-models-desktop-dark.png","size_bytes":250812,"sha256":"e51627cb7d463a9fb0b3b0f143fdc9f2c73e8101beb3a2026820dcea8f6b37ac","viewport":"1440x900","theme":"dark","state":"accepted"},
+    {"path":"samples/screenshots/phase15e/after/administrator-models-desktop-light.png","size_bytes":59552,"sha256":"7d19f3b86c2a30a485255012fce28855b2bee84307bb7284697739b82d648643","viewport":"1440x900","theme":"light","state":"accepted"},
+    {"path":"samples/screenshots/phase15e/after/administrator-navigation-mobile-dark.png","size_bytes":148091,"sha256":"81f07f219066af4727e4a5d17ae8535fa0671c9430c72225f73a0c7ad081a314","viewport":"390x844","theme":"dark","state":"accepted_navigation_open"},
+    {"path":"samples/screenshots/phase15e/after/administrator-overview-desktop-light.png","size_bytes":178334,"sha256":"f59605cb6cc7301b3ae5a1379832b62d77fa2afa188b4787bdeaadae9ca7a6d9","viewport":"1440x900","theme":"light","state":"accepted"},
+    {"path":"samples/screenshots/phase15e/after/administrator-overview-mobile-dark.png","size_bytes":28607,"sha256":"9d4cef7405b9271258c364e24bb5645174fa69c6cd0194429fd2c20debc5626d","viewport":"390x844","theme":"dark","state":"accepted"},
+    {"path":"samples/screenshots/phase15e/after/administrator-reports-desktop-light.png","size_bytes":86557,"sha256":"bd77df0825bb2902569189eef943145d5df045c7774f268c5638bd552adac2e4","viewport":"1440x900","theme":"light","state":"accepted"},
+    {"path":"samples/screenshots/phase15e/after/administrator-settings-desktop-light.png","size_bytes":89156,"sha256":"818178649c208b6b8f9d5d68082718745c1e4bdd352bd89006160769dcfbafd0","viewport":"1440x900","theme":"light","state":"accepted"},
+    {"path":"samples/screenshots/phase15e/after/administrator-users-desktop-light.png","size_bytes":813136,"sha256":"6cce4900f25136b3dde23b6cf9a300396260cda64f8b9d0d5c943a0ddf0ccd03","viewport":"1440x900","theme":"light","state":"accepted"}
+  ]
+}

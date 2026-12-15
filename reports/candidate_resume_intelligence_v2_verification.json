@@ -1,0 +1,22 @@
+{
+  "phase": "17A.2",
+  "scope": "candidate_resume_intelligence",
+  "environment": "local_only",
+  "automatic_processing": ["document_parsing", "resume_extraction", "skill_extraction"],
+  "deletion_behavior": {
+    "owner_validation": true,
+    "application_history_preserved": true,
+    "linked_resume_result": "409_conflict",
+    "storage_deleted_only_after_database_commit": true
+  },
+  "unavailable_values_not_fabricated": ["quality_score", "category_scores", "strengths", "improvement_suggestions", "company_name"],
+  "verification": {
+    "backend_compile": "passed",
+    "backend_focused_tests": "passed",
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "production_build": "pending",
+    "browser_screenshots": "pending"
+  },
+  "acceptance": "partial_pending_visual_runtime_evidence"
+}

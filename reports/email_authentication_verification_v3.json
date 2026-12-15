@@ -1,0 +1,56 @@
+{
+  "phase": "16C-3",
+  "status": "prepared_pending_cloud_approval_and_authorized_test_mailbox",
+  "provider": {
+    "selected": "supabase_default_smtp",
+    "custom_smtp_required": false,
+    "gmail_required": false,
+    "domain_purchase_required": false,
+    "built_in_service_available": "documented_by_current_supabase_docs; project setting not locally verifiable without a configured project key or authorized dashboard access",
+    "documented_recipient_scope": "project-team-authorized addresses",
+    "documented_rate_limit": "2 Auth emails per hour",
+    "sla": false
+  },
+  "cloud_mutations": {
+    "auth_settings_changed": false,
+    "templates_changed": false,
+    "redirect_allowlist_changed": false,
+    "test_accounts_created": false,
+    "emails_sent": false
+  },
+  "proposed_configuration": {
+    "email_provider_enabled": true,
+    "mailer_autoconfirm": false,
+    "smtp_mode": "built_in_default",
+    "site_url": "http://127.0.0.1:13000",
+    "redirect_allowlist": [
+      "http://127.0.0.1:13000/auth/confirm",
+      "http://127.0.0.1:13000/verify-email",
+      "http://127.0.0.1:13000/reset-password"
+    ],
+    "template_files": [
+      "evaluation/phase16c/email_templates/confirmation.html",
+      "evaluation/phase16c/email_templates/recovery.html"
+    ]
+  },
+  "local_verification": {
+    "backend_pytest": {"passed": 68, "failed": 0, "warnings": 4},
+    "frontend_typecheck": "passed",
+    "frontend_eslint": "passed",
+    "frontend_build": "passed",
+    "browser_regression": {"passed": 24, "failed": 0, "skipped": 3},
+    "git_diff_check": "passed",
+    "token_hash_callback": "implemented_and_build_verified",
+    "identity_mapping_and_csrf": "preserved"
+  },
+  "required_manual_inputs": [
+    "explicit approval of the proposed cloud Auth settings",
+    "one authorized fictional test mailbox that is already a project-team recipient",
+    "manual inspection of confirmation and recovery messages"
+  ],
+  "remaining_blockers": [
+    "Current project Auth settings not locally verifiable without an authorized project key/dashboard session",
+    "Organization-authorized test recipient not provided",
+    "No live confirmation or recovery email acceptance performed"
+  ]
+}

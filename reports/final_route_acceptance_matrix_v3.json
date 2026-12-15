@@ -1,0 +1,218 @@
+{
+  "phase": "15F",
+  "generated_at": "2026-12-11T04:33:37.887443+00:00",
+  "browser_engine": "Chromium",
+  "isolated_database": "cv_analyzer_test",
+  "fictional_data_only": true,
+  "normal_browser_suite": {
+    "collected": 27,
+    "passed": 24,
+    "failed": 0,
+    "skipped": 3
+  },
+  "experimental_browser_suite": {
+    "collected": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+  },
+  "route_count": 32,
+  "routes": [
+    {
+      "route": "/",
+      "role": "public",
+      "heading": "Beyond the resume",
+      "status": "passed"
+    },
+    {
+      "route": "/login",
+      "role": "public",
+      "heading": "Welcome back",
+      "status": "passed"
+    },
+    {
+      "route": "/register",
+      "role": "public",
+      "heading": "Create your workspace",
+      "status": "passed"
+    },
+    {
+      "route": "/register/candidate",
+      "role": "public",
+      "heading": "Create your candidate account",
+      "status": "passed"
+    },
+    {
+      "route": "/register/employer",
+      "role": "public",
+      "heading": "Create an employer account",
+      "status": "passed"
+    },
+    {
+      "route": "/candidate",
+      "role": "candidate",
+      "heading": "Candidate overview",
+      "status": "passed"
+    },
+    {
+      "route": "/candidate/resumes",
+      "role": "candidate",
+      "heading": "My resumes",
+      "status": "passed"
+    },
+    {
+      "route": "/candidate/skills",
+      "role": "candidate",
+      "heading": "Skill analysis",
+      "status": "passed"
+    },
+    {
+      "route": "/candidate/jobs",
+      "role": "candidate",
+      "heading": "Browse jobs",
+      "status": "passed"
+    },
+    {
+      "route": "/candidate/matching",
+      "role": "candidate",
+      "heading": "Job matching",
+      "status": "passed"
+    },
+    {
+      "route": "/candidate/recommendations",
+      "role": "candidate",
+      "heading": "Recommended jobs",
+      "status": "passed"
+    },
+    {
+      "route": "/candidate/applications",
+      "role": "candidate",
+      "heading": "Applications",
+      "status": "passed"
+    },
+    {
+      "route": "/candidate/review",
+      "role": "candidate",
+      "heading": "Resume review",
+      "status": "passed"
+    },
+    {
+      "route": "/candidate/gaps",
+      "role": "candidate",
+      "heading": "Skill gaps",
+      "status": "passed"
+    },
+    {
+      "route": "/candidate/roadmap",
+      "role": "candidate",
+      "heading": "Learning roadmap",
+      "status": "passed"
+    },
+    {
+      "route": "/candidate/reports",
+      "role": "candidate",
+      "heading": "Reports",
+      "status": "passed"
+    },
+    {
+      "route": "/candidate/settings",
+      "role": "candidate",
+      "heading": "Settings",
+      "status": "passed"
+    },
+    {
+      "route": "/employer",
+      "role": "employer",
+      "heading": "Recruitment overview",
+      "status": "passed"
+    },
+    {
+      "route": "/employer/jobs",
+      "role": "employer",
+      "heading": "Job management",
+      "status": "passed"
+    },
+    {
+      "route": "/employer/applications",
+      "role": "employer",
+      "heading": "Applications",
+      "status": "passed"
+    },
+    {
+      "route": "/employer/ranking",
+      "role": "employer",
+      "heading": "Candidate ranking",
+      "status": "passed"
+    },
+    {
+      "route": "/employer/review",
+      "role": "employer",
+      "heading": "Authorized resume review",
+      "status": "passed"
+    },
+    {
+      "route": "/employer/analytics",
+      "role": "employer",
+      "heading": "Recruitment analytics",
+      "status": "passed"
+    },
+    {
+      "route": "/employer/reports",
+      "role": "employer",
+      "heading": "Recruitment reports",
+      "status": "passed"
+    },
+    {
+      "route": "/employer/settings",
+      "role": "employer",
+      "heading": "Settings",
+      "status": "passed"
+    },
+    {
+      "route": "/admin",
+      "role": "administrator",
+      "heading": "System overview",
+      "status": "passed"
+    },
+    {
+      "route": "/admin/users",
+      "role": "administrator",
+      "heading": "User management",
+      "status": "passed"
+    },
+    {
+      "route": "/admin/health",
+      "role": "administrator",
+      "heading": "System health",
+      "status": "passed"
+    },
+    {
+      "route": "/admin/models",
+      "role": "administrator",
+      "heading": "AI model monitoring",
+      "status": "passed"
+    },
+    {
+      "route": "/admin/audit",
+      "role": "administrator",
+      "heading": "Audit logs",
+      "status": "passed"
+    },
+    {
+      "route": "/admin/reports",
+      "role": "administrator",
+      "heading": "Operational reports",
+      "status": "passed"
+    },
+    {
+      "route": "/admin/settings",
+      "role": "administrator",
+      "heading": "Settings",
+      "status": "passed"
+    }
+  ],
+  "security_route_checks": {
+    "unauthenticated_protected_routes": "passed",
+    "authenticated_cross_role_boundaries": "passed_in_existing_phase13h_to_15e_regression_suite"
+  }
+}
