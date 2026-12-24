@@ -1,0 +1,24 @@
+{
+  "content_recorded": false,
+  "credentials_or_private_values_recorded": false,
+  "generated_at": "2026-12-17T03:54:50.239697+00:00",
+  "manual_action": "No file is copied or uploaded. Resolve unrecoverable references from a protected source before storage migration.",
+  "paths_recorded": false,
+  "phase": "17D-storage-recovery",
+  "production_mutations_performed": false,
+  "resume_references": {
+    "content_recorded": false,
+    "database_reference_count": 325,
+    "direct_content_hash_mismatches": 0,
+    "direct_file_size_mismatches": 0,
+    "missing_file_references": 253,
+    "paths_recorded": false,
+    "recoverable_by_hash_and_size": 0,
+    "unrecoverable_missing_references": 253
+  },
+  "scan_error_count": 0,
+  "search_file_count": 76,
+  "search_root_count": 1,
+  "search_total_bytes": 290919,
+  "status": "read_only_verified"
+}

@@ -1,65 +1,12 @@
 {
-  "phase": "16A-3",
-  "operation": "secure_fastapi_supabase_integration",
-  "status": "passed",
-  "cloud_mutations_performed": true,
-  "credentials_recorded": false,
-  "target": {
-    "project_ref": "webmgxidfqqiviconzhg",
-    "host": "aws-1-ap-northeast-1.pooler.supabase.com",
-    "port": 5432,
-    "database": "postgres",
-    "connection_mode": "shared_session_pooler_ipv4",
-    "tls": "verify-full",
-    "server_version": "17.12"
-  },
-  "administrator": {
-    "authentication": "passed",
-    "credential_source": "ignored_local_uri_file",
-    "uri_removed_after_provisioning": true,
-    "password_persisted": false
-  },
-  "runtime_role": {
-    "role": "cv_analyzer_app",
-    "pooler_username_format": "cv_analyzer_app.<project_ref>",
-    "login": true,
-    "superuser": false,
-    "bypass_rls": false,
-    "create_role": false,
-    "create_database": false,
-    "schema_create_privilege": false,
-    "runtime_password_file": ".env.cloud.runtime"
-  },
+  "blocker": "Set DATABASE_TARGET=cloud in a local ignored environment file before cloud diagnostics",
   "checks": {
-    "certificate_validation": "passed",
-    "dns": "passed",
-    "tcp_5432": "passed",
-    "administrator_tls_connection": "passed",
-    "runtime_role_provisioning": "passed",
-    "schema_equivalence": "passed",
-    "rollback_only_crud_smoke_test": "passed",
-    "persistent_fictional_records": false,
-    "fastapi_cloud_startup": "passed",
-    "backend_regression": "passed"
+    "provisioning": "failed_or_blocked"
   },
-  "cloud_security_changes": [
-    "Provisioned the existing cv_analyzer_app login with restrictive role attributes.",
-    "Verified runtime DML only on the 21 application tables and added SELECT on Alembic metadata.",
-    "Added one runtime-only SELECT policy for public.alembic_version; RLS remains enabled and no public Data API grant was added."
-  ],
-  "verification_evidence": {
-    "application_tables": 21,
-    "total_tables": 22,
-    "foreign_keys": 35,
-    "indexes": 81,
-    "rls_enabled_tables": 22,
-    "rls_policy_count": 22,
-    "unauthorized_data_api_grants": 0,
-    "alembic_revision": "20261208_09"
-  },
-  "limitations": [
-    "This is local integration evidence against the named Supabase project, not production-readiness or load evidence.",
-    "Existing clean-database Alembic duplicate-column history remains unresolved; no Alembic migration was run by this phase.",
-    "Existing accounts, personal data, resume binaries, model artifacts and persistent cloud seed records were not migrated."
-  ]
+  "cloud_mutations_performed": false,
+  "credentials_recorded": false,
+  "generated_at_utc": "2026-12-17T16:41:44.699574+00:00",
+  "operation": "runtime_role_provisioning",
+  "phase": "16A-3",
+  "status": "blocked"
 }

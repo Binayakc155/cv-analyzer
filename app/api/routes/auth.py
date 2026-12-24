@@ -8,15 +8,15 @@ from sqlalchemy.orm import Session
 
 from app.api.dependencies import bearer, get_current_user, require_roles
 from app.config import get_settings
-from app.core.security import decode_token, hash_password, token_hash, verify_password
+from app.core.security import create_registration_intent, decode_registration_intent, decode_token, hash_password, token_hash, verify_password
 from app.core.supabase_auth import SupabaseAuthError, get_supabase_verifier
 from app.database.session import get_db
 from app.models import AuditLog, CandidateProfile, EmployerProfile, RefreshSession, User
-from app.schemas.auth import ChangePasswordRequest, EmailActionResponse, EmailAddressRequest, EmailTokenRequest, LoginRequest, PasswordResetRequest, ProfileUpdateRequest, RefreshRequest, RegisterRequest, RegistrationResponse, StatusUpdateRequest, TokenResponse, UserResponse
+from app.schemas.auth import ChangePasswordRequest, EmailActionResponse, EmailAddressRequest, EmailTokenRequest, LoginRequest, PasswordResetRequest, ProfileUpdateRequest, RefreshRequest, RegisterRequest, RegistrationResponse, StatusUpdateRequest, SupabaseEmailProvisionRequest, SupabaseRegistrationIntentRequest, SupabaseRegistrationIntentResponse, TokenResponse, UserResponse
 from app.services.auth_service import authenticate, issue_tokens, normalize_email, register_user, revoke_all, rotate_refresh
 from app.services.email_auth import EmailAuthError, create_pending_user, issue_recovery, reset_password, resend_verification, verify_email
 from app.services.email_delivery import EmailDeliveryError
-from app.services.supabase_identity import IdentityMappingError, create_email_candidate, create_google_candidate, resolve_supabase_user
+from app.services.supabase_identity import IdentityMappingError, create_email_candidate, create_email_registered_user, create_google_candidate, resolve_supabase_user
 
 router = APIRouter(prefix="/api/v1", tags=["auth"])
 
@@ -47,6 +47,23 @@ def register(payload: RegisterRequest, session: Session = Depends(get_db)):
         raise HTTPException(status_code=503, detail="Email delivery is temporarily unavailable") from exc
     except ValueError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@router.post("/auth/registration-intent", response_model=SupabaseRegistrationIntentResponse)
+def registration_intent(payload: SupabaseRegistrationIntentRequest):
+    if get_settings().auth_provider_mode.strip().lower() != "supabase":
+        raise HTTPException(status_code=404, detail="Supabase registration is not enabled")
+    try:
+        return SupabaseRegistrationIntentResponse(
+            registration_proof=create_registration_intent(
+                email=str(payload.email),
+                role=payload.role,
+                display_name=payload.display_name,
+                organization_name=payload.organization_name,
+            )
+        )
+    except (RuntimeError, ValueError) as exc:
+        raise HTTPException(status_code=422, detail="Only candidate or employer registration is available.") from exc
 
 
 @router.post("/auth/verify-email", response_model=EmailActionResponse)
@@ -137,19 +154,53 @@ def google_oauth_onboard(credentials=Depends(bearer), session: Session = Depends
 
 
 @router.post("/auth/oauth/email", response_model=UserResponse)
-def email_oauth_onboard(credentials=Depends(bearer), session: Session = Depends(get_db)):
+def email_oauth_onboard(payload: SupabaseEmailProvisionRequest | None = None, credentials=Depends(bearer), session: Session = Depends(get_db)):
     if get_settings().auth_provider_mode.strip().lower() != "supabase" or credentials is None:
         raise HTTPException(status_code=401, detail="Supabase authentication is unavailable")
     settings = get_settings()
     try:
-        claims = get_supabase_verifier(settings.supabase_jwks_url, settings.supabase_issuer, settings.supabase_jwt_audience, settings.supabase_url, settings.supabase_publishable_key, settings.supabase_auth_timeout_seconds).verify(credentials.credentials)
-        return resolve_supabase_user(session, claims)
+        verifier = get_supabase_verifier(settings.supabase_jwks_url, settings.supabase_issuer, settings.supabase_jwt_audience, settings.supabase_url, settings.supabase_publishable_key, settings.supabase_auth_timeout_seconds)
+        claims = verifier.verify(credentials.credentials)
+        trusted_user = verifier.fetch_user(credentials.credentials)
+        if str(trusted_user.get("id")) != str(claims.get("sub")) or normalize_email(str(trusted_user.get("email", ""))) != normalize_email(str(claims.get("email", ""))) or not trusted_user.get("email_confirmed_at"):
+            raise IdentityMappingError("verified_email_identity_required")
+        # email_confirmed_at comes from Supabase's authenticated user endpoint;
+        # never infer confirmation from user-editable metadata.
+        claims = {**claims, "email": trusted_user["email"], "email_verified": True}
+        try:
+            return resolve_supabase_user(session, claims)
+        except IdentityMappingError as resolve_exc:
+            if str(resolve_exc) != "missing_identity_mapping":
+                raise
+            if payload is None or not payload.registration_proof:
+                raise IdentityMappingError("registration_intent_required") from resolve_exc
+            intent = decode_registration_intent(payload.registration_proof)
+            if normalize_email(str(intent.get("email", ""))) != normalize_email(str(trusted_user["email"])):
+                raise IdentityMappingError("registration_intent_email_mismatch")
+            return create_email_registered_user(session, claims=claims, registration_intent=intent)
     except IdentityMappingError as exc:
-        if str(exc) != "missing_identity_mapping":
+        if str(exc) not in {"missing_identity_mapping", "registration_intent_required"}:
+            if str(exc) == "registration_intent_email_mismatch":
+                raise HTTPException(status_code=403, detail="The confirmation link does not belong to this Supabase identity.") from exc
             raise HTTPException(status_code=403, detail="This verified identity cannot be linked automatically") from exc
+        if str(exc) == "registration_intent_required":
+            raise HTTPException(
+                status_code=403,
+                detail="Your email is confirmed, but application registration setup is incomplete. Return to the same browser used for registration and open the confirmation link again, or contact support for explicit account setup.",
+            ) from exc
         try:
             return create_email_candidate(session, claims=claims)
         except IdentityMappingError as create_exc:
+            if str(create_exc) == "application_user_already_linked":
+                raise HTTPException(
+                    status_code=409,
+                    detail="This application account is already linked to another Supabase identity. Sign in with that identity or complete explicit ownership verification with support.",
+                ) from create_exc
+            if str(create_exc).startswith("email_already_registered"):
+                raise HTTPException(
+                    status_code=409,
+                    detail="An application account already exists for this address. Sign in with its existing identity or contact support to complete explicit account-link verification.",
+                ) from create_exc
             raise HTTPException(status_code=409, detail=str(create_exc)) from create_exc
     except (SupabaseAuthError, RuntimeError, ValueError) as exc:
         raise HTTPException(status_code=401, detail="Invalid Supabase authentication credentials") from exc

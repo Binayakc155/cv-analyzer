@@ -1,0 +1,27 @@
+{
+  "phase": "17B-2C",
+  "status": "retained_schema_dump_hashes",
+  "artifacts": [
+    {
+      "path": "evaluation/cloud_migration/schema_baseline_20261211_10.sql",
+      "sha256": "3ECA1F26B95A6DD897E9FABB40B9E5BB6C02542E749B6C44E2F3449D1E822571",
+      "revision": "20261211_10"
+    },
+    {
+      "path": "evaluation/cloud_migration/schema_final_20261211_11.sql",
+      "sha256": "5F074961A481B8DE1BF20ABE3185F764C042237E3604845C6F081D799EF9FDA6",
+      "revision": "20261211_11"
+    }
+  ],
+  "comparison": {
+    "hashes_differ_as_expected": true,
+    "expected_added_object": "email_auth_tokens",
+    "normalized_object_level_manifest": "reports/phase17b2c_schema_object_hashes_v1.json",
+    "table_object_hashes_generated": true,
+    "full_cloud_definition_hash_parity": "pending_isolated_cloud_rehearsal"
+  },
+  "cleanup": {
+    "disposable_databases_removed_after_dump": true,
+    "credentials_written_to_artifacts": false
+  }
+}

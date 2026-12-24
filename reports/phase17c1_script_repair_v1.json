@@ -1,0 +1,116 @@
+{
+  "phase": "17C-1",
+  "scope": "backup_script_repair",
+  "status": "host_execution_reported_success_evidence_read_blocked",
+  "latest_host_evidence": ".tmp/phase17c1-e2e/20261217044805/rehearsal_evidence_v1.json",
+  "changed_files": [
+    "scripts/phase17c1_backup_and_reconcile.ps1"
+  ],
+  "repair": {
+    "utility_specific_argument_builders": true,
+    "createdb_database_argument": "positional",
+    "dropdb_database_argument": "positional",
+    "pg_dump_database_argument": "--dbname=DBNAME",
+    "pg_restore_database_argument": "--dbname=DBNAME",
+    "psql_database_argument": "--dbname=DBNAME",
+    "native_stream_capture": "separate stdout/stderr files with scoped ErrorActionPreference=Continue",
+    "exit_code_source": "native process LASTEXITCODE after stream capture",
+    "sanitized_diagnostics": true,
+    "restore_preparation": {
+      "target_host": "127.0.0.1",
+      "target_port": 5433,
+      "generated_database_name_required": true,
+      "empty_destination_relations_required": true,
+      "archive_public_schema_toc_entry_required": true,
+      "drop_statement": "DROP SCHEMA public;",
+      "cascade_used": false
+    },
+    "tls_configuration": "PGSSLMODE and PGSSLROOTCERT scoped per operation and restored in finally",
+    "password_handling": "PGPASSWORD process environment only; never a native argument",
+    "production_mutation_performed": false
+  },
+  "validation": {
+    "powershell_parser": {
+      "status": "passed",
+      "exit_code": 0
+    },
+    "script_self_test": {
+      "status": "passed",
+      "exit_code": 0,
+      "database_accessed": false,
+      "checks": [
+        "URI parsing with reserved password characters",
+        "duplicate dotenv blank handling",
+        "TLS environment isolation and restoration",
+        "pg_dump argument construction",
+        "pg_restore argument construction",
+        "psql argument construction",
+        "createdb positional database argument",
+        "dropdb positional database argument",
+        "native stderr with zero exit code does not terminate the runner"
+      ]
+    },
+    "installed_utility_help": [
+      { "utility": "pg_dump.exe", "major": 17, "help_exit_code": 0 },
+      { "utility": "pg_restore.exe", "major": 17, "help_exit_code": 0 },
+      { "utility": "psql.exe", "major": 17, "help_exit_code": 0 },
+      { "utility": "createdb.exe", "major": 17, "help_exit_code": 0 },
+      { "utility": "dropdb.exe", "major": 17, "help_exit_code": 0 },
+      { "utility": "pg_dump.exe", "major": 19, "help_exit_code": 0 },
+      { "utility": "pg_restore.exe", "major": 19, "help_exit_code": 0 }
+    ],
+    "previous_failed_run_artifacts": {
+      "run_directories_inspected": 20,
+      "backup_files_found": 0,
+      "valid_backup_reused": false
+    },
+    "disposable_postgresql17_backup_restore": {
+      "status": "host_reported_passed_evidence_read_blocked",
+      "reason": "The authorized host reported success, but the ACL-protected evidence file is inaccessible to the managed agent.",
+      "host_runner_available": true,
+      "command_switch": "-RehearsalEndToEnd",
+      "existing_databases_modified": false
+    },
+    "latest_failure_assessment": {
+      "observed_exception_type": "RemoteException",
+      "confirmed_stage": "pg_restore",
+      "postgresql_exit_code_observed": false,
+      "root_cause": "The archive contains CREATE SCHEMA public while a newly created database already contains an empty public schema; the prior run also reported only RemoteException because merged native stderr was not captured safely.",
+      "postgresql_exit_code_from_user_evidence": 1,
+      "corrective_change": "Validate the generated empty loopback restore database, confirm the archive TOC schema entry, drop only the empty public schema without CASCADE, then restore with --exit-on-error while capturing native exit code and stderr."
+    },
+    "postgresql19_to_17_compatibility": {
+      "status": "host_reported_passed_evidence_read_blocked",
+      "reason": "The authorized host completed the separate archive mode; the ACL-protected evidence file is unavailable to the managed agent, and existing application databases were not touched.",
+      "runner": "scripts/phase17c1_backup_and_reconcile.ps1 -Postgres19To17",
+      "host_command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\phase17c1_backup_and_reconcile.ps1 -Postgres19To17",
+      "evidence_path": ".tmp/phase17c1-pg19-to-pg17/20261217051808/postgres19_to17_evidence_v1.json",
+      "restore_exit_code": 0,
+      "restore_version": "17.12",
+      "restored_tables": 24,
+      "restored_columns": 230,
+      "restored_foreign_keys": 37,
+      "restored_indexes": 92,
+      "restored_users": 1452,
+      "restored_identity_mappings": 2,
+      "archive_checksum_reverified": true,
+      "restore_database_removed": true,
+      "direct_agent_evidence_read": false,
+      "powershell_parser": "passed",
+      "utility_argument_self_test": "passed"
+    }
+  },
+  "security": {
+    "credentials_printed": false,
+    "production_database_mutated": false,
+    "local_application_database_mutated": false,
+    "tls_verification_disabled": false,
+    "acl_permissions_changed": false,
+    "synthetic_e2e_artifacts_created": false
+  },
+  "acceptance": {
+    "result": "NO-GO",
+    "blocker": "Exact Auth subject reconciliation and schema-definition parity review remain pending; production key rotation is mandatory before any mutation.",
+    "next_command": "& .\\.venv\\Scripts\\python.exe .\\scripts\\phase17c_final_readiness.py --with-production"
+  }
+}

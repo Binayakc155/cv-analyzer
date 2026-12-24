@@ -21,6 +21,24 @@ class RegisterRequest(BaseModel):
     _password = field_validator("password")(validate_password)
 
 
+class SupabaseRegistrationIntentRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    email: EmailStr
+    role: str = Field(pattern="^(candidate|employer)$")
+    display_name: str | None = Field(default=None, max_length=200)
+    organization_name: str | None = Field(default=None, max_length=255)
+
+
+class SupabaseRegistrationIntentResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    registration_proof: str
+
+
+class SupabaseEmailProvisionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    registration_proof: str | None = Field(default=None, min_length=32, max_length=4096)
+
+
 class LoginRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     email: EmailStr
@@ -54,6 +72,9 @@ class UserResponse(BaseModel):
     role: str
     status: str
     created_at: datetime
+    display_name: str | None = None
+    location: str | None = None
+    organization_name: str | None = None
 
 
 class ProfileUpdateRequest(BaseModel):

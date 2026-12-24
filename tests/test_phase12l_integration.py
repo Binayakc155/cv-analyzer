@@ -87,6 +87,9 @@ def test_phase12l_candidate_employer_admin_workflows():
     assert application.status_code == 201, application.text
     application_id = application.json()["id"]
     assert call("GET", f"/api/v1/jobs/{job_id}/applications", headers=eh).status_code == 200
+    shortlisted = call("POST", f"/api/v1/applications/{application_id}/shortlist", headers=eh)
+    assert shortlisted.status_code == 200 and shortlisted.json()["human_review_status"] == "shortlisted"
+    assert call("POST", f"/api/v1/applications/{application_id}/shortlist", headers=ch).status_code == 403
     assert call("POST", f"/api/v1/matching/{match_id}/score", headers=eh).status_code == 200
     ranking = call("POST", f"/api/v1/jobs/{job_id}/rankings", headers=eh, json={"top_k": 10})
     assert ranking.status_code == 201, ranking.text

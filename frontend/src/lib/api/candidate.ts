@@ -1,6 +1,6 @@
 import { apiDownload, apiRequest } from "@/lib/api/client";
 
-export type Resume = { id: string; original_filename: string; mime_type: string | null; file_size_bytes: number; content_sha256: string; extraction_status: string; human_review_status: string; created_at: string };
+export type Resume = { id: string; original_filename: string; mime_type: string | null; file_size_bytes: number; content_sha256: string; extraction_status: string; human_review_status: string; created_at: string; storage_available: boolean };
 export type ResumeList = { items: Resume[]; total: number; offset: number; limit: number };
 export type Job = { id: string; employer_id: string; title: string; description: string; location: string | null; employment_type: string | null; status: string; content_version: number; created_at: string; updated_at: string };
 export type Match = { id: string; resume_id: string | null; job_id: string | null; model_version: string; output: Record<string, unknown>; human_review_status: string; score: number | null; created_at: string };
@@ -20,6 +20,7 @@ const qs = (offset = 0, limit = 20) => `?offset=${offset}&limit=${limit}`;
 export const getCandidateDashboard = (signal?: AbortSignal) => apiRequest<Dashboard>("/api/v1/dashboard/candidate", { signal });
 export const listResumes = (offset = 0, limit = 20, signal?: AbortSignal) => apiRequest<ResumeList>(`/api/v1/resumes${qs(offset, limit)}`, { signal });
 export const uploadResume = (file: File, signal?: AbortSignal) => { const form = new FormData(); form.append("file", file); return apiRequest<Resume>("/api/v1/resumes/upload", { method: "POST", body: form, signal }); };
+export const replaceResume = (id: string, file: File) => { const form = new FormData(); form.append("file", file); return apiRequest<Resume>(`/api/v1/resumes/${id}/replace`, { method: "PUT", body: form }); };
 export const deleteResume = (id: string) => apiRequest<void>(`/api/v1/resumes/${id}`, { method: "DELETE" });
 export const extractResume = (id: string) => apiRequest<Extraction>(`/api/v1/resumes/${id}/extract`, { method: "POST" });
 export const getExtraction = (id: string) => apiRequest<Extraction>(`/api/v1/resumes/${id}/extraction`);

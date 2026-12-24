@@ -1,0 +1,63 @@
+﻿[
+    {
+        "path":  "evaluation\\cloud_migration\\schema_baseline_20261211_10.sql",
+        "sha256":  "3ECA1F26B95A6DD897E9FABB40B9E5BB6C02542E749B6C44E2F3449D1E822571",
+        "table_object_hashes":  {
+                                    "alembic_version":  "c2925b7ab3949c842bd074074e1f1ee4fa6e65ba1deb5183eab52e5c43390598",
+                                    "anomaly_results":  "94157b9a5ad9030c7e2f0cb2587b8029e794e1922b8725f22f6c3fdec0ead9ed",
+                                    "applications":  "d75516fb5783548d139bcdfeff7d317966187400f9865c7bcc0159290db1e98e",
+                                    "audit_logs":  "04944ecfb1b893fb71b570e65f56d30323661311f3d86eb4560463818e80f336",
+                                    "candidate_profiles":  "c9604acae35dc1db3c79b2361bb9fb8316d18d2778a3f9139b16df7036c829c5",
+                                    "employer_profiles":  "6f6aee3aba3e0c5593d1b9f2c5a62fdd946e9fda2e73ad9c0614d52f58924ee1",
+                                    "job_recommendations":  "f33fe278238192f235c7057bcbbc5baf4b2de6a2a9b9f633282a764a1d0602d1",
+                                    "job_skills":  "09e91f51e6f15869b1a8960fc3c11e59e36bb777856832ed0fec1f843450c54a",
+                                    "jobs":  "b8edaf4eacf103705075ea0d0dd4929246993b4b7d49c6a0b9a90827ba36b91e",
+                                    "learning_roadmaps":  "f9fca6435273d2e6c0191be8907cc2da382e7dd43fc9d5c80a78b5b332c09877",
+                                    "match_results":  "b348821e579c1dc08be8ae61037d8be076db3ffab8091588b33af42351cd5e89",
+                                    "ranking_results":  "e24b6ed32f43aede4cae1ee7286785a7f3f79bb392e511d1850028f85d5e8241",
+                                    "ranking_runs":  "5a96eb70d1354f69a345913013d0aa4f0e2fee38ba2f5d4c3491cb04c2a23505",
+                                    "refresh_sessions":  "3f23e1c8263ed5f42c6f57cd9bd46d4b287b3205a9398e133ec0a18cebb8033a",
+                                    "reports":  "5c2159ac4fed37bf7321dc09d930f08fea1796af8125e3a32824f1bfa5d8f154",
+                                    "resume_extractions":  "788dc4581787104e8db63322d5673ff0fcba8b236dc322ebb752f4ded2faa3c7",
+                                    "resume_skills":  "9e82a95bea7b88a52f8700602c0fc45600a09b8771d45b4af4fed9df4f630ab5",
+                                    "resumes":  "1c3da65ad14fd3580369f5db537a20598f5eb1c2c2768d0767a961af8ab44b05",
+                                    "skill_gap_confirmations":  "a981a7cb7232875caa94c52ff5cc49f93c17a0c909e354ac0034da97a3b69770",
+                                    "skill_gap_results":  "7031da024d377d0bdb01dce695bab49816cd78a9094d7a044ed43cc6f3103a81",
+                                    "skills":  "e02624c649dbd13c5e39874d576bdd099c2130ddfb03c4fe6dda565f58c6fb3e",
+                                    "supabase_identity_links":  "bd20f7a8016850db1745e4877aaf75db1a091f55805910049f61c77c689d9532",
+                                    "users":  "149d360267ada86ced71fe140ab452342ccd956fe17e72f8017ad32efdd8ebc0"
+                                },
+        "table_object_count":  23
+    },
+    {
+        "path":  "evaluation\\cloud_migration\\schema_final_20261211_11.sql",
+        "sha256":  "5F074961A481B8DE1BF20ABE3185F764C042237E3604845C6F081D799EF9FDA6",
+        "table_object_hashes":  {
+                                    "alembic_version":  "c2925b7ab3949c842bd074074e1f1ee4fa6e65ba1deb5183eab52e5c43390598",
+                                    "anomaly_results":  "94157b9a5ad9030c7e2f0cb2587b8029e794e1922b8725f22f6c3fdec0ead9ed",
+                                    "applications":  "d75516fb5783548d139bcdfeff7d317966187400f9865c7bcc0159290db1e98e",
+                                    "audit_logs":  "04944ecfb1b893fb71b570e65f56d30323661311f3d86eb4560463818e80f336",
+                                    "candidate_profiles":  "c9604acae35dc1db3c79b2361bb9fb8316d18d2778a3f9139b16df7036c829c5",
+                                    "email_auth_tokens":  "c6dedb43f6633f60fd6ec8c2fc1b3b57f2396ae423213547f502a6ebb7849a9e",
+                                    "employer_profiles":  "6f6aee3aba3e0c5593d1b9f2c5a62fdd946e9fda2e73ad9c0614d52f58924ee1",
+                                    "job_recommendations":  "f33fe278238192f235c7057bcbbc5baf4b2de6a2a9b9f633282a764a1d0602d1",
+                                    "job_skills":  "09e91f51e6f15869b1a8960fc3c11e59e36bb777856832ed0fec1f843450c54a",
+                                    "jobs":  "b8edaf4eacf103705075ea0d0dd4929246993b4b7d49c6a0b9a90827ba36b91e",
+                                    "learning_roadmaps":  "f9fca6435273d2e6c0191be8907cc2da382e7dd43fc9d5c80a78b5b332c09877",
+                                    "match_results":  "b348821e579c1dc08be8ae61037d8be076db3ffab8091588b33af42351cd5e89",
+                                    "ranking_results":  "e24b6ed32f43aede4cae1ee7286785a7f3f79bb392e511d1850028f85d5e8241",
+                                    "ranking_runs":  "5a96eb70d1354f69a345913013d0aa4f0e2fee38ba2f5d4c3491cb04c2a23505",
+                                    "refresh_sessions":  "3f23e1c8263ed5f42c6f57cd9bd46d4b287b3205a9398e133ec0a18cebb8033a",
+                                    "reports":  "5c2159ac4fed37bf7321dc09d930f08fea1796af8125e3a32824f1bfa5d8f154",
+                                    "resume_extractions":  "788dc4581787104e8db63322d5673ff0fcba8b236dc322ebb752f4ded2faa3c7",
+                                    "resume_skills":  "9e82a95bea7b88a52f8700602c0fc45600a09b8771d45b4af4fed9df4f630ab5",
+                                    "resumes":  "1c3da65ad14fd3580369f5db537a20598f5eb1c2c2768d0767a961af8ab44b05",
+                                    "skill_gap_confirmations":  "a981a7cb7232875caa94c52ff5cc49f93c17a0c909e354ac0034da97a3b69770",
+                                    "skill_gap_results":  "7031da024d377d0bdb01dce695bab49816cd78a9094d7a044ed43cc6f3103a81",
+                                    "skills":  "e02624c649dbd13c5e39874d576bdd099c2130ddfb03c4fe6dda565f58c6fb3e",
+                                    "supabase_identity_links":  "bd20f7a8016850db1745e4877aaf75db1a091f55805910049f61c77c689d9532",
+                                    "users":  "149d360267ada86ced71fe140ab452342ccd956fe17e72f8017ad32efdd8ebc0"
+                                },
+        "table_object_count":  24
+    }
+]

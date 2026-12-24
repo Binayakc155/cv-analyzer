@@ -1,5 +1,22 @@
 # Project Status
 
+## AI candidate screening ranking workflow — 2026-12-18
+
+Status: implementation complete; local focused verification passed.
+
+- Added employer-owned requirement review and confirmation before the ranking
+  model may use extracted job requirements for numerical scoring.
+- Preserved Review Required for ambiguous resume evidence; no score or hiring
+  decision is fabricated when the validated model abstains.
+- Screening results now separate ranked candidates from review-only results,
+  support highest/lowest/skill-coverage sorting, show persisted evidence and
+  candidate actions, and keep report ordering aligned with the dashboard.
+- Corrected status-like extraction values such as `ready` from appearing as
+  professional titles.
+- Verification: focused backend tests passed, Python compilation passed,
+  frontend TypeScript typecheck passed, OpenAPI export passed, and ESLint
+  passed with zero warnings.
+
 ## Phase 17A.2 - Resume Intelligence UI
 
 Status: implementation and static verification complete; visual/runtime acceptance pending.
@@ -1017,6 +1034,113 @@ Status: **implemented locally; browser acceptance pending**.
 - Preserved employer authorization, candidate sharing boundaries, local JWT/PostgreSQL, model artifacts and candidate/admin interfaces.
 
 Evidence: `EMPLOYEE_AI_RESULTS_REDESIGN_REPORT.md`, `EMPLOYEE_PORTAL_TESTING_REPORT.md`, and `reports/employee_ai_redesign_verification.json`.
+
+### Phase 17C-0 - Production Supabase migration preparation
+
+Status: **read-only discovery complete; production migration NO-GO pending approval checkpoint**.
+
+- Re-verified the original `cv-analyzer-ai` project as active and non-empty: PostgreSQL 17.12, 23 public tables, 5 application users, 13 Auth identities, 5 explicit identity links, and no production Storage buckets or objects.
+- Confirmed the production schema remains at `20261211_10`; the validated `20261211_11` target differs by the proposed `email_auth_tokens` table and its dependent security/index objects only.
+- Confirmed backend-only grants/RLS posture and recorded the leaked-password-protection advisor warning without changing production settings.
+- Reviewed Supabase Auth BFF, JWT/JWKS verification, explicit identity mapping, database-controlled roles, HttpOnly cookies, CSRF protection, local filesystem storage and migration/rollback paths.
+- No production schema, Auth, data, Storage, role, grant, RLS, SMTP or connection mutation was performed. A fresh production backup was not created in this read-only phase.
+
+Evidence: `PHASE17C_PRODUCTION_PREPARATION.md` and `reports/phase17c_production_preparation_v1.json`.
+
+### Phase 17C-1 - Production backup and migration readiness
+
+Status: **host execution reported complete; production mutation remains NO-GO**.
+
+- Reconciled the existing production Auth/application identity counts without exposing personal data: 13 confirmed Auth identities, 5 application users, 5 explicit Supabase links, zero duplicate groups, zero broken links, and nine unmapped Auth identities preserved as-is.
+- Prepared and syntax-validated a host-side runner for protected public-schema production/local backups and disposable PostgreSQL 17 restore verification.
+- The authorized host reported fresh production/local backups, isolated PostgreSQL 17 restore verification, and successful PostgreSQL 19-to-17 compatibility. The protected evidence remains unreadable from the managed agent, so acceptance is recorded as host-reported. No schema, Auth, Storage, role, grant, RLS, SMTP, or configuration mutation was performed.
+- Added `scripts/phase17c1_extract_sanitized_evidence.ps1` to emit only non-sensitive acceptance fields from the protected evidence files.
+
+Evidence: `PHASE17C1_BACKUP_MIGRATION_READINESS.md`, `reports/phase17c1_backup_migration_readiness_v1.json`, and `scripts/phase17c1_backup_and_reconcile.ps1`.
+
+### Phase 17C-2 - Production migration plan and approval checkpoint
+
+Status: **prepared; NO-GO pending evidence review, identity reconciliation, rollback-policy decision, and separate production execution approval**.
+
+- Prepared the additive `20261211_10` -> `20261211_11` operation for `public.email_auth_tokens` with its foreign key, unique constraint, five indexes, RLS, backend-only policy and restricted grants; it remains unapplied in production.
+- Preserved the explicit Supabase identity mappings and prohibited email-only linking. The reported 13 Auth users / 5 mappings / 9 unmapped identities count requires a UUID/provider-subject reconciliation before cutover.
+- Kept production Storage unchanged: 0 buckets and 0 objects; local private resume/report files remain outside the migration scope pending a separate privacy and rollback plan.
+- The exact preflight, mutation sequence, verification gates and one approval checkpoint are documented in `PHASE17C2_PRODUCTION_MIGRATION_PLAN.md` and `reports/phase17c2_production_migration_plan_v1.json`.
+
+### Phase 17C - Final migration readiness
+
+Status: **NO-GO for production mutation; local classification and PG19-to-17 host verification recorded, exact Auth/schema reconciliation pending**.
+
+- Verified the local PostgreSQL 19 catalog read-only: 1,452 users, 698 candidates, 540 employers, 214 administrators, 1,294 active, 158 disabled, 1,448 local password hashes, 4 passwordless users, 325 users with resumes, and 2 explicit identity mappings.
+- Confirmed the application user schema has no source/import/seed provenance columns. Only four records are classifiable from available non-email-only evidence; 1,448 remain unclassified and are not automatically proposed for Auth creation or migration.
+- Added a separate loopback-only `-Postgres19To17` archive restore mode with utility-specific arguments, empty disposable-schema preparation, catalog/row-count/schema-hash/checksum verification and cleanup.
+- PowerShell parsing and the synthetic utility/TLS self-test passed. The authorized host reported restore exit code 0, PostgreSQL 17.12, 24 tables, 230 columns, 37 foreign keys, 92 indexes, 1,452 users, 2 identity mappings, checksum re-verification and cleanup for the PG19-to-17 gate; the protected evidence is not directly readable in the managed context.
+- Added the host-side `phase17c_schema_definition_compare.py` comparator; the original normalized hash mismatch still requires its object-level result.
+- Corrected the final readiness collector to force `verify-full` with the validated CA when the production URI omits a TLS query parameter. Its remaining managed-context failure is the expected `auth_admin_network:URLError` boundary, not a TLS rejection.
+- Added the consolidated readiness report and sanitized host-side read-only Auth/database reconciliation collector. Production remains unchanged and NO-GO.
+- Flagged the previously exposed server-only Auth Admin key for revocation/rotation before any production operation; the value was not recorded.
+- Corrected the schema comparator to exclude randomized `\\restrict`/`\\unrestrict` guards before parsing, preserve `CREATE SCHEMA public`, handle concatenated guard lines, and explain explicit dump indexes versus the full catalog index count. Focused parser and authentication/database safety tests pass; the protected schema files still require the authorized host rerun.
+- Added aggregate-only orphan identity diagnostics for provider, role, status, and dependent-record counts. The host-reported one-link orphan is preserved without deletion, recreation, or email-only linking; cross-project/deleted-identity origin remains unverified.
+
+### Phase 17D - Full production migration package
+
+Status: **preparation package validated; NO-GO for production mutation**.
+
+- Prepared a local-only protected manifest for the approved migration scope: 24 source tables, Alembic `20261211_11`, 1,452 application users, 698 candidate profiles, 540 employer profiles, 325 resumes, 487 reports, and 1,753 refresh sessions. The manifest records counts and security state only; it excludes credentials, UUIDs, emails, row values, private paths, and file contents.
+- Verified local storage aggregates: 76 resume files and 511 report files; 253 of 325 resume references are currently missing, while all 487 report references resolve. No files were uploaded or deleted.
+- Added `PHASE17D_PRODUCTION_MIGRATION.md`, `PHASE17D_ACCOUNT_ACTIVATION.md`, `scripts/phase17d_prepare_manifest.py`, `scripts/phase17d_validate_package.py`, and approval-gated plan/rollback wrappers.
+- Offline package validation passed. Production schema, data, Auth, Storage, SMTP, and application configuration remain unchanged. Final execution remains blocked by key rotation, conflict scan, orphan disposition, storage remediation, hosted configuration review, and explicit execution approval.
+
+Evidence: `reports/phase17d_migration_plan_v1.json`, `reports/phase17d_package_validation_v1.json`, `.tmp/phase17d/migration_manifest_v1.json`, `PHASE17D_ACCOUNT_ACTIVATION.md`, and `PHASE17D_PRODUCTION_MIGRATION.md`.
+
+### Phase 17D blocker resolution
+
+Status: **NO-GO; production mutation remains disabled**.
+
+- Repaired the production conflict scanner to reuse the verified Phase 17C
+  connection/TLS configuration and local password fallback.
+- Confirmed 253 missing resume references have zero recovery candidates in the
+  approved local roots; no files were changed.
+- Confirmed the server-only key file is ignored/untracked, but revocation and
+  replacement remain manual security gates.
+- The authorized host conflict scan completed read-only with zero primary-key
+  overlaps and zero unique-key overlaps; the local-only `email_auth_tokens`
+  table is the only source-only table.
+- Added a disposable PostgreSQL 17 merge rehearsal runner that applies the
+  reviewed baseline plus additive reconciliation and tests UUID preservation,
+  idempotent repeats, provider-subject conflict rejection, transaction
+  rollback, and refresh-session exclusion. It requires one host-side run
+  because the rehearsal credential file is ACL-protected.
+
+- Fixed the Phase 17D merge rehearsal's `ProgrammingError: cannot adapt type
+  'dict'` root cause by adding the shared Psycopg JSONB adapter module
+  `scripts/phase17d_migration_adapters.py`. Focused adapter tests, Python
+  compilation, package validation and `git diff --check` passed. The existing
+  host failure report was not relabeled; the corrected runner still requires
+  one authorized host execution.
+- The corrected runner now counts explicit public policies and records RLS
+  reconciliation separately. The reviewed snapshot contains two explicit
+  policies, whereas accepted isolated cloud evidence records 24 RLS-enabled
+  tables and 23 policies. Production remains NO-GO until authoritative policy
+  definitions are reconciled; no generic RLS policy was added.
+- Added the version-controlled security-manifest boundary and host-only
+  catalog extractor. It distinguishes the original production project from the
+  temporary rehearsal project and records exact policy/role/grant/default-ACL
+  metadata only. The read-only Supabase MCP rehearsal catalog now records 24
+  RLS-enabled tables, 23 policies, 92 runtime grants, zero anon/authenticated/
+  service-role table grants, and no runtime schema CREATE privilege. Added a
+  disposable PostgreSQL 17 verifier that replays only these extracted
+  definitions and recognizes catalog-listed `supabase_admin` and
+  `pg_database_owner` roles without granting them application access. No
+  production RLS, grants, roles, or policies were changed. The remaining gate
+  is the authorized host replay and review of its sanitized report.
+
+Evidence: `PHASE17D_BLOCKER_RESOLUTION.md`,
+`reports/phase17d_blocker_resolution_v1.json`,
+`reports/phase17d_production_conflict_scan_v1.json`, and
+`scripts/phase17d_merge_rehearsal.py`.
+
+Evidence: `PHASE17C_FINAL_READINESS.md`, `reports/phase17c_final_readiness_v1.json`, `scripts/phase17c_final_readiness.py`, and `scripts/phase17c1_backup_and_reconcile.ps1`.
 ### Phase 16C-3 examination-readiness update (2026-12-11)
 
 - SMTP retries are stopped; email-based password recovery remains pending because Supabase default SMTP rate limiting prevented delivery verification.

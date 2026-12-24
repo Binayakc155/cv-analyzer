@@ -58,6 +58,12 @@ class ExtractionResponse(BaseModel):
     result: dict
 
 
+class JobRequirementReview(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    verification_status: str = Field(pattern="^(confirmed|unverified|review_required)$")
+    requirement_type: str | None = Field(default=None, pattern="^(mandatory|preferred|optional)$")
+
+
 class MatchingRequest(BaseModel):
     resume_id: UUID
     job_id: UUID

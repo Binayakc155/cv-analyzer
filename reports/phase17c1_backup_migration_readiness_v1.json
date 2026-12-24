@@ -1,0 +1,109 @@
+{
+  "phase": "17C-1",
+  "status": "host_execution_reported_success_evidence_read_blocked",
+  "generated_at": "2026-12-17",
+  "cloud_mutations_performed": false,
+  "production_project": {
+    "project_ref": "webmgxidfqqiviconzhg",
+    "status": "ACTIVE_HEALTHY",
+    "postgresql_version": "17.12.0.002",
+    "alembic_revision": "20261211_10",
+    "migration_history": [
+      "20261211052050",
+      "20261211085224",
+      "20261211094208"
+    ]
+  },
+  "identity_reconciliation": {
+    "auth_users": 13,
+    "confirmed_auth_users": 13,
+    "currently_banned_auth_users": 0,
+    "deleted_auth_users": 0,
+    "application_users": 5,
+    "active_application_users": 4,
+    "disabled_application_users": 1,
+    "identity_links": 5,
+    "supabase_identity_links": 5,
+    "google_identity_links": 0,
+    "links_without_application_user": 0,
+    "application_users_without_identity_link": 0,
+    "auth_users_without_supabase_link": 9,
+    "duplicate_application_email_groups": 0,
+    "duplicate_identity_groups": 0,
+    "raw_personal_data_recorded": false
+  },
+  "backup": {
+    "production_backup": "reported_completed_by_authorized_host; evidence_read_blocked",
+    "local_backup": "reported_completed_by_authorized_host; evidence_read_blocked",
+    "isolated_restore": "reported_completed_by_authorized_host; evidence_read_blocked",
+    "execution_blocker": "agent cannot read ACL-protected host evidence; no production mutation was performed",
+    "existing_local_backup_reused_as_fresh": false,
+    "host_evidence_path": ".tmp/phase17c1-backup/20261217044854/host_evidence_v1.json",
+    "host_evidence_user_reported_success": true,
+    "host_evidence_agent_verified": false,
+    "sanitized_extractor": "scripts/phase17c1_extract_sanitized_evidence.ps1",
+    "credentials_printed": false,
+    "raw_pg_dump_output_recorded": false,
+    "runner": {
+      "path": "scripts/phase17c1_backup_and_reconcile.ps1",
+      "powershell_parse": "passed",
+      "production_mutations_supported": false,
+      "requires_verify_full_tls": true,
+      "restore_target_restricted_to_loopback_5433": true,
+      "backup_directory_acl_hardening": true
+    }
+  },
+  "existing_local_backup": {
+    "complete_dump_sha256": "48403283134E4056C75874CF275B75A104FAD796E0B01F0D9283721DB1C45096",
+    "schema_dump_sha256": "92C852C7250F0AF69B5F845C5B9EE8DB1F01DAE2BF7C691A49F25628E7CCF178",
+    "fresh_production_backup": false
+  },
+  "postgresql_19_to_17_compatibility": {
+    "status": "host_reported_passed_evidence_read_blocked",
+    "runner": "scripts/phase17c1_backup_and_reconcile.ps1 -Postgres19To17",
+    "powershell_parse": "passed",
+    "utility_argument_self_test": "passed",
+    "agent_execution": "host_execution_completed; evidence_acl_protected_from_agent",
+    "evidence_path": ".tmp/phase17c1-pg19-to-pg17/20261217051808/postgres19_to17_evidence_v1.json",
+    "restore_exit_code": 0,
+    "restore_version": "17.12",
+    "restored_tables": 24,
+    "restored_columns": 230,
+    "restored_foreign_keys": 37,
+    "restored_indexes": 92,
+    "restored_users": 1452,
+    "restored_identity_mappings": 2,
+    "archive_checksum_reverified": true,
+    "restore_database_removed": true,
+    "production_or_postgresql19_modified": false,
+    "host_command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\phase17c1_backup_and_reconcile.ps1 -Postgres19To17",
+    "direct_agent_evidence_read": false
+  },
+  "schema_preparation": {
+    "production_revision": "20261211_10",
+    "target_revision": "20261211_11",
+    "email_auth_tokens_usage": {
+      "legacy_local_email_auth": true,
+      "active_supabase_auth_bff": false,
+      "production_sql_applied": false
+    },
+    "proposed_sql": "evaluation/cloud_migration/phase17b0_email_auth_tokens_reconciliation.sql",
+    "proposed_sql_sha256": "AC8649EE67CADA47F5AE47A6F8CA518191A89F4A809186FE9A471794B515B9D5",
+    "host_evidence_review": "pending_sanitized_host_summary"
+  },
+  "storage": {
+    "production_buckets": 0,
+    "production_objects": 0,
+    "local_resume_files": 76,
+    "local_report_files": 511,
+    "migration_attempted": false
+  },
+  "hosted_auth_configuration": {
+    "provider_smtp_redirects_templates": "not_available_through_connected_tools",
+    "manual_snapshot_required": true
+  },
+  "decision": "NO_GO",
+  "next_manual_command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\phase17c1_backup_and_reconcile.ps1 -Postgres19To17",
+  "next_gate": "complete the explicit PostgreSQL 19-to-17 host restore, reconcile Auth provider subjects, then resolve Phase 17C-2 approval gates",
+  "secrets_or_tokens_recorded": false
+}

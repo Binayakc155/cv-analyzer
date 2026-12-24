@@ -1,0 +1,41 @@
+{
+  "phase": "17B-2",
+  "comparison": "read_only_cloud_vs_postgresql17_rehearsal_and_local_inventory",
+  "cloud_project_ref": "webmgxidfqqiviconzhg",
+  "cloud": {
+    "tables": 23,
+    "columns": 222,
+    "constraints": 235,
+    "indexes": 85,
+    "rls_enabled_tables": 23,
+    "policies": 23,
+    "triggers": 0,
+    "public_functions": 0,
+    "alembic_revision": "20261211_10",
+    "extensions_observed": ["pgcrypto", "pg_stat_statements", "plpgsql", "supabase_vault", "uuid-ossp"]
+  },
+  "postgres17_rehearsal": {
+    "tables": 24,
+    "columns": 230,
+    "constraints": 245,
+    "indexes": 92,
+    "triggers": 0,
+    "alembic_revision": "20261211_11",
+    "extensions": ["plpgsql"]
+  },
+  "differences": {
+    "local_only_tables": ["email_auth_tokens"],
+    "cloud_only_tables": [],
+    "local_only_columns": 8,
+    "cloud_only_columns": 0,
+    "cloud_has_rls_for_all_public_tables": true,
+    "full_definition_hash_parity": "not_verified",
+    "email_auth_tokens_dependencies": "reviewed_in_phase17b0; reconciliation_sql_rehearsed; production_cloud_change_not_applied"
+  },
+  "limitations": [
+    "Standalone PostgreSQL cannot reproduce Supabase auth.uid(), managed roles, Data API exposure, hosted Auth, or pooler behavior.",
+    "The disposable rehearsal databases were cleaned after verification; a retained object-by-object manifest was not available for a complete cross-target hash comparison.",
+    "Cloud role/grant catalog and hosted Auth configuration were not mutated and are not treated as equivalent to local rehearsal roles."
+  ],
+  "decision": "PARITY_INCOMPLETE_PRODUCTION_NO_GO"
+}

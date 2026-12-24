@@ -1,0 +1,1378 @@
+{
+  "candidate_smoke_inventory": {
+    "eligible_verified_candidate_count": 1,
+    "email_only_selection": false,
+    "raw_values_recorded": false,
+    "selected_application_user_sha256": "5386ce4ad7723784ee6fe96b9da0bb0fae0531f6720a4da6b3acb45b8e810711",
+    "selected_provider_subject_sha256": "b08cf73be3aa7e19f9ced7ea1b338027db44f7ca269bbe40d3c14ef161348ab2",
+    "selection_basis": "active_candidate_explicit_verified_supabase_identity_and_confirmed_auth_record"
+  },
+  "credentials_or_private_values_recorded": false,
+  "decision": "NO-GO:explicit_identity_conflict_requires_approved_disposition",
+  "generated_at": "2026-12-18T01:47:17.491959+00:00",
+  "identity_analysis": {
+    "conflicts": [
+      {
+        "destination_dependent_records": {
+          "anomaly_results": 0,
+          "applications": 0,
+          "audit_logs": 0,
+          "candidate_profiles": 1,
+          "employer_profiles": 0,
+          "job_recommendations": 0,
+          "learning_roadmaps": 0,
+          "match_results": 0,
+          "ranking_results": 0,
+          "ranking_runs": 0,
+          "reports": 0,
+          "resume_extractions": 0,
+          "resume_skills": 0,
+          "resumes": 0,
+          "skill_gap_confirmations": 0,
+          "skill_gap_results": 0
+        },
+        "destination_user": {
+          "auth_email_confirmed": false,
+          "auth_user_present": false,
+          "identity_link_count": 1,
+          "provider_subject_sha256": [
+            "e3706556b4aed71e70c730a9c402640feba367ca5cd0f7b4c5944be2769f6672"
+          ],
+          "provider_subjects_verified": true,
+          "providers": [
+            "supabase"
+          ],
+          "role": "candidate",
+          "status": "active",
+          "uuid_sha256": "22b5a55dd91340e7f632c3672527dfd696766e8eb384c22eb9c713f2a45d301a"
+        },
+        "email_sha256": "468d4f905aab423840a20c60dfbff6664bd19527de31a9b970c657b5108b186f",
+        "ownership_evidence": "insufficient_without_fresh_verified_subject_or_operator_recovery_evidence",
+        "previous_repair_evidence": {
+          "destination_application_uuid_match": false,
+          "destination_provider_subject_match": false,
+          "source_application_uuid_match": true,
+          "source_provider_subject_match": true
+        },
+        "provider_subject_match": false,
+        "recommended_resolution": "quarantine_source_account_and_dependents_without_email_linking",
+        "related_to_previously_verified_candidate_repair": true,
+        "same_verified_owner": false,
+        "source_dependent_records": {
+          "anomaly_results": 0,
+          "applications": 0,
+          "audit_logs": 1,
+          "candidate_profiles": 1,
+          "employer_profiles": 0,
+          "job_recommendations": 0,
+          "learning_roadmaps": 0,
+          "match_results": 0,
+          "ranking_results": 0,
+          "ranking_runs": 0,
+          "reports": 0,
+          "resume_extractions": 0,
+          "resume_skills": 0,
+          "resumes": 0,
+          "skill_gap_confirmations": 0,
+          "skill_gap_results": 0
+        },
+        "source_user": {
+          "identity_link_count": 1,
+          "provider_subject_sha256": [
+            "19a7a3e8d8a9e8dc36a4342f63ff543206a3640cafd355ef180f7504a658c038"
+          ],
+          "provider_subjects_verified": true,
+          "providers": [
+            "supabase"
+          ],
+          "role": "candidate",
+          "status": "active",
+          "uuid_sha256": "c0e00518fd7e9edb3ae771f1ab0bbe577e59e09e165646b75e1f6792a0e91c4c"
+        }
+      }
+    ],
+    "exact_email_overlap_count": 1,
+    "normalized_email_overlap_count": 1,
+    "raw_emails_recorded": false,
+    "raw_provider_subjects_recorded": false,
+    "raw_uuids_recorded": false
+  },
+  "manual_action": "Run this command from the authorized host account if protected production configuration is unavailable to the agent.",
+  "migration_inventory": {
+    "existing_production_user_count": 5,
+    "new_source_users_after_preserving_production": 1467,
+    "overlapping_accounts_requiring_explicit_disposition": 1,
+    "projected_users_after_preserving_production": 1472,
+    "raw_values_recorded": false,
+    "refresh_sessions_migrated": false,
+    "source_user_count": 1468
+  },
+  "phase": "17D-production-conflict-scan",
+  "production_mutations_performed": false,
+  "scan": {
+    "common_table_count": 23,
+    "destination_only_tables": [],
+    "destination_table_count": 23,
+    "primary_key_overlap_count": 0,
+    "source_only_tables": [
+      "email_auth_tokens"
+    ],
+    "source_table_count": 24,
+    "table_results": [
+      {
+        "common_constraint_count": 1,
+        "constraint_results": [
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 1,
+            "name": "alembic_version_pkc",
+            "overlap_count": 0,
+            "source_key_count": 1,
+            "type": "primary_key",
+            "values_recorded": false
+          }
+        ],
+        "destination_row_count": 1,
+        "source_row_count": 1,
+        "table": "alembic_version",
+        "values_recorded": false
+      },
+      {
+        "common_constraint_count": 1,
+        "constraint_results": [
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 0,
+            "name": "anomaly_results_pkey",
+            "overlap_count": 0,
+            "source_key_count": 143,
+            "type": "primary_key",
+            "values_recorded": false
+          }
+        ],
+        "destination_row_count": 0,
+        "source_row_count": 143,
+        "table": "anomaly_results",
+        "values_recorded": false
+      },
+      {
+        "common_constraint_count": 2,
+        "constraint_results": [
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 0,
+            "name": "applications_pkey",
+            "overlap_count": 0,
+            "source_key_count": 131,
+            "type": "primary_key",
+            "values_recorded": false
+          },
+          {
+            "column_count": 2,
+            "definition_match": true,
+            "destination_key_count": 0,
+            "name": "uq_application_candidate_job",
+            "overlap_count": 0,
+            "source_key_count": 131,
+            "type": "unique",
+            "values_recorded": false
+          }
+        ],
+        "destination_row_count": 0,
+        "source_row_count": 131,
+        "table": "applications",
+        "values_recorded": false
+      },
+      {
+        "common_constraint_count": 1,
+        "constraint_results": [
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 0,
+            "name": "audit_logs_pkey",
+            "overlap_count": 0,
+            "source_key_count": 270,
+            "type": "primary_key",
+            "values_recorded": false
+          }
+        ],
+        "destination_row_count": 0,
+        "source_row_count": 270,
+        "table": "audit_logs",
+        "values_recorded": false
+      },
+      {
+        "common_constraint_count": 2,
+        "constraint_results": [
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 3,
+            "name": "candidate_profiles_pkey",
+            "overlap_count": 0,
+            "source_key_count": 710,
+            "type": "primary_key",
+            "values_recorded": false
+          },
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 3,
+            "name": "candidate_profiles_user_id_key",
+            "overlap_count": 0,
+            "source_key_count": 710,
+            "type": "unique",
+            "values_recorded": false
+          }
+        ],
+        "destination_row_count": 3,
+        "source_row_count": 710,
+        "table": "candidate_profiles",
+        "values_recorded": false
+      },
+      {
+        "common_constraint_count": 2,
+        "constraint_results": [
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 1,
+            "name": "employer_profiles_pkey",
+            "overlap_count": 0,
+            "source_key_count": 542,
+            "type": "primary_key",
+            "values_recorded": false
+          },
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 1,
+            "name": "employer_profiles_user_id_key",
+            "overlap_count": 0,
+            "source_key_count": 542,
+            "type": "unique",
+            "values_recorded": false
+          }
+        ],
+        "destination_row_count": 1,
+        "source_row_count": 542,
+        "table": "employer_profiles",
+        "values_recorded": false
+      },
+      {
+        "common_constraint_count": 1,
+        "constraint_results": [
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 0,
+            "name": "job_recommendations_pkey",
+            "overlap_count": 0,
+            "source_key_count": 368,
+            "type": "primary_key",
+            "values_recorded": false
+          }
+        ],
+        "destination_row_count": 0,
+        "source_row_count": 368,
+        "table": "job_recommendations",
+        "values_recorded": false
+      },
+      {
+        "common_constraint_count": 2,
+        "constraint_results": [
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 0,
+            "name": "job_skills_pkey",
+            "overlap_count": 0,
+            "source_key_count": 1,
+            "type": "primary_key",
+            "values_recorded": false
+          },
+          {
+            "column_count": 2,
+            "definition_match": true,
+            "destination_key_count": 0,
+            "name": "uq_job_skill",
+            "overlap_count": 0,
+            "source_key_count": 1,
+            "type": "unique",
+            "values_recorded": false
+          }
+        ],
+        "destination_row_count": 0,
+        "source_row_count": 1,
+        "table": "job_skills",
+        "values_recorded": false
+      },
+      {
+        "common_constraint_count": 1,
+        "constraint_results": [
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 0,
+            "name": "jobs_pkey",
+            "overlap_count": 0,
+            "source_key_count": 261,
+            "type": "primary_key",
+            "values_recorded": false
+          }
+        ],
+        "destination_row_count": 0,
+        "source_row_count": 261,
+        "table": "jobs",
+        "values_recorded": false
+      },
+      {
+        "common_constraint_count": 1,
+        "constraint_results": [
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 0,
+            "name": "learning_roadmaps_pkey",
+            "overlap_count": 0,
+            "source_key_count": 143,
+            "type": "primary_key",
+            "values_recorded": false
+          }
+        ],
+        "destination_row_count": 0,
+        "source_row_count": 143,
+        "table": "learning_roadmaps",
+        "values_recorded": false
+      },
+      {
+        "common_constraint_count": 1,
+        "constraint_results": [
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 0,
+            "name": "match_results_pkey",
+            "overlap_count": 0,
+            "source_key_count": 134,
+            "type": "primary_key",
+            "values_recorded": false
+          }
+        ],
+        "destination_row_count": 0,
+        "source_row_count": 134,
+        "table": "match_results",
+        "values_recorded": false
+      },
+      {
+        "common_constraint_count": 1,
+        "constraint_results": [
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 0,
+            "name": "ranking_results_pkey",
+            "overlap_count": 0,
+            "source_key_count": 136,
+            "type": "primary_key",
+            "values_recorded": false
+          }
+        ],
+        "destination_row_count": 0,
+        "source_row_count": 136,
+        "table": "ranking_results",
+        "values_recorded": false
+      },
+      {
+        "common_constraint_count": 1,
+        "constraint_results": [
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 0,
+            "name": "ranking_runs_pkey",
+            "overlap_count": 0,
+            "source_key_count": 133,
+            "type": "primary_key",
+            "values_recorded": false
+          }
+        ],
+        "destination_row_count": 0,
+        "source_row_count": 133,
+        "table": "ranking_runs",
+        "values_recorded": false
+      },
+      {
+        "common_constraint_count": 2,
+        "constraint_results": [
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 0,
+            "name": "refresh_sessions_pkey",
+            "overlap_count": 0,
+            "source_key_count": 1769,
+            "type": "primary_key",
+            "values_recorded": false
+          },
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 0,
+            "name": "refresh_sessions_token_hash_key",
+            "overlap_count": 0,
+            "source_key_count": 1769,
+            "type": "unique",
+            "values_recorded": false
+          }
+        ],
+        "destination_row_count": 0,
+        "source_row_count": 1769,
+        "table": "refresh_sessions",
+        "values_recorded": false
+      },
+      {
+        "common_constraint_count": 1,
+        "constraint_results": [
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 0,
+            "name": "reports_pkey",
+            "overlap_count": 0,
+            "source_key_count": 501,
+            "type": "primary_key",
+            "values_recorded": false
+          }
+        ],
+        "destination_row_count": 0,
+        "source_row_count": 501,
+        "table": "reports",
+        "values_recorded": false
+      },
+      {
+        "common_constraint_count": 2,
+        "constraint_results": [
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 0,
+            "name": "resume_extractions_pkey",
+            "overlap_count": 0,
+            "source_key_count": 327,
+            "type": "primary_key",
+            "values_recorded": false
+          },
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 0,
+            "name": "resume_extractions_resume_id_key",
+            "overlap_count": 0,
+            "source_key_count": 327,
+            "type": "unique",
+            "values_recorded": false
+          }
+        ],
+        "destination_row_count": 0,
+        "source_row_count": 327,
+        "table": "resume_extractions",
+        "values_recorded": false
+      },
+      {
+        "common_constraint_count": 2,
+        "constraint_results": [
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 0,
+            "name": "resume_skills_pkey",
+            "overlap_count": 0,
+            "source_key_count": 79,
+            "type": "primary_key",
+            "values_recorded": false
+          },
+          {
+            "column_count": 2,
+            "definition_match": true,
+            "destination_key_count": 0,
+            "name": "uq_resume_skill",
+            "overlap_count": 0,
+            "source_key_count": 79,
+            "type": "unique",
+            "values_recorded": false
+          }
+        ],
+        "destination_row_count": 0,
+        "source_row_count": 79,
+        "table": "resume_skills",
+        "values_recorded": false
+      },
+      {
+        "common_constraint_count": 1,
+        "constraint_results": [
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 0,
+            "name": "resumes_pkey",
+            "overlap_count": 0,
+            "source_key_count": 327,
+            "type": "primary_key",
+            "values_recorded": false
+          }
+        ],
+        "destination_row_count": 0,
+        "source_row_count": 327,
+        "table": "resumes",
+        "values_recorded": false
+      },
+      {
+        "common_constraint_count": 2,
+        "constraint_results": [
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 0,
+            "name": "skill_gap_confirmations_pkey",
+            "overlap_count": 0,
+            "source_key_count": 141,
+            "type": "primary_key",
+            "values_recorded": false
+          },
+          {
+            "column_count": 2,
+            "definition_match": true,
+            "destination_key_count": 0,
+            "name": "uq_skill_gap_confirmation_skill",
+            "overlap_count": 0,
+            "source_key_count": 141,
+            "type": "unique",
+            "values_recorded": false
+          }
+        ],
+        "destination_row_count": 0,
+        "source_row_count": 141,
+        "table": "skill_gap_confirmations",
+        "values_recorded": false
+      },
+      {
+        "common_constraint_count": 1,
+        "constraint_results": [
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 0,
+            "name": "skill_gap_results_pkey",
+            "overlap_count": 0,
+            "source_key_count": 141,
+            "type": "primary_key",
+            "values_recorded": false
+          }
+        ],
+        "destination_row_count": 0,
+        "source_row_count": 141,
+        "table": "skill_gap_results",
+        "values_recorded": false
+      },
+      {
+        "common_constraint_count": 1,
+        "constraint_results": [
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 0,
+            "name": "skills_pkey",
+            "overlap_count": 0,
+            "source_key_count": 276,
+            "type": "primary_key",
+            "values_recorded": false
+          }
+        ],
+        "destination_row_count": 0,
+        "source_row_count": 276,
+        "table": "skills",
+        "values_recorded": false
+      },
+      {
+        "common_constraint_count": 3,
+        "constraint_results": [
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 5,
+            "name": "supabase_identity_links_pkey",
+            "overlap_count": 0,
+            "source_key_count": 2,
+            "type": "primary_key",
+            "values_recorded": false
+          },
+          {
+            "column_count": 2,
+            "definition_match": true,
+            "destination_key_count": 5,
+            "name": "uq_supabase_identity_application_user",
+            "overlap_count": 0,
+            "source_key_count": 2,
+            "type": "unique",
+            "values_recorded": false
+          },
+          {
+            "column_count": 2,
+            "definition_match": true,
+            "destination_key_count": 5,
+            "name": "uq_supabase_identity_provider_subject",
+            "overlap_count": 0,
+            "source_key_count": 2,
+            "type": "unique",
+            "values_recorded": false
+          }
+        ],
+        "destination_row_count": 5,
+        "source_row_count": 2,
+        "table": "supabase_identity_links",
+        "values_recorded": false
+      },
+      {
+        "common_constraint_count": 1,
+        "constraint_results": [
+          {
+            "column_count": 1,
+            "definition_match": true,
+            "destination_key_count": 5,
+            "name": "users_pkey",
+            "overlap_count": 0,
+            "source_key_count": 1468,
+            "type": "primary_key",
+            "values_recorded": false
+          }
+        ],
+        "destination_row_count": 5,
+        "source_row_count": 1468,
+        "table": "users",
+        "values_recorded": false
+      }
+    ],
+    "unique_enforced_index_overlap_count": 1,
+    "unique_index_results": [
+      {
+        "definition_results": [],
+        "destination_index_count": 0,
+        "overlap_count": 0,
+        "source_index_count": 0,
+        "table": "alembic_version",
+        "values_recorded": false
+      },
+      {
+        "definition_results": [],
+        "destination_index_count": 0,
+        "overlap_count": 0,
+        "source_index_count": 0,
+        "table": "anomaly_results",
+        "values_recorded": false
+      },
+      {
+        "definition_results": [
+          {
+            "columns": [
+              "candidate_id",
+              "job_id"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX uq_application_candidate_job ON public.applications USING btree (candidate_id, job_id)",
+            "destination_index_present": true,
+            "destination_key_count": 0,
+            "expression": false,
+            "name": "uq_application_candidate_job",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "source",
+            "source_index_present": true,
+            "source_key_count": 131,
+            "values_recorded": false
+          },
+          {
+            "columns": [
+              "candidate_id",
+              "job_id"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX uq_application_candidate_job ON public.applications USING btree (candidate_id, job_id)",
+            "destination_index_present": true,
+            "destination_key_count": 0,
+            "expression": false,
+            "name": "uq_application_candidate_job",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "destination",
+            "source_index_present": true,
+            "source_key_count": 131,
+            "values_recorded": false
+          }
+        ],
+        "destination_index_count": 1,
+        "overlap_count": 0,
+        "source_index_count": 1,
+        "table": "applications",
+        "values_recorded": false
+      },
+      {
+        "definition_results": [],
+        "destination_index_count": 0,
+        "overlap_count": 0,
+        "source_index_count": 0,
+        "table": "audit_logs",
+        "values_recorded": false
+      },
+      {
+        "definition_results": [
+          {
+            "columns": [
+              "user_id"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX candidate_profiles_user_id_key ON public.candidate_profiles USING btree (user_id)",
+            "destination_index_present": true,
+            "destination_key_count": 3,
+            "expression": false,
+            "name": "candidate_profiles_user_id_key",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "source",
+            "source_index_present": true,
+            "source_key_count": 710,
+            "values_recorded": false
+          },
+          {
+            "columns": [
+              "user_id"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX candidate_profiles_user_id_key ON public.candidate_profiles USING btree (user_id)",
+            "destination_index_present": true,
+            "destination_key_count": 3,
+            "expression": false,
+            "name": "candidate_profiles_user_id_key",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "destination",
+            "source_index_present": true,
+            "source_key_count": 710,
+            "values_recorded": false
+          }
+        ],
+        "destination_index_count": 1,
+        "overlap_count": 0,
+        "source_index_count": 1,
+        "table": "candidate_profiles",
+        "values_recorded": false
+      },
+      {
+        "definition_results": [
+          {
+            "columns": [
+              "user_id"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX employer_profiles_user_id_key ON public.employer_profiles USING btree (user_id)",
+            "destination_index_present": true,
+            "destination_key_count": 1,
+            "expression": false,
+            "name": "employer_profiles_user_id_key",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "source",
+            "source_index_present": true,
+            "source_key_count": 542,
+            "values_recorded": false
+          },
+          {
+            "columns": [
+              "user_id"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX employer_profiles_user_id_key ON public.employer_profiles USING btree (user_id)",
+            "destination_index_present": true,
+            "destination_key_count": 1,
+            "expression": false,
+            "name": "employer_profiles_user_id_key",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "destination",
+            "source_index_present": true,
+            "source_key_count": 542,
+            "values_recorded": false
+          }
+        ],
+        "destination_index_count": 1,
+        "overlap_count": 0,
+        "source_index_count": 1,
+        "table": "employer_profiles",
+        "values_recorded": false
+      },
+      {
+        "definition_results": [],
+        "destination_index_count": 0,
+        "overlap_count": 0,
+        "source_index_count": 0,
+        "table": "job_recommendations",
+        "values_recorded": false
+      },
+      {
+        "definition_results": [
+          {
+            "columns": [
+              "job_id",
+              "skill_id"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX uq_job_skill ON public.job_skills USING btree (job_id, skill_id)",
+            "destination_index_present": true,
+            "destination_key_count": 0,
+            "expression": false,
+            "name": "uq_job_skill",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "source",
+            "source_index_present": true,
+            "source_key_count": 1,
+            "values_recorded": false
+          },
+          {
+            "columns": [
+              "job_id",
+              "skill_id"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX uq_job_skill ON public.job_skills USING btree (job_id, skill_id)",
+            "destination_index_present": true,
+            "destination_key_count": 0,
+            "expression": false,
+            "name": "uq_job_skill",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "destination",
+            "source_index_present": true,
+            "source_key_count": 1,
+            "values_recorded": false
+          }
+        ],
+        "destination_index_count": 1,
+        "overlap_count": 0,
+        "source_index_count": 1,
+        "table": "job_skills",
+        "values_recorded": false
+      },
+      {
+        "definition_results": [],
+        "destination_index_count": 0,
+        "overlap_count": 0,
+        "source_index_count": 0,
+        "table": "jobs",
+        "values_recorded": false
+      },
+      {
+        "definition_results": [],
+        "destination_index_count": 0,
+        "overlap_count": 0,
+        "source_index_count": 0,
+        "table": "learning_roadmaps",
+        "values_recorded": false
+      },
+      {
+        "definition_results": [],
+        "destination_index_count": 0,
+        "overlap_count": 0,
+        "source_index_count": 0,
+        "table": "match_results",
+        "values_recorded": false
+      },
+      {
+        "definition_results": [],
+        "destination_index_count": 0,
+        "overlap_count": 0,
+        "source_index_count": 0,
+        "table": "ranking_results",
+        "values_recorded": false
+      },
+      {
+        "definition_results": [],
+        "destination_index_count": 0,
+        "overlap_count": 0,
+        "source_index_count": 0,
+        "table": "ranking_runs",
+        "values_recorded": false
+      },
+      {
+        "definition_results": [
+          {
+            "columns": [
+              "token_hash"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX ix_refresh_sessions_token_hash ON public.refresh_sessions USING btree (token_hash)",
+            "destination_index_present": true,
+            "destination_key_count": 0,
+            "expression": false,
+            "name": "ix_refresh_sessions_token_hash",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "source",
+            "source_index_present": true,
+            "source_key_count": 1769,
+            "values_recorded": false
+          },
+          {
+            "columns": [
+              "token_hash"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX refresh_sessions_token_hash_key ON public.refresh_sessions USING btree (token_hash)",
+            "destination_index_present": true,
+            "destination_key_count": 0,
+            "expression": false,
+            "name": "refresh_sessions_token_hash_key",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "source",
+            "source_index_present": true,
+            "source_key_count": 1769,
+            "values_recorded": false
+          },
+          {
+            "columns": [
+              "token_hash"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX ix_refresh_sessions_token_hash ON public.refresh_sessions USING btree (token_hash)",
+            "destination_index_present": true,
+            "destination_key_count": 0,
+            "expression": false,
+            "name": "ix_refresh_sessions_token_hash",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "destination",
+            "source_index_present": true,
+            "source_key_count": 1769,
+            "values_recorded": false
+          },
+          {
+            "columns": [
+              "token_hash"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX refresh_sessions_token_hash_key ON public.refresh_sessions USING btree (token_hash)",
+            "destination_index_present": true,
+            "destination_key_count": 0,
+            "expression": false,
+            "name": "refresh_sessions_token_hash_key",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "destination",
+            "source_index_present": true,
+            "source_key_count": 1769,
+            "values_recorded": false
+          }
+        ],
+        "destination_index_count": 2,
+        "overlap_count": 0,
+        "source_index_count": 2,
+        "table": "refresh_sessions",
+        "values_recorded": false
+      },
+      {
+        "definition_results": [],
+        "destination_index_count": 0,
+        "overlap_count": 0,
+        "source_index_count": 0,
+        "table": "reports",
+        "values_recorded": false
+      },
+      {
+        "definition_results": [
+          {
+            "columns": [
+              "resume_id"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX resume_extractions_resume_id_key ON public.resume_extractions USING btree (resume_id)",
+            "destination_index_present": true,
+            "destination_key_count": 0,
+            "expression": false,
+            "name": "resume_extractions_resume_id_key",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "source",
+            "source_index_present": true,
+            "source_key_count": 327,
+            "values_recorded": false
+          },
+          {
+            "columns": [
+              "resume_id"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX resume_extractions_resume_id_key ON public.resume_extractions USING btree (resume_id)",
+            "destination_index_present": true,
+            "destination_key_count": 0,
+            "expression": false,
+            "name": "resume_extractions_resume_id_key",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "destination",
+            "source_index_present": true,
+            "source_key_count": 327,
+            "values_recorded": false
+          }
+        ],
+        "destination_index_count": 1,
+        "overlap_count": 0,
+        "source_index_count": 1,
+        "table": "resume_extractions",
+        "values_recorded": false
+      },
+      {
+        "definition_results": [
+          {
+            "columns": [
+              "resume_id",
+              "skill_id"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX uq_resume_skill ON public.resume_skills USING btree (resume_id, skill_id)",
+            "destination_index_present": true,
+            "destination_key_count": 0,
+            "expression": false,
+            "name": "uq_resume_skill",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "source",
+            "source_index_present": true,
+            "source_key_count": 79,
+            "values_recorded": false
+          },
+          {
+            "columns": [
+              "resume_id",
+              "skill_id"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX uq_resume_skill ON public.resume_skills USING btree (resume_id, skill_id)",
+            "destination_index_present": true,
+            "destination_key_count": 0,
+            "expression": false,
+            "name": "uq_resume_skill",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "destination",
+            "source_index_present": true,
+            "source_key_count": 79,
+            "values_recorded": false
+          }
+        ],
+        "destination_index_count": 1,
+        "overlap_count": 0,
+        "source_index_count": 1,
+        "table": "resume_skills",
+        "values_recorded": false
+      },
+      {
+        "definition_results": [],
+        "destination_index_count": 0,
+        "overlap_count": 0,
+        "source_index_count": 0,
+        "table": "resumes",
+        "values_recorded": false
+      },
+      {
+        "definition_results": [
+          {
+            "columns": [
+              "skill_gap_result_id",
+              "skill_key"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX uq_skill_gap_confirmation_skill ON public.skill_gap_confirmations USING btree (skill_gap_result_id, skill_key)",
+            "destination_index_present": true,
+            "destination_key_count": 0,
+            "expression": false,
+            "name": "uq_skill_gap_confirmation_skill",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "source",
+            "source_index_present": true,
+            "source_key_count": 141,
+            "values_recorded": false
+          },
+          {
+            "columns": [
+              "skill_gap_result_id",
+              "skill_key"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX uq_skill_gap_confirmation_skill ON public.skill_gap_confirmations USING btree (skill_gap_result_id, skill_key)",
+            "destination_index_present": true,
+            "destination_key_count": 0,
+            "expression": false,
+            "name": "uq_skill_gap_confirmation_skill",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "destination",
+            "source_index_present": true,
+            "source_key_count": 141,
+            "values_recorded": false
+          }
+        ],
+        "destination_index_count": 1,
+        "overlap_count": 0,
+        "source_index_count": 1,
+        "table": "skill_gap_confirmations",
+        "values_recorded": false
+      },
+      {
+        "definition_results": [],
+        "destination_index_count": 0,
+        "overlap_count": 0,
+        "source_index_count": 0,
+        "table": "skill_gap_results",
+        "values_recorded": false
+      },
+      {
+        "definition_results": [
+          {
+            "columns": [
+              "canonical_name"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX ix_skills_canonical_name ON public.skills USING btree (canonical_name)",
+            "destination_index_present": true,
+            "destination_key_count": 0,
+            "expression": false,
+            "name": "ix_skills_canonical_name",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "source",
+            "source_index_present": true,
+            "source_key_count": 276,
+            "values_recorded": false
+          },
+          {
+            "columns": [
+              "skill_key"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX ix_skills_skill_key ON public.skills USING btree (skill_key)",
+            "destination_index_present": true,
+            "destination_key_count": 0,
+            "expression": false,
+            "name": "ix_skills_skill_key",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "source",
+            "source_index_present": true,
+            "source_key_count": 276,
+            "values_recorded": false
+          },
+          {
+            "columns": [
+              "canonical_name"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX ix_skills_canonical_name ON public.skills USING btree (canonical_name)",
+            "destination_index_present": true,
+            "destination_key_count": 0,
+            "expression": false,
+            "name": "ix_skills_canonical_name",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "destination",
+            "source_index_present": true,
+            "source_key_count": 276,
+            "values_recorded": false
+          },
+          {
+            "columns": [
+              "skill_key"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX ix_skills_skill_key ON public.skills USING btree (skill_key)",
+            "destination_index_present": true,
+            "destination_key_count": 0,
+            "expression": false,
+            "name": "ix_skills_skill_key",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "destination",
+            "source_index_present": true,
+            "source_key_count": 276,
+            "values_recorded": false
+          }
+        ],
+        "destination_index_count": 2,
+        "overlap_count": 0,
+        "source_index_count": 2,
+        "table": "skills",
+        "values_recorded": false
+      },
+      {
+        "definition_results": [
+          {
+            "columns": [
+              "provider",
+              "application_user_id"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX uq_supabase_identity_application_user ON public.supabase_identity_links USING btree (provider, application_user_id)",
+            "destination_index_present": true,
+            "destination_key_count": 5,
+            "expression": false,
+            "name": "uq_supabase_identity_application_user",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "source",
+            "source_index_present": true,
+            "source_key_count": 2,
+            "values_recorded": false
+          },
+          {
+            "columns": [
+              "provider",
+              "provider_subject"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX uq_supabase_identity_provider_subject ON public.supabase_identity_links USING btree (provider, provider_subject)",
+            "destination_index_present": true,
+            "destination_key_count": 5,
+            "expression": false,
+            "name": "uq_supabase_identity_provider_subject",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "source",
+            "source_index_present": true,
+            "source_key_count": 2,
+            "values_recorded": false
+          },
+          {
+            "columns": [
+              "provider",
+              "application_user_id"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX uq_supabase_identity_application_user ON public.supabase_identity_links USING btree (provider, application_user_id)",
+            "destination_index_present": true,
+            "destination_key_count": 5,
+            "expression": false,
+            "name": "uq_supabase_identity_application_user",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "destination",
+            "source_index_present": true,
+            "source_key_count": 2,
+            "values_recorded": false
+          },
+          {
+            "columns": [
+              "provider",
+              "provider_subject"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX uq_supabase_identity_provider_subject ON public.supabase_identity_links USING btree (provider, provider_subject)",
+            "destination_index_present": true,
+            "destination_key_count": 5,
+            "expression": false,
+            "name": "uq_supabase_identity_provider_subject",
+            "overlap_count": 0,
+            "partial": false,
+            "predicate_present": false,
+            "side": "destination",
+            "source_index_present": true,
+            "source_key_count": 2,
+            "values_recorded": false
+          }
+        ],
+        "destination_index_count": 2,
+        "overlap_count": 0,
+        "source_index_count": 2,
+        "table": "supabase_identity_links",
+        "values_recorded": false
+      },
+      {
+        "definition_results": [
+          {
+            "columns": [
+              "email"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX ix_users_email ON public.users USING btree (email)",
+            "destination_index_present": true,
+            "destination_key_count": 5,
+            "expression": false,
+            "name": "ix_users_email",
+            "overlap_count": 1,
+            "partial": false,
+            "predicate_present": false,
+            "side": "source",
+            "source_index_present": true,
+            "source_key_count": 1468,
+            "values_recorded": false
+          },
+          {
+            "columns": [
+              "email"
+            ],
+            "comparison_mode": "ordinary_columns",
+            "definition": "CREATE UNIQUE INDEX ix_users_email ON public.users USING btree (email)",
+            "destination_index_present": true,
+            "destination_key_count": 5,
+            "expression": false,
+            "name": "ix_users_email",
+            "overlap_count": 1,
+            "partial": false,
+            "predicate_present": false,
+            "side": "destination",
+            "source_index_present": true,
+            "source_key_count": 1468,
+            "values_recorded": false
+          }
+        ],
+        "destination_index_count": 1,
+        "overlap_count": 1,
+        "source_index_count": 1,
+        "table": "users",
+        "values_recorded": false
+      }
+    ],
+    "unique_key_overlap_count": 0,
+    "values_recorded": false
+  },
+  "status": "read_only_verified"
+}

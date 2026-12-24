@@ -1,0 +1,23 @@
+{
+  "phase": "17B-2B",
+  "status": "partial_hash_evidence_retained",
+  "retained_artifact_hashes": {
+    "evaluation/cloud_migration/schema_v1.sql": "642EC7B247C92E9D562F221E5BF7187DD1CA4B5281D99A14A67678EBC16D21D4",
+    "evaluation/cloud_migration/phase17b0_email_auth_tokens_reconciliation.sql": "AC8649EE67CADA47F5AE47A6F8CA518191A89F4A809186FE9A471794B515B9D5",
+    "migrations/versions/20261208_02_auth_sessions.py": "B9CA85344CE2052D4D7B5DBF0ED0BCC2CD78F9CBB47C9657D638C47F443AD9B0"
+  },
+  "postgres17": {
+    "server_version": "17.12",
+    "fresh_direct_path": "failed_expected_next_duplicate_at_20261208_03",
+    "snapshot_incremental_path": "passed_prior_phase",
+    "normalized_database_manifest": "not_retained_from_prior_disposable_run",
+    "database_cleanup": "completed"
+  },
+  "cloud_comparison": {
+    "read_only": true,
+    "cloud_mutations": false,
+    "full_definition_hash_comparison": "blocked_pending_retained_database_manifests",
+    "known_expected_difference": "email_auth_tokens_local_only"
+  },
+  "decision": "NO_GO_FOR_PRODUCTION_PARITY"
+}

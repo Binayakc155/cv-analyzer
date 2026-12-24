@@ -3,7 +3,7 @@
   "api_title": "CV Analyzer API",
   "api_version": "0.1.0",
   "base_url": "/",
-  "endpoint_count": 73,
+  "endpoint_count": 86,
   "groups": {
     "administrator": [
       {
@@ -491,6 +491,37 @@
       },
       {
         "method": "POST",
+        "path": "/api/v1/applications/{application_id}/shortlist",
+        "operation_id": "shortlist_application_api_v1_applications__application_id__shortlist_post",
+        "summary": "Shortlist Application",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "application_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Application Id"
+            }
+          }
+        ],
+        "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
         "path": "/api/v1/applications/{application_id}/withdraw",
         "operation_id": "withdraw_application_api_v1_applications__application_id__withdraw_post",
         "summary": "Withdraw Application",
@@ -741,6 +772,31 @@
       },
       {
         "method": "POST",
+        "path": "/api/v1/auth/forgot-password",
+        "operation_id": "forgot_password_api_v1_auth_forgot_password_post",
+        "summary": "Forgot Password",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [],
+        "parameters": [],
+        "request_body": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailAddressRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": [
+          "202",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
         "path": "/api/v1/auth/login",
         "operation_id": "login_api_v1_auth_login_post",
         "summary": "Login",
@@ -829,6 +885,61 @@
       },
       {
         "method": "POST",
+        "path": "/api/v1/auth/oauth/email",
+        "operation_id": "email_oauth_onboard_api_v1_auth_oauth_email_post",
+        "summary": "Email Oauth Onboard",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [],
+        "request_body": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/SupabaseEmailProvisionRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/oauth/google",
+        "operation_id": "google_oauth_onboard_api_v1_auth_oauth_google_post",
+        "summary": "Google Oauth Onboard",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [],
+        "request_body": null,
+        "responses": [
+          "200"
+        ]
+      },
+      {
+        "method": "POST",
         "path": "/api/v1/auth/refresh",
         "operation_id": "refresh_api_v1_auth_refresh_post",
         "summary": "Refresh",
@@ -874,6 +985,106 @@
         },
         "responses": [
           "201",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/registration-intent",
+        "operation_id": "registration_intent_api_v1_auth_registration_intent_post",
+        "summary": "Registration Intent",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [],
+        "parameters": [],
+        "request_body": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupabaseRegistrationIntentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/resend-verification",
+        "operation_id": "resend_verification_api_v1_auth_resend_verification_post",
+        "summary": "Resend Verification",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [],
+        "parameters": [],
+        "request_body": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailAddressRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": [
+          "202",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/reset-password",
+        "operation_id": "reset_password_route_api_v1_auth_reset_password_post",
+        "summary": "Reset Password Route",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [],
+        "parameters": [],
+        "request_body": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordResetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": [
+          "204",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/verify-email",
+        "operation_id": "verify_email_route_api_v1_auth_verify_email_post",
+        "summary": "Verify Email Route",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [],
+        "parameters": [],
+        "request_body": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailTokenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": [
+          "200",
           "422"
         ]
       },
@@ -1051,6 +1262,106 @@
           }
         ],
         "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    ],
+    "experimental-core-ai": [
+      {
+        "method": "POST",
+        "path": "/api/v1/experimental/core-ai/integrity/preview",
+        "operation_id": "integrity_preview_api_v1_experimental_core_ai_integrity_preview_post",
+        "summary": "Integrity Preview",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [],
+        "request_body": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExperimentalIntegrityRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/experimental/core-ai/ranking/{job_id}",
+        "operation_id": "experimental_ranking_api_v1_experimental_core_ai_ranking__job_id__post",
+        "summary": "Experimental Ranking",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "request_body": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExperimentalRankingRequest"
+              }
+            }
+          }
+        },
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/experimental/core-ai/screening/preview",
+        "operation_id": "screening_preview_api_v1_experimental_core_ai_screening_preview_post",
+        "summary": "Screening Preview",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [],
+        "request_body": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExperimentalScreeningRequest"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": [
           "200",
           "422"
@@ -1293,6 +1604,56 @@
           }
         ],
         "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/jobs/{job_id}/skills/{job_skill_id}",
+        "operation_id": "review_job_skill_api_v1_jobs__job_id__skills__job_skill_id__patch",
+        "summary": "Review Job Skill",
+        "roles": [
+          "employer"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "job_skill_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Skill Id"
+            }
+          }
+        ],
+        "request_body": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobRequirementReview"
+              }
+            }
+          }
+        },
         "responses": [
           "200",
           "422"
@@ -2200,6 +2561,46 @@
           }
         ],
         "request_body": null,
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/resumes/{resume_id}/replace",
+        "operation_id": "replace_resume_api_v1_resumes__resume_id__replace_put",
+        "summary": "Replace Resume",
+        "roles": [
+          "authenticated"
+        ],
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "resume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Resume Id"
+            }
+          }
+        ],
+        "request_body": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_replace_resume_api_v1_resumes__resume_id__replace_put"
+              }
+            }
+          }
+        },
         "responses": [
           "200",
           "422"

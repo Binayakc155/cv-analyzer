@@ -1,0 +1,12 @@
+{
+  "phase": "17B-3",
+  "status": "host_acl_verified_agent_credential_access_blocked",
+  "production_security_changed": false,
+  "acl_remediation": "pending_explicit_approval",
+  "cloud_project_security_tests": "not_executed",
+  "rls_disabled": false,
+  "tls_verification_disabled": false,
+  "real_data_used": false,
+  "service_keys_exposed": false,
+  "remaining_gate": "host_side_psql_schema_execution_and_cloud_tests"
+}

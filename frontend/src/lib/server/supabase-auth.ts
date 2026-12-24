@@ -9,7 +9,7 @@ export type SupabaseOAuthSession = SupabaseSession & { user?: { id?: string; ema
 type SupabaseOtpType = "email" | "recovery";
 
 export class SupabaseProviderError extends Error {
-  constructor(public readonly category: "configuration" | "network" | "invalid_credentials" | "invalid_session" | "rate_limited" | "provider_unavailable" | "invalid_response") {
+  constructor(public readonly category: "configuration" | "network" | "invalid_credentials" | "invalid_session" | "invalid_request" | "rate_limited" | "provider_unavailable" | "invalid_response") {
     super(category);
     this.name = "SupabaseProviderError";
   }
@@ -49,9 +49,8 @@ async function requestProvider(path: string, body?: Record<string, unknown>, acc
     // Supabase may answer an expired or unusable bearer token with 403.
     // Treat failures on bearer-token requests as session failures so the
     // recovery UI does not mislabel them as a provider outage.
-    if (response.status === 400 || response.status === 401 || response.status === 403) {
-      throw new SupabaseProviderError(accessToken ? "invalid_session" : "invalid_credentials");
-    }
+    if (response.status === 400) throw new SupabaseProviderError(accessToken ? "invalid_request" : "invalid_credentials");
+    if (response.status === 401 || response.status === 403) throw new SupabaseProviderError(accessToken ? "invalid_session" : "invalid_credentials");
     if (response.status === 429) throw new SupabaseProviderError("rate_limited");
     throw new SupabaseProviderError("provider_unavailable");
   }
@@ -76,6 +75,7 @@ export function supabaseErrorDetail(error: unknown, fallback: string) {
     case "configuration": return "Supabase authentication is not configured on the server.";
     case "invalid_credentials": return "Invalid email or password.";
     case "invalid_session": return "This recovery session is missing or expired.";
+    case "invalid_request": return "Supabase rejected the password update. Check the password requirements and try again.";
     case "rate_limited": return "Too many authentication attempts. Try again shortly.";
     case "network":
     case "provider_unavailable": return "Supabase authentication is temporarily unavailable.";
@@ -119,8 +119,16 @@ export async function supabaseExchangeRecoverySession(accessToken: string, refre
   return { access_token: accessToken, refresh_token: refreshToken };
 }
 
-export async function supabaseUpdatePassword(accessToken: string, password: string) {
-  await requestProvider("/auth/v1/user", { password }, accessToken, "PUT");
+export type SupabaseUser = { id: string; email?: string; email_confirmed_at?: string | null };
+
+export async function supabaseGetUser(accessToken: string) {
+  const user = await requestProvider("/auth/v1/user", undefined, accessToken, "GET") as SupabaseUser;
+  if (!user || typeof user.id !== "string") throw new SupabaseProviderError("invalid_response");
+  return user;
+}
+
+export async function supabaseUpdatePassword(accessToken: string, password: string, currentPassword?: string) {
+  await requestProvider("/auth/v1/user", { password, ...(currentPassword ? { current_password: currentPassword } : {}) }, accessToken, "PUT");
 }
 
 export function supabaseEmailRedirect(path: "/auth/confirm" | "/reset-password" | "/verify-email") {

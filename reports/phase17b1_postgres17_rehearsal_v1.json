@@ -1,0 +1,39 @@
+{
+  "phase": "17B-1",
+  "status": "isolated_rehearsal_complete_production_no_go",
+  "existing_targets_modified": false,
+  "cloud_mutations_performed": false,
+  "host": {
+    "host": "127.0.0.1",
+    "port": 5433,
+    "tcp_reachable": true,
+    "server_version": "17.12",
+    "credentials_loaded_child_process_only": true,
+    "credential_file_ignored": true,
+    "credential_file_tracked": false,
+    "runtime_acl_finding": "inherited_modify_access_for_sandbox_group_requires_review"
+  },
+  "rehearsal_databases": {
+    "created": 4,
+    "cleaned_up": true,
+    "names_are_disposable": true
+  },
+  "tests": {
+    "fresh_alembic_upgrade_head": "failed_expected_duplicate_refresh_sessions",
+    "snapshot_baseline_plus_20261211_10_11": "passed",
+    "final_catalog": {"tables": 24,"columns": 230,"constraints": 245,"indexes": 92,"triggers": 0,"alembic_revision":"20261211_11"},
+    "reconciliation_sql": "passed_after_conditional_supabase_role_fix",
+    "runtime_crud_grants": "passed",
+    "runtime_schema_create_denied": "passed",
+    "rls": "partial_standalone_roles_and_auth_context_not_reproducible",
+    "identity_provisioning_live_flow": "not_executed",
+    "backup_restore": "passed",
+    "backend_auth_regression": {"passed":10,"failed":0}
+  },
+  "changed_files": [
+    "PHASE17B1_POSTGRES17_REHEARSAL.md",
+    "reports/phase17b1_postgres17_rehearsal_v1.json",
+    "evaluation/cloud_migration/phase17b0_email_auth_tokens_reconciliation.sql"
+  ],
+  "decision": "NO_GO_FOR_PRODUCTION_PENDING_CLOUD_DEFINITION_DIFF_ACL_REVIEW_AND_APPROVAL"
+}

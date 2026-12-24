@@ -1,0 +1,85 @@
+{
+  "phase": "17D-post-failure-investigation",
+  "status": "investigation_complete",
+  "production_mutations_performed": false,
+  "production_recommendation": "NO-GO",
+  "failure": {
+    "reported_error": "destination_conflict:match_results",
+    "retained_sqlstate": null,
+    "retained_constraint_name": null,
+    "retained_conflicting_key_columns": [],
+    "classification": "historical_generic_executor_diagnostic",
+    "explanation": "The prior executor collapsed a missing post-insert row and any value-equivalence mismatch into the same destination_conflict message. No sanitized failure artifact retained the SQLSTATE or a constraint name, so the historical transient row state cannot be reconstructed from the repository."
+  },
+  "production_read_only_state_after_failure": {
+    "transaction_read_only": "on",
+    "server_version": "17.12",
+    "alembic_revision": "20261211_10",
+    "users": 5,
+    "identity_links": 5,
+    "match_results": 0,
+    "auth_users": 13,
+    "auth_http_status": 200,
+    "reports_storage_objects": 409,
+    "resumes_storage_objects": 0,
+    "storage_private": {
+      "reports": true,
+      "resumes": true
+    },
+    "database_rollback_evidence": "post-failure target remains at pre-migration application counts; no match_results rows persisted",
+    "storage_rollback_evidence": "read-only object inventory remains 409 reports and 0 resumes; no extra objects observed"
+  },
+  "match_results_catalog": {
+    "production_rows": 0,
+    "source_rows": 134,
+    "primary_key": {
+      "name": "match_results_pkey",
+      "columns": ["id"]
+    },
+    "non_primary_unique_indexes": 0,
+    "non_unique_indexes": [
+      "ix_match_results_application_id",
+      "ix_match_results_job_id",
+      "ix_match_results_resume_id"
+    ],
+    "foreign_keys": [
+      "fk_match_results_job_id",
+      "fk_match_results_resume_id",
+      "match_results_application_id_fkey"
+    ],
+    "non_internal_triggers": 0,
+    "rls_enabled": true,
+    "policy_count": 1,
+    "nan_columns": {}
+  },
+  "why_preflight_missed_it": {
+    "conflict_scanner_primary_key_overlaps": 0,
+    "conflict_scanner_unique_index_overlaps": 0,
+    "reason": "The scanner checks persistent pre-existing PK/unique-key overlap before migration; it did not exercise the executor's INSERT ... ON CONFLICT DO NOTHING followed by row-equivalence verification and did not preserve transient failure diagnostics."
+  },
+  "backup_based_disposable_rehearsal": {
+    "production_archive": ".tmp/phase17c1-backup/20261218003509/production_public/public_data.dump",
+    "target_server_version": "17.12",
+    "target_initial_revision": "20261211_10",
+    "first_pass": "passed",
+    "second_pass": "passed",
+    "idempotent_second_pass": true,
+    "match_results_rows_copied": 134,
+    "migrated_table_count": 21,
+    "final_users": 1472,
+    "foreign_key_validation_failures": 0,
+    "uuid_sets_preserved": true,
+    "transaction_rollback_verified": true,
+    "disposable_database_cleanup": true,
+    "production_mutations_performed": false
+  },
+  "approved_conflicts": {
+    "identity_quarantine": 1,
+    "quarantined_dependent_candidate_profiles": 1,
+    "unresolved_non_quarantine_conflicts": 0
+  },
+  "remaining_blockers": [
+    "Historical destination_conflict lacks retained SQLSTATE/constraint/key evidence and is not reproducible against the approved production backup.",
+    "Production migration must remain stopped until a new execution package explicitly accepts the backup-based replay evidence and records the historical diagnostic limitation."
+  ]
+}

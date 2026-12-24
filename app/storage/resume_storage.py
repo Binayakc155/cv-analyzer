@@ -2,12 +2,14 @@ from __future__ import annotations
 
 import hashlib
 import io
+import tempfile
 import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 from uuid import UUID, uuid4
 
 from app.config import get_settings
+from app.storage.backend import StorageBackendError, cache_bytes, get_supabase_storage, using_supabase_storage
 
 ALLOWED_EXTENSIONS = {".pdf", ".docx", ".txt"}
 ALLOWED_MIME_TYPES = {"application/pdf", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "text/plain", "application/octet-stream"}
@@ -92,13 +94,30 @@ def store_stream(stream, *, owner_id: UUID, filename: str, content_type: str | N
             raise StorageValidationError("Resume file is empty")
         validate_signature(target, extension)
         mime = content_type or {".pdf": "application/pdf", ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document", ".txt": "text/plain"}[extension]
-        return StoredResume(str(target.relative_to(storage_root())), target, size, hasher.hexdigest(), extension, mime)
+        relative = str(target.relative_to(storage_root()))
+        if using_supabase_storage():
+            remote_path = f"candidate/{owner_id}/{target.name}"
+            try:
+                get_supabase_storage().put(settings.supabase_storage_resumes_bucket, remote_path, target.read_bytes(), mime)
+            except StorageBackendError:
+                raise StorageValidationError("Resume could not be stored")
+            target.unlink(missing_ok=True)
+            relative = remote_path
+        return StoredResume(relative, target, size, hasher.hexdigest(), extension, mime)
     except Exception:
         target.unlink(missing_ok=True)
         raise
 
 
 def resolve_storage_path(relative_path: str) -> Path:
+    if using_supabase_storage():
+        if not relative_path.startswith("candidate/") or ".." in Path(relative_path).parts:
+            raise FileNotFoundError("Stored resume is unavailable")
+        try:
+            content = get_supabase_storage().get(get_settings().supabase_storage_resumes_bucket, relative_path)
+            return cache_bytes("resume-", content, Path(relative_path).suffix)
+        except StorageBackendError as exc:
+            raise FileNotFoundError("Stored resume is unavailable") from exc
     root = storage_root()
     candidate = (root / relative_path).resolve()
     if root not in candidate.parents or not candidate.is_file():
@@ -107,6 +126,14 @@ def resolve_storage_path(relative_path: str) -> Path:
 
 
 def delete_stored_file(relative_path: str) -> None:
+    if using_supabase_storage():
+        if not relative_path.startswith("candidate/") or ".." in Path(relative_path).parts:
+            return
+        try:
+            get_supabase_storage().delete(get_settings().supabase_storage_resumes_bucket, relative_path)
+        except StorageBackendError:
+            return
+        return
     try:
         resolve_storage_path(relative_path).unlink(missing_ok=True)
     except FileNotFoundError:

@@ -8,8 +8,8 @@ from sqlalchemy.orm import Session
 
 from app.api.dependencies import get_current_user
 from app.database.session import get_db
-from app.models import EmployerProfile, Job, JobRecommendation, JobSkill, LearningRoadmap, Report, SkillGapResult, User
-from app.schemas.skill import ExtractionResponse, JobCreateRequest, JobRead, JobUpdateRequest
+from app.models import EmployerProfile, Job, JobRecommendation, JobSkill, LearningRoadmap, RankingRun, Report, SkillGapResult, User
+from app.schemas.skill import ExtractionResponse, JobCreateRequest, JobRead, JobRequirementReview, JobUpdateRequest
 from app.services.skill_service import analyze_text, persist_job_requirements, sync_taxonomy
 
 router = APIRouter(prefix="/api/v1/jobs", tags=["jobs"])
@@ -70,6 +70,8 @@ def update_job(job_id: UUID, payload: JobUpdateRequest, user: User = Depends(get
     if changed:
         job.content_version += 1
         session.query(JobSkill).filter(JobSkill.job_id == job.id).delete(synchronize_session=False)
+        for ranking_run in session.scalars(select(RankingRun).where(RankingRun.job_id == job.id, RankingRun.status != "stale")).all():
+            ranking_run.status = "stale"
         for recommendation in session.scalars(select(JobRecommendation).where(JobRecommendation.job_id == job.id, JobRecommendation.stale.is_(False))).all():
             recommendation.stale = True
             recommendation.stale_reason = "Job content or publication state changed"
@@ -120,4 +122,19 @@ def extract_job_requirements(job_id: UUID, user: User = Depends(get_current_user
 def get_job_skills(job_id: UUID, user: User = Depends(get_current_user), session: Session = Depends(get_db)):
     job = get_job(job_id, user, session)
     rows = list(session.scalars(select(JobSkill).where(JobSkill.job_id == job.id)).all())
-    return [{"skill_id": row.skill_id, "requirement_type": row.requirement_type, "verification_status": row.verification_status} for row in rows]
+    return [{"id": row.id, "skill_id": row.skill_id, "canonical_name": row.skill.canonical_name if row.skill else None, "requirement_type": row.requirement_type, "verification_status": row.verification_status} for row in rows]
+
+
+@router.patch("/{job_id}/skills/{job_skill_id}")
+def review_job_skill(job_id: UUID, job_skill_id: UUID, payload: JobRequirementReview, user: User = Depends(get_current_user), session: Session = Depends(get_db)):
+    job = owned_job(job_id, user, session)
+    row = session.scalar(select(JobSkill).where(JobSkill.id == job_skill_id, JobSkill.job_id == job.id))
+    if row is None:
+        raise HTTPException(status_code=404, detail="Job requirement not found")
+    if payload.verification_status == "confirmed" and payload.requirement_type is None and row.requirement_type not in {"mandatory", "preferred", "optional"}:
+        raise HTTPException(status_code=422, detail="Choose mandatory, preferred or optional before confirming this requirement")
+    if payload.requirement_type is not None:
+        row.requirement_type = payload.requirement_type
+    row.verification_status = payload.verification_status
+    session.flush()
+    return {"id": row.id, "skill_id": row.skill_id, "canonical_name": row.skill.canonical_name if row.skill else None, "requirement_type": row.requirement_type, "verification_status": row.verification_status}

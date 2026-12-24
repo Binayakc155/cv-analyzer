@@ -1,0 +1,82 @@
+{
+  "phase": "17A",
+  "status": "audit_complete_no_go",
+  "read_only": true,
+  "cloud_mutations_performed": false,
+  "cloud_database_writes": false,
+  "supabase_project": {
+    "project_ref": "webmgxidfqqiviconzhg",
+    "name": "cv-analyzer-ai",
+    "status": "ACTIVE_HEALTHY",
+    "region": "ap-northeast-1",
+    "postgresql_version": "17.12.0.002"
+  },
+  "local_database": {
+    "database": "cv_analyzer",
+    "role": "cv_analyzer_app",
+    "postgresql_version": "19.0",
+    "public_tables": 24,
+    "public_columns": 230,
+    "foreign_keys": 37,
+    "constraints": 245,
+    "indexes": 92,
+    "triggers": 0,
+    "rls_tables": 2,
+    "alembic_revision": "20261211_11",
+    "extensions": ["plpgsql"]
+  },
+  "cloud_database": {
+    "database": "postgres",
+    "observed_role": "postgres",
+    "postgresql_version": "17.12",
+    "public_tables": 23,
+    "public_columns": 222,
+    "foreign_keys": 36,
+    "constraints": 235,
+    "indexes": 85,
+    "triggers": 0,
+    "rls_tables": 23,
+    "alembic_revision": "20261211_10",
+    "row_counts": {
+      "users": 5,
+      "candidate_profiles": 3,
+      "employer_profiles": 1,
+      "supabase_identity_links": 5
+    },
+    "missing_from_local_target_or_drift": ["email_auth_tokens"],
+    "extensions_observed": ["pgcrypto", "pg_stat_statements", "plpgsql", "supabase_vault", "uuid-ossp"]
+  },
+  "migration": {
+    "history_reconciled": false,
+    "clean_upgrade_safe": false,
+    "known_issue": "initial revision reflects current ORM metadata and later revisions add already-present columns",
+    "next_required": "approved PostgreSQL 17 baseline/snapshot or separately reviewed migration-history repair"
+  },
+  "identity_strategy": {
+    "retain_supabase_identity_links": true,
+    "link_key": "immutable provider subject",
+    "email_only_linking": false,
+    "public_default_role": "candidate",
+    "admin_employer_public_assignment": false
+  },
+  "security": {
+    "cloud_rls": "23/23 enabled",
+    "security_advisor_warning": "leaked_password_protection_disabled",
+    "performance_advisor": "2 unindexed foreign keys, 1 duplicate index, informational unused indexes",
+    "health_advisor": "no findings",
+    "runtime_env_permission_issue": true,
+    "secrets_in_report": false
+  },
+  "models": {
+    "verified_local_artifacts": 71,
+    "offline_cpu_cases_passed": "13/13",
+    "cloud_model_migration_performed": false
+  },
+  "phase17b_gate": "blocked_pending_alembic_reconciliation_schema_diff_and_runtime_role_plan",
+  "manual_approvals_required": [
+    "Alembic baseline/snapshot strategy",
+    "email_auth_tokens cloud scope",
+    "runtime environment file access repair",
+    "non-production cloud rehearsal with explicit migration gate"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "credentials_or_tokens_recorded": false,
+  "errors": [],
+  "generated_at": "2026-12-17T19:24:59.807073+00:00",
+  "local": {
+    "classification": {
+      "identity_mapped_records": 2,
+      "known_repository_seed_basis": "seed_database.py exact fictional records plus role/profile fields; not email-only",
+      "known_repository_seed_records": 2,
+      "known_seed_and_identity_overlap": 0,
+      "reason_unclassified": "The application users schema has no source/import/seed provenance columns; training and evaluation datasets are separate repository artifacts.",
+      "records_classifiable_by_available_provenance": 4,
+      "records_without_source_provenance": 1464,
+      "source_like_columns_found": [],
+      "training_or_evaluation_users_identifiable": 0
+    },
+    "connection": {
+      "alembic_revision": "20261211_11",
+      "server_version": "19.0",
+      "target": "local"
+    },
+    "users": {
+      "by_role": {
+        "administrator": 216,
+        "candidate": 710,
+        "employer": 542
+      },
+      "by_status": {
+        "active": 1308,
+        "disabled": 160
+      },
+      "candidate_profile_users": 710,
+      "employer_profile_users": 542,
+      "identity_mapped_users": 2,
+      "password_hash_absent": 4,
+      "password_hash_present": 1464,
+      "total": 1468,
+      "users_with_resumes": 327
+    }
+  },
+  "phase": "17C-final-readiness",
+  "production": {
+    "auth_api": {
+      "auth_users": 13,
+      "banned_auth_users": 0,
+      "confirmed_auth_users": 13,
+      "http_status": 200
+    },
+    "database": {
+      "alembic_revision": "20261211_10",
+      "candidate_profiles": 3,
+      "employer_profiles": 1,
+      "identity_links": 5,
+      "server_version": "17.12",
+      "users": 5
+    },
+    "identity_reconciliation": {
+      "application_users_without_identity_link": 0,
+      "duplicate_application_mapping_groups": 0,
+      "duplicate_identity_groups": 0,
+      "links_without_auth_user": 1,
+      "mapped_auth_users": 4,
+      "orphan_identity": {
+        "application_role_counts": {
+          "candidate": 1
+        },
+        "application_status_counts": {
+          "active": 1
+        },
+        "cross_project_subject_check": "not_verifiable_without_authorized_access_to_another_project",
+        "current_project_auth_match": false,
+        "deleted_auth_identity_origin_check": "not_verifiable_from_current_project; stale-subject origin remains undetermined",
+        "dependent_foreign_keys_checked": 6,
+        "dependent_record_counts": [
+          {
+            "foreign_key_column": "user_id",
+            "orphan_accounts_with_rows": 1,
+            "rows_referencing_orphan_accounts": 1,
+            "table": "public.candidate_profiles"
+          },
+          {
+            "foreign_key_column": "application_user_id",
+            "orphan_accounts_with_rows": 1,
+            "rows_referencing_orphan_accounts": 1,
+            "table": "public.supabase_identity_links"
+          }
+        ],
+        "mapping_application_user_missing_count": 0,
+        "orphan_mapping_count": 1,
+        "provider_counts": {
+          "supabase": 1
+        },
+        "raw_application_ids_recorded": false,
+        "raw_subjects_recorded": false
+      },
+      "provider_subjects_compared_in_memory": true,
+      "raw_subjects_recorded": false,
+      "supabase_identity_links": 5,
+      "unmapped_auth_users": 9
+    }
+  },
+  "production_mutations_performed": false,
+  "repository_evidence": {
+    "application_user_schema_has_explicit_provenance": false,
+    "classification_is_not_email_only": true,
+    "seed_script": "scripts/seed_database.py",
+    "seed_script_sha256": "F617F8B7199C2C422DD145596C8D90E61C510100568E933CA85DB3DC2F54CBF6"
+  },
+  "status": "read_only_verified"
+}

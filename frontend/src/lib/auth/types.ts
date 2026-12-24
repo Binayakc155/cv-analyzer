@@ -6,6 +6,9 @@ export type AuthUser = {
   role: AuthRole;
   status: string;
   created_at: string;
+  display_name?: string | null;
+  location?: string | null;
+  organization_name?: string | null;
 };
 
 export type RegisterInput = {

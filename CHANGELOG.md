@@ -1,5 +1,59 @@
 # Changelog
 
+## 2026-12-18 — Candidate screening ranking workflow
+
+- Added employer confirmation controls for extracted job requirements.
+- Passed confirmed requirements into the existing ranking artifacts without
+  bypassing resume-evidence review gates.
+- Added ranked-versus-review-only screening sections, sorting controls,
+  candidate evidence summaries and aligned report ordering.
+- Added focused evidence-gating regression tests and regenerated the OpenAPI
+  contract.
+
+## 2026-12-17 — Phase 17D blocker-resolution continuation
+
+- Fixed the isolated merge rehearsal's JSONB adaptation failure by adding the
+  shared `scripts/phase17d_migration_adapters.py` Psycopg `Jsonb` adapter and
+  routing `jobs.extraction_data` through it. Added adapter regression tests and
+  made the approval-gated production package validate the same shared path.
+- Added explicit RLS policy-count reconciliation. The snapshot/cloud evidence
+  discrepancy remains a NO-GO blocker; no generic policies or production RLS
+  changes were introduced.
+- Recorded the authorized read-only production conflict scan: zero primary-key
+  overlaps and zero unique-key overlaps; no production mutation occurred.
+- Added `scripts/phase17d_merge_rehearsal.py` for a disposable PostgreSQL 17
+  host-side rehearsal of the 20261211_10 baseline, additive
+  `email_auth_tokens` reconciliation, explicit UUID identity mapping,
+  transactional conflict rejection and idempotent repeat behavior.
+- Added regression coverage for randomized pg_dump restriction guards and
+  loopback-only rehearsal configuration. Focused regression tests and offline
+  package validation pass. Production remains NO-GO pending the protected host
+  rehearsal and unresolved security/storage decisions.
+- Added `evaluation/cloud_migration/security_manifest_20261211_11.json`, the
+  read-only `scripts/phase17d_security_manifest.py` cloud-catalog extractor,
+  and the disposable PostgreSQL 17 security replay
+  `scripts/phase17d_security_rehearsal.py`. The package now distinguishes the
+  original and rehearsal project references and records the exact read-only
+  rehearsal catalog: 24 RLS-enabled tables, 23 policies, 92 runtime table
+  grants, zero Data API-role table grants, and the observed default ACLs.
+  The replay supports catalog-listed Supabase-managed role dependencies while
+  failing closed for unknown roles; only the authorized host replay remains
+  required before the RLS parity blocker can close.
+
+## 2026-12-17 — Phase 17C final readiness update
+
+- Recorded the authorized host-reported PostgreSQL 19-to-17 restore as passed: exit code 0, PostgreSQL 17.12, 24 tables, 230 columns, 37 foreign keys, 92 indexes, 1,452 users, 2 identity mappings, checksum re-verification and disposable cleanup. The ACL-protected evidence remains host-scoped.
+- Corrected the read-only production readiness collector to force `sslmode=verify-full` with the validated CA when the URI omits a TLS query parameter; explicit weaker modes remain rejected.
+- Hardened the schema-definition comparator to remove randomized `\\restrict`/`\\unrestrict` dump guards, preserve `CREATE SCHEMA public`, handle concatenated guard lines, and distinguish four explicit `CREATE INDEX` statements from the catalog's constraint-backed index total. Added parser regression coverage; an authorized host rerun remains required.
+- Added aggregate-only orphan identity diagnostics for provider, application role/status, and dependent-record counts without recording subjects or UUIDs. The known one-link orphan remains unchanged and excluded from migration. Production migration remains NO-GO pending the host reruns, provenance decisions, hosted configuration review, and server-key rotation.
+
+## 2026-12-17 — Phase 17D production migration package
+
+- Prepared a local-only migration manifest for all 1,452 application users and 24 source tables; no production connection or mutation was performed.
+- Recorded storage integrity aggregates: 325 resume references with 253 missing files, 76 local resume files, 487 report references, and 511 local report files. No private paths, row values, credentials, or file contents were recorded.
+- Added controlled account activation, package validation, plan-only execution, and rollback wrappers. Existing Auth users, identity mappings, disabled statuses, administrator boundaries, HttpOnly cookies, CSRF, RLS, and human-review controls remain preserved.
+- Phase 17D remains **NO-GO** pending key rotation, conflict scanning, orphan disposition, missing-file resolution, hosted Auth/SMTP review, Storage approval, and separate production execution approval.
+
 ## Phase 17A.3 - Find Jobs and unified AI compatibility
 
 - Added a unified candidate Find Jobs experience using actual published jobs and existing local AI APIs.
@@ -632,3 +686,42 @@
 - Restored local-demo startup flags for local JWT authentication and local PostgreSQL.
 - Disabled cloud/OAuth/email-auth paths in the active local launcher while preserving their implementation files.
 - Added local restoration and feature-readiness reports.
+
+## 2026-12-17 — Phase 17C-0 production migration preparation
+
+- Completed read-only discovery of the original Supabase production project `webmgxidfqqiviconzhg`.
+- Reconfirmed the non-empty production inventory, PostgreSQL 17.12 target, Alembic `20261211_10`, explicit identity mappings, backend-only RLS/grants, and absence of Supabase Storage objects.
+- Recorded the exact additive `email_auth_tokens` difference against the validated `20261211_11` schema without applying it.
+- Reviewed the existing Supabase Auth BFF, JWKS verification, role authorization, HttpOnly/CSRF session handling, local rollback authentication, and local filesystem storage boundaries.
+- Production migration remains NO-GO pending a fresh production backup, hosted Auth/SMTP configuration snapshot, local catalog credential verification, identity/storage plan, and explicit approval at the production mutation checkpoint. No production mutation was performed.
+
+## 2026-12-17 — Phase 17C-1 backup and migration readiness
+
+- Reconciled production Auth/application identity counts read-only and confirmed explicit identity mappings have no duplicate or broken application links.
+- Added a fail-closed host-side backup and isolated PostgreSQL 17 restore runner; it requires verified TLS, protected ignored credentials, and a loopback-only disposable restore target.
+- The managed environment rejected execution because protected production-data backup requires elevated host access. No backup or production mutation was claimed or performed; production remains NO-GO.
+
+## 2026-12-17 - Phase 17C-1 host execution review and Phase 17C-2 preparation
+
+- The authorized host reported successful fresh backup, isolated PostgreSQL 17 restore verification, and disposable PostgreSQL 17 rehearsal completion. The protected evidence files remain unreadable to the managed agent, so hashes, restore inventories, cleanup flags, and PostgreSQL 19-to-17 compatibility are not claimed as independently verified.
+- Added a sanitized evidence extractor that prints only statuses, counts, archive sizes, SHA-256 values, and cleanup booleans; it never prints credentials, tokens, rows, or native command output.
+- Prepared the Phase 17C-2 production runbook and machine-readable approval gates for the additive `20261211_10` -> `20261211_11` `email_auth_tokens` migration. No production schema, data, Auth, Storage, role, grant, RLS, SMTP, or configuration mutation was performed.
+- Preserved the identity discrepancy gate, local-auth rollback dependency decision, private local storage boundary, and production NO-GO status.
+
+## 2026-12-17 - Phase 17C final readiness
+
+- Added read-only local user classification and aggregate Auth/provider-subject reconciliation tooling with no email-only linking and no credential/token output.
+- Added the protected local PostgreSQL 19 archive to disposable PostgreSQL 17 compatibility mode and recorded parser/self-test results without claiming a blocked host restore as passed.
+- Added the consolidated production readiness report, proposed additive `email_auth_tokens` operation, data/identity strategy, rollback boundaries, and final NO-GO checkpoint.
+
+## 2026-12-17 - Phase 17D blocker resolution
+
+- Repaired the Phase 17D production conflict scanner to reuse the verified
+  Phase 17C connection, TLS, project-target, and local password-loading path.
+- Added focused regression coverage and read-only storage recovery/key-rotation
+  preflights without exposing credentials or private file paths.
+- Confirmed 253 resume references remain unrecoverable in the approved local
+  roots; no file or production mutation was performed.
+- Kept the isolated merge rehearsal and production execution blocked pending
+  authorized host conflict scanning, key rotation, storage decisions, and
+  final approval.

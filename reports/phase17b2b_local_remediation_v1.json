@@ -1,0 +1,31 @@
+{
+  "phase": "17B-2B",
+  "status": "snapshot_path_verified_direct_history_chain_still_blocked",
+  "safety": {
+    "postgresql19_modified": false,
+    "supabase_modified": false,
+    "active_connection_switched": false,
+    "acl_mutation_performed": false,
+    "cloud_project_created": false
+  },
+  "historical_migration": {
+    "20261208_02_refresh_sessions_validation": "implemented_and_verified_for_complete_existing_object",
+    "previous_database_compatibility": "expected_preserved; complete existing object validates",
+    "direct_fresh_alembic_upgrade": "blocked_at_20261208_03_resumes_file_size_bytes_duplicate",
+    "supported_clean_install": "schema_snapshot_20261208_09_plus_incremental_20261211_10_and_20261211_11",
+    "incremental_snapshot_path": "passed_prior_phase"
+  },
+  "evidence_hashes": {
+    "schema_snapshot_v1": "642EC7B247C92E9D562F221E5BF7187DD1CA4B5281D99A14A67678EBC16D21D4",
+    "email_auth_reconciliation_sql": "AC8649EE67CADA47F5AE47A6F8CA518191A89F4A809186FE9A471794B515B9D5",
+    "revision_20261208_02": "B9CA85344CE2052D4D7B5DBF0ED0BCC2CD78F9CBB47C9657D638C47F443AD9B0"
+  },
+  "acl": {
+    "rehearsal_ignored_untracked": true,
+    "rehearsal_inherited_modify_access": true,
+    "cloud_runtime_acl": "access_denied_not_verified",
+    "approval_required_before_change": true
+  },
+  "regression": {"focused_auth_tests_passed": 10, "git_diff_check": "passed"},
+  "decision": "NO_GO_FOR_PRODUCTION_MIGRATION"
+}

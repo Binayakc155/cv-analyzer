@@ -1,0 +1,10 @@
+{
+  "deletion_or_merge_performed": false,
+  "email_only_linking_used": false,
+  "generated_at": "2026-12-17T12:51:03.972913+00:00",
+  "local_identity_link_count": 2,
+  "phase": "17D-orphan-identity-quarantine",
+  "policy": "Keep the existing mapping and dependent candidate data unchanged; reject login for the orphan subject until an explicit provider-subject ownership decision is recorded.",
+  "production_mutations_performed": false,
+  "status": "blocked_quarantine_pending_ownership_verification"
+}

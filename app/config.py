@@ -61,6 +61,12 @@ class Settings(BaseModel):
     max_extraction_concurrency: int = 1
     report_storage_root: str = ".data/reports"
     max_report_bytes: int = 20 * 1024 * 1024
+    storage_backend: str = "local"
+    supabase_storage_server_key: str = ""
+    supabase_storage_resumes_bucket: str = "resumes"
+    supabase_storage_reports_bucket: str = "reports"
+    supabase_storage_signed_url_ttl_seconds: int = 300
+    supabase_storage_timeout_seconds: int = 10
     # Phase 14H-1 research integration is opt-in and disabled by default.
     experimental_core_ai_enabled: bool = False
     experimental_screening_enabled: bool = False
@@ -72,9 +78,8 @@ class Settings(BaseModel):
     def runtime_database_password(self) -> str:
         """Return only the scoped runtime password for the selected target."""
         if self.database_target.strip().lower() in {"cloud", "supabase"}:
-            configured = self.cloud_database_password or os.getenv("POSTGRES_APP_PASSWORD", "")
-            if configured:
-                return configured
+            if self.cloud_database_password:
+                return self.cloud_database_password
             embedded = self.cloud_database_url or self.database_url
             parsed = urlsplit(embedded.replace("postgresql+psycopg", "postgresql", 1)) if embedded else None
             return parsed.password if parsed and parsed.password else ""
@@ -182,6 +187,23 @@ class Settings(BaseModel):
             if not self.auth_email_base_url.startswith("https://"):
                 raise RuntimeError("AUTH_EMAIL_BASE_URL must use HTTPS in production")
 
+    def validate_storage_configuration(self) -> None:
+        backend = self.storage_backend.strip().lower()
+        if backend not in {"local", "supabase"}:
+            raise RuntimeError("STORAGE_BACKEND must be local or supabase")
+        if backend != "supabase":
+            return
+        if not self.supabase_url.startswith("https://"):
+            raise RuntimeError("SUPABASE_URL must use HTTPS for Supabase Storage")
+        if not self.supabase_storage_server_key:
+            raise RuntimeError("SUPABASE_STORAGE_SERVER_KEY is required for Supabase Storage")
+        if self.supabase_storage_server_key == self.supabase_publishable_key:
+            raise RuntimeError("Supabase Storage server key must not be the browser publishable key")
+        if not self.supabase_storage_resumes_bucket or not self.supabase_storage_reports_bucket:
+            raise RuntimeError("Supabase Storage bucket names are required")
+        if not 60 <= self.supabase_storage_signed_url_ttl_seconds <= 900:
+            raise RuntimeError("Supabase Storage signed URL TTL must be between 60 and 900 seconds")
+
     @classmethod
     def from_environment(cls) -> "Settings":
         if load_dotenv is not None:
@@ -270,6 +292,12 @@ class Settings(BaseModel):
             "max_extraction_concurrency": int(os.getenv("MAX_EXTRACTION_CONCURRENCY", "1")),
             "report_storage_root": os.getenv("REPORT_STORAGE_ROOT", ".data/reports"),
             "max_report_bytes": int(os.getenv("MAX_REPORT_BYTES", str(20 * 1024 * 1024))),
+            "storage_backend": os.getenv("STORAGE_BACKEND", "local").strip().lower(),
+            "supabase_storage_server_key": os.getenv("SUPABASE_STORAGE_SERVER_KEY", "").strip(),
+            "supabase_storage_resumes_bucket": os.getenv("SUPABASE_STORAGE_RESUMES_BUCKET", "resumes").strip(),
+            "supabase_storage_reports_bucket": os.getenv("SUPABASE_STORAGE_REPORTS_BUCKET", "reports").strip(),
+            "supabase_storage_signed_url_ttl_seconds": int(os.getenv("SUPABASE_STORAGE_SIGNED_URL_TTL_SECONDS", "300")),
+            "supabase_storage_timeout_seconds": int(os.getenv("SUPABASE_STORAGE_TIMEOUT_SECONDS", "10")),
             "experimental_core_ai_enabled": os.getenv("EXPERIMENTAL_CORE_AI_ENABLED", "false").lower() in {"1", "true", "yes", "on"},
             "experimental_screening_enabled": os.getenv("EXPERIMENTAL_SCREENING_ENABLED", "false").lower() in {"1", "true", "yes", "on"},
             "experimental_integrity_enabled": os.getenv("EXPERIMENTAL_INTEGRITY_ENABLED", "false").lower() in {"1", "true", "yes", "on"},

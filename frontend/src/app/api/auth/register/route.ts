@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { authCookies, backendRequest, jsonBody, safeDetail } from "@/lib/server/backend";
-import { setSessionCookies } from "@/lib/server/cookies";
+import { clearRegistrationProofCookie, setRegistrationProofCookie, setSessionCookies } from "@/lib/server/cookies";
 import { csrfValid } from "@/lib/server/csrf";
 import { isSupabaseAuthMode, SupabaseProviderError, supabaseEmailRedirect, supabaseErrorDetail, supabasePasswordSignUp } from "@/lib/server/supabase-auth";
 
@@ -12,15 +12,28 @@ export async function POST(request: NextRequest) {
   const payload = await request.json();
   if (payload.role !== "candidate" && payload.role !== "employer") return NextResponse.json({ detail: "Only candidate or employer registration is available." }, { status: 422 });
   if (isSupabaseAuthMode()) {
-    if (payload.role !== "candidate") return NextResponse.json({ detail: "Cloud self-registration is limited to candidate accounts." }, { status: 403 });
     try {
-      const tokens = await supabasePasswordSignUp(String(payload.email || ""), String(payload.password || ""), supabaseEmailRedirect("/auth/confirm"));
-      if (!tokens) return NextResponse.json({ verification_required: true, message: "Check your email to confirm your account before signing in." }, { status: 201 });
-      const mapped = await backendRequest("/api/v1/auth/oauth/email", { method: "POST", headers: { Authorization: `Bearer ${tokens.access_token}` } });
+      const intentResponse = await backendRequest("/api/v1/auth/registration-intent", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: payload.email, role: payload.role, display_name: payload.display_name, organization_name: payload.organization_name }) });
+      const intentBody = await jsonBody(intentResponse) as { registration_proof?: string };
+      if (!intentResponse.ok || !intentBody.registration_proof) return NextResponse.json({ detail: safeDetail(intentBody, "Unable to prepare the verified registration.") }, { status: intentResponse.status || 422 });
+      const redirect = new URL(supabaseEmailRedirect("/auth/confirm"));
+      redirect.searchParams.set("registration_proof", intentBody.registration_proof);
+      const tokens = await supabasePasswordSignUp(String(payload.email || ""), String(payload.password || ""), redirect.toString());
+      if (!tokens) {
+        const response = NextResponse.json({ verification_required: true, message: "Check your email to confirm your account before signing in." }, { status: 201 });
+        // Keep the signed role intent server-only while the user completes
+        // the email flow. The confirmation query is still used when present,
+        // but this same-origin fallback survives providers that drop custom
+        // redirect parameters.
+        setRegistrationProofCookie(response, intentBody.registration_proof, request.nextUrl.protocol === "https:");
+        return response;
+      }
+      const mapped = await backendRequest("/api/v1/auth/oauth/email", { method: "POST", headers: { Authorization: `Bearer ${tokens.access_token}`, "Content-Type": "application/json" }, body: JSON.stringify({ registration_proof: intentBody.registration_proof }) });
       const body = await jsonBody(mapped);
       if (!mapped.ok) return NextResponse.json({ detail: safeDetail(body, "Unable to create the application profile.") }, { status: mapped.status });
       const response = NextResponse.json(body, { status: 201 });
       setSessionCookies(response, tokens.access_token, tokens.refresh_token, request.nextUrl.protocol === "https:");
+      clearRegistrationProofCookie(response, request.nextUrl.protocol === "https:");
       return response;
     } catch (error) {
       const status = error instanceof SupabaseProviderError && error.category === "invalid_credentials" ? 409 : 503;

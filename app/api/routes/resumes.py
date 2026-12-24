@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from app.api.dependencies import get_current_user
 from app.database.session import get_db
-from app.models import AnomalyResult, JobRecommendation, LearningRoadmap, Report, Resume, ResumeExtraction, SkillGapResult, User
+from app.models import AnomalyResult, Application, JobRecommendation, LearningRoadmap, RankingResult, RankingRun, Report, Resume, ResumeExtraction, SkillGapResult, User
 from app.repositories.resumes import ResumeRepository
 from app.schemas.resume import ExtractionRead, ResumeList, ResumeRead
 from app.services.document_parser import parse_document
@@ -34,6 +34,22 @@ def owner_resume(resume_id: UUID, user: User, session: Session) -> Resume:
     return resume
 
 
+def resume_read(resume: Resume) -> ResumeRead:
+    """Serialize a resume without exposing its private storage path.
+
+    Missing local files are expected after an incomplete storage migration. The
+    record remains visible to its owner, but the UI can offer a replacement.
+    """
+    from app.schemas.resume import ResumeRead
+
+    try:
+        resolve_storage_path(resume.storage_uri)
+        available = True
+    except FileNotFoundError:
+        available = False
+    return ResumeRead.model_validate(resume).model_copy(update={"storage_available": available})
+
+
 @router.post("/upload", response_model=ResumeRead, status_code=201)
 def upload_resume(file: UploadFile = File(...), user: User = Depends(get_current_user), session: Session = Depends(get_db)):
     candidate_only(user)
@@ -52,14 +68,14 @@ def upload_resume(file: UploadFile = File(...), user: User = Depends(get_current
     except Exception:
         delete_stored_file(stored.relative_path)
         raise
-    return resume
+    return resume_read(resume)
 
 
 @router.get("", response_model=ResumeList)
 def list_resumes(offset: int = Query(0, ge=0), limit: int = Query(20, ge=1, le=100), user: User = Depends(get_current_user), session: Session = Depends(get_db)):
     candidate_only(user)
     items, total = ResumeRepository(session).list_for_owner(user.candidate_profile.id, offset, limit)
-    return ResumeList(items=items, total=total, offset=offset, limit=limit)
+    return ResumeList(items=[resume_read(item) for item in items], total=total, offset=offset, limit=limit)
 
 
 @router.get("/{resume_id}", response_model=ResumeRead)
@@ -75,6 +91,66 @@ def download_resume(resume_id: UUID, user: User = Depends(get_current_user), ses
     except FileNotFoundError as exc:
         raise HTTPException(status_code=404, detail="Stored resume is unavailable") from exc
     return FileResponse(path, media_type=resume.mime_type, filename=resume.original_filename)
+
+
+@router.put("/{resume_id}/replace", response_model=ResumeRead)
+def replace_resume(resume_id: UUID, file: UploadFile = File(...), user: User = Depends(get_current_user), session: Session = Depends(get_db)):
+    """Repair an unavailable resume while preserving its application UUID.
+
+    This is intentionally owner-only and checksum-aware. Existing derived
+    results are marked stale and are not reused after replacement.
+    """
+    resume = owner_resume(resume_id, user, session)
+    try:
+        stored = store_stream(file.file, owner_id=user.candidate_profile.id, filename=file.filename or "", content_type=file.content_type)
+    except StorageValidationError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    duplicate = session.scalar(
+        select(Resume).where(
+            Resume.candidate_id == user.candidate_profile.id,
+            Resume.content_sha256 == stored.sha256,
+            Resume.id != resume.id,
+        )
+    )
+    if duplicate:
+        delete_stored_file(stored.relative_path)
+        raise HTTPException(status_code=409, detail="This resume has already been uploaded")
+    old_storage_uri = resume.storage_uri
+    resume.storage_uri = stored.relative_path
+    resume.original_filename = Path(file.filename or "resume").name
+    resume.content_sha256 = stored.sha256
+    resume.file_size_bytes = stored.size_bytes
+    resume.mime_type = stored.mime_type
+    resume.extraction_status = "uploaded"
+    resume.processing_error = None
+    for anomaly in session.scalars(select(AnomalyResult).where(AnomalyResult.resume_id == resume.id, AnomalyResult.stale.is_(False))).all():
+        anomaly.stale = True
+        anomaly.stale_reason = "Resume file was replaced"
+    for recommendation in session.scalars(select(JobRecommendation).where(JobRecommendation.resume_id == resume.id, JobRecommendation.stale.is_(False))).all():
+        recommendation.stale = True
+        recommendation.stale_reason = "Resume file was replaced"
+    for gap in session.scalars(select(SkillGapResult).where(SkillGapResult.resume_id == resume.id, SkillGapResult.stale.is_(False))).all():
+        gap.stale = True
+        gap.stale_reason = "Resume file was replaced"
+    for roadmap in session.scalars(select(LearningRoadmap).join(SkillGapResult, SkillGapResult.id == LearningRoadmap.skill_gap_result_id).where(SkillGapResult.resume_id == resume.id, LearningRoadmap.stale.is_(False))).all():
+        roadmap.stale = True
+        roadmap.stale_reason = "Resume file was replaced"
+    for report in session.scalars(select(Report).where(Report.owner_user_id == user.id, Report.stale.is_(False))).all():
+        if str(report.source_ids.get("resume_id")) == str(resume.id):
+            report.stale = True
+            report.stale_reason = "Resume file was replaced"
+    for ranking_run in session.scalars(
+        select(RankingRun)
+        .join(RankingResult, RankingResult.ranking_run_id == RankingRun.id)
+        .join(Application, RankingResult.application_id == Application.id)
+        .where(Application.resume_id == resume.id, RankingRun.status != "stale")
+        .distinct()
+    ).all():
+        ranking_run.status = "stale"
+    session.flush()
+    session.commit()
+    delete_stored_file(old_storage_uri)
+    return resume_read(resume)
 
 
 @router.post("/{resume_id}/extract", response_model=ExtractionRead)
@@ -113,6 +189,14 @@ def extract_resume(resume_id: UUID, user: User = Depends(get_current_user), sess
             if str(report.source_ids.get("resume_id")) == str(resume.id):
                 report.stale = True
                 report.stale_reason = "Resume extraction version changed"
+        for ranking_run in session.scalars(
+            select(RankingRun)
+            .join(RankingResult, RankingResult.ranking_run_id == RankingRun.id)
+            .join(Application, RankingResult.application_id == Application.id)
+            .where(Application.resume_id == resume.id, RankingRun.status != "stale")
+            .distinct()
+        ).all():
+            ranking_run.status = "stale"
         resume.extraction_status = "completed"
         resume.processing_error = None
         session.flush()

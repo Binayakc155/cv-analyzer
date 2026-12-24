@@ -1,0 +1,55 @@
+{
+  "credentials_or_key_values_recorded": false,
+  "files": [
+    {
+      "admin_key_format": "modern_secret_key",
+      "admin_key_variable_present": true,
+      "error": null,
+      "exists": true,
+      "file": ".env.cloud.admin",
+      "git": {
+        "ignored": true,
+        "tracked": false
+      },
+      "readable": true
+    },
+    {
+      "admin_key_format": "missing",
+      "admin_key_variable_present": false,
+      "error": null,
+      "exists": false,
+      "file": ".env.cloud.auth-admin",
+      "git": {
+        "ignored": true,
+        "tracked": false
+      },
+      "readable": false
+    },
+    {
+      "admin_key_format": "missing",
+      "admin_key_variable_present": false,
+      "error": null,
+      "exists": false,
+      "file": ".env.cloud.admin.replacement.local",
+      "git": {
+        "ignored": false,
+        "tracked": false
+      },
+      "readable": false
+    }
+  ],
+  "generated_at": "2026-12-17T16:19:24.344267+00:00",
+  "independently_verified_revocation": false,
+  "manual_action": "Retain dashboard/audit evidence for revocation; the old key is never probed by this tool.",
+  "operator_confirmed_revocation": true,
+  "phase": "17D-key-rotation-preflight",
+  "production_mutations_performed": false,
+  "replacement_key_probe": {
+    "http_status": 200,
+    "safe_code": "ok",
+    "status": "passed"
+  },
+  "replacement_key_required": false,
+  "revocation_verified": false,
+  "status": "replacement_probe_passed_operator_revocation_unverified"
+}

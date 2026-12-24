@@ -1,0 +1,32 @@
+{
+  "phase": "17F-final-production-migration-preparation",
+  "decision": "NO_GO_PENDING_FINAL_APPROVAL",
+  "production_mutations_performed": false,
+  "host_preflight": {
+    "production_source_identity": "operator_confirmed_passed",
+    "production_target_identity": "operator_confirmed_passed",
+    "tls_and_credentials": "operator_confirmed_passed",
+    "database_target": "cloud",
+    "auth_provider": "supabase",
+    "storage_backend": "supabase",
+    "google_oauth": "disabled"
+  },
+  "accepted_scope": {
+    "local_users": 1468,
+    "missing_resume_files_excluded": 253,
+    "security": "24_rls_tables_23_policies_92_runtime_grants",
+    "identity_preservation": true,
+    "administrator_auto_activation": false,
+    "refresh_sessions_migrated": false,
+    "private_storage": true
+  },
+  "required_before_execution": [
+    "rotate exposed cv_analyzer_app password and verify scoped runtime login",
+    "fresh local and production backups with checksum and isolated restore evidence",
+    "write freeze and worker stop confirmation",
+    "final explicit production execution approval"
+  ],
+  "password_recovery": "deferred_not_tested",
+  "production_mutations_authorized": false,
+  "credentials_or_private_values_recorded": false
+}

@@ -1,0 +1,55 @@
+{
+  "phase": "17B-2",
+  "status": "readiness_complete_production_no_go",
+  "cloud_mutations_performed": false,
+  "postgresql19_modified": false,
+  "evidence": {
+    "postgres17_rehearsal": "passed_with_expected_clean_install_blocker",
+    "incremental_20261211_10_to_20261211_11": "passed",
+    "reconciliation_sql": "passed_after_conditional_supabase_role_fix",
+    "runtime_crud_grants": "passed",
+    "runtime_schema_create_denied": "passed",
+    "backup_restore": "passed",
+    "auth_regression": {"passed": 10, "failed": 0}
+  },
+  "cloud_read_only_catalog": {
+    "tables": 23,
+    "columns": 222,
+    "constraints": 235,
+    "indexes": 85,
+    "rls_tables": 23,
+    "policies": 23,
+    "triggers": 0,
+    "public_functions": 0,
+    "alembic_revision": "20261211_10",
+    "email_auth_tokens_present": false
+  },
+  "rehearsed_postgresql17_catalog": {
+    "tables": 24,
+    "columns": 230,
+    "constraints": 245,
+    "indexes": 92,
+    "triggers": 0,
+    "alembic_revision": "20261211_11"
+  },
+  "schema_drift": {
+    "exact_known_local_only_table": "email_auth_tokens",
+    "exact_known_local_only_columns": 8,
+    "cloud_only_application_tables": 0,
+    "definition_level_full_hash_parity": "not_verified"
+  },
+  "credential_security": {
+    "rehearsal_file_ignored": true,
+    "rehearsal_file_tracked": false,
+    "rehearsal_acl": "inherited_modify_access_for_CodexSandboxUsers_requires_remediation",
+    "cloud_runtime_acl": "not_verified_access_denied",
+    "acl_mutation_performed": false
+  },
+  "supabase_specific": {
+    "managed_roles_and_auth_claim_context": "not_reproducible_in_standalone_postgresql",
+    "isolated_cloud_rehearsal_created": false,
+    "cloud_data_written": false
+  },
+  "decision": "NO_GO_FOR_PRODUCTION_MIGRATION",
+  "next_gate": "approval_for_acl_remediation_and_isolated_supabase_rehearsal"
+}

@@ -14,6 +14,7 @@ class ResumeRead(BaseModel):
     extraction_status: str
     human_review_status: str
     created_at: datetime
+    storage_available: bool = True
 
 
 class ResumeList(BaseModel):

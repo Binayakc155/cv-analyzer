@@ -1,0 +1,37 @@
+{
+  "phase": "17B-2A",
+  "status": "partial_definition_parity_verified",
+  "clean_install": {
+    "server_version": "17.12",
+    "tables": 24,
+    "alembic_revision": "20261211_11",
+    "schema_snapshot_baseline": "20261208_09",
+    "upgrade_path": ["20261211_10", "20261211_11"]
+  },
+  "incremental_install": {
+    "server_version": "17.12",
+    "tables": 24,
+    "alembic_revision": "20261211_11",
+    "result": "passed_prior_phase"
+  },
+  "cloud_read_only_reference": {
+    "tables": 23,
+    "columns": 222,
+    "constraints": 235,
+    "indexes": 85,
+    "rls_tables": 23,
+    "alembic_revision": "20261211_10",
+    "email_auth_tokens_present": false
+  },
+  "expected_differences": {
+    "local_only_table": "email_auth_tokens",
+    "local_only_columns": 8,
+    "managed_platform_objects": ["Supabase roles", "auth.uid claim context", "Data API exposure", "hosted Auth"]
+  },
+  "hashes": {
+    "normalized_clean_manifest": "not_retained",
+    "normalized_incremental_manifest": "not_retained",
+    "complete_cross_target_hash_comparison": "blocked"
+  },
+  "decision": "NO_GO_FOR_PRODUCTION_PARITY_APPROVAL"
+}

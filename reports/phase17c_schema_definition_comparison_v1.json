@@ -1,0 +1,46 @@
+{
+  "credentials_or_rows_recorded": false,
+  "definition_differences": [],
+  "extra_in_restored": [],
+  "formatting_only_difference": false,
+  "generated_at": "2026-12-17T00:05:42.546483+00:00",
+  "index_accounting": {
+    "catalog_index_count_is_not_inferred_from_dump": true,
+    "constraint_backed_index_statements_estimate": 35,
+    "explanation": "pg_class relkind=i counts indexes backing primary-key/unique constraints in addition to explicit CREATE INDEX statements; the schema dump categorizes only explicit CREATE INDEX statements.",
+    "explicit_create_index_statements": 57
+  },
+  "missing_from_restored": [],
+  "object_counts": {
+    "restored": {
+      "constraint": 72,
+      "index": 57,
+      "policy": 1,
+      "rls": 2,
+      "schema": 1,
+      "table": 24
+    },
+    "source": {
+      "constraint": 72,
+      "index": 57,
+      "policy": 1,
+      "rls": 2,
+      "schema": 1,
+      "table": 24
+    }
+  },
+  "raw_hash_match": true,
+  "restored": {
+    "path": ".tmp\\phase17c1-pg19-to-pg17\\20261217051808\\restored_public_schema.sql",
+    "raw_normalized_sha256": "0CAD7D50BFD68F2C8B0EAE40D5A5CB0F3C4DD0F9F71220F5ED0727449CF761FB",
+    "statement_count": 158
+  },
+  "semantic_definition_match": true,
+  "shared_object_count": 157,
+  "source": {
+    "path": ".tmp\\phase17c1-backup\\20261217044854\\local_public\\public_schema.sql",
+    "raw_normalized_sha256": "0CAD7D50BFD68F2C8B0EAE40D5A5CB0F3C4DD0F9F71220F5ED0727449CF761FB",
+    "statement_count": 158
+  },
+  "status": "passed"
+}

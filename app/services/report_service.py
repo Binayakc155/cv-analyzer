@@ -20,7 +20,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import LongTable, Paragraph, SimpleDocTemplate, Spacer, TableStyle
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from app.models import (
     AnomalyResult,
@@ -39,6 +39,7 @@ from app.models import (
     SkillGapResult,
     User,
 )
+from app.services.screening_support import application_details
 from app.services.dashboard_service import admin_dashboard, candidate_dashboard, employer_dashboard
 
 ALLOWED_TYPES = {
@@ -107,13 +108,23 @@ def _payload(session: Session, user: User, request) -> tuple[dict, dict, dict, d
         latest = runs[0] if runs else None
         results = session.scalars(select(RankingResult).where(RankingResult.ranking_run_id == latest.id).order_by(RankingResult.rank)) if latest else []
         result_rows = list(results) if latest else []
+        result_rows.sort(key=lambda row: (0 if row.rank > 0 else 1, row.rank if row.rank > 0 else 0, row.retrieval_rank or 10**9))
+        application_ids = [row.application_id for row in result_rows if row.application_id]
+        applications = {
+            str(application.id): application
+            for application in session.scalars(select(Application).where(Application.id.in_(application_ids)).options(
+                selectinload(Application.candidate),
+                selectinload(Application.resume).selectinload(Resume.extraction),
+                selectinload(Application.resume).selectinload(Resume.skills).selectinload(ResumeSkill.skill),
+            )).all()
+        } if application_ids else {}
         apps = [str(row.application_id) for row in result_rows if row.application_id]
         source.update({"job_id": str(job.id), "application_ids": apps})
         scope["application_ids"] = apps
         return {
             "job_id": str(job.id),
             "ranking_run_id": str(latest.id) if latest else None,
-            "results": [{"rank": row.rank, "score": row.score, "application_id": str(row.application_id) if row.application_id else None, "output": row.output} for row in result_rows],
+            "results": [{"rank": row.rank, "score": row.score, "application_id": str(row.application_id) if row.application_id else None, "output": {**(row.output or {}), **({"candidate_details": application_details(applications[str(row.application_id)])} if row.application_id and str(row.application_id) in applications else {})}} for row in result_rows],
             "human_review_required": True,
             "experimental": True,
         }, source, {"job_version": job.content_version, "model_version": latest.model_version if latest else None}, scope

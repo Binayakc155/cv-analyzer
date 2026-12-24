@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { ACCESS_COOKIE, CSRF_COOKIE, REFRESH_COOKIE } from "@/lib/auth/cookies";
+import { ACCESS_COOKIE, CSRF_COOKIE, REFRESH_COOKIE, REGISTRATION_PROOF_COOKIE } from "@/lib/auth/cookies";
 
 export const backendBaseUrl = (process.env.BACKEND_API_BASE_URL || process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
 
@@ -9,7 +9,7 @@ export async function backendRequest(path: string, init: RequestInit = {}) {
 
 export async function authCookies() {
   const store = await cookies();
-  return { access: store.get(ACCESS_COOKIE)?.value, refresh: store.get(REFRESH_COOKIE)?.value, csrf: store.get(CSRF_COOKIE)?.value };
+  return { access: store.get(ACCESS_COOKIE)?.value, refresh: store.get(REFRESH_COOKIE)?.value, csrf: store.get(CSRF_COOKIE)?.value, registrationProof: store.get(REGISTRATION_PROOF_COOKIE)?.value };
 }
 
 export function bearer(access: string | undefined): Record<string, string> { return access ? { Authorization: `Bearer ${access}` } : {}; }

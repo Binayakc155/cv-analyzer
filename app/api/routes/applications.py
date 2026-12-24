@@ -4,13 +4,14 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import FileResponse
 from sqlalchemy import select, update
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from app.api.dependencies import get_current_user
 from app.database.session import get_db
-from app.models import Application, EmployerProfile, Job, RankingResult, RankingRun, Report, Resume, ResumeExtraction, User
+from app.models import Application, EmployerProfile, Job, RankingResult, RankingRun, Report, Resume, ResumeExtraction, ResumeSkill, User
 from app.schemas.application import ApplicationCreate, ApplicationRead
 from app.schemas.resume import ExtractionRead, ResumeRead
+from app.services.screening_support import application_details
 from app.storage.resume_storage import resolve_storage_path
 
 router = APIRouter(prefix="/api/v1/applications", tags=["applications"])
@@ -63,7 +64,13 @@ def list_applications(offset: int = Query(0, ge=0), limit: int = Query(20, ge=1,
         statement = select(Application).join(Job, Job.id == Application.job_id).where(Job.employer_id == user.employer_profile.id)
     else:
         raise HTTPException(status_code=403, detail="Application access is not available for this role")
-    return list(session.scalars(statement.order_by(Application.created_at.desc()).offset(offset).limit(limit)).all())
+    statement = statement.options(
+        selectinload(Application.candidate),
+        selectinload(Application.resume).selectinload(Resume.extraction),
+        selectinload(Application.resume).selectinload(Resume.skills).selectinload(ResumeSkill.skill),
+    )
+    rows = list(session.scalars(statement.order_by(Application.created_at.desc()).offset(offset).limit(limit)).all())
+    return [{**row.__dict__, "candidate": application_details(row)} for row in rows]
 
 
 @router.get("/{application_id}", response_model=ApplicationRead)
@@ -76,7 +83,12 @@ def get_application(application_id: UUID, user: User = Depends(get_current_user)
         row = None
     if row is None:
         raise HTTPException(status_code=404, detail="Application not found")
-    return row
+    row = session.scalar(select(Application).where(Application.id == row.id).options(
+        selectinload(Application.candidate),
+        selectinload(Application.resume).selectinload(Resume.extraction),
+        selectinload(Application.resume).selectinload(Resume.skills).selectinload(ResumeSkill.skill),
+    ))
+    return {**row.__dict__, "candidate": application_details(row)}
 
 
 def authorized_employer_application(application_id: UUID, user: User, session: Session) -> Application:
@@ -152,4 +164,18 @@ def list_job_applications(job_id: UUID, offset: int = Query(0, ge=0), limit: int
     job = session.scalar(select(Job).where(Job.id == job_id, Job.employer_id == user.employer_profile.id))
     if job is None:
         raise HTTPException(status_code=404, detail="Job not found")
-    return list(session.scalars(select(Application).where(Application.job_id == job.id).order_by(Application.created_at.desc()).offset(offset).limit(limit)).all())
+    statement = select(Application).where(Application.job_id == job.id).options(
+        selectinload(Application.candidate),
+        selectinload(Application.resume).selectinload(Resume.extraction),
+        selectinload(Application.resume).selectinload(Resume.skills).selectinload(ResumeSkill.skill),
+    )
+    rows = list(session.scalars(statement.order_by(Application.created_at.desc()).offset(offset).limit(limit)).all())
+    return [{**row.__dict__, "candidate": application_details(row)} for row in rows]
+
+
+@router.post("/{application_id}/shortlist", response_model=ApplicationRead)
+def shortlist_application(application_id: UUID, user: User = Depends(get_current_user), session: Session = Depends(get_db)):
+    row = authorized_employer_application(application_id, user, session)
+    row.human_review_status = "shortlisted"
+    session.flush()
+    return row

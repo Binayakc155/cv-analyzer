@@ -1,0 +1,120 @@
+{
+  "phase": "17D-blocker-resolution",
+  "status": "blocked",
+  "decision": "NO-GO",
+  "generated_at": "2026-12-17",
+  "production_mutations_performed": false,
+  "accepted_evidence_reused": {
+    "backup_and_restore": true,
+    "postgresql_19_to_17_compatibility": true,
+    "schema_definition_comparison": true,
+    "repeated": false
+  },
+  "implemented_corrections": {
+    "conflict_scan_connection_path": "reuses scripts.phase17c_final_readiness.parse_pg_uri, connect_read_only, load_env, and production_connection_config",
+    "local_password_fallback": "POSTGRES_APP_PASSWORD is passed exactly as in Phase 17C",
+    "project_target_guard": "webmgxidfqqiviconzhg is asserted from SUPABASE_URL or the project-scoped database username",
+    "tls": "verify-full with the validated CA is required",
+    "read_only_transaction": true
+  },
+  "verification": {
+    "python_syntax": "passed",
+    "focused_blocker_tests": {
+      "status": "passed",
+      "count": 3
+    },
+    "storage_recovery": {
+      "status": "read_only_verified",
+      "resume_references_missing": 253,
+      "recoverable_by_hash_and_size": 0,
+      "unrecoverable_missing_references": 253,
+      "mutations": false
+    },
+    "key_rotation_preflight": {
+      "status": "manual_rotation_required",
+      "server_key_file_ignored_and_untracked": true,
+      "key_format": "modern_secret_key",
+      "revocation_verified": false,
+      "replacement_configured": false,
+      "mutations": false
+    },
+    "production_conflict_scan": {
+      "status": "read_only_verified",
+      "root_cause_after_fix": "resolved_by_authorized_host_execution",
+      "primary_key_overlap_count": 0,
+      "unique_key_overlap_count": 0,
+      "source_only_tables": [
+        "email_auth_tokens"
+      ],
+      "credentials_or_rows_recorded": false,
+      "mutations": false,
+      "host_execution_required": false
+    },
+    "isolated_merge_rehearsal": {
+      "status": "read_only_rehearsal_verified_with_security_replay_pending",
+      "reason": "functional merge rehearsal evidence is accepted; only the exact security-manifest replay remains host-bound",
+      "runner": "scripts/phase17d_merge_rehearsal.py",
+      "production_mutations": false,
+      "implementation_update": {
+        "jsonb_adapter": "scripts/phase17d_migration_adapters.py:adapt_jsonb",
+        "jsonb_failure_root_cause": "Python dict passed directly to a Psycopg placeholder for jobs.extraction_data",
+        "focused_regression_tests": "passed",
+        "host_rerun_required": false,
+        "security_replay_host_required": true
+      },
+      "rls_reconciliation": {
+        "status": "catalog_verified_disposable_rehearsal_pending",
+        "snapshot_enabled_tables": 2,
+        "snapshot_policy_count": 2,
+        "expected_cloud_enabled_tables": 24,
+        "expected_cloud_policy_count": 23,
+        "safe_action": "replay_only_the_exact_read_only_catalog_in_the_disposable_verifier",
+        "exact_policy_definitions_available": true
+      }
+    }
+  },
+  "security_manifest_reconciliation": {
+    "status": "catalog_verified_disposable_rehearsal_pending",
+    "production_project_ref": "webmgxidfqqiviconzhg",
+    "rehearsal_project_ref": "klwxduuedqjeuiilorgm",
+    "expected_public_table_count": 24,
+    "expected_rls_enabled_table_count": 24,
+    "expected_policy_count": 23,
+    "manifest": "evaluation/cloud_migration/security_manifest_20261211_11.json",
+    "catalog_extractor": "scripts/phase17d_security_manifest.py",
+    "disposable_verifier": "scripts/phase17d_security_rehearsal.py",
+    "exact_policy_definitions_available": true,
+    "catalog_source": "read_only_supabase_mcp_for_rehearsal_and_existing_read_only_production_extraction",
+    "rehearsal_catalog": {
+      "public_table_count": 24,
+      "rls_enabled_table_count": 24,
+      "force_rls_table_count": 0,
+      "policy_count": 23,
+      "runtime_table_grant_count": 92,
+      "runtime_accessible_table_count": 23,
+      "default_privilege_count": 72,
+      "schema_acl_entry_count": 8,
+      "server_version": "17.12",
+      "effective_table_grant_counts": {
+        "cv_analyzer_app": 92,
+        "postgres_owner_inherited": 168
+      },
+      "unauthorized_anon_authenticated_table_grants": 0,
+      "unauthorized_service_role_table_grants": 0,
+      "runtime_schema_create": false
+    },
+    "generic_policies_added": false,
+    "production_mutations_performed": false,
+    "host_command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\run_phase17d_security_reconciliation.ps1",
+    "host_command_purpose": "run the disposable PostgreSQL 17 replay and verification; cloud catalog extraction is already represented in the manifest"
+  },
+  "remaining_blockers": [
+    "revoke the previously exposed server-only key and configure a replacement locally",
+    "resolve or explicitly quarantine the 253 missing resume references before Storage migration",
+    "obtain hosted Auth/SMTP/redirect/leaked-password-protection configuration evidence",
+    "document the orphan provider-subject disposition without deleting or recreating it",
+    "run and review the disposable PostgreSQL 17 security replay against the completed manifest",
+    "obtain final production execution, storage, and application cutover approvals"
+  ],
+  "credentials_or_private_values_recorded": false
+}

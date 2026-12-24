@@ -81,6 +81,31 @@ class SupabaseTokenVerifier:
         self._validate_user_claims(claims, require_issuer_audience=False)
         return claims
 
+    def fetch_user(self, token: str) -> dict:
+        """Fetch the trusted Supabase user record for email confirmation state."""
+        request = Request(
+            f"{self.settings.supabase_url}/auth/v1/user",
+            headers={
+                "Accept": "application/json",
+                "apikey": self.settings.supabase_publishable_key,
+                "Authorization": f"Bearer {token}",
+                "User-Agent": "cv-analyzer-auth-user-verification/1",
+            },
+            method="GET",
+        )
+        try:
+            with self.opener(request, timeout=self.settings.supabase_auth_timeout_seconds) as response:
+                if response.status != 200:
+                    raise SupabaseAuthError("auth_user_unavailable")
+                body = json.loads(response.read().decode("utf-8"))
+        except SupabaseAuthError:
+            raise
+        except (HTTPError, URLError, TimeoutError, OSError, ValueError, TypeError) as exc:
+            raise SupabaseAuthError("auth_user_unavailable") from exc
+        if not isinstance(body, dict) or not body.get("id") or not body.get("email"):
+            raise SupabaseAuthError("invalid_auth_user_response")
+        return body
+
     @staticmethod
     def _validate_user_claims(claims: dict, *, require_issuer_audience: bool = True) -> None:
         if claims.get("role") != "authenticated" or claims.get("is_anonymous") is True:

@@ -1,0 +1,59 @@
+{
+  "phase": "17B-0",
+  "status": "remediation_prepared_no_go",
+  "read_only_against_existing_databases": true,
+  "cloud_mutations_performed": false,
+  "local": {
+    "database": "cv_analyzer",
+    "version": "19.0",
+    "alembic_revision": "20261211_11",
+    "tables": 24,
+    "columns": 230,
+    "foreign_keys": 37,
+    "constraints": 245,
+    "indexes": 92,
+    "triggers": 0,
+    "rls_enabled_tables": 2
+  },
+  "supabase": {
+    "project_ref": "webmgxidfqqiviconzhg",
+    "database": "postgres",
+    "version": "17.12",
+    "alembic_revision": "20261211_10",
+    "tables": 23,
+    "columns": 222,
+    "foreign_keys": 36,
+    "constraints": 235,
+    "indexes": 85,
+    "triggers": 0,
+    "rls_enabled_tables": 23
+  },
+  "exact_table_difference": {
+    "local_only": ["email_auth_tokens"],
+    "cloud_only": [],
+    "shared_table_count": 23
+  },
+  "exact_local_only_table_definition": {
+    "table": "email_auth_tokens",
+    "columns": ["id", "user_id", "purpose", "token_hash", "email_key_hash", "expires_at", "used_at", "created_at"],
+    "foreign_keys": ["email_auth_tokens_user_id_fkey"],
+    "unique_constraints": ["uq_email_auth_tokens_token_hash"],
+    "indexes": ["ix_email_auth_tokens_user_id", "ix_email_auth_tokens_token_hash", "ix_email_auth_tokens_email_key_hash", "ix_email_auth_tokens_expires_at", "ix_email_auth_tokens_email_purpose_created"],
+    "rls": true,
+    "public_access": "revoked",
+    "runtime_role": "cv_analyzer_app"
+  },
+  "object_count_drift_requiring_definition_diff": {
+    "constraints": 10,
+    "indexes": 7,
+    "note": "Counts alone cannot identify constraint-generated indexes or naming differences; no index was removed."
+  },
+  "rehearsal": {
+    "postgresql_17_execution": "blocked_not_run",
+    "reason": "docker, supabase CLI, and psql are unavailable on the audit host",
+    "fresh_install_equivalence": "not_claimed",
+    "incremental_upgrade_equivalence": "not_claimed"
+  },
+  "proposed_migration": "evaluation/cloud_migration/phase17b0_email_auth_tokens_reconciliation.sql",
+  "decision": "NO_GO_PENDING_ISOLATED_POSTGRES17_REHEARSAL_AND_APPROVAL"
+}

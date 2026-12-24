@@ -1,0 +1,58 @@
+{
+  "cleanup": {
+    "admin_file_removed": true,
+    "application_fixtures_removed": true,
+    "auth_fixtures_removed": true,
+    "temporary_sessions_revoked": true
+  },
+  "database_target": "cloud_rehearsal_only",
+  "email_tests": "not_executed_without_controlled_inbox",
+  "phase": "17B-4",
+  "postgresql_19_modified": false,
+  "preexisting_synthetic_rows_removed": 1,
+  "production_modified": false,
+  "project_ref": "klwxduuedqjeuiilorgm",
+  "schema_comparison": "reused_phase17b3_evidence; no production query performed",
+  "status": "accepted_for_non_email_integration",
+  "tests": {
+    "administrator_authorization": "passed",
+    "auth_admin_probe": "passed",
+    "bff_browser_session": {
+      "admin_denied": "verified",
+      "candidate_login": "verified",
+      "candidate_route": "verified",
+      "csrf": "verified",
+      "logout": "verified"
+    },
+    "candidate_login_jwt_mapping": "passed",
+    "disabled_identity_rejection": "passed",
+    "employer_login_jwt_mapping": "passed",
+    "refresh_rotation_and_logout": "passed",
+    "runtime_crud_tls_role": {
+      "current_user": "cv_analyzer_app",
+      "delete": true,
+      "foreign_key_enforced": true,
+      "identity_mapping_privileges": {
+        "delete": true,
+        "insert": true,
+        "select": true,
+        "update": true
+      },
+      "rls_enabled": true,
+      "rollback_clean": true,
+      "select": true,
+      "session_user": "cv_analyzer_app",
+      "unique_constraint_enforced": true,
+      "update": true
+    },
+    "synthetic_fixture_provisioning": "passed",
+    "unmapped_identity_auto_provisioned_as_candidate": "passed"
+  },
+  "follow_up_17b4b_17b4c": {
+    "email_report": "reports/phase17b4b_email_integration_v1.json",
+    "business_workflow_report": "reports/phase17b4c_business_workflow_v1.json",
+    "email_status": "blocked_pending_hosted_auth_config_and_approved_inbox",
+    "business_workflow_status": "blocked_pending_rehearsal_auth_admin_credential",
+    "full_phase_decision": "NO-GO"
+  }
+}

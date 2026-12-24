@@ -61,6 +61,39 @@ def test_connection_url_does_not_retain_password() -> None:
     engine.dispose()
 
 
+def test_plain_postgresql_uri_selects_installed_psycopg3_driver(tmp_path) -> None:
+    ca_file = tmp_path / "supabase-ca.crt"
+    ca_file.write_text("fictional test certificate path", encoding="utf-8")
+    engine = build_engine(
+        Settings(
+            database_target="cloud",
+            database_url=(
+                "postgresql://cv_analyzer_app:secret@db.example.invalid:5432/postgres"
+                f"?sslmode=verify-full&sslrootcert={ca_file}"
+            ),
+            cloud_database_password="fictional-secret",
+            cloud_database_ca_path=str(ca_file),
+        )
+    )
+    assert engine is not None
+    assert engine.url.drivername == "postgresql+psycopg"
+    assert engine.url.password is None
+    assert "secret" not in str(engine.url)
+    assert "sslmode" not in engine.url.query
+    assert "sslrootcert" not in engine.url.query
+    engine.dispose()
+
+
+def test_cloud_uri_password_precedes_local_password_environment(monkeypatch) -> None:
+    monkeypatch.setenv("POSTGRES_APP_PASSWORD", "fictional-local-password")
+    configured = Settings(
+        database_target="cloud",
+        database_url="postgresql://cv_analyzer_app:fictional-cloud-password@db.example.invalid:5432/postgres?sslmode=verify-full",
+        cloud_database_password="",
+    )
+    assert configured.runtime_database_password() == "fictional-cloud-password"
+
+
 def test_incomplete_certificate_download_is_rejected(tmp_path) -> None:
     partial = tmp_path / "download.crdownload"
     partial.write_bytes(b"not-a-complete-certificate" * 100)

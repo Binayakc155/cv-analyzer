@@ -1,0 +1,24 @@
+{
+  "cleanup": {
+    "disposable_database_removed": true
+  },
+  "credentials_or_synthetic_rows_printed": false,
+  "decision": "NO-GO_until_explicit_owner_verified_disposition",
+  "generated_at": "2026-12-18T01:34:31.354097+00:00",
+  "phase": "17D-identity-conflict-rehearsal",
+  "production_mutations_performed": false,
+  "server_version": "17.12",
+  "status": "identity_conflict_quarantine_verified",
+  "tests": {
+    "conflict_sqlstate": "23505",
+    "destination_user_preserved": true,
+    "email_only_linking_used": false,
+    "foreign_key_probe_violations": 0,
+    "production_user_uuid_preserved": true,
+    "repeated_attempt_remains_blocked": true,
+    "rollback_verified": true,
+    "schema_revision_verified": true,
+    "source_uuid_not_inserted": true,
+    "unique_email_conflict_quarantined": true
+  }
+}

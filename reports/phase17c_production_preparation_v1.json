@@ -1,0 +1,169 @@
+{
+  "phase": "17C-0",
+  "status": "read_only_discovery_complete_no_go",
+  "generated_at": "2026-12-17",
+  "cloud_mutations_performed": false,
+  "production_project": {
+    "name": "cv-analyzer-ai",
+    "project_ref": "webmgxidfqqiviconzhg",
+    "organization_ref": "klrowonwaxffhzabfkop",
+    "region": "ap-northeast-1",
+    "status": "ACTIVE_HEALTHY",
+    "postgresql_version": "17.12.0.002",
+    "database_host": "db.webmgxidfqqiviconzhg.supabase.co",
+    "current_alembic_revision": "20261211_10",
+    "migration_history": [
+      "20261211052050",
+      "20261211085224",
+      "20261211094208"
+    ]
+  },
+  "read_only_inventory": {
+    "public_tables": 23,
+    "public_columns": 222,
+    "information_schema_constraints": 235,
+    "pg_constraints": 69,
+    "public_indexes": 85,
+    "foreign_keys": 36,
+    "rls_tables": 23,
+    "rls_policies": 23,
+    "application_users": 5,
+    "candidate_profiles": 3,
+    "employer_profiles": 1,
+    "supabase_auth_users": 13,
+    "identity_links": 5,
+    "resumes": 0,
+    "jobs": 0,
+    "applications": 0,
+    "storage_buckets": 0,
+    "storage_objects": 0,
+    "public_sequences": 0,
+    "public_functions": 0,
+    "public_triggers": 0,
+    "recent_query_log_events": {
+      "window": "last_queried_24_hours",
+      "pgbouncer": 71,
+      "postgres": 16,
+      "traffic_activity_proof": false
+    }
+  },
+  "security": {
+    "runtime_role": "cv_analyzer_app",
+    "runtime_can_login": true,
+    "runtime_superuser": false,
+    "runtime_can_create_role": false,
+    "runtime_can_create_database": false,
+    "runtime_replication": false,
+    "runtime_bypass_rls": false,
+    "public_anon_authenticated_table_grants": 0,
+    "security_advisor_warnings": [
+      {
+        "code": "auth_leaked_password_protection",
+        "status": "warning",
+        "changed": false
+      }
+    ],
+    "cloud_mutations_performed": false
+  },
+  "schema_difference": {
+    "production_baseline": "20261211_10",
+    "validated_target": "20261211_11",
+    "known_missing_objects": {
+      "table": ["public.email_auth_tokens"],
+      "columns": [
+        "id",
+        "user_id",
+        "purpose",
+        "token_hash",
+        "email_key_hash",
+        "expires_at",
+        "used_at",
+        "created_at"
+      ],
+      "foreign_keys": ["email_auth_tokens_user_id_fkey"],
+      "unique_constraints": ["uq_email_auth_tokens_token_hash"],
+      "indexes": [
+        "ix_email_auth_tokens_user_id",
+        "ix_email_auth_tokens_token_hash",
+        "ix_email_auth_tokens_email_key_hash",
+        "ix_email_auth_tokens_expires_at",
+        "ix_email_auth_tokens_email_purpose_created"
+      ],
+      "rls_policy": ["backend_only"],
+      "runtime_grant_set": ["cv_analyzer_app CRUD"],
+      "public_grants": []
+    },
+    "decision": "defer_until_local_auth_rollback_policy_is_approved",
+    "migration_sql_path": "evaluation/cloud_migration/phase17b0_email_auth_tokens_reconciliation.sql",
+    "migration_sql_sha256": "AC8649EE67CADA47F5AE47A6F8CA518191A89F4A809186FE9A471794B515B9D5",
+    "production_applied": false
+  },
+  "evidence_hashes": {
+    "schema_baseline_20261211_10": "3ECA1F26B95A6DD897E9FABB40B9E5BB6C02542E749B6C44E2F3449D1E822571",
+    "schema_final_20261211_11": "5F074961A481B8DE1BF20ABE3185F764C042237E3604845C6F081D799EF9FDA6",
+    "local_complete_backup": "48403283134E4056C75874CF275B75A104FAD796E0B01F0D9283721DB1C45096",
+    "local_schema_backup": "92C852C7250F0AF69B5F845C5B9EE8DB1F01DAE2BF7C691A49F25628E7CCF178"
+  },
+  "local_verification": {
+    "postgresql_17_service_and_port_observed": true,
+    "postgresql_19_service_and_port_observed": true,
+    "current_local_catalog_reverified": false,
+    "blocked_reason": "protected local credential was not available to the agent process",
+    "historical_local_revision": "20261211_11",
+    "historical_local_public_tables": 24,
+    "historical_local_columns": 230,
+    "credentials_printed": false
+  },
+  "authentication_architecture": {
+    "provider": "Supabase Auth with explicit application identity mapping",
+    "jwt_verification": "JWKS issuer/audience validation with fail-closed identity resolution",
+    "bff": "same-origin explicit method/path allowlist",
+    "cookies": "HttpOnly access/refresh cookies plus CSRF cookie",
+    "role_source": "database-controlled application user role",
+    "email_only_linking": false,
+    "google_required": false,
+    "local_auth": "explicit rollback mode only",
+    "active_supabase_path_uses_email_auth_tokens": false,
+    "legacy_local_email_path_uses_email_auth_tokens": true
+  },
+  "storage": {
+    "production_supabase_buckets": 0,
+    "current_application_storage": "local filesystem",
+    "migration_status": "not started",
+    "sensitive_artifacts_migrated": false
+  },
+  "hosted_auth_configuration": {
+    "provider_toggle": "not_available_through_connected_read_only_tools",
+    "site_url_redirects": "not_available_through_connected_read_only_tools",
+    "smtp_templates_rate_limits": "not_available_through_connected_read_only_tools",
+    "authorized_recipient_membership": "not_available_through_connected_read_only_tools",
+    "manual_dashboard_snapshot_required": true
+  },
+  "backup": {
+    "production_backup_created": false,
+    "reason": "read_only_discovery_phase",
+    "local_backup_verified": true,
+    "rollback_ready_for_production": false
+  },
+  "test_status": {
+    "production_mutation_tests": "not_executed_by_design",
+    "production_auth_user_tests": "not_executed_by_design",
+    "production_storage_tests": "not_executed_by_design",
+    "rehearsal_non_email_integration": "accepted_for_non_email_integration_historical_evidence",
+    "rehearsal_email_integration": "blocked_historical_evidence",
+    "rehearsal_business_workflow": "blocked_historical_evidence"
+  },
+  "decision": "NO_GO",
+  "blockers": [
+    "Production is non-empty and has recent database activity; active-use freeze/ownership confirmation is required.",
+    "Fresh production backup and restore/readability evidence do not exist for this phase.",
+    "Current local catalog verification is blocked by protected local credential access.",
+    "Hosted Auth/SMTP/redirect configuration cannot be machine-verified through the connected tools.",
+    "email_auth_tokens is a local rollback dependency but is not used by the active Supabase Auth BFF path; owner approval is required before choosing no-op versus additive production migration.",
+    "Production Storage is empty while private resume/report binaries remain local; Storage migration needs a separate privacy and rollback plan.",
+    "Leaked-password protection is disabled according to the production security advisor."
+  ],
+  "approval_checkpoint_required": true,
+  "next_phase": "Phase 17C-1 schema reconciliation only after explicit approval",
+  "secrets_or_tokens_recorded": false
+}

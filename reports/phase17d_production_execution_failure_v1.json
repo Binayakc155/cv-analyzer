@@ -1,0 +1,64 @@
+{
+  "phase": "17D-production-execution",
+  "status": "blocked_storage_cleanup_timeout",
+  "execution_attempted_once": true,
+  "automatic_retry_performed": false,
+  "project_ref": "webmgxidfqqiviconzhg",
+  "failure": {
+    "stage": "storage_compensating_cleanup",
+    "operation": "DELETE",
+    "endpoint_scope": "/object/<bucket>",
+    "exception_type": "TimeoutError",
+    "safe_error": "The read operation timed out",
+    "sanitized_executor_error": "storage_request_failed:method=DELETE:endpoint_scope=/object/<bucket>:exception_type=TimeoutError:safe_error=The read operation timed out"
+  },
+  "post_failure_state": {
+    "database_mutations_committed": false,
+    "database_transaction_rolled_back": true,
+    "production_database": {
+      "server_version": "17.12",
+      "alembic_revision": "20261211_10",
+      "users": 5,
+      "supabase_identity_links": 5,
+      "match_results": 0,
+      "reports": 0,
+      "resumes": 0,
+      "transaction_read_only": "on"
+    },
+    "auth_mutations": false,
+    "auth_read_only_probe": {
+      "http_status": 200,
+      "user_count": 13,
+      "confirmed_count": 13
+    },
+    "storage_mutations": {
+      "reports_before": 409,
+      "reports_after": 422,
+      "new_report_objects_remaining": 13,
+      "resumes_before": 0,
+      "resumes_after": 74,
+      "new_resume_objects_remaining": 74,
+      "buckets_private": {
+        "reports": true,
+        "resumes": true
+      },
+      "cleanup_complete": false,
+      "overwrite_or_delete_of_preexisting_objects": false
+    }
+  },
+  "rollback": {
+    "database": "verified_unchanged",
+    "storage": "incomplete; newly uploaded objects require an explicitly approved, checksum-aware cleanup or reconciliation procedure",
+    "local_fallback_preserved": true
+  },
+  "source_inventory_at_gate": {
+    "users": 1468,
+    "reports": 501,
+    "resume_references": 327,
+    "match_results": 134,
+    "missing_resume_files": 253,
+    "quarantined_local_users": 1
+  },
+  "production_mutations_performed": "storage_only_partial",
+  "credentials_or_private_rows_printed": false
+}

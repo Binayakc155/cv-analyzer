@@ -1,0 +1,259 @@
+{
+  "account_activation": {
+    "administrator_auto_activation": false,
+    "all_application_records_migrate": true,
+    "automatic_activation": false,
+    "automatic_auth_user_creation": false,
+    "disabled_accounts_reactivated": false,
+    "email_delivery_bulk_send": false,
+    "ownership_verification_required": true,
+    "refresh_sessions_migrated": false
+  },
+  "blockers": [
+    "previously exposed server-only Auth key must be revoked and replaced",
+    "production identity orphan requires explicit provider-subject disposition",
+    "253 of 325 local resume references currently point to missing files",
+    "storage bucket, plan-capacity, private-policy, and rollback approval remain outstanding",
+    "production row-level conflict scan is not authorized in this preparation run",
+    "hosted Auth/SMTP/redirect and leaked-password-protection snapshot remains required",
+    "final execution approval and write-freeze confirmation are required"
+  ],
+  "conflict_analysis": {
+    "email_only_linking": false,
+    "local_source_scanned": true,
+    "merge_policy": "preserve_existing_production_rows; explicit UUID/provider-subject decisions only",
+    "primary_key_conflicts": "requires_production_read_only_comparison",
+    "production_row_level_scan": false,
+    "unique_key_conflicts": "requires_production_read_only_comparison"
+  },
+  "decision": "NO-GO",
+  "dependency_aware_insert_order": [
+    "skills",
+    "users",
+    "candidate_profiles",
+    "employer_profiles",
+    "resumes",
+    "resume_extractions",
+    "resume_skills",
+    "jobs",
+    "job_skills",
+    "applications",
+    "match_results",
+    "ranking_runs",
+    "ranking_results",
+    "anomaly_results",
+    "skill_gap_results",
+    "skill_gap_confirmations",
+    "learning_roadmaps",
+    "job_recommendations",
+    "reports",
+    "audit_logs",
+    "email_auth_tokens",
+    "refresh_sessions",
+    "supabase_identity_links",
+    "alembic_version"
+  ],
+  "generated_at": "2026-12-17T18:45:14.240307+00:00",
+  "local_storage": {
+    "private_files_uploaded": false,
+    "reports": {
+      "filesystem": {
+        "content_recorded": false,
+        "duplicate_content_file_count": 19,
+        "duplicate_content_hash_groups": 1,
+        "extension_counts": {
+          ".csv": 74,
+          ".json": 372,
+          ".pdf": 79
+        },
+        "file_count": 525,
+        "paths_recorded": false,
+        "root_exists": true,
+        "total_bytes": 3271781
+      },
+      "references": {
+        "content_hash_mismatches": 0,
+        "content_recorded": false,
+        "database_reference_count": 501,
+        "file_size_mismatches": 0,
+        "missing_file_references": 0,
+        "paths_recorded": false,
+        "unreferenced_file_count": 24
+      }
+    },
+    "resumes": {
+      "filesystem": {
+        "content_recorded": false,
+        "duplicate_content_file_count": 77,
+        "duplicate_content_hash_groups": 2,
+        "extension_counts": {
+          ".pdf": 3,
+          ".txt": 75
+        },
+        "file_count": 78,
+        "paths_recorded": false,
+        "root_exists": true,
+        "total_bytes": 291161
+      },
+      "references": {
+        "content_hash_mismatches": 0,
+        "content_recorded": false,
+        "database_reference_count": 327,
+        "file_size_mismatches": 0,
+        "missing_file_references": 253,
+        "paths_recorded": false,
+        "unreferenced_file_count": 4
+      }
+    },
+    "storage_paths_recorded": false
+  },
+  "migration_package": {
+    "data_operation": "dependency-aware UUID-preserving merge; existing destination rows win; conflicts abort and require explicit manifest",
+    "destination_project_ref": "webmgxidfqqiviconzhg",
+    "destination_revision_after": "20261211_11",
+    "destination_revision_before": "20261211_10",
+    "expected_final_public_columns": 230,
+    "expected_final_public_tables": 24,
+    "file_operation": "private Storage migration remains unexecuted until missing-file and bucket/RLS review passes",
+    "identity_operation": "preserve existing Auth users and links; provider-subject decisions only; no email-only linking",
+    "refresh_session_operation": "exclude refresh_sessions and expired email tokens from migration",
+    "schema_operation": "apply reviewed additive email_auth_tokens migration in one transaction, then verify before recording revision",
+    "source_revision": "20261211_11"
+  },
+  "phase": "17D",
+  "production_snapshot_from_prior_read_only_report": {
+    "auth_api": {
+      "auth_users": 13,
+      "banned_auth_users": 0,
+      "confirmed_auth_users": 13,
+      "http_status": 200
+    },
+    "database": {
+      "alembic_revision": "20261211_10",
+      "candidate_profiles": 3,
+      "employer_profiles": 1,
+      "identity_links": 5,
+      "server_version": "17.12",
+      "users": 5
+    },
+    "identity_reconciliation": {
+      "application_users_without_identity_link": 0,
+      "duplicate_application_mapping_groups": 0,
+      "duplicate_identity_groups": 0,
+      "links_without_auth_user": 1,
+      "mapped_auth_users": 4,
+      "orphan_identity": {
+        "application_role_counts": {
+          "candidate": 1
+        },
+        "application_status_counts": {
+          "active": 1
+        },
+        "cross_project_subject_check": "not_verifiable_without_authorized_access_to_another_project",
+        "current_project_auth_match": false,
+        "deleted_auth_identity_origin_check": "not_verifiable_from_current_project; stale-subject origin remains undetermined",
+        "dependent_foreign_keys_checked": 6,
+        "dependent_record_counts": [
+          {
+            "foreign_key_column": "user_id",
+            "orphan_accounts_with_rows": 1,
+            "rows_referencing_orphan_accounts": 1,
+            "table": "public.candidate_profiles"
+          },
+          {
+            "foreign_key_column": "application_user_id",
+            "orphan_accounts_with_rows": 1,
+            "rows_referencing_orphan_accounts": 1,
+            "table": "public.supabase_identity_links"
+          }
+        ],
+        "mapping_application_user_missing_count": 0,
+        "orphan_mapping_count": 1,
+        "provider_counts": {
+          "supabase": 1
+        },
+        "raw_application_ids_recorded": false,
+        "raw_subjects_recorded": false
+      },
+      "provider_subjects_compared_in_memory": true,
+      "raw_subjects_recorded": false,
+      "supabase_identity_links": 5,
+      "unmapped_auth_users": 9
+    }
+  },
+  "security": {
+    "migration_role": "separate controlled migration identity",
+    "production_mutations_performed": false,
+    "raw_private_data_recorded": false,
+    "runtime_role": "scoped application role only",
+    "service_role_in_browser": false,
+    "tls": "verify-full required"
+  },
+  "source": {
+    "alembic_revision": "20261211_11",
+    "catalog_counts": {
+      "constraints": 245,
+      "foreign_keys": 37,
+      "indexes": 92,
+      "rls_enabled_tables": 2
+    },
+    "credentials_or_rows_recorded": false,
+    "database_name": "cv_analyzer",
+    "database_target": "local",
+    "row_counts": {
+      "alembic_version": 1,
+      "anomaly_results": 143,
+      "applications": 131,
+      "audit_logs": 270,
+      "candidate_profiles": 710,
+      "email_auth_tokens": 0,
+      "employer_profiles": 542,
+      "job_recommendations": 368,
+      "job_skills": 1,
+      "jobs": 261,
+      "learning_roadmaps": 143,
+      "match_results": 134,
+      "ranking_results": 136,
+      "ranking_runs": 133,
+      "refresh_sessions": 1769,
+      "reports": 501,
+      "resume_extractions": 327,
+      "resume_skills": 79,
+      "resumes": 327,
+      "skill_gap_confirmations": 141,
+      "skill_gap_results": 141,
+      "skills": 276,
+      "supabase_identity_links": 2,
+      "users": 1468
+    },
+    "server_version": "19.0",
+    "table_count": 24,
+    "tables": [
+      "alembic_version",
+      "anomaly_results",
+      "applications",
+      "audit_logs",
+      "candidate_profiles",
+      "email_auth_tokens",
+      "employer_profiles",
+      "job_recommendations",
+      "job_skills",
+      "jobs",
+      "learning_roadmaps",
+      "match_results",
+      "ranking_results",
+      "ranking_runs",
+      "refresh_sessions",
+      "reports",
+      "resume_extractions",
+      "resume_skills",
+      "resumes",
+      "skill_gap_confirmations",
+      "skill_gap_results",
+      "skills",
+      "supabase_identity_links",
+      "users"
+    ]
+  },
+  "status": "preparation_manifest_created"
+}

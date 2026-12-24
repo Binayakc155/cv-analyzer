@@ -1,0 +1,35 @@
+{
+  "phase": "17D-full-dataset-rehearsal",
+  "status": "accepted_with_approved_identity_quarantine",
+  "evidence_source": "authorized_host_postgresql17_disposable_rehearsal",
+  "production_mutations_performed": false,
+  "source_user_count": 1468,
+  "eligible_source_user_count": 1467,
+  "synthetic_preexisting_destination_users": 1,
+  "rehearsal_final_user_count": 1468,
+  "production_projected_final_user_count": 1472,
+  "quarantine": {
+    "source_user_count": 1,
+    "blocked_record_counts": {
+      "candidate_profiles": 1,
+      "users": 1
+    },
+    "email_linking_used": false,
+    "source_records_preserved": true,
+    "recovery_manifest": ".tmp/phase17d/quarantine_manifest_v1.json"
+  },
+  "uuid_sets_preserved_for_eligible_rows": true,
+  "foreign_key_failures": 0,
+  "idempotent_second_pass": true,
+  "active_imported_administrators": 0,
+  "business_tables_processed": 21,
+  "missing_resume_files_excluded": 253,
+  "excluded_tables": [
+    "alembic_version",
+    "email_auth_tokens",
+    "refresh_sessions"
+  ],
+  "disposable_database_cleanup": true,
+  "credentials_and_private_rows_printed": false,
+  "production_execution": "not_performed"
+}

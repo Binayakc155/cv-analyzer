@@ -1,0 +1,77 @@
+{
+  "phase": "17D-production-storage-bucket-verification",
+  "project_ref": "webmgxidfqqiviconzhg",
+  "project_name": "cv-analyzer-ai",
+  "verification_mode": "read_only_supabase_catalog",
+  "operator_performed_bucket_creation": true,
+  "operator_statement_recorded": "The operator created the resumes and reports buckets in the production dashboard.",
+  "production_mutations_performed_by_runner": false,
+  "buckets": {
+    "resumes": {
+      "exists": true,
+      "public": false,
+      "file_size_limit_catalog_value": null,
+      "allowed_mime_types_catalog_value": null,
+      "objects_present": false
+    },
+    "reports": {
+      "exists": true,
+      "public": false,
+      "file_size_limit_catalog_value": null,
+      "allowed_mime_types_catalog_value": null,
+      "objects_present": false
+    }
+  },
+  "storage_catalog": {
+    "storage_objects_rls": true,
+    "storage_objects_force_rls": false,
+    "storage_buckets_rls": true,
+    "storage_buckets_force_rls": false,
+    "custom_storage_policies": 0,
+    "standard_table_grants_observed": true,
+    "effective_file_access": "No object rows exist; no file access was exercised."
+  },
+  "inventory_evidence": {
+    "reports_references": 487,
+    "reports_available": 487,
+    "reports_missing": 0,
+    "resumes_references": 325,
+    "resumes_available": 72,
+    "resumes_missing": 253,
+    "maximum_file_size_bytes": null,
+    "source": "reports/phase17d_storage_migration_plan_v1.json",
+    "local_filesystem_scan": {
+      "resumes_file_count": 76,
+      "resumes_max_bytes": 168582,
+      "resumes_over_50mb": 0,
+      "reports_file_count": 511,
+      "reports_max_bytes": 31621,
+      "reports_over_50mb": 0,
+      "note": "Filesystem counts include unreferenced local report files and therefore are not a migration-row count."
+    }
+  },
+  "reviewed_mime_types": {
+    "resumes": [
+      "application/pdf",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "text/plain"
+    ],
+    "reports": ["application/json", "application/pdf", "text/csv"]
+  },
+  "backend_access_plan": {
+    "status": "prepared_for_review",
+    "backend_mediated_only": true,
+    "browser_direct_storage_access": false,
+    "authorization_basis": "FastAPI JWT identity mapping plus candidate ownership or explicit active application sharing",
+    "signed_url_ttl_seconds": 300,
+    "service_or_secret_key_in_browser": false,
+    "policy_mutations_performed": false,
+    "upload_mutations_performed": false
+  },
+  "hosted_auth_smtp": {
+    "status": "manual_dashboard_verification_required",
+    "reason": "The connected read-only database catalog does not expose hosted Auth provider, SMTP, template, or redirect configuration."
+  },
+  "status": "blocked_pending_policy_review_and_hosted_auth_smtp_verification",
+  "generated_on": "2026-12-17"
+}

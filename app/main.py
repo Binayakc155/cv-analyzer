@@ -1,4 +1,6 @@
 from contextlib import asynccontextmanager
+import logging
+import re
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -23,10 +25,21 @@ from app.api.routes.admin import router as admin_router
 from app.api.routes.experimental_core_ai import router as experimental_core_ai_router
 
 
+logger = logging.getLogger(__name__)
+
+
+def _safe_database_error(error: BaseException) -> str:
+    message = str(error)
+    message = re.sub(r"(?i)(postgres(?:ql)?(?:\+\w+)?://)[^\s@]+@", r"\1[REDACTED]@", message)
+    message = re.sub(r"(?i)(password|passwd|pwd|secret|token|api[_-]?key)\s*[:=]\s*[^\s,;]+", r"\1=[REDACTED]", message)
+    return message[:500]
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     settings.validate_auth_configuration()
     settings.validate_email_auth_configuration()
+    settings.validate_storage_configuration()
     settings.validate_database_target()
     settings.validate_production()
     yield
@@ -68,5 +81,11 @@ def database_health() -> dict[str, str]:
         with engine.connect() as connection:
             connection.execute(text("SELECT 1"))
         return {"status": "ok", "database": "ready"}
-    except Exception:
+    except Exception as error:
+        if settings.app_env.lower() in {"rehearsal", "test", "testing"}:
+            logger.warning(
+                "Database health probe failed: exception_type=%s safe_error=%s",
+                type(error).__name__,
+                _safe_database_error(error),
+            )
         return {"status": "unavailable", "database": "not_ready"}

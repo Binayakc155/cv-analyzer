@@ -66,6 +66,32 @@ def test_legacy_hs256_requires_auth_server_key_and_never_accepts_shared_secret(m
         verifier.verify("header.payload.signature")
 
 
+def test_fetch_user_uses_trusted_email_confirmed_at_when_jwt_claim_is_absent():
+    class Response:
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return b'{"id":"subject","email":"candidate@example.invalid","email_confirmed_at":"2026-12-17T00:00:00Z"}'
+
+    observed = {}
+
+    def opener(request, timeout):
+        observed["authorization"] = request.headers.get("Authorization")
+        observed["apikey_present"] = bool(request.headers.get("apikey") or request.headers.get("Apikey"))
+        return Response()
+
+    verifier = SupabaseTokenVerifier(supabase_settings(supabase_publishable_key="publishable"), opener=opener)
+    user = verifier.fetch_user("access-token")
+    assert user["email_confirmed_at"]
+    assert observed == {"authorization": "Bearer access-token", "apikey_present": True}
+
+
 def test_invalid_signature_issuer_and_audience_are_rejected(monkeypatch):
     settings = supabase_settings()
     verifier = SupabaseTokenVerifier(settings, jwks_client=SimpleNamespace(get_signing_key_from_jwt=lambda token: SimpleNamespace(key="public-key")))
@@ -106,3 +132,15 @@ def test_identity_resolution_requires_mapping_and_uses_database_role():
     resolved = resolve_supabase_user(mapped, {"sub": "provider-subject", "role": "authenticated", "user_metadata": {"role": "administrator"}})
     assert resolved.id == user.id
     assert resolved.role == "candidate"
+
+
+def test_email_provisioning_rejects_rebinding_an_already_linked_application_user():
+    from app.services.supabase_identity import create_email_candidate
+
+    user = User(id=uuid4(), email="existing@example.invalid", role="candidate", status="active")
+    existing_link = SimpleNamespace(application_user_id=user.id, provider="supabase")
+    calls = iter([None, user, existing_link])
+    session = SimpleNamespace(scalar=lambda statement: next(calls), add=lambda value: None, flush=lambda: None)
+    claims = {"sub": "new-subject", "email": user.email, "email_verified": True}
+    with pytest.raises(IdentityMappingError, match="application_user_already_linked"):
+        create_email_candidate(session, claims=claims)

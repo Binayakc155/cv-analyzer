@@ -44,3 +44,8 @@ test-results-phase13h-*.log
 .env.demo.local
 .env.cloud.oauth
 .env.cloud.email
+
+.env.rehearsal.local
+.env.cloud.rehearsal.local
+.env.cloud.rehearsal.admin.local
+.env.cloud.rehearsal.auth-admin.local

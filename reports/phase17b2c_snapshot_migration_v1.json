@@ -1,0 +1,45 @@
+{
+  "phase": "17B-2C",
+  "status": "snapshot_strategy_verified_cloud_rehearsal_pending",
+  "safety": {
+    "postgresql19_modified": false,
+    "production_supabase_modified": false,
+    "active_database_switched": false,
+    "real_data_transferred": false,
+    "cloud_project_created": false
+  },
+  "historical_migrations": {
+    "20261208_02_modified_revision_retained": false,
+    "direct_chain": "known_unsupported_duplicate_operations",
+    "supported_baseline": "schema_snapshot_at_20261211_10",
+    "incremental_target": "20261211_11"
+  },
+  "postgres17_rehearsal": {
+    "server_version": "17.12",
+    "baseline_upgrade": "passed",
+    "incremental_upgrade": "passed",
+    "baseline_schema_dump": "retained",
+    "final_schema_dump": "retained",
+    "disposable_databases_cleaned_after_evidence": true
+  },
+  "schema_hashes": {
+    "evaluation/cloud_migration/schema_baseline_20261211_10.sql": "3ECA1F26B95A6DD897E9FABB40B9E5BB6C02542E749B6C44E2F3449D1E822571",
+    "evaluation/cloud_migration/schema_final_20261211_11.sql": "5F074961A481B8DE1BF20ABE3185F764C042237E3604845C6F081D799EF9FDA6"
+  },
+  "cloud_read_only": {
+    "tables": 23,
+    "columns": 222,
+    "constraints": 235,
+    "indexes": 85,
+    "rls_tables": 23,
+    "alembic_revision": "20261211_10",
+    "email_auth_tokens_present": false
+  },
+  "acl": {
+    "commands_prepared": true,
+    "executed": false,
+    "approval_required": true,
+    "cloud_runtime_acl": "access_denied_not_verified"
+  },
+  "decision": "GO_FOR_LOCAL_SNAPSHOT_REHEARSAL_NO_GO_FOR_PRODUCTION"
+}

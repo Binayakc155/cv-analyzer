@@ -1,0 +1,62 @@
+{
+  "phase": "17B-4C",
+  "status": "blocked_pending_rehearsal_auth_admin_credential",
+  "decision": "NO-GO",
+  "project_ref": "klwxduuedqjeuiilorgm",
+  "production_modified": false,
+  "database_target": "cloud_rehearsal_only",
+  "services": {
+    "backend_health": 200,
+    "backend_database_health": 200,
+    "frontend_health": 200,
+    "healthy_processes_restarted": false
+  },
+  "schema_read_only_evidence": {
+    "tables": 24,
+    "columns": 230,
+    "constraints": 245,
+    "indexes": 92,
+    "foreign_keys": 37,
+    "rls_tables": 24,
+    "policies": 23,
+    "alembic_revision": "20261211_11"
+  },
+  "tests": {
+    "candidate_profile": "blocked_no_live_fixture",
+    "resume_upload": "blocked_no_live_fixture",
+    "resume_extraction": "blocked_no_live_fixture",
+    "skill_extraction": "blocked_no_live_fixture",
+    "employer_profile_and_job": "blocked_no_live_fixture",
+    "matching_and_score": "blocked_no_live_fixture",
+    "ranking": "blocked_no_live_fixture",
+    "application_and_status": "blocked_no_live_fixture",
+    "skill_gap_and_recommendations": "blocked_no_live_fixture",
+    "fake_resume_detection": "blocked_no_live_fixture",
+    "screening_and_reports": "blocked_no_live_fixture",
+    "unauthenticated_protected_routes": "passed_5_routes_returned_401",
+    "cross_user_access_denial": "not_executed",
+    "synthetic_cleanup": "passed_no_new_fixtures_created"
+  },
+  "regression": {
+    "python_pytest": "passed_all_collected_tests",
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "frontend_production_build": "passed",
+    "playwright": {
+      "collected": 29,
+      "passed": 12,
+      "failed": 8,
+      "skipped": 3,
+      "not_run": 6,
+      "failure_scope": "existing phase13-15 fixture/UI expectations; not rehearsal business acceptance"
+    }
+  },
+  "cleanup": {
+    "new_auth_users_created": false,
+    "new_application_records_created": false,
+    "new_uploaded_files_created": false,
+    "credential_file_removed": true
+  },
+  "next_gate": "Provide the rehearsal-only Auth Admin key through the ignored local file; then run the synthetic business workflow runner. Do not send credentials through chat.",
+  "observed_at_utc": "2026-12-16T21:23:59.2608938Z"
+}

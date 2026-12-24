@@ -8,7 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.models import CandidateProfile, SupabaseIdentityLink, User
+from app.models import CandidateProfile, EmployerProfile, SupabaseIdentityLink, User
 from app.services.auth_service import normalize_email
 
 
@@ -41,7 +41,10 @@ def create_google_candidate(session: Session, *, claims: dict) -> User:
         raise IdentityMappingError("verified_google_identity_required")
     if session.scalar(select(SupabaseIdentityLink).where(SupabaseIdentityLink.provider == "google", SupabaseIdentityLink.provider_subject == subject)):
         raise IdentityMappingError("identity_already_mapped")
-    if session.scalar(select(User).where(User.email == email)):
+    existing_user = session.scalar(select(User).where(User.email == email))
+    if existing_user:
+        if session.scalar(select(SupabaseIdentityLink).where(SupabaseIdentityLink.application_user_id == existing_user.id, SupabaseIdentityLink.provider == "supabase")):
+            raise IdentityMappingError("application_user_already_linked")
         raise IdentityMappingError("email_already_registered; sign in with the existing identity")
     user = User(email=email, password_hash=None, role="candidate", status="active")
     session.add(user)
@@ -53,21 +56,54 @@ def create_google_candidate(session: Session, *, claims: dict) -> User:
 
 
 def create_email_candidate(session: Session, *, claims: dict) -> User:
-    """Create a candidate only after Supabase email verification."""
+    """Backward-compatible candidate provisioning for trusted internal callers."""
+    return _create_email_user(session, claims=claims, role="candidate")
+
+
+def create_email_registered_user(session: Session, *, claims: dict, registration_intent: dict) -> User:
+    """Provision a verified Supabase signup using a validated server intent."""
+    role = registration_intent.get("role")
+    if role not in {"candidate", "employer"}:
+        raise IdentityMappingError("public_registration_role_required")
+    if normalize_email(str(registration_intent.get("email", ""))) != normalize_email(str(claims.get("email", ""))):
+        raise IdentityMappingError("registration_intent_email_mismatch")
+    return _create_email_user(
+        session,
+        claims=claims,
+        role=role,
+        display_name=registration_intent.get("display_name"),
+        organization_name=registration_intent.get("organization_name"),
+    )
+
+
+def _create_email_user(
+    session: Session,
+    *,
+    claims: dict,
+    role: str,
+    display_name: str | None = None,
+    organization_name: str | None = None,
+) -> User:
+    """Create an application user only after trusted Supabase verification."""
     subject = str(claims.get("sub", "")).strip()
     email = normalize_email(str(claims.get("email", "")).strip())
-    metadata = claims.get("user_metadata", {})
-    verified = bool(claims.get("email_verified") or (isinstance(metadata, dict) and metadata.get("email_verified")))
-    if not subject or not email or not verified:
+    verified = bool(claims.get("email_verified"))
+    if role not in {"candidate", "employer"} or not subject or not email or not verified:
         raise IdentityMappingError("verified_email_identity_required")
     if session.scalar(select(SupabaseIdentityLink).where(SupabaseIdentityLink.provider == "supabase", SupabaseIdentityLink.provider_subject == subject)):
         raise IdentityMappingError("identity_already_mapped")
-    if session.scalar(select(User).where(User.email == email)):
+    existing_user = session.scalar(select(User).where(User.email == email))
+    if existing_user:
+        if session.scalar(select(SupabaseIdentityLink).where(SupabaseIdentityLink.application_user_id == existing_user.id, SupabaseIdentityLink.provider == "supabase")):
+            raise IdentityMappingError("application_user_already_linked")
         raise IdentityMappingError("email_already_registered; sign in with the existing identity")
-    user = User(email=email, password_hash=None, role="candidate", status="active")
+    user = User(email=email, password_hash=None, role=role, status="active")
     session.add(user)
     session.flush()
-    session.add(CandidateProfile(user_id=user.id, display_name=None))
+    if role == "candidate":
+        session.add(CandidateProfile(user_id=user.id, display_name=display_name))
+    else:
+        session.add(EmployerProfile(user_id=user.id, organization_name=organization_name or "Unnamed organization"))
     session.add(SupabaseIdentityLink(provider="supabase", provider_subject=subject, application_user_id=user.id, provider_email=email, email_verified_at=datetime.now(timezone.utc)))
     session.flush()
     return user

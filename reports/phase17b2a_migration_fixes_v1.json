@@ -1,0 +1,48 @@
+{
+  "phase": "17B-2A",
+  "status": "isolated_fix_verified_production_no_go",
+  "changed_files": [
+    "migrations/versions/20261208_02_auth_sessions.py",
+    "PHASE17B2A_MIGRATION_FIXES.md",
+    "reports/phase17b2a_migration_fixes_v1.json",
+    "reports/phase17b2a_schema_definition_parity_v1.json"
+  ],
+  "safety": {
+    "postgresql19_modified": false,
+    "supabase_modified": false,
+    "active_database_switched": false,
+    "real_data_transferred": false
+  },
+  "migration_fix": {
+    "revision": "20261208_02",
+    "root_cause": "20261208_01 creates current ORM metadata including refresh_sessions and 20261208_02 unconditionally recreated it",
+    "behavior": "validate_existing_complete_table_or_fail; create_when_absent",
+    "history_rewritten": false
+  },
+  "postgres17": {
+    "version": "17.12",
+    "clean_install": "passed",
+    "clean_final_tables": 24,
+    "clean_final_revision": "20261211_11",
+    "incremental_20261211_10_to_20261211_11": "passed_prior_phase",
+    "email_auth_tokens_reconciliation": "passed_prior_phase",
+    "disposable_databases_cleaned": true
+  },
+  "tests": {
+    "focused_auth_regression_passed": 10,
+    "focused_auth_regression_failed": 0,
+    "git_diff_check": "passed"
+  },
+  "acl": {
+    "rehearsal_file_ignored_untracked": true,
+    "rehearsal_inherited_modify_finding": true,
+    "cloud_runtime_acl": "access_denied_not_verified",
+    "remediation_executed": false
+  },
+  "schema_evidence": {
+    "normalized_hash_manifest_retained": false,
+    "cloud_production_mutated": false,
+    "managed_supabase_differences": "roles_auth_claims_data_api_hosted_auth_not_reproducible_standalone"
+  },
+  "decision": "NO_GO_FOR_PRODUCTION_MIGRATION"
+}

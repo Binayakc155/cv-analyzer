@@ -1,0 +1,46 @@
+{
+  "cleanup": {
+    "disposable_database_existed": true,
+    "disposable_database_removed": true,
+    "runner_created_disposable_database": true
+  },
+  "cloud_database_writes": false,
+  "credentials_or_application_rows_recorded": false,
+  "decision": "GO_FOR_SECURITY_PACKAGE_ONLY",
+  "generated_at": "2026-12-17T11:06:54.960001+00:00",
+  "manifest_source": {
+    "project": "rehearsal",
+    "project_ref": "klwxduuedqjeuiilorgm"
+  },
+  "phase": "17D-security-rehearsal",
+  "production_mutations_performed": false,
+  "security": {
+    "policy_count": 23,
+    "public_table_count": 24,
+    "rls_enabled_table_count": 24,
+    "runtime_alembic_dml": false,
+    "runtime_role": {
+      "bypass_rls": false,
+      "create_database": false,
+      "create_role": false,
+      "login": true,
+      "superuser": false
+    },
+    "runtime_schema_create": false,
+    "runtime_users_select": true,
+    "unauthorized_anon_authenticated_table_grants": 0,
+    "unauthorized_service_role_table_grants": 0
+  },
+  "source_sql_hashes": {
+    "baseline_20261211_10_sha256": "3eca1f26b95a6dd897e9fabb40b9e5bb6c02542e749b6c44e2f3449d1e822571",
+    "manifest_sha256": "da78a460115dc4023e052fb1a770f13401d5e346ecb173b6d3d47575f62e1dfa",
+    "reconciliation_sql_sha256": "ac8649ee67cada47f5ae47a6f8ca518191a89f4a809186fe9a471794b515b9d5"
+  },
+  "status": "security_rehearsal_verified",
+  "target": {
+    "database_name_recorded": false,
+    "host": "127.0.0.1",
+    "port": 5433,
+    "server_version": "17.12"
+  }
+}

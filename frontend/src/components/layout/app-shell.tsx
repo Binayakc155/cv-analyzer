@@ -55,7 +55,7 @@ export function AppShell({ children, expectedRole = "candidate", role: legacyRol
   const wasOpen = useRef(false);
   const role = user?.role ?? expectedRole;
   const navigation = role === "employer" ? employerNav : role === "administrator" ? adminNav : candidateNav;
-  const roleLabel = legacyRole ?? (role === "employer" ? "Employee portal" : role === "administrator" ? "Administrator portal" : "Candidate portal");
+  const roleLabel = legacyRole ?? (role === "employer" ? "Employer portal" : role === "administrator" ? "Administrator portal" : "Candidate portal");
   const isCandidatePortal = role === "candidate" && !legacyRole;
   const isEmployerPortal = role === "employer" && !legacyRole;
   const isAdminPortal = role === "administrator" && !legacyRole;

@@ -1,0 +1,26 @@
+{
+  "phase": "17B-3",
+  "status": "cloud_rehearsal_not_started",
+  "local_reference": {
+    "baseline_revision": "20261211_10",
+    "incremental_revision": "20261211_11",
+    "baseline_schema_hash": "3ECA1F26B95A6DD897E9FABB40B9E5BB6C02542E749B6C44E2F3449D1E822571",
+    "final_schema_hash": "5F074961A481B8DE1BF20ABE3185F764C042237E3604845C6F081D799EF9FDA6"
+  },
+  "cloud_target": {
+    "project_name": "cv-analyzer-ai-rehearsal",
+    "created": true,
+    "project_ref": "klwxduuedqjeuiilorgm",
+    "status": "ACTIVE_HEALTHY",
+    "postgresql_version": "17.12.0.009",
+    "production_project_used": false,
+    "comparison": "pending_isolated_project"
+  },
+  "expected_managed_differences": [
+    "Supabase Auth and Storage schemas",
+    "managed roles and auth.uid claim context",
+    "Data API exposure metadata",
+    "pooler and hosted service behavior"
+  ],
+  "decision": "BLOCKED_BEFORE_SCHEMA_EXECUTION"
+}

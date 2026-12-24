@@ -1,0 +1,4508 @@
+{
+  "credentials_or_rows_recorded": false,
+  "generated_at": "2026-12-17T10:16:53.390033+00:00",
+  "manifest_version": "phase17d-security-v1",
+  "production_mutations_performed": false,
+  "projects": {
+    "production": {
+      "application_rows_selected": false,
+      "database": "postgres",
+      "default_privileges": [
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "object_type": "S",
+          "owner": "postgres",
+          "privilege": "SELECT",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "object_type": "S",
+          "owner": "postgres",
+          "privilege": "UPDATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "object_type": "S",
+          "owner": "postgres",
+          "privilege": "USAGE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "object_type": "S",
+          "owner": "postgres",
+          "privilege": "SELECT",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "object_type": "S",
+          "owner": "postgres",
+          "privilege": "UPDATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "object_type": "S",
+          "owner": "postgres",
+          "privilege": "USAGE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "object_type": "S",
+          "owner": "postgres",
+          "privilege": "SELECT",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "object_type": "S",
+          "owner": "postgres",
+          "privilege": "UPDATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "object_type": "S",
+          "owner": "postgres",
+          "privilege": "USAGE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "object_type": "S",
+          "owner": "postgres",
+          "privilege": "SELECT",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "object_type": "S",
+          "owner": "postgres",
+          "privilege": "UPDATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "object_type": "S",
+          "owner": "postgres",
+          "privilege": "USAGE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "object_type": "f",
+          "owner": "postgres",
+          "privilege": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "object_type": "f",
+          "owner": "postgres",
+          "privilege": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "object_type": "f",
+          "owner": "postgres",
+          "privilege": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "object_type": "f",
+          "owner": "postgres",
+          "privilege": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "DELETE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "INSERT",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "MAINTAIN",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "REFERENCES",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "SELECT",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "TRIGGER",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "TRUNCATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "UPDATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "DELETE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "INSERT",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "MAINTAIN",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "REFERENCES",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "SELECT",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "TRIGGER",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "TRUNCATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "UPDATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "DELETE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "INSERT",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "MAINTAIN",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "REFERENCES",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "SELECT",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "TRIGGER",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "TRUNCATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "UPDATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "DELETE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "INSERT",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "MAINTAIN",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "REFERENCES",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "SELECT",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "TRIGGER",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "TRUNCATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "object_type": "r",
+          "owner": "postgres",
+          "privilege": "UPDATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "object_type": "S",
+          "owner": "supabase_admin",
+          "privilege": "SELECT",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "object_type": "S",
+          "owner": "supabase_admin",
+          "privilege": "UPDATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "object_type": "S",
+          "owner": "supabase_admin",
+          "privilege": "USAGE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "object_type": "S",
+          "owner": "supabase_admin",
+          "privilege": "SELECT",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "object_type": "S",
+          "owner": "supabase_admin",
+          "privilege": "UPDATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "object_type": "S",
+          "owner": "supabase_admin",
+          "privilege": "USAGE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "object_type": "S",
+          "owner": "supabase_admin",
+          "privilege": "SELECT",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "object_type": "S",
+          "owner": "supabase_admin",
+          "privilege": "UPDATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "object_type": "S",
+          "owner": "supabase_admin",
+          "privilege": "USAGE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "object_type": "S",
+          "owner": "supabase_admin",
+          "privilege": "SELECT",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "object_type": "S",
+          "owner": "supabase_admin",
+          "privilege": "UPDATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "object_type": "S",
+          "owner": "supabase_admin",
+          "privilege": "USAGE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "object_type": "f",
+          "owner": "supabase_admin",
+          "privilege": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "object_type": "f",
+          "owner": "supabase_admin",
+          "privilege": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "object_type": "f",
+          "owner": "supabase_admin",
+          "privilege": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "object_type": "f",
+          "owner": "supabase_admin",
+          "privilege": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "DELETE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "INSERT",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "MAINTAIN",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "REFERENCES",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "SELECT",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "TRIGGER",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "TRUNCATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "UPDATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "DELETE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "INSERT",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "MAINTAIN",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "REFERENCES",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "SELECT",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "TRIGGER",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "TRUNCATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "UPDATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "DELETE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "INSERT",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "MAINTAIN",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "REFERENCES",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "SELECT",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "TRIGGER",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "TRUNCATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "UPDATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "DELETE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "INSERT",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "MAINTAIN",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "REFERENCES",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "SELECT",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "TRIGGER",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "TRUNCATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "object_type": "r",
+          "owner": "supabase_admin",
+          "privilege": "UPDATE",
+          "schema": "public"
+        }
+      ],
+      "policies": [
+        {
+          "command": "SELECT",
+          "name": "phase16a3_runtime_alembic_read",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "alembic_version",
+          "using": "true",
+          "with_check": null
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "anomaly_results",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "applications",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "audit_logs",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "candidate_profiles",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "employer_profiles",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "job_recommendations",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "job_skills",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "jobs",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "learning_roadmaps",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "match_results",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "ranking_results",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "ranking_runs",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "refresh_sessions",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "reports",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "resume_extractions",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "resume_skills",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "resumes",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "skill_gap_confirmations",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "skill_gap_results",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "skills",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "supabase_identity_links",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "users",
+          "using": "true",
+          "with_check": "true"
+        }
+      ],
+      "private_values_recorded": false,
+      "project_ref": "webmgxidfqqiviconzhg",
+      "roles": [
+        {
+          "bypass_rls": false,
+          "connection_limit": -1,
+          "create_database": false,
+          "create_role": false,
+          "login": false,
+          "name": "anon",
+          "replication": false,
+          "superuser": false
+        },
+        {
+          "bypass_rls": false,
+          "connection_limit": -1,
+          "create_database": false,
+          "create_role": false,
+          "login": false,
+          "name": "authenticated",
+          "replication": false,
+          "superuser": false
+        },
+        {
+          "bypass_rls": false,
+          "connection_limit": -1,
+          "create_database": false,
+          "create_role": false,
+          "login": true,
+          "name": "cv_analyzer_app",
+          "replication": false,
+          "superuser": false
+        },
+        {
+          "bypass_rls": true,
+          "connection_limit": -1,
+          "create_database": true,
+          "create_role": true,
+          "login": true,
+          "name": "postgres",
+          "replication": true,
+          "superuser": false
+        },
+        {
+          "bypass_rls": true,
+          "connection_limit": -1,
+          "create_database": false,
+          "create_role": false,
+          "login": false,
+          "name": "service_role",
+          "replication": false,
+          "superuser": false
+        }
+      ],
+      "schema_privileges": [
+        {
+          "grantable": false,
+          "grantee": "PUBLIC",
+          "privilege": "USAGE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "anon",
+          "privilege": "USAGE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "authenticated",
+          "privilege": "USAGE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "USAGE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "CREATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "USAGE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "pg_database_owner",
+          "privilege": "CREATE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "pg_database_owner",
+          "privilege": "USAGE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "postgres",
+          "privilege": "USAGE",
+          "schema": "public"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "privilege": "USAGE",
+          "schema": "public"
+        }
+      ],
+      "server_version": "17.12",
+      "source": "production",
+      "summary": {
+        "expected_rehearsal_counts_match": true,
+        "policy_count": 23,
+        "public_table_count": 23,
+        "rls_enabled_table_count": 23,
+        "runtime_role_safe": true,
+        "unauthorized_anon_authenticated_table_grants": 0
+      },
+      "table_privileges": [
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "table": "alembic_version"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "DELETE",
+          "table": "alembic_version"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "INSERT",
+          "table": "alembic_version"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "REFERENCES",
+          "table": "alembic_version"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "SELECT",
+          "table": "alembic_version"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRIGGER",
+          "table": "alembic_version"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRUNCATE",
+          "table": "alembic_version"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "UPDATE",
+          "table": "alembic_version"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "table": "anomaly_results"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "table": "anomaly_results"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "table": "anomaly_results"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "table": "anomaly_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "DELETE",
+          "table": "anomaly_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "INSERT",
+          "table": "anomaly_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "REFERENCES",
+          "table": "anomaly_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "SELECT",
+          "table": "anomaly_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRIGGER",
+          "table": "anomaly_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRUNCATE",
+          "table": "anomaly_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "UPDATE",
+          "table": "anomaly_results"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "table": "applications"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "table": "applications"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "table": "applications"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "table": "applications"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "DELETE",
+          "table": "applications"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "INSERT",
+          "table": "applications"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "REFERENCES",
+          "table": "applications"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "SELECT",
+          "table": "applications"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRIGGER",
+          "table": "applications"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRUNCATE",
+          "table": "applications"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "UPDATE",
+          "table": "applications"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "table": "audit_logs"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "table": "audit_logs"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "table": "audit_logs"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "table": "audit_logs"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "DELETE",
+          "table": "audit_logs"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "INSERT",
+          "table": "audit_logs"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "REFERENCES",
+          "table": "audit_logs"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "SELECT",
+          "table": "audit_logs"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRIGGER",
+          "table": "audit_logs"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRUNCATE",
+          "table": "audit_logs"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "UPDATE",
+          "table": "audit_logs"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "table": "candidate_profiles"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "table": "candidate_profiles"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "table": "candidate_profiles"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "table": "candidate_profiles"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "DELETE",
+          "table": "candidate_profiles"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "INSERT",
+          "table": "candidate_profiles"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "REFERENCES",
+          "table": "candidate_profiles"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "SELECT",
+          "table": "candidate_profiles"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRIGGER",
+          "table": "candidate_profiles"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRUNCATE",
+          "table": "candidate_profiles"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "UPDATE",
+          "table": "candidate_profiles"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "table": "employer_profiles"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "table": "employer_profiles"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "table": "employer_profiles"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "table": "employer_profiles"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "DELETE",
+          "table": "employer_profiles"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "INSERT",
+          "table": "employer_profiles"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "REFERENCES",
+          "table": "employer_profiles"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "SELECT",
+          "table": "employer_profiles"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRIGGER",
+          "table": "employer_profiles"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRUNCATE",
+          "table": "employer_profiles"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "UPDATE",
+          "table": "employer_profiles"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "table": "job_recommendations"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "table": "job_recommendations"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "table": "job_recommendations"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "table": "job_recommendations"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "DELETE",
+          "table": "job_recommendations"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "INSERT",
+          "table": "job_recommendations"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "REFERENCES",
+          "table": "job_recommendations"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "SELECT",
+          "table": "job_recommendations"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRIGGER",
+          "table": "job_recommendations"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRUNCATE",
+          "table": "job_recommendations"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "UPDATE",
+          "table": "job_recommendations"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "table": "job_skills"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "table": "job_skills"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "table": "job_skills"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "table": "job_skills"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "DELETE",
+          "table": "job_skills"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "INSERT",
+          "table": "job_skills"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "REFERENCES",
+          "table": "job_skills"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "SELECT",
+          "table": "job_skills"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRIGGER",
+          "table": "job_skills"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRUNCATE",
+          "table": "job_skills"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "UPDATE",
+          "table": "job_skills"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "table": "jobs"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "table": "jobs"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "table": "jobs"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "table": "jobs"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "DELETE",
+          "table": "jobs"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "INSERT",
+          "table": "jobs"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "REFERENCES",
+          "table": "jobs"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "SELECT",
+          "table": "jobs"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRIGGER",
+          "table": "jobs"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRUNCATE",
+          "table": "jobs"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "UPDATE",
+          "table": "jobs"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "table": "learning_roadmaps"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "table": "learning_roadmaps"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "table": "learning_roadmaps"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "table": "learning_roadmaps"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "DELETE",
+          "table": "learning_roadmaps"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "INSERT",
+          "table": "learning_roadmaps"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "REFERENCES",
+          "table": "learning_roadmaps"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "SELECT",
+          "table": "learning_roadmaps"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRIGGER",
+          "table": "learning_roadmaps"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRUNCATE",
+          "table": "learning_roadmaps"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "UPDATE",
+          "table": "learning_roadmaps"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "table": "match_results"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "table": "match_results"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "table": "match_results"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "table": "match_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "DELETE",
+          "table": "match_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "INSERT",
+          "table": "match_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "REFERENCES",
+          "table": "match_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "SELECT",
+          "table": "match_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRIGGER",
+          "table": "match_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRUNCATE",
+          "table": "match_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "UPDATE",
+          "table": "match_results"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "table": "ranking_results"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "table": "ranking_results"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "table": "ranking_results"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "table": "ranking_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "DELETE",
+          "table": "ranking_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "INSERT",
+          "table": "ranking_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "REFERENCES",
+          "table": "ranking_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "SELECT",
+          "table": "ranking_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRIGGER",
+          "table": "ranking_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRUNCATE",
+          "table": "ranking_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "UPDATE",
+          "table": "ranking_results"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "table": "ranking_runs"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "table": "ranking_runs"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "table": "ranking_runs"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "table": "ranking_runs"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "DELETE",
+          "table": "ranking_runs"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "INSERT",
+          "table": "ranking_runs"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "REFERENCES",
+          "table": "ranking_runs"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "SELECT",
+          "table": "ranking_runs"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRIGGER",
+          "table": "ranking_runs"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRUNCATE",
+          "table": "ranking_runs"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "UPDATE",
+          "table": "ranking_runs"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "table": "refresh_sessions"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "table": "refresh_sessions"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "table": "refresh_sessions"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "table": "refresh_sessions"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "DELETE",
+          "table": "refresh_sessions"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "INSERT",
+          "table": "refresh_sessions"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "REFERENCES",
+          "table": "refresh_sessions"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "SELECT",
+          "table": "refresh_sessions"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRIGGER",
+          "table": "refresh_sessions"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRUNCATE",
+          "table": "refresh_sessions"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "UPDATE",
+          "table": "refresh_sessions"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "table": "reports"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "table": "reports"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "table": "reports"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "table": "reports"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "DELETE",
+          "table": "reports"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "INSERT",
+          "table": "reports"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "REFERENCES",
+          "table": "reports"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "SELECT",
+          "table": "reports"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRIGGER",
+          "table": "reports"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRUNCATE",
+          "table": "reports"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "UPDATE",
+          "table": "reports"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "table": "resume_extractions"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "table": "resume_extractions"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "table": "resume_extractions"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "table": "resume_extractions"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "DELETE",
+          "table": "resume_extractions"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "INSERT",
+          "table": "resume_extractions"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "REFERENCES",
+          "table": "resume_extractions"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "SELECT",
+          "table": "resume_extractions"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRIGGER",
+          "table": "resume_extractions"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRUNCATE",
+          "table": "resume_extractions"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "UPDATE",
+          "table": "resume_extractions"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "table": "resume_skills"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "table": "resume_skills"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "table": "resume_skills"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "table": "resume_skills"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "DELETE",
+          "table": "resume_skills"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "INSERT",
+          "table": "resume_skills"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "REFERENCES",
+          "table": "resume_skills"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "SELECT",
+          "table": "resume_skills"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRIGGER",
+          "table": "resume_skills"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRUNCATE",
+          "table": "resume_skills"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "UPDATE",
+          "table": "resume_skills"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "table": "resumes"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "table": "resumes"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "table": "resumes"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "table": "resumes"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "DELETE",
+          "table": "resumes"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "INSERT",
+          "table": "resumes"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "REFERENCES",
+          "table": "resumes"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "SELECT",
+          "table": "resumes"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRIGGER",
+          "table": "resumes"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRUNCATE",
+          "table": "resumes"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "UPDATE",
+          "table": "resumes"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "table": "skill_gap_confirmations"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "table": "skill_gap_confirmations"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "table": "skill_gap_confirmations"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "table": "skill_gap_confirmations"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "DELETE",
+          "table": "skill_gap_confirmations"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "INSERT",
+          "table": "skill_gap_confirmations"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "REFERENCES",
+          "table": "skill_gap_confirmations"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "SELECT",
+          "table": "skill_gap_confirmations"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRIGGER",
+          "table": "skill_gap_confirmations"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRUNCATE",
+          "table": "skill_gap_confirmations"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "UPDATE",
+          "table": "skill_gap_confirmations"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "table": "skill_gap_results"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "table": "skill_gap_results"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "table": "skill_gap_results"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "table": "skill_gap_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "DELETE",
+          "table": "skill_gap_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "INSERT",
+          "table": "skill_gap_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "REFERENCES",
+          "table": "skill_gap_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "SELECT",
+          "table": "skill_gap_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRIGGER",
+          "table": "skill_gap_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRUNCATE",
+          "table": "skill_gap_results"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "UPDATE",
+          "table": "skill_gap_results"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "table": "skills"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "table": "skills"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "table": "skills"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "table": "skills"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "DELETE",
+          "table": "skills"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "INSERT",
+          "table": "skills"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "REFERENCES",
+          "table": "skills"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "SELECT",
+          "table": "skills"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRIGGER",
+          "table": "skills"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRUNCATE",
+          "table": "skills"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "UPDATE",
+          "table": "skills"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "table": "supabase_identity_links"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "table": "supabase_identity_links"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "table": "supabase_identity_links"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "table": "supabase_identity_links"
+        },
+        {
+          "grantable": true,
+          "grantee": "postgres",
+          "privilege": "DELETE",
+          "table": "supabase_identity_links"
+        },
+        {
+          "grantable": true,
+          "grantee": "postgres",
+          "privilege": "INSERT",
+          "table": "supabase_identity_links"
+        },
+        {
+          "grantable": true,
+          "grantee": "postgres",
+          "privilege": "REFERENCES",
+          "table": "supabase_identity_links"
+        },
+        {
+          "grantable": true,
+          "grantee": "postgres",
+          "privilege": "SELECT",
+          "table": "supabase_identity_links"
+        },
+        {
+          "grantable": true,
+          "grantee": "postgres",
+          "privilege": "TRIGGER",
+          "table": "supabase_identity_links"
+        },
+        {
+          "grantable": true,
+          "grantee": "postgres",
+          "privilege": "TRUNCATE",
+          "table": "supabase_identity_links"
+        },
+        {
+          "grantable": true,
+          "grantee": "postgres",
+          "privilege": "UPDATE",
+          "table": "supabase_identity_links"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "privilege": "DELETE",
+          "table": "supabase_identity_links"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "privilege": "INSERT",
+          "table": "supabase_identity_links"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "privilege": "REFERENCES",
+          "table": "supabase_identity_links"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "privilege": "SELECT",
+          "table": "supabase_identity_links"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "privilege": "TRIGGER",
+          "table": "supabase_identity_links"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "privilege": "TRUNCATE",
+          "table": "supabase_identity_links"
+        },
+        {
+          "grantable": false,
+          "grantee": "service_role",
+          "privilege": "UPDATE",
+          "table": "supabase_identity_links"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "table": "users"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "table": "users"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "table": "users"
+        },
+        {
+          "grantable": false,
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "table": "users"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "DELETE",
+          "table": "users"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "INSERT",
+          "table": "users"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "REFERENCES",
+          "table": "users"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "SELECT",
+          "table": "users"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRIGGER",
+          "table": "users"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "TRUNCATE",
+          "table": "users"
+        },
+        {
+          "grantable": true,
+          "grantee": "cv_analyzer_migrator",
+          "privilege": "UPDATE",
+          "table": "users"
+        }
+      ],
+      "table_rls": [
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "alembic_version"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "anomaly_results"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "applications"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "audit_logs"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "candidate_profiles"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "employer_profiles"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "job_recommendations"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "job_skills"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "jobs"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "learning_roadmaps"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "match_results"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "ranking_results"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "ranking_runs"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "refresh_sessions"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "reports"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "resume_extractions"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "resume_skills"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "resumes"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "skill_gap_confirmations"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "skill_gap_results"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "skills"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "supabase_identity_links"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "users"
+        }
+      ]
+    },
+    "rehearsal": {
+      "application_rows_selected": false,
+      "database": "postgres",
+      "default_privileges": [
+        {
+          "owner": "postgres",
+          "schema": "public",
+          "object_type": "S",
+          "grantee": "service_role",
+          "privilege": "USAGE",
+          "grantable": false
+        },
+        {
+          "owner": "postgres",
+          "schema": "public",
+          "object_type": "S",
+          "grantee": "service_role",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "owner": "postgres",
+          "schema": "public",
+          "object_type": "S",
+          "grantee": "service_role",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "owner": "postgres",
+          "schema": "public",
+          "object_type": "S",
+          "grantee": "authenticated",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "owner": "postgres",
+          "schema": "public",
+          "object_type": "S",
+          "grantee": "authenticated",
+          "privilege": "USAGE",
+          "grantable": false
+        },
+        {
+          "owner": "postgres",
+          "schema": "public",
+          "object_type": "S",
+          "grantee": "authenticated",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "owner": "postgres",
+          "schema": "public",
+          "object_type": "S",
+          "grantee": "postgres",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "owner": "postgres",
+          "schema": "public",
+          "object_type": "S",
+          "grantee": "postgres",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "owner": "postgres",
+          "schema": "public",
+          "object_type": "S",
+          "grantee": "postgres",
+          "privilege": "USAGE",
+          "grantable": false
+        },
+        {
+          "owner": "postgres",
+          "schema": "public",
+          "object_type": "S",
+          "grantee": "anon",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "owner": "postgres",
+          "schema": "public",
+          "object_type": "S",
+          "grantee": "anon",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "owner": "postgres",
+          "schema": "public",
+          "object_type": "S",
+          "grantee": "anon",
+          "privilege": "USAGE",
+          "grantable": false
+        },
+        {
+          "owner": "postgres",
+          "schema": "public",
+          "object_type": "f",
+          "grantee": "anon",
+          "privilege": "EXECUTE",
+          "grantable": false
+        },
+        {
+          "owner": "postgres",
+          "schema": "public",
+          "object_type": "f",
+          "grantee": "authenticated",
+          "privilege": "EXECUTE",
+          "grantable": false
+        },
+        {
+          "owner": "postgres",
+          "schema": "public",
+          "object_type": "f",
+          "grantee": "service_role",
+          "privilege": "EXECUTE",
+          "grantable": false
+        },
+        {
+          "owner": "postgres",
+          "schema": "public",
+          "object_type": "f",
+          "grantee": "postgres",
+          "privilege": "EXECUTE",
+          "grantable": false
+        },
+        {
+          "owner": "postgres",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "postgres",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "owner": "postgres",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "postgres",
+          "privilege": "MAINTAIN",
+          "grantable": false
+        },
+        {
+          "owner": "postgres",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "postgres",
+          "privilege": "TRIGGER",
+          "grantable": false
+        },
+        {
+          "owner": "postgres",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "postgres",
+          "privilege": "REFERENCES",
+          "grantable": false
+        },
+        {
+          "owner": "postgres",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "postgres",
+          "privilege": "TRUNCATE",
+          "grantable": false
+        },
+        {
+          "owner": "postgres",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "postgres",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "owner": "postgres",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "postgres",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "owner": "postgres",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "postgres",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "S",
+          "grantee": "authenticated",
+          "privilege": "USAGE",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "S",
+          "grantee": "authenticated",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "S",
+          "grantee": "authenticated",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "S",
+          "grantee": "service_role",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "S",
+          "grantee": "service_role",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "S",
+          "grantee": "service_role",
+          "privilege": "USAGE",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "S",
+          "grantee": "postgres",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "S",
+          "grantee": "postgres",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "S",
+          "grantee": "postgres",
+          "privilege": "USAGE",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "S",
+          "grantee": "anon",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "S",
+          "grantee": "anon",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "S",
+          "grantee": "anon",
+          "privilege": "USAGE",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "f",
+          "grantee": "authenticated",
+          "privilege": "EXECUTE",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "f",
+          "grantee": "postgres",
+          "privilege": "EXECUTE",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "f",
+          "grantee": "anon",
+          "privilege": "EXECUTE",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "f",
+          "grantee": "service_role",
+          "privilege": "EXECUTE",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "anon",
+          "privilege": "TRUNCATE",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "anon",
+          "privilege": "REFERENCES",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "anon",
+          "privilege": "TRIGGER",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "anon",
+          "privilege": "MAINTAIN",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "anon",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "anon",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "anon",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "anon",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "authenticated",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "authenticated",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "authenticated",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "authenticated",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "authenticated",
+          "privilege": "TRUNCATE",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "authenticated",
+          "privilege": "REFERENCES",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "authenticated",
+          "privilege": "TRIGGER",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "authenticated",
+          "privilege": "MAINTAIN",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "service_role",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "service_role",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "service_role",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "service_role",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "service_role",
+          "privilege": "TRUNCATE",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "service_role",
+          "privilege": "REFERENCES",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "service_role",
+          "privilege": "TRIGGER",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "service_role",
+          "privilege": "MAINTAIN",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "postgres",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "postgres",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "postgres",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "postgres",
+          "privilege": "MAINTAIN",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "postgres",
+          "privilege": "TRIGGER",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "postgres",
+          "privilege": "REFERENCES",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "postgres",
+          "privilege": "TRUNCATE",
+          "grantable": false
+        },
+        {
+          "owner": "supabase_admin",
+          "schema": "public",
+          "object_type": "r",
+          "grantee": "postgres",
+          "privilege": "DELETE",
+          "grantable": false
+        }
+      ],
+      "policies": [
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "anomaly_results",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "applications",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "audit_logs",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "candidate_profiles",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "email_auth_tokens",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "employer_profiles",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "job_recommendations",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "job_skills",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "jobs",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "learning_roadmaps",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "match_results",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "ranking_results",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "ranking_runs",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "refresh_sessions",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "reports",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "resume_extractions",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "resume_skills",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "resumes",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "skill_gap_confirmations",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "skill_gap_results",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "skills",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "supabase_identity_links",
+          "using": "true",
+          "with_check": "true"
+        },
+        {
+          "command": "ALL",
+          "name": "backend_only",
+          "permissive": true,
+          "roles": [
+            "cv_analyzer_app"
+          ],
+          "schema": "public",
+          "table": "users",
+          "using": "true",
+          "with_check": "true"
+        }
+      ],
+      "private_values_recorded": false,
+      "project_ref": "klwxduuedqjeuiilorgm",
+      "roles": [
+        {
+          "name": "anon",
+          "login": false,
+          "superuser": false,
+          "bypass_rls": false,
+          "create_role": false,
+          "create_database": false,
+          "replication": false,
+          "connection_limit": -1
+        },
+        {
+          "name": "authenticated",
+          "login": false,
+          "superuser": false,
+          "bypass_rls": false,
+          "create_role": false,
+          "create_database": false,
+          "replication": false,
+          "connection_limit": -1
+        },
+        {
+          "name": "cv_analyzer_app",
+          "login": true,
+          "superuser": false,
+          "bypass_rls": false,
+          "create_role": false,
+          "create_database": false,
+          "replication": false,
+          "connection_limit": -1
+        },
+        {
+          "name": "postgres",
+          "login": true,
+          "superuser": false,
+          "bypass_rls": true,
+          "create_role": true,
+          "create_database": true,
+          "replication": true,
+          "connection_limit": -1
+        },
+        {
+          "name": "service_role",
+          "login": false,
+          "superuser": false,
+          "bypass_rls": true,
+          "create_role": false,
+          "create_database": false,
+          "replication": false,
+          "connection_limit": -1
+        }
+      ],
+      "schema_privileges": [
+        {
+          "schema": "public",
+          "grantee": "pg_database_owner",
+          "privilege": "USAGE",
+          "grantable": false
+        },
+        {
+          "schema": "public",
+          "grantee": "pg_database_owner",
+          "privilege": "CREATE",
+          "grantable": false
+        },
+        {
+          "schema": "public",
+          "grantee": "PUBLIC",
+          "privilege": "USAGE",
+          "grantable": false
+        },
+        {
+          "schema": "public",
+          "grantee": "postgres",
+          "privilege": "USAGE",
+          "grantable": false
+        },
+        {
+          "schema": "public",
+          "grantee": "anon",
+          "privilege": "USAGE",
+          "grantable": false
+        },
+        {
+          "schema": "public",
+          "grantee": "authenticated",
+          "privilege": "USAGE",
+          "grantable": false
+        },
+        {
+          "schema": "public",
+          "grantee": "service_role",
+          "privilege": "USAGE",
+          "grantable": false
+        },
+        {
+          "schema": "public",
+          "grantee": "cv_analyzer_app",
+          "privilege": "USAGE",
+          "grantable": false
+        }
+      ],
+      "server_version": "17.12",
+      "source": "rehearsal",
+      "status": "catalog_verified",
+      "summary": {
+        "public_table_count": 24,
+        "rls_enabled_table_count": 24,
+        "policy_count": 23,
+        "unauthorized_anon_authenticated_table_grants": 0,
+        "unauthorized_service_role_table_grants": 0,
+        "runtime_role_safe": true,
+        "expected_rehearsal_counts_match": true,
+        "runtime_table_grant_count": 92,
+        "runtime_accessible_table_count": 23
+      },
+      "table_privileges": [
+        {
+          "table": "anomaly_results",
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "table": "anomaly_results",
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "table": "anomaly_results",
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "table": "anomaly_results",
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "table": "applications",
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "table": "applications",
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "table": "applications",
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "table": "applications",
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "table": "audit_logs",
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "table": "audit_logs",
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "table": "audit_logs",
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "table": "audit_logs",
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "table": "candidate_profiles",
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "table": "candidate_profiles",
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "table": "candidate_profiles",
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "table": "candidate_profiles",
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "table": "email_auth_tokens",
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "table": "email_auth_tokens",
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "table": "email_auth_tokens",
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "table": "email_auth_tokens",
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "table": "employer_profiles",
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "table": "employer_profiles",
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "table": "employer_profiles",
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "table": "employer_profiles",
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "table": "job_recommendations",
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "table": "job_recommendations",
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "table": "job_recommendations",
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "table": "job_recommendations",
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "table": "job_skills",
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "table": "job_skills",
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "table": "job_skills",
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "table": "job_skills",
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "table": "jobs",
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "table": "jobs",
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "table": "jobs",
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "table": "jobs",
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "table": "learning_roadmaps",
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "table": "learning_roadmaps",
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "table": "learning_roadmaps",
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "table": "learning_roadmaps",
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "table": "match_results",
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "table": "match_results",
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "table": "match_results",
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "table": "match_results",
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "table": "ranking_results",
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "table": "ranking_results",
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "table": "ranking_results",
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "table": "ranking_results",
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "table": "ranking_runs",
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "table": "ranking_runs",
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "table": "ranking_runs",
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "table": "ranking_runs",
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "table": "refresh_sessions",
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "table": "refresh_sessions",
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "table": "refresh_sessions",
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "table": "refresh_sessions",
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "table": "reports",
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "table": "reports",
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "table": "reports",
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "table": "reports",
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "table": "resume_extractions",
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "table": "resume_extractions",
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "table": "resume_extractions",
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "table": "resume_extractions",
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "table": "resume_skills",
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "table": "resume_skills",
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "table": "resume_skills",
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "table": "resume_skills",
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "table": "resumes",
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "table": "resumes",
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "table": "resumes",
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "table": "resumes",
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "table": "skill_gap_confirmations",
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "table": "skill_gap_confirmations",
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "table": "skill_gap_confirmations",
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "table": "skill_gap_confirmations",
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "table": "skill_gap_results",
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "table": "skill_gap_results",
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "table": "skill_gap_results",
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "table": "skill_gap_results",
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "table": "skills",
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "table": "skills",
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "table": "skills",
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "table": "skills",
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "table": "supabase_identity_links",
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "table": "supabase_identity_links",
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "table": "supabase_identity_links",
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "table": "supabase_identity_links",
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "grantable": false
+        },
+        {
+          "table": "users",
+          "grantee": "cv_analyzer_app",
+          "privilege": "DELETE",
+          "grantable": false
+        },
+        {
+          "table": "users",
+          "grantee": "cv_analyzer_app",
+          "privilege": "INSERT",
+          "grantable": false
+        },
+        {
+          "table": "users",
+          "grantee": "cv_analyzer_app",
+          "privilege": "SELECT",
+          "grantable": false
+        },
+        {
+          "table": "users",
+          "grantee": "cv_analyzer_app",
+          "privilege": "UPDATE",
+          "grantable": false
+        }
+      ],
+      "table_rls": [
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "alembic_version"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "anomaly_results"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "applications"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "audit_logs"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "candidate_profiles"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "email_auth_tokens"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "employer_profiles"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "job_recommendations"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "job_skills"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "jobs"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "learning_roadmaps"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "match_results"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "ranking_results"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "ranking_runs"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "refresh_sessions"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "reports"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "resume_extractions"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "resume_skills"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "resumes"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "skill_gap_confirmations"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "skill_gap_results"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "skills"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "supabase_identity_links"
+        },
+        {
+          "enabled": true,
+          "forced": false,
+          "table": "users"
+        }
+      ],
+      "effective_public_table_grants": {
+        "anon": 0,
+        "authenticated": 0,
+        "service_role": 0,
+        "cv_analyzer_app": 92
+      }
+    }
+  },
+  "status": "catalog_verified"
+}

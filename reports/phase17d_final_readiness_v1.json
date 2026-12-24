@@ -1,0 +1,42 @@
+{
+  "phase": "17D-final-production-readiness",
+  "decision": "NO_GO",
+  "production_mutations_performed": false,
+  "storage_rehearsal": {
+    "status": "accepted_for_tested_scope",
+    "project_ref": "klwxduuedqjeuiilorgm",
+    "synthetic_upload": "passed",
+    "download_checksum": "passed",
+    "signed_url_access": "passed",
+    "unauthenticated_access_denial": "passed",
+    "deleted_object_denial": "passed",
+    "cleanup": "passed",
+    "production_files_uploaded": false,
+    "post_expiry_request": "not_executed"
+  },
+  "accepted_evidence": {
+    "backup_restore": "passed",
+    "postgresql_19_to_17": "passed",
+    "merge_rehearsal": "passed",
+    "security_replay": "passed",
+    "replacement_auth_admin_probe_http_status": 200
+  },
+  "blockers": [
+    "hosted_auth_smtp_redirect_and_email_lifecycle_not_independently_verified",
+    "production_storage_objects_policies_pending_review_and_application",
+    "full_data_production_executor_not_implemented; current wrapper is plan-only and approval-gated",
+    "orphan_identity_ownership_pending",
+    "old_key_revocation_operator_confirmed_but_not_independently_verified",
+    "253_resume_binaries_unavailable_and_excluded"
+  ],
+  "migration_scope": {
+    "local_users": 1452,
+    "preserve_existing_production_records": true,
+    "exclude_obsolete_refresh_sessions": true,
+    "automatic_administrator_activation": false,
+    "email_only_identity_linking": false,
+    "missing_resume_policy": "preserve_records_and_analysis; owner_only_replacement"
+  },
+  "safe_review_command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\phase17d_execute_production.ps1 -PlanOnly -ProjectRef webmgxidfqqiviconzhg",
+  "credentials_or_private_values_recorded": false
+}

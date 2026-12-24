@@ -1,0 +1,58 @@
+{
+  "phase": "17E-final-production-readiness",
+  "decision": "NO_GO_PENDING_HOST_VERIFICATION_AND_FINAL_EXECUTION_APPROVAL",
+  "production_mutations_performed": false,
+  "source_inventory": {
+    "users": 1468,
+    "candidate_profiles": 710,
+    "employer_profiles": 542,
+    "administrator_users": 216,
+    "active_administrator_users": 216,
+    "supabase_identity_links": 2,
+    "database_target": "local"
+  },
+  "accepted_evidence_reused": {
+    "postgresql_19_to_17": "passed",
+    "backup_restore": "passed",
+    "full_dataset_rehearsal": "passed",
+    "security_rehearsal": "passed_24_rls_23_policies_92_runtime_grants",
+    "storage_rehearsal": "passed_tested_scope",
+    "package_validation": "passed",
+    "plan_only_executor": "passed",
+    "browser_authentication": "operator_reported_passed",
+    "password_recovery": "deferred_not_tested"
+  },
+  "identity_rebind": {
+    "status": "passed",
+    "existing_application_uuid_preserved": true,
+    "new_subject_mapped_once": true,
+    "old_subject_mapping_count": 0,
+    "candidate_profile_preserved": true,
+    "audit_event_recorded": true,
+    "refresh_sessions_revoked": true,
+    "backup_artifact_present": true
+  },
+  "storage": {
+    "production_buckets_private": true,
+    "custom_policies": 0,
+    "production_objects_uploaded_by_runner": false,
+    "missing_resume_files_excluded": 253,
+    "backend_mediated_access": true
+  },
+  "host_refresh": {
+    "production_conflict_scan": "blocked_in_agent_sandbox_outbound_connectivity",
+    "replacement_key_probe": "blocked_in_agent_sandbox_outbound_connectivity",
+    "old_key_revocation": "operator_confirmed_not_independently_verified",
+    "hybrid_runtime_launcher": "implemented_host_validation_required",
+    "corrected_migration_preflight": "reached_production_host_but_blocked_by_agent_network_permission_10013"
+  },
+  "production_execution_authorized": false,
+  "credentials_or_private_values_recorded": false,
+  "remaining_blockers": [
+    "host-side conflict and replacement-key refresh",
+    "fresh backup immediately before execution",
+    "final production data-transfer and write-freeze approval",
+    "253 unavailable resume binaries remain excluded",
+    "password recovery deferred/not tested"
+  ]
+}

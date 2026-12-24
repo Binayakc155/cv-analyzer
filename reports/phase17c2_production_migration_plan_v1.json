@@ -1,0 +1,71 @@
+{
+  "phase": "17C-2",
+  "status": "prepared_no_go_pending_evidence_and_approval",
+  "production_project": {
+    "project_ref": "webmgxidfqqiviconzhg",
+    "current_revision": "20261211_10",
+    "target_revision": "20261211_11",
+    "production_mutations_performed": false
+  },
+  "phase17c1_host_execution": {
+    "user_reported_status": "completed_successfully",
+    "backup_evidence_path": ".tmp/phase17c1-backup/20261217044854/host_evidence_v1.json",
+    "rehearsal_evidence_path": ".tmp/phase17c1-e2e/20261217044805/rehearsal_evidence_v1.json",
+    "agent_readable": false,
+    "agent_read_blocker": "ACL-protected evidence returned UnauthorizedAccessException",
+    "sanitized_extractor": "scripts/phase17c1_extract_sanitized_evidence.ps1",
+    "integrity_and_cleanup": "pending_sanitized_host_summary",
+    "postgresql19_to_17_compatibility": "pending_explicit_disposable_source_result"
+  },
+  "schema_operation": {
+    "migration_file": "migrations/versions/20261211_11_email_auth_tokens.py",
+    "reviewed_sql": "evaluation/cloud_migration/phase17b0_email_auth_tokens_reconciliation.sql",
+    "reviewed_sql_sha256": "AC8649EE67CADA47F5AE47A6F8CA518191A89F4A809186FE9A471794B515B9D5",
+    "operation": "additive_20261211_10_to_20261211_11",
+    "table": "public.email_auth_tokens",
+    "initial_expected_rows": 0,
+    "production_applied": false,
+    "requires_migration_identity": true,
+    "requires_preflight": true
+  },
+  "identity_reconciliation": {
+    "reported_auth_users": 13,
+    "reported_application_users": 5,
+    "reported_identity_links": 5,
+    "reported_auth_users_without_supabase_link": 9,
+    "discrepancy_status": "requires_uuid_provider_subject_reconciliation",
+    "email_only_linking": false,
+    "automatic_identity_mutation": false
+  },
+  "storage": {
+    "production_buckets": 0,
+    "production_objects": 0,
+    "local_resume_files": 76,
+    "local_report_files": 511,
+    "migration_executed": false,
+    "separate_private_storage_plan_required": true
+  },
+  "approval_gate": {
+    "fresh_backup_hashes_reviewed": false,
+    "archive_readability_reviewed": false,
+    "restore_counts_reviewed": false,
+    "postgresql19_to_17_compatibility_verified": false,
+    "auth_identity_discrepancy_resolved": false,
+    "hosted_auth_smtp_snapshot_available": false,
+    "email_auth_tokens_rollback_policy_approved": false,
+    "active_use_freeze_confirmed": false,
+    "production_execution_approval": false
+  },
+  "decision": "NO_GO",
+  "final_readiness_report": "PHASE17C_FINAL_READINESS.md",
+  "final_readiness_json": "reports/phase17c_final_readiness_v1.json",
+  "local_user_classification": {
+    "total": 1452,
+    "classifiable_from_non_email_only_evidence": 4,
+    "unclassified": 1448,
+    "automatic_auth_account_creation": false
+  },
+  "postgresql_19_to_17_status": "blocked_not_executed",
+  "exact_auth_subject_reconciliation_status": "blocked_by_agent_network_boundary",
+  "secrets_or_tokens_recorded": false
+}

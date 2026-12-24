@@ -1,0 +1,42 @@
+{
+  "phase": "17B-4B",
+  "status": "blocked_pending_hosted_auth_config_and_approved_inbox",
+  "decision": "NO-GO",
+  "project_ref": "klwxduuedqjeuiilorgm",
+  "production_modified": false,
+  "email_sent": false,
+  "email_tests": {
+    "registration_confirmation_delivery": "not_executed",
+    "confirmation_token_exchange": "not_executed",
+    "confirmation_reuse_rejection": "not_executed",
+    "password_recovery_delivery": "not_executed",
+    "recovery_token_exchange": "not_executed",
+    "recovery_reuse_rejection": "not_executed",
+    "post_reset_session_behavior": "not_executed"
+  },
+  "read_only_evidence": {
+    "project_status": "ACTIVE_HEALTHY",
+    "postgresql_version": "17.12.0.009",
+    "alembic_revision": "20261211_11",
+    "local_site_url": "http://127.0.0.1:13004",
+    "google_oauth_enabled": false,
+    "auth_admin_file_present": false,
+    "hosted_smtp_config_readable_by_connected_tools": false,
+    "organization_recipient_verified": false,
+    "deployed_templates_verified": false,
+    "redirect_allowlist_verified": false
+  },
+  "limits_and_security": {
+    "built_in_smtp_current_limit": "2 emails per hour per project",
+    "recipient_restriction": "organization/team addresses only unless custom SMTP or Send Email hook is configured",
+    "tls_or_rls_weakened": false,
+    "secrets_exposed": false,
+    "paid_services_enabled": false
+  },
+  "manual_gate": [
+    "Verify the approved mailbox is an organization/team member in the rehearsal project.",
+    "Verify hosted Auth provider, Confirm email, site URL, redirect allowlist, SMTP mode and deployed templates in the Dashboard.",
+    "Configure a temporary rehearsal Auth Admin key only in the ignored local file before fixture creation."
+  ],
+  "observed_at_utc": "2026-12-16T21:23:59.2608938Z"
+}
